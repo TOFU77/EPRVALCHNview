@@ -1,0 +1,37 @@
+{
+  "id": "mediatek",
+  "name": "MediaTek",
+  "country": "TW",
+  "type": "ファブレス",
+  "status": "done",
+  "segments": [
+    {"id": "soc", "name": "モバイル・スマートデバイスSoC"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "2000s": {
+      "soc": [
+        {"layer": "DEV", "label": "ターンキー（チップ＋参照設計）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi", "ip"], "themes": ["T10", "T22"], "va": 3, "note": "ローエンド型破壊の教科書（系譜 ケース⑪）"}
+      ]
+    },
+    "2010s": {
+      "soc": [
+        {"layer": "DEV", "label": "Helio スマホSoC", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi", "ip"], "themes": ["T10", "T22"], "va": 3}
+      ]
+    },
+    "2020s": {
+      "soc": [
+        {"layer": "DEV", "label": "Dimensity・ASIC 受託設計", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi", "ip"], "themes": ["T10", "T22", "T11"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2005, "segment": "soc", "layer": "DEV", "move": "COST", "dir": 1, "title": "ターンキーで携帯の開発費を下げる", "source": "系譜 ケース⑪"}
+  ],
+  "links": [
+    {"decade": "2000s", "from": "tsmc.fdy:MFG", "to": "mediatek.soc:DEV", "flow": "cap"},
+    {"decade": "2000s", "from": "arm.lic:DEV", "to": "mediatek.soc:DEV", "flow": "ip"},
+    {"decade": "2010s", "from": "tsmc.fdy:MFG", "to": "mediatek.soc:DEV", "flow": "cap"},
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "mediatek.soc:DEV", "flow": "cap"}
+  ]
+}

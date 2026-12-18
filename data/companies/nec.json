@@ -1,0 +1,74 @@
+{
+  "id": "nec",
+  "name": "NEC（→エルピーダ）",
+  "country": "JP",
+  "type": "IDM",
+  "status": "done",
+  "segments": [
+    {"id": "dram", "name": "半導体（DRAM）"},
+    {"id": "it", "name": "コンピュータ・通信機器"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1970s": {
+      "dram": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "PMQ", "mfg": "litho depo etch impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T06"], "va": 3},
+        {"layer": "DEV", "label": "DRAM・マイコン", "acts": "RDP", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T10"], "va": 3}
+      ],
+      "it": [
+        {"layer": "SYS", "label": "電話交換機・コンピュータ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T22", "T10"], "va": 4},
+        {"layer": "SVC", "label": "電電公社向け保守", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T22"], "va": 3}
+      ]
+    },
+    "1980s": {
+      "dram": [
+        {"layer": "MFG", "label": "自社ファブ（高品質）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T06", "T05"], "va": 4},
+        {"layer": "DEV", "label": "DRAM（世界首位）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12"], "va": 4, "note": "日本DRAMの垂直統合（系譜 ケース⑦）"}
+      ],
+      "it": [
+        {"layer": "SYS", "label": "PC-9800・メインフレーム・交換機", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T22"], "va": 4},
+        {"layer": "SVC", "label": "保守・SI", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3}
+      ]
+    },
+    "1990s": {
+      "dram": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T06"], "va": 3},
+        {"layer": "DEV", "label": "DRAM", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12"], "va": 2}
+      ],
+      "it": [
+        {"layer": "SYS", "label": "PC-9800・サーバ・通信", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T22"], "va": 3},
+        {"layer": "SVC", "label": "SI・保守", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3}
+      ]
+    },
+    "2000s": {
+      "dram": [
+        {"layer": "MFG", "label": "エルピーダ 広島工場", "acts": "PMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2},
+        {"layer": "DEV", "label": "エルピーダ DRAM", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T12"], "va": 2, "note": "NEC・日立（のち三菱）の DRAM を統合した別会社"}
+      ],
+      "it": [
+        {"layer": "SYS", "label": "サーバ・通信・携帯電話", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T22", "T10"], "va": 3},
+        {"layer": "SVC", "label": "SI", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "dram": [
+        {"layer": "MFG", "label": "エルピーダ 広島工場", "acts": "PMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 1},
+        {"layer": "DEV", "label": "エルピーダ DRAM（2012 破綻）", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T12"], "va": 1}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1985, "segment": "dram", "layer": "DEV", "move": "VA", "dir": 1, "title": "DRAM 世界首位", "source": "系譜 ケース⑦"},
+    {"year": 1999, "segment": "dram", "layer": "DEV", "move": "OUTSOURCE", "dir": 1, "title": "DRAM を日立との合弁（エルピーダ）へ切り出す"},
+    {"year": 2012, "segment": "dram", "layer": "DEV", "move": "OUT", "dir": -1, "title": "エルピーダ破綻（翌年 Micron へ）"}
+  ],
+  "links": [
+    {"decade": "1970s", "from": "shinetsu.mat:MAT", "to": "nec.dram:MFG", "flow": "mat"},
+    {"decade": "1970s", "from": "nec.dram:DEV", "to": "nec.it:SYS", "flow": "semi", "note": "社内供給"},
+    {"decade": "1970s", "from": "tel.spe:MFG", "to": "nec.dram:MFG", "flow": "tool"},
+    {"decade": "1980s", "from": "nec.dram:DEV", "to": "nec.it:SYS", "flow": "semi", "note": "社内供給"},
+    {"decade": "1980s", "from": "shinetsu.mat:MAT", "to": "nec.dram:MFG", "flow": "mat"},
+    {"decade": "1980s", "from": "tel.spe:MFG", "to": "nec.dram:MFG", "flow": "tool"},
+    {"decade": "1990s", "from": "nec.dram:DEV", "to": "nec.it:SYS", "flow": "semi", "note": "社内供給"}
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "id": "ibm",
+  "name": "IBM",
+  "country": "US",
+  "type": "システム・クラウド",
+  "status": "done",
+  "segments": [
+    {"id": "infra", "name": "インフラ（メインフレーム・サーバ）"},
+    {"id": "pc", "name": "パーソナルコンピュータ"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1960s": {
+      "infra": [
+        {"layer": "MFG", "label": "SLTモジュール自社製造", "acts": "RPMQ", "mfg": "litho depo etch impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06", "T04", "T08"], "va": 3},
+        {"layer": "DEV", "label": "ロジック回路設計", "acts": "RDP", "in": ["cap"], "out": ["semi"], "themes": ["T10"], "va": 3},
+        {"layer": "SYS", "label": "System/360", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 5, "note": "互換性のある一族を全層内製で作る（系譜 ケース②）"},
+        {"layer": "SVC", "label": "リース・保守・ソフト", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+      ]
+    },
+    "1970s": {
+      "infra": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "mfg": "litho depo etch impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06", "T04"], "va": 3},
+        {"layer": "DEV", "label": "ロジック・メモリ設計", "acts": "RDP", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T12"], "va": 3},
+        {"layer": "SYS", "label": "System/370", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 5},
+        {"layer": "SVC", "label": "リース・保守・ソフト", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+      ]
+    },
+    "1980s": {
+      "infra": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06", "T04"], "va": 3},
+        {"layer": "DEV", "label": "ロジック・メモリ設計", "acts": "RDP", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T12"], "va": 3},
+        {"layer": "SYS", "label": "メインフレーム", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 5},
+        {"layer": "SVC", "label": "保守・ソフト", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+      ],
+      "pc": [
+        {"layer": "SYS", "label": "IBM PC（オープン構成）", "acts": "DPC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "note": "CPU を Intel、OS を Microsoft から調達"}
+      ]
+    },
+    "1990s": {
+      "infra": [
+        {"layer": "MFG", "label": "自社ファブ（銅配線・SOI）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06", "T04"], "va": 3},
+        {"layer": "DEV", "label": "POWER・メインフレームCPU", "acts": "RDP", "in": ["cap"], "out": ["semi"], "themes": ["T10"], "va": 3},
+        {"layer": "SYS", "label": "メインフレーム・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4},
+        {"layer": "SVC", "label": "サービス事業（ガースナー改革）", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+      ],
+      "pc": [
+        {"layer": "SYS", "label": "PC（互換機と競争）", "acts": "DPC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10"], "va": 2}
+      ]
+    },
+    "2000s": {
+      "infra": [
+        {"layer": "MFG", "label": "自社ファブ（共同開発連合）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06", "T04"], "va": 3},
+        {"layer": "DEV", "label": "POWER・z CPU", "acts": "RDP", "in": ["cap"], "out": ["semi"], "themes": ["T10"], "va": 3},
+        {"layer": "SYS", "label": "メインフレーム・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4},
+        {"layer": "SVC", "label": "サービス・ソフト", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+      ],
+      "pc": [
+        {"layer": "SYS", "label": "ThinkPad（Lenovo へ売却）", "acts": "DPC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10"], "va": 1}
+      ]
+    },
+    "2010s": {
+      "infra": [
+        {"layer": "DEV", "label": "POWER・z CPU 設計", "acts": "RDP", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10"], "va": 3},
+        {"layer": "SYS", "label": "メインフレーム・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3},
+        {"layer": "SVC", "label": "サービス・Watson・クラウド", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T11"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "infra": [
+        {"layer": "DEV", "label": "Power10・z16 CPU 設計", "acts": "RDP", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3},
+        {"layer": "SYS", "label": "メインフレーム・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3},
+        {"layer": "SVC", "label": "ハイブリッドクラウド・watsonx", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T11"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1964, "segment": "infra", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "System/360 で部品から全層を内製", "source": "系譜 ケース②"},
+    {"year": 1981, "segment": "pc", "layer": "SYS", "move": "OUTSOURCE", "dir": 1, "title": "IBM PC：CPU と OS を外部調達", "note": "利益が CPU と OS に滑り落ちるウィンテル構造の起点", "source": "系譜 ケース⑧"},
+    {"year": 1993, "segment": "infra", "layer": "SVC", "move": "VA", "dir": 1, "title": "ガースナー改革でサービス中心へ"},
+    {"year": 2005, "segment": "pc", "layer": "SYS", "move": "OUT", "dir": -1, "title": "PC 事業を Lenovo に売却"},
+    {"year": 2014, "segment": "infra", "layer": "MFG", "move": "OUTSOURCE", "dir": 1, "title": "半導体製造を GlobalFoundries へ譲渡"}
+  ],
+  "links": [
+    {"decade": "1960s", "from": "shinetsu.mat:MAT", "to": "ibm.infra:MFG", "flow": "mat"},
+    {"decade": "1980s", "from": "intel.ccg:DEV", "to": "ibm.pc:SYS", "flow": "semi", "note": "IBM PC が x86 を採用"},
+    {"decade": "1980s", "from": "microsoft.pc:SVC", "to": "ibm.pc:SYS", "flow": "svc", "note": "MS-DOS"},
+    {"decade": "1990s", "from": "intel.ccg:DEV", "to": "ibm.pc:SYS", "flow": "semi"},
+    {"decade": "1990s", "from": "microsoft.pc:SVC", "to": "ibm.pc:SYS", "flow": "svc", "note": "Windows"},
+    {"decade": "2020s", "from": "samsung.fdy:MFG", "to": "ibm.infra:DEV", "flow": "cap", "note": "Power10 を 7nm で製造"}
+  ]
+}

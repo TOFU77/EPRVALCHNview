@@ -1,0 +1,55 @@
+{
+  "id": "tsmc",
+  "name": "TSMC",
+  "country": "TW",
+  "type": "受託製造",
+  "status": "done",
+  "semi_tech_player": "TSMC",
+  "segments": [
+    {"id": "fdy", "name": "ファウンドリ"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1980s": {
+      "fdy": [
+        {"layer": "MFG", "label": "純粋ファウンドリ", "acts": "PSMQC", "mfg": "litho depo etch cmp impl yield", "in": ["mat", "tool", "ip"], "out": ["cap"], "themes": ["T07", "T06", "T04"], "va": 2, "note": "1987 設立。強者が参入したくない事業を設計（系譜 ケース⑨）"}
+      ]
+    },
+    "1990s": {
+      "fdy": [
+        {"layer": "MFG", "label": "ファウンドリ（ファブレス顧客の拡大）", "acts": "PSMQC", "mfg": "litho depo etch cmp impl yield", "in": ["mat", "tool", "ip"], "out": ["cap"], "themes": ["T07", "T06", "T04"], "va": 3}
+      ]
+    },
+    "2000s": {
+      "fdy": [
+        {"layer": "MFG", "label": "先端ロジック受託", "acts": "RPSMQC", "mfg": "litho depo etch cmp impl yield", "in": ["mat", "tool", "ip"], "out": ["cap", "ip"], "themes": ["T07", "T06", "T03", "T04"], "va": 4, "note": "PDK と設計エコシステム（OIP）も出す"}
+      ]
+    },
+    "2010s": {
+      "fdy": [
+        {"layer": "MFG", "label": "先端ロジック受託＋先端パッケージ", "acts": "RPSMQC", "mfg": "litho depo etch cmp impl yield bond pkg", "in": ["mat", "tool", "ip"], "out": ["cap", "ip"], "themes": ["T07", "T06", "T08", "T03"], "va": 5, "note": "CoWoS（2012）・InFO（2016）で後工程を取り込む"}
+      ]
+    },
+    "2020s": {
+      "fdy": [
+        {"layer": "MFG", "label": "3nm/2nm 受託＋CoWoS・SoIC", "acts": "RPSMQC", "mfg": "litho depo etch cmp impl yield dice bond pkg test", "in": ["mat", "tool", "ip"], "out": ["cap", "ip"], "themes": ["T07", "T06", "T08", "T03"], "va": 5, "note": "バリューチェーンの物理的な再配線（系譜 ケース⑱）"}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1987, "segment": "fdy", "layer": "MFG", "move": "OUT", "dir": 1, "title": "純粋ファウンドリとして設立", "note": "IDM が製造を切り出すための受け皿をつくる", "source": "系譜 ケース⑨"},
+    {"year": 2007, "segment": "fdy", "layer": "MFG", "move": "OUT", "dir": 1, "title": "設計エコシステム（OIP）を出力に加える"},
+    {"year": 2016, "segment": "fdy", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "InFO・CoWoS で後工程を取り込む", "source": "系譜 ケース⑱"},
+    {"year": 2024, "segment": "fdy", "layer": "MFG", "move": "OUT", "dir": 1, "title": "CoWoS の生産能力を倍増"}
+  ],
+  "links": [
+    {"decade": "1990s", "from": "asml.sys:MFG", "to": "tsmc.fdy:MFG", "flow": "tool"},
+    {"decade": "2000s", "from": "asml.sys:MFG", "to": "tsmc.fdy:MFG", "flow": "tool", "note": "液浸の共同立ち上げ"},
+    {"decade": "2000s", "from": "tel.spe:MFG", "to": "tsmc.fdy:MFG", "flow": "tool"},
+    {"decade": "2000s", "from": "shinetsu.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat"},
+    {"decade": "2010s", "from": "asml.sys:MFG", "to": "tsmc.fdy:MFG", "flow": "tool", "note": "EUV 共同出資"},
+    {"decade": "2020s", "from": "asml.sys:MFG", "to": "tsmc.fdy:MFG", "flow": "tool"},
+    {"decade": "2020s", "from": "tel.spe:MFG", "to": "tsmc.fdy:MFG", "flow": "tool"},
+    {"decade": "2020s", "from": "shinetsu.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat"}
+  ]
+}

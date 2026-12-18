@@ -1,0 +1,38 @@
+{
+  "id": "ase",
+  "name": "ASE（日月光）",
+  "country": "TW",
+  "type": "受託製造",
+  "status": "done",
+  "segments": [
+    {"id": "atm", "name": "パッケージ・テスト（ATM）"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1980s": {
+      "atm": [
+        {"layer": "MFG", "label": "組立・テスト受託", "acts": "MQC", "mfg": "dice bond pkg test", "in": ["semi", "mat"], "out": ["cap"], "themes": ["T08", "T05"], "va": 1}
+      ]
+    },
+    "1990s": {
+      "atm": [
+        {"layer": "MFG", "label": "組立・テスト受託", "acts": "MQC", "mfg": "dice bond pkg test", "in": ["semi", "mat"], "out": ["cap"], "themes": ["T08", "T05"], "va": 2}
+      ]
+    },
+    "2000s": {
+      "atm": [
+        {"layer": "MFG", "label": "組立・テスト受託（フリップチップ）", "acts": "PMQC", "mfg": "dice bond pkg test", "in": ["semi", "mat"], "out": ["cap"], "themes": ["T08", "T05"], "va": 2}
+      ]
+    },
+    "2010s": {
+      "atm": [
+        {"layer": "MFG", "label": "組立・テスト受託（SiP）", "acts": "PMQC", "mfg": "dice bond pkg test", "in": ["semi", "mat"], "out": ["cap"], "themes": ["T08", "T05"], "va": 2}
+      ]
+    },
+    "2020s": {
+      "atm": [
+        {"layer": "MFG", "label": "先端パッケージ・テスト受託", "acts": "RPMQC", "mfg": "dice bond pkg test", "in": ["semi", "mat"], "out": ["cap"], "themes": ["T08", "T05"], "va": 3}
+      ]
+    }
+  }
+}

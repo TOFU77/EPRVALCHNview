@@ -1,0 +1,52 @@
+{
+  "id": "nintendo",
+  "name": "任天堂",
+  "country": "JP",
+  "type": "システム・クラウド",
+  "status": "done",
+  "segments": [
+    {"id": "game", "name": "ゲーム専用機・ソフト"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1980s": {
+      "game": [
+        {"layer": "SYS", "label": "ファミコン（リコー製 6502 カスタム）", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10"], "va": 4, "note": "系譜 第四章"},
+        {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+      ]
+    },
+    "1990s": {
+      "game": [
+        {"layer": "SYS", "label": "スーパーファミコン・NINTENDO64", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
+        {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+      ]
+    },
+    "2000s": {
+      "game": [
+        {"layer": "SYS", "label": "DS・Wii", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
+        {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+      ]
+    },
+    "2010s": {
+      "game": [
+        {"layer": "SYS", "label": "Nintendo Switch（NVIDIA Tegra）", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
+        {"layer": "SVC", "label": "ソフト・オンライン", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+      ]
+    },
+    "2020s": {
+      "game": [
+        {"layer": "SYS", "label": "Nintendo Switch 2", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
+        {"layer": "SVC", "label": "ソフト・オンライン", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1983, "segment": "game", "layer": "SYS", "move": "OUT", "dir": 1, "title": "ファミコンを発売", "source": "系譜 第四章"}
+  ],
+  "links": [
+    {"decade": "2000s", "from": "amd.semi:DEV", "to": "nintendo.game:SYS", "flow": "semi", "note": "Wii の GPU（旧 ATI）"},
+    {"decade": "2000s", "from": "ibm.infra:DEV", "to": "nintendo.game:SYS", "flow": "semi", "note": "Wii の CPU"},
+    {"decade": "2010s", "from": "nvidia.gfx:DEV", "to": "nintendo.game:SYS", "flow": "semi", "note": "Tegra X1"},
+    {"decade": "2020s", "from": "nvidia.gfx:DEV", "to": "nintendo.game:SYS", "flow": "semi", "note": "カスタム Tegra"}
+  ]
+}

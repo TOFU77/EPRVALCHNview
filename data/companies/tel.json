@@ -1,0 +1,52 @@
+{
+  "id": "tel",
+  "name": "東京エレクトロン",
+  "country": "JP",
+  "type": "装置",
+  "status": "done",
+  "semi_tech_player": "東京エレクトロン",
+  "segments": [
+    {"id": "spe", "name": "半導体製造装置"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1960s": {
+      "spe": [
+        {"layer": "MFG", "label": "輸入装置の販売・保守", "acts": "CA", "in": ["tool"], "out": ["tool"], "themes": ["T04"], "va": 1, "serves": "depo", "note": "1963 創業。商社として米国製装置を輸入"}
+      ]
+    },
+    "1970s": {
+      "spe": [
+        {"layer": "MFG", "label": "拡散炉（合弁）・輸入販売", "acts": "PMCA", "in": ["semi"], "out": ["tool"], "themes": ["T04"], "va": 2, "serves": "depo impl"}
+      ]
+    },
+    "1980s": {
+      "spe": [
+        {"layer": "MFG", "label": "自社開発装置（拡散炉・塗布現像・エッチ）", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool"], "themes": ["T04", "T03"], "va": 3, "serves": "litho depo etch"}
+      ]
+    },
+    "1990s": {
+      "spe": [
+        {"layer": "MFG", "label": "成膜・エッチ・塗布現像装置", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool"], "themes": ["T04", "T03"], "va": 3, "serves": "litho depo etch cmp"}
+      ]
+    },
+    "2000s": {
+      "spe": [
+        {"layer": "MFG", "label": "成膜・エッチ・塗布現像装置", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool"], "themes": ["T04", "T03"], "va": 4, "serves": "litho depo etch cmp"}
+      ]
+    },
+    "2010s": {
+      "spe": [
+        {"layer": "MFG", "label": "成膜・エッチ・洗浄・塗布現像", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool"], "themes": ["T04", "T03"], "va": 4, "serves": "litho depo etch cmp"}
+      ]
+    },
+    "2020s": {
+      "spe": [
+        {"layer": "MFG", "label": "成膜・エッチ・洗浄・EUV塗布現像・接合", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool", "svc"], "themes": ["T04", "T03", "T08"], "va": 4, "serves": "litho depo etch cmp bond"}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1985, "segment": "spe", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "販売代理から自社開発・製造へ"}
+  ]
+}

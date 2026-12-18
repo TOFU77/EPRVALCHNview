@@ -1,0 +1,59 @@
+{
+  "id": "lenovo",
+  "name": "Lenovo",
+  "country": "CN",
+  "type": "システム・クラウド",
+  "status": "done",
+  "segments": [
+    {"id": "idg", "name": "IDG（PC・スマートフォン）"},
+    {"id": "isg", "name": "ISG（サーバ）"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1990s": {
+      "idg": [
+        {"layer": "SYS", "label": "聯想（Legend）PC・中国市場", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2}
+      ]
+    },
+    "2000s": {
+      "idg": [
+        {"layer": "SYS", "label": "ThinkPad・ThinkCentre", "acts": "RDSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "idg": [
+        {"layer": "SYS", "label": "PC 世界首位・Motorola スマホ", "acts": "RDSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23", "T22"], "va": 3}
+      ],
+      "isg": [
+        {"layer": "SYS", "label": "サーバ（IBM x86 を取得）", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2}
+      ]
+    },
+    "2020s": {
+      "idg": [
+        {"layer": "SYS", "label": "AI PC・スマホ", "acts": "RDSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23", "T11", "T22"], "va": 3}
+      ],
+      "isg": [
+        {"layer": "SYS", "label": "AI サーバ", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T11", "T23"], "va": 3}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2005, "segment": "idg", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "IBM の PC 事業を取得"},
+    {"year": 2013, "segment": "idg", "layer": "SYS", "move": "VA", "dir": 1, "title": "PC 出荷で世界首位に"},
+    {"year": 2014, "segment": "isg", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "IBM の x86 サーバ事業を取得"},
+    {"year": 2014, "segment": "idg", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "Motorola Mobility を取得"}
+  ],
+  "links": [
+    {"decade": "1990s", "from": "intel.ccg:DEV", "to": "lenovo.idg:SYS", "flow": "semi"},
+    {"decade": "1990s", "from": "microsoft.pc:SVC", "to": "lenovo.idg:SYS", "flow": "svc"},
+    {"decade": "2000s", "from": "intel.ccg:DEV", "to": "lenovo.idg:SYS", "flow": "semi"},
+    {"decade": "2000s", "from": "microsoft.pc:SVC", "to": "lenovo.idg:SYS", "flow": "svc"},
+    {"decade": "2010s", "from": "intel.ccg:DEV", "to": "lenovo.idg:SYS", "flow": "semi"},
+    {"decade": "2010s", "from": "microsoft.pc:SVC", "to": "lenovo.idg:SYS", "flow": "svc"},
+    {"decade": "2010s", "from": "qualcomm.qct:DEV", "to": "lenovo.idg:SYS", "flow": "semi", "note": "Motorola スマホ"},
+    {"decade": "2020s", "from": "intel.ccg:DEV", "to": "lenovo.idg:SYS", "flow": "semi"},
+    {"decade": "2020s", "from": "microsoft.pc:SVC", "to": "lenovo.idg:SYS", "flow": "svc"},
+    {"decade": "2020s", "from": "nvidia.cn:DEV", "to": "lenovo.isg:SYS", "flow": "semi"},
+    {"decade": "2020s", "from": "amd.cpu:DEV", "to": "lenovo.idg:SYS", "flow": "semi"}
+  ]
+}

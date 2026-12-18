@@ -1,0 +1,49 @@
+{
+  "id": "micron",
+  "name": "Micron",
+  "country": "US",
+  "type": "IDM",
+  "status": "done",
+  "semi_tech_player": "マイクロン",
+  "segments": [
+    {"id": "mem", "name": "メモリ（DRAM・NAND・HBM）"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1980s": {
+      "mem": [
+        {"layer": "MFG", "label": "ボイシのファブ", "acts": "PMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "DRAM", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T12"], "va": 2}
+      ]
+    },
+    "1990s": {
+      "mem": [
+        {"layer": "MFG", "label": "DRAM ファブ（TI 工場を含む）", "acts": "PMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "DRAM", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T12"], "va": 3}
+      ]
+    },
+    "2000s": {
+      "mem": [
+        {"layer": "MFG", "label": "DRAM・IMFT（Intel と合弁）", "acts": "PMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "DRAM・NAND", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "mem": [
+        {"layer": "MFG", "label": "DRAM（広島を含む）・NAND", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "DRAM・NAND", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "mem": [
+        {"layer": "MFG", "label": "DRAM・HBM 積層・NAND", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T08"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "HBM3E・DRAM・NAND", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13", "T11"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1998, "segment": "mem", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "TI の DRAM 事業を取得"},
+    {"year": 2013, "segment": "mem", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "エルピーダを取得（広島工場）"},
+    {"year": 2024, "segment": "mem", "layer": "DEV", "move": "VA", "dir": 1, "title": "HBM3E を NVIDIA に供給"}
+  ]
+}

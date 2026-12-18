@@ -1,0 +1,77 @@
+{
+  "id": "ti",
+  "name": "Texas Instruments",
+  "country": "US",
+  "type": "IDM",
+  "status": "done",
+  "segments": [
+    {"id": "semi", "name": "アナログ・組込み半導体"},
+    {"id": "calc", "name": "電卓・教育機器"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1960s": {
+      "semi": [
+        {"layer": "MFG", "label": "IC 自社製造", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06", "T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "集積回路（IC）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T10"], "va": 4, "note": "1958 キルビーの IC"}
+      ]
+    },
+    "1970s": {
+      "semi": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06", "T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "電卓チップ・TMS1000 マイコン", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T15"], "va": 4}
+      ],
+      "calc": [
+        {"layer": "SYS", "label": "電卓（TI-30）", "acts": "DPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 3, "note": "電卓戦争：利益は川上へ（系譜 ケース⑤）"}
+      ]
+    },
+    "1980s": {
+      "semi": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06", "T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "DSP（TMS320）・DRAM", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T10", "T12"], "va": 4}
+      ],
+      "calc": [
+        {"layer": "SYS", "label": "電卓・教育機器", "acts": "DPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 2}
+      ]
+    },
+    "1990s": {
+      "semi": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06", "T04"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "DSP・携帯ベースバンド", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T22"], "va": 5}
+      ],
+      "calc": [
+        {"layer": "SYS", "label": "関数電卓・グラフ電卓", "acts": "DPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 2}
+      ]
+    },
+    "2000s": {
+      "semi": [
+        {"layer": "MFG", "label": "アナログ自社ファブ（先端デジタルは外部）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T15"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "OMAP・DSP・アナログ", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T15", "T22"], "va": 4}
+      ]
+    },
+    "2010s": {
+      "semi": [
+        {"layer": "MFG", "label": "300mm アナログファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T15"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "アナログ・組込み", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T17", "T10"], "va": 5}
+      ]
+    },
+    "2020s": {
+      "semi": [
+        {"layer": "MFG", "label": "300mm アナログファブ（米国で増強）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T15"], "va": 5, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "アナログ・組込み", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T17", "T10"], "va": 5}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1972, "segment": "calc", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "電卓を自社で売る（チップから完成品へ）", "source": "系譜 ケース⑤"},
+    {"year": 1982, "segment": "semi", "layer": "DEV", "move": "OUT", "dir": 1, "title": "DSP（TMS320）を発売"},
+    {"year": 1998, "segment": "semi", "layer": "DEV", "move": "OUT", "dir": -1, "title": "DRAM 事業を Micron に売却"},
+    {"year": 2007, "segment": "semi", "layer": "MFG", "move": "OUTSOURCE", "dir": 1, "title": "先端デジタルの製造をファウンドリへ（ファブライト）"},
+    {"year": 2011, "segment": "semi", "layer": "MFG", "move": "COST", "dir": 1, "title": "300mm アナログでコストを下げる"},
+    {"year": 2012, "segment": "semi", "layer": "DEV", "move": "OUT", "dir": -1, "title": "携帯向け OMAP から撤退"}
+  ],
+  "links": [
+    {"decade": "1970s", "from": "ti.semi:DEV", "to": "ti.calc:SYS", "flow": "semi", "note": "社内供給"},
+    {"decade": "2000s", "from": "tsmc.fdy:MFG", "to": "ti.semi:DEV", "flow": "cap", "note": "先端デジタルを委託"}
+  ]
+}

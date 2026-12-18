@@ -1,0 +1,52 @@
+{
+  "id": "asml",
+  "name": "ASML",
+  "country": "NL",
+  "type": "装置",
+  "status": "done",
+  "semi_tech_player": "ASML",
+  "segments": [
+    {"id": "sys", "name": "システム販売（露光装置）"},
+    {"id": "ibm", "name": "保守・アップグレード（Installed Base）"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1980s": {
+      "sys": [
+        {"layer": "MFG", "label": "ステッパー（モジュールは外部調達）", "acts": "DPSQC", "in": ["semi"], "out": ["tool"], "themes": ["T03"], "va": 2, "serves": "litho", "note": "1984 Philips と ASMI の合弁。レンズは Zeiss、統合に特化"}
+      ]
+    },
+    "1990s": {
+      "sys": [
+        {"layer": "MFG", "label": "PAS 5500 ステッパー", "acts": "DPSQC", "in": ["semi"], "out": ["tool"], "themes": ["T03"], "va": 3, "serves": "litho"}
+      ]
+    },
+    "2000s": {
+      "sys": [
+        {"layer": "MFG", "label": "TWINSCAN 液浸露光", "acts": "RDPSQC", "in": ["semi"], "out": ["tool"], "themes": ["T03"], "va": 4, "serves": "litho", "note": "液浸でニコンを逆転（系譜 ケース⑫）"}
+      ]
+    },
+    "2010s": {
+      "sys": [
+        {"layer": "MFG", "label": "EUV 露光装置", "acts": "RDPSMQC", "in": ["semi"], "out": ["tool"], "themes": ["T03"], "va": 5, "serves": "litho", "note": "顧客が出資する供給者（系譜 ケース⑭）"}
+      ],
+      "ibm": [
+        {"layer": "SVC", "label": "保守・アップグレード", "acts": "CA", "in": ["tool"], "out": ["svc"], "themes": ["T03", "T05"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "sys": [
+        {"layer": "MFG", "label": "EUV・High-NA EUV", "acts": "RDPSMQC", "in": ["semi"], "out": ["tool"], "themes": ["T03"], "va": 5, "serves": "litho"}
+      ],
+      "ibm": [
+        {"layer": "SVC", "label": "保守・アップグレード", "acts": "CA", "in": ["tool"], "out": ["svc"], "themes": ["T03", "T05"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1984, "segment": "sys", "layer": "MFG", "move": "OUTSOURCE", "dir": 1, "title": "モジュールを外部調達する統合者として創業", "note": "光学は Zeiss。界面の設計が後の液浸勝利につながる", "source": "系譜 ケース⑫"},
+    {"year": 2006, "segment": "sys", "layer": "MFG", "move": "VA", "dir": 1, "title": "液浸露光でニコンを逆転", "source": "系譜 ケース⑫"},
+    {"year": 2012, "segment": "sys", "layer": "MFG", "move": "IN", "dir": 1, "title": "顧客3社の共同出資と Cymer 買収", "note": "顧客が出資する供給者", "source": "系譜 ケース⑭"},
+    {"year": 2023, "segment": "sys", "layer": "MFG", "move": "VA", "dir": 1, "title": "High-NA EUV の出荷開始"}
+  ]
+}

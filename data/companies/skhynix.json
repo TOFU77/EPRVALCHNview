@@ -1,0 +1,58 @@
+{
+  "id": "skhynix",
+  "name": "SK hynix",
+  "country": "KR",
+  "type": "IDM",
+  "status": "done",
+  "segments": [
+    {"id": "dram", "name": "DRAM（HBM含む）"},
+    {"id": "nand", "name": "NAND（Solidigm含む）"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1980s": {
+      "dram": [
+        {"layer": "MFG", "label": "現代電子 ファブ", "acts": "PMQ", "mfg": "litho depo etch impl dice bond pkg test", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 1},
+        {"layer": "DEV", "label": "DRAM・SRAM", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T12"], "va": 1}
+      ]
+    },
+    "1990s": {
+      "dram": [
+        {"layer": "MFG", "label": "現代電子＋LG半導体", "acts": "PMQ", "mfg": "litho depo etch impl dice bond pkg test", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2},
+        {"layer": "DEV", "label": "DRAM", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T12"], "va": 2}
+      ]
+    },
+    "2000s": {
+      "dram": [
+        {"layer": "MFG", "label": "Hynix ファブ", "acts": "PMQ", "mfg": "litho depo etch impl dice bond pkg test", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2},
+        {"layer": "DEV", "label": "DRAM・NAND", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 2}
+      ]
+    },
+    "2010s": {
+      "dram": [
+        {"layer": "MFG", "label": "DRAMファブ（TSV）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T08"], "va": 3},
+        {"layer": "DEV", "label": "DRAM・HBM", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12"], "va": 3, "note": "2013 世界初の HBM"}
+      ],
+      "nand": [
+        {"layer": "MFG", "label": "NANDファブ", "acts": "PMQ", "mfg": "litho depo etch cmp impl dice bond pkg test", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2},
+        {"layer": "DEV", "label": "NAND", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 2}
+      ]
+    },
+    "2020s": {
+      "dram": [
+        {"layer": "MFG", "label": "DRAMファブ＋HBM積層（MR-MUF）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T08"], "va": 5},
+        {"layer": "DEV", "label": "HBM3E・HBM4", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T11"], "va": 5, "note": "HBM 市場シェア約61%（AI21）"}
+      ],
+      "nand": [
+        {"layer": "MFG", "label": "NANDファブ（大連を含む）", "acts": "PMQ", "mfg": "litho depo etch cmp impl dice bond pkg test", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2},
+        {"layer": "DEV", "label": "NAND・Solidigm SSD", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 3}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1999, "segment": "dram", "layer": "MFG", "move": "IN", "dir": 1, "title": "LG 半導体を統合"},
+    {"year": 2013, "segment": "dram", "layer": "DEV", "move": "VA", "dir": 1, "title": "世界初の HBM", "source": "系譜 ケース⑰"},
+    {"year": 2021, "segment": "nand", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Intel NAND を取得（Solidigm）"},
+    {"year": 2024, "segment": "dram", "layer": "DEV", "move": "VA", "dir": 1, "title": "NVIDIA と設計段階から HBM を共創", "source": "AI21"}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "id": "broadcom",
+  "name": "Broadcom",
+  "country": "US",
+  "type": "ファブレス",
+  "status": "done",
+  "segments": [
+    {"id": "semi", "name": "半導体ソリューション（カスタムASIC・通信）"},
+    {"id": "sw", "name": "インフラソフト（VMware）"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "2010s": {
+      "semi": [
+        {"layer": "DEV", "label": "カスタム ASIC・通信 SoC", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi", "ip"], "themes": ["T11", "T22", "T16"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "semi": [
+        {"layer": "DEV", "label": "カスタム AI アクセラレータ・Tomahawk", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi", "ip"], "themes": ["T11", "T22", "T08"], "va": 5}
+      ],
+      "sw": [
+        {"layer": "SVC", "label": "VMware（仮想化）", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2016, "segment": "semi", "layer": "DEV", "move": "IN", "dir": 1, "title": "Avago が Broadcom を買収"},
+    {"year": 2023, "segment": "sw", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "VMware 買収（ソフトを取り込む）"}
+  ],
+  "links": [
+    {"decade": "2010s", "from": "tsmc.fdy:MFG", "to": "broadcom.semi:DEV", "flow": "cap"},
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "broadcom.semi:DEV", "flow": "cap"}
+  ]
+}

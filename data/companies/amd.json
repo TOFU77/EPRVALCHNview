@@ -1,0 +1,76 @@
+{
+  "id": "amd",
+  "name": "AMD",
+  "country": "US",
+  "type": "ファブレス",
+  "status": "done",
+  "semi_tech_player": "AMD",
+  "segments": [
+    {"id": "cpu", "name": "クライアント・データセンター"},
+    {"id": "semi", "name": "ゲーム（セミカスタム）"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1970s": {
+      "cpu": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "PMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "ロジック・Am2900", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T10"], "va": 2}
+      ]
+    },
+    "1980s": {
+      "cpu": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "PMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "x86（セカンドソース）", "acts": "DPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10"], "va": 2}
+      ]
+    },
+    "1990s": {
+      "cpu": [
+        {"layer": "MFG", "label": "自社ファブ（ドレスデン）", "acts": "PMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T06"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "K6・Athlon", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10"], "va": 3}
+      ]
+    },
+    "2000s": {
+      "cpu": [
+        {"layer": "MFG", "label": "自社ファブ（2009 分離）", "acts": "PMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T06"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "Athlon 64・Opteron", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10"], "va": 4}
+      ],
+      "semi": [
+        {"layer": "DEV", "label": "Radeon（旧 ATI）・ゲーム機 GPU", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "cpu": [
+        {"layer": "DEV", "label": "Zen・チップレット", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T08"], "va": 4}
+      ],
+      "semi": [
+        {"layer": "DEV", "label": "セミカスタム APU（PS4・Xbox One）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3}
+      ]
+    },
+    "2020s": {
+      "cpu": [
+        {"layer": "DEV", "label": "EPYC・Instinct MI300・FPGA", "acts": "RDPC", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T10", "T11", "T08", "T14"], "va": 5},
+        {"layer": "SYS", "label": "ラックスケール（ZT Systems）", "acts": "DPC", "in": ["semi"], "out": ["prod"], "themes": ["T11"], "va": 3}
+      ],
+      "semi": [
+        {"layer": "DEV", "label": "セミカスタム APU（PS5・Xbox Series）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1982, "segment": "cpu", "layer": "DEV", "move": "IN", "dir": 1, "title": "Intel と x86 のセカンドソース契約"},
+    {"year": 2006, "segment": "semi", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "ATI 買収（GPU を取り込む）"},
+    {"year": 2009, "segment": "cpu", "layer": "MFG", "move": "OUTSOURCE", "dir": 1, "title": "製造を GlobalFoundries として分離（ファブレス化）"},
+    {"year": 2013, "segment": "semi", "layer": "DEV", "move": "OUT", "dir": 1, "title": "PS4・Xbox One にセミカスタム APU"},
+    {"year": 2017, "segment": "cpu", "layer": "DEV", "move": "VA", "dir": 1, "title": "Zen で性能を取り戻す"},
+    {"year": 2022, "segment": "cpu", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Xilinx 買収（FPGA）"},
+    {"year": 2023, "segment": "cpu", "layer": "DEV", "move": "OUT", "dir": 1, "title": "MI300 で AI アクセラレータに参入", "source": "AI21"},
+    {"year": 2025, "segment": "cpu", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "ZT Systems 買収（ラック設計）"}
+  ],
+  "links": [
+    {"decade": "2010s", "from": "tsmc.fdy:MFG", "to": "amd.cpu:DEV", "flow": "cap", "note": "Zen 2（7nm）から"},
+    {"decade": "2010s", "from": "tsmc.fdy:MFG", "to": "amd.semi:DEV", "flow": "cap"},
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "amd.cpu:DEV", "flow": "cap"},
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "amd.semi:DEV", "flow": "cap"},
+    {"decade": "2020s", "from": "samsung.mem:DEV", "to": "amd.cpu:DEV", "flow": "semi", "note": "MI300 の HBM"}
+  ]
+}

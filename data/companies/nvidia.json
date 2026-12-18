@@ -1,0 +1,70 @@
+{
+  "id": "nvidia",
+  "name": "NVIDIA",
+  "country": "US",
+  "type": "ファブレス",
+  "status": "done",
+  "semi_tech_player": "NVIDIA",
+  "segments": [
+    {"id": "gfx", "name": "グラフィックス"},
+    {"id": "cn", "name": "コンピュート&ネットワーキング"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1990s": {
+      "gfx": [
+        {"layer": "DEV", "label": "GPU 設計（ファブレス）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11", "T10"], "va": 2, "note": "1993 設立、1999 GeForce"}
+      ]
+    },
+    "2000s": {
+      "gfx": [
+        {"layer": "DEV", "label": "GeForce", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11", "T10"], "va": 3}
+      ],
+      "cn": [
+        {"layer": "DEV", "label": "Tesla（GPGPU）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11"], "va": 3},
+        {"layer": "SVC", "label": "CUDA", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 3, "note": "2006 発表。補完財が築く堀（系譜 ケース⑯）"}
+      ]
+    },
+    "2010s": {
+      "gfx": [
+        {"layer": "DEV", "label": "GeForce RTX", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11", "T10"], "va": 4}
+      ],
+      "cn": [
+        {"layer": "DEV", "label": "Tesla V100（Tensor Core）", "acts": "RDC", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T11"], "va": 5},
+        {"layer": "SYS", "label": "DGX-1", "acts": "DPC", "in": ["semi"], "out": ["prod"], "themes": ["T11"], "va": 4},
+        {"layer": "SVC", "label": "CUDA・cuDNN", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 5}
+      ]
+    },
+    "2020s": {
+      "gfx": [
+        {"layer": "DEV", "label": "GeForce RTX（PC推論）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11", "T10"], "va": 4}
+      ],
+      "cn": [
+        {"layer": "DEV", "label": "H100・Blackwell・Grace", "acts": "RDC", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T11", "T08"], "va": 5},
+        {"layer": "SYS", "label": "DGX・NVL72・InfiniBand/Spectrum-X", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T11", "T22"], "va": 5},
+        {"layer": "SVC", "label": "CUDA・DGX Cloud・NIM", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 5}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2006, "segment": "cn", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "CUDA：ソフトの層を自社で持つ", "source": "系譜 ケース⑯／AI21"},
+    {"year": 2016, "segment": "cn", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "DGX-1：システムを自社で組む"},
+    {"year": 2020, "segment": "cn", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "Mellanox 買収（ネットワーク）", "source": "系譜 別⑧"},
+    {"year": 2023, "segment": "cn", "layer": "SVC", "move": "OUT", "dir": 1, "title": "DGX Cloud・NIM でサービスを出力に加える", "source": "AI21"}
+  ],
+  "links": [
+    {"decade": "1990s", "from": "tsmc.fdy:MFG", "to": "nvidia.gfx:DEV", "flow": "cap", "note": "1998 から製造委託"},
+    {"decade": "1990s", "from": "synopsys.eda:SVC", "to": "nvidia.gfx:DEV", "flow": "ip"},
+    {"decade": "2000s", "from": "tsmc.fdy:MFG", "to": "nvidia.gfx:DEV", "flow": "cap"},
+    {"decade": "2000s", "from": "tsmc.fdy:MFG", "to": "nvidia.cn:DEV", "flow": "cap"},
+    {"decade": "2010s", "from": "tsmc.fdy:MFG", "to": "nvidia.cn:DEV", "flow": "cap"},
+    {"decade": "2010s", "from": "samsung.mem:DEV", "to": "nvidia.cn:DEV", "flow": "semi", "note": "P100 の HBM2"},
+    {"decade": "2010s", "from": "synopsys.eda:SVC", "to": "nvidia.cn:DEV", "flow": "ip"},
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "nvidia.cn:DEV", "flow": "cap", "note": "先端ロジック＋CoWoS"},
+    {"decade": "2020s", "from": "skhynix.dram:DEV", "to": "nvidia.cn:DEV", "flow": "semi", "note": "HBM 供給・設計段階からの共創（AI21）"},
+    {"decade": "2020s", "from": "arm.lic:DEV", "to": "nvidia.cn:DEV", "flow": "ip", "note": "Grace CPU"},
+    {"decade": "2020s", "from": "synopsys.eda:SVC", "to": "nvidia.cn:DEV", "flow": "ip"},
+    {"decade": "2020s", "from": "micron.mem:DEV", "to": "nvidia.cn:DEV", "flow": "semi", "note": "HBM3E（H200）"},
+    {"decade": "2020s", "from": "foxconn.ems:SYS", "to": "nvidia.cn:SYS", "flow": "cap", "note": "GB200 ラックの組立"}
+  ]
+}

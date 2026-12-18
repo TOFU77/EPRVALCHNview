@@ -1,0 +1,37 @@
+{
+  "id": "arm",
+  "name": "Arm",
+  "country": "UK",
+  "type": "IP・EDA",
+  "status": "done",
+  "segments": [
+    {"id": "lic", "name": "ライセンス・ロイヤルティ"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1990s": {
+      "lic": [
+        {"layer": "DEV", "label": "CPUコアIPライセンス", "acts": "RDC", "in": ["ip"], "out": ["ip"], "themes": ["T14", "T10"], "va": 2, "note": "1990 Acorn から分社。チップを作らずに設計を売る（系譜 ケース⑩）"}
+      ]
+    },
+    "2000s": {
+      "lic": [
+        {"layer": "DEV", "label": "携帯向けCPUコアIP", "acts": "RDC", "in": ["ip"], "out": ["ip"], "themes": ["T14", "T10"], "va": 4}
+      ]
+    },
+    "2010s": {
+      "lic": [
+        {"layer": "DEV", "label": "CPUコアIP（64bit・サーバへ）", "acts": "RDC", "in": ["ip"], "out": ["ip"], "themes": ["T14", "T10"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "lic": [
+        {"layer": "DEV", "label": "CPU IP＋Compute Subsystems", "acts": "RDC", "in": ["ip"], "out": ["ip"], "themes": ["T14", "T10", "T11"], "va": 5}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1990, "segment": "lic", "layer": "DEV", "move": "OUT", "dir": 1, "title": "IP ライセンス事業として独立", "source": "系譜 ケース⑩"},
+    {"year": 2023, "segment": "lic", "layer": "DEV", "move": "VA", "dir": 1, "title": "Compute Subsystems：コアから束へ"}
+  ]
+}

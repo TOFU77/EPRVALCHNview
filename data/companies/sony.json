@@ -1,0 +1,103 @@
+{
+  "id": "sony",
+  "name": "ソニー",
+  "country": "JP",
+  "type": "IDM",
+  "status": "done",
+  "semi_tech_player": "ソニーセミコン",
+  "segments": [
+    {"id": "is", "name": "I&SS（イメージセンサ）"},
+    {"id": "et", "name": "ET&S（カメラ・映像機器）"},
+    {"id": "gns", "name": "G&NS（PlayStation）"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1980s": {
+      "is": [
+        {"layer": "MFG", "label": "CCDファブ", "acts": "RPMQ", "mfg": "litho depo etch impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T18"], "va": 3},
+        {"layer": "DEV", "label": "CCDイメージセンサ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T18"], "va": 3}
+      ],
+      "et": [
+        {"layer": "SYS", "label": "ハンディカム", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T18"], "va": 4}
+      ]
+    },
+    "1990s": {
+      "is": [
+        {"layer": "MFG", "label": "CCDファブ", "acts": "RPMQ", "mfg": "litho depo etch impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T18"], "va": 3},
+        {"layer": "DEV", "label": "CCD（デジカメ向け）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T18"], "va": 4}
+      ],
+      "et": [
+        {"layer": "SYS", "label": "デジタルカメラ・ビデオ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T18"], "va": 4}
+      ],
+      "gns": [
+        {"layer": "DEV", "label": "PlayStation 用 LSI（共同設計）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3},
+        {"layer": "SYS", "label": "PlayStation", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 5},
+        {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+      ]
+    },
+    "2000s": {
+      "is": [
+        {"layer": "MFG", "label": "センサファブ", "acts": "RPMQ", "mfg": "litho depo etch impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T18"], "va": 3},
+        {"layer": "DEV", "label": "CMOSイメージセンサ（裏面照射）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T18"], "va": 4}
+      ],
+      "et": [
+        {"layer": "SYS", "label": "デジタルカメラ・テレビ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T18"], "va": 3}
+      ],
+      "gns": [
+        {"layer": "MFG", "label": "長崎で Emotion Engine・Cell を製造", "acts": "PMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "Emotion Engine・Cell（東芝・IBM と共同）", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 4},
+        {"layer": "SYS", "label": "PlayStation 2・PlayStation 3", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 5},
+        {"layer": "SVC", "label": "PlayStation Network", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+      ]
+    },
+    "2010s": {
+      "is": [
+        {"layer": "MFG", "label": "センサファブ（ウェハ積層）", "acts": "RPMQ", "mfg": "litho depo etch impl bond dice pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T18", "T08"], "va": 4},
+        {"layer": "DEV", "label": "積層型CMOSセンサ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T18"], "va": 5, "note": "周縁の必要が本流の方法になる（系譜 別⑩）"}
+      ],
+      "et": [
+        {"layer": "SYS", "label": "αカメラ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T18"], "va": 3}
+      ],
+      "gns": [
+        {"layer": "SYS", "label": "PlayStation 4（AMD APU）", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
+        {"layer": "SVC", "label": "PlayStation Network・PS Plus", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+      ]
+    },
+    "2020s": {
+      "is": [
+        {"layer": "MFG", "label": "センサファブ（ロジック層は外部も）", "acts": "RPMQ", "mfg": "litho depo etch impl bond dice pkg test yield", "in": ["mat", "tool", "cap"], "out": ["cap"], "themes": ["T04", "T18", "T08"], "va": 4},
+        {"layer": "DEV", "label": "積層CMOS・車載センサ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T18", "T25"], "va": 5}
+      ],
+      "et": [
+        {"layer": "SYS", "label": "αカメラ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T18"], "va": 3}
+      ],
+      "gns": [
+        {"layer": "SYS", "label": "PlayStation 5", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
+        {"layer": "SVC", "label": "PlayStation Network・PS Plus", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1994, "segment": "gns", "layer": "SYS", "move": "OUT", "dir": 1, "title": "PlayStation で参入", "source": "系譜 第五章"},
+    {"year": 2001, "segment": "gns", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "Cell を東芝・IBM と開発し、製造まで持つ"},
+    {"year": 2004, "segment": "is", "layer": "DEV", "move": "VA", "dir": 1, "title": "CCD から CMOS へ軸足を移す", "source": "系譜 別⑨"},
+    {"year": 2006, "segment": "gns", "layer": "SYS", "move": "OUTSOURCE", "dir": 1, "title": "PS3 の GPU は NVIDIA（RSX）"},
+    {"year": 2008, "segment": "gns", "layer": "MFG", "move": "OUTSOURCE", "dir": 1, "title": "長崎の Cell ラインを東芝へ譲渡"},
+    {"year": 2012, "segment": "is", "layer": "DEV", "move": "VA", "dir": 1, "title": "積層型 CMOS センサ", "source": "系譜 別⑩"},
+    {"year": 2013, "segment": "gns", "layer": "SYS", "move": "OUTSOURCE", "dir": 1, "title": "PS4 は AMD のセミカスタム APU に"},
+    {"year": 2021, "segment": "is", "layer": "MFG", "move": "OUTSOURCE", "dir": 1, "title": "JASM（TSMC 熊本）に出資し、ロジック層を外部からも"}
+  ],
+  "links": [
+    {"decade": "1980s", "from": "sony.is:DEV", "to": "sony.et:SYS", "flow": "semi", "note": "社内供給"},
+    {"decade": "1990s", "from": "sony.is:DEV", "to": "sony.et:SYS", "flow": "semi", "note": "社内供給"},
+    {"decade": "1990s", "from": "toshiba.lsi:MFG", "to": "sony.gns:DEV", "flow": "cap", "note": "PlayStation 用 LSI"},
+    {"decade": "2000s", "from": "sony.is:DEV", "to": "sony.et:SYS", "flow": "semi", "note": "社内供給"},
+    {"decade": "2000s", "from": "ibm.infra:MFG", "to": "sony.gns:DEV", "flow": "cap", "note": "Cell の製造"},
+    {"decade": "2000s", "from": "nvidia.gfx:DEV", "to": "sony.gns:SYS", "flow": "semi", "note": "PS3 の RSX"},
+    {"decade": "2000s", "from": "foxconn.ems:SYS", "to": "sony.gns:SYS", "flow": "cap", "note": "PlayStation の組立"},
+    {"decade": "2010s", "from": "sony.is:DEV", "to": "sony.et:SYS", "flow": "semi", "note": "社内供給"},
+    {"decade": "2010s", "from": "amd.semi:DEV", "to": "sony.gns:SYS", "flow": "semi", "note": "PS4 の APU"},
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "sony.is:MFG", "flow": "cap", "note": "JASM（熊本）"},
+    {"decade": "2020s", "from": "amd.semi:DEV", "to": "sony.gns:SYS", "flow": "semi", "note": "PS5 の APU"}
+  ]
+}

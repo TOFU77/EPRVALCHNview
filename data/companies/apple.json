@@ -1,0 +1,93 @@
+{
+  "id": "apple",
+  "name": "Apple",
+  "country": "US",
+  "type": "システム・クラウド",
+  "status": "done",
+  "segments": [
+    {"id": "iphone", "name": "iPhone（＋サービス）"},
+    {"id": "mac", "name": "Mac"},
+    {"id": "newton", "name": "Newton（携帯情報端末）"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1980s": {
+      "mac": [
+        {"layer": "SYS", "label": "Macintosh（Motorola 68000）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4}
+      ]
+    },
+    "1990s": {
+      "mac": [
+        {"layer": "SYS", "label": "Power Macintosh（PowerPC）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3}
+      ],
+      "newton": [
+        {"layer": "SYS", "label": "Newton（ARM610）", "acts": "RDPC", "in": ["semi", "ip"], "out": ["prod"], "themes": ["T10"], "va": 1}
+      ]
+    },
+    "2000s": {
+      "iphone": [
+        {"layer": "SYS", "label": "iPod・iPhone（組立は外部委託）", "acts": "DPQC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T22"], "va": 5},
+        {"layer": "SVC", "label": "iTunes・App Store", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+      ],
+      "mac": [
+        {"layer": "SYS", "label": "Mac（Intel 移行）", "acts": "DPQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 4}
+      ]
+    },
+    "2010s": {
+      "iphone": [
+        {"layer": "DEV", "label": "Aシリーズ SoC", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 5, "note": "2010 A4。まだ十分でない次元では統合が勝つ（系譜 ケース⑬）"},
+        {"layer": "SYS", "label": "iPhone", "acts": "DPQC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T22", "T18"], "va": 5},
+        {"layer": "SVC", "label": "App Store・iCloud", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+      ],
+      "mac": [
+        {"layer": "SYS", "label": "Mac（Intel CPU）", "acts": "DPQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 3}
+      ]
+    },
+    "2020s": {
+      "iphone": [
+        {"layer": "DEV", "label": "Aシリーズ・C1モデム", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11", "T22"], "va": 5},
+        {"layer": "SYS", "label": "iPhone", "acts": "DPQC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T22", "T18"], "va": 5},
+        {"layer": "SVC", "label": "サービス", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+      ],
+      "mac": [
+        {"layer": "DEV", "label": "Mシリーズ", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 5},
+        {"layer": "SYS", "label": "Mac", "acts": "DPQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1984, "segment": "mac", "layer": "SYS", "move": "OUT", "dir": 1, "title": "Macintosh を発売"},
+    {"year": 1990, "segment": "newton", "layer": "SYS", "move": "IN", "dir": 1, "title": "Acorn・VLSI と Arm を共同設立（Newton 向け）", "source": "系譜 ケース⑩"},
+    {"year": 2006, "segment": "mac", "layer": "SYS", "move": "OUTSOURCE", "dir": 1, "title": "Mac の CPU を Intel へ移行"},
+    {"year": 2008, "segment": "iphone", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "P.A. Semi 買収（SoC 設計の取り込み）", "source": "系譜 ケース⑬"},
+    {"year": 2010, "segment": "iphone", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "A4：自社設計 SoC", "source": "系譜 ケース⑬"},
+    {"year": 2020, "segment": "mac", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "M1：Mac の CPU を自社設計に", "source": "系譜 ケース⑬"},
+    {"year": 2025, "segment": "iphone", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "C1 モデムを自社設計"}
+  ],
+  "links": [
+    {"decade": "1990s", "from": "arm.lic:DEV", "to": "apple.newton:SYS", "flow": "ip", "note": "Newton の CPU コア"},
+    {"decade": "1990s", "from": "ibm.infra:DEV", "to": "apple.mac:SYS", "flow": "semi", "note": "PowerPC（AIM 連合）"},
+    {"decade": "2000s", "from": "samsung.fdy:DEV", "to": "apple.iphone:SYS", "flow": "semi", "note": "初代 iPhone の SoC"},
+    {"decade": "2000s", "from": "samsung.mem:DEV", "to": "apple.iphone:SYS", "flow": "semi"},
+    {"decade": "2000s", "from": "intel.ccg:DEV", "to": "apple.mac:SYS", "flow": "semi", "note": "2006 Intel 移行"},
+    {"decade": "2000s", "from": "toshiba.mem:DEV", "to": "apple.iphone:SYS", "flow": "semi", "note": "iPod nano・iPhone の NAND"},
+    {"decade": "2000s", "from": "foxconn.ems:SYS", "to": "apple.iphone:SYS", "flow": "cap", "note": "iPhone の組立"},
+    {"decade": "2010s", "from": "tsmc.fdy:MFG", "to": "apple.iphone:DEV", "flow": "cap", "note": "2014 A8 から"},
+    {"decade": "2010s", "from": "samsung.fdy:MFG", "to": "apple.iphone:DEV", "flow": "cap", "note": "A9 まで二社購買"},
+    {"decade": "2010s", "from": "sony.is:DEV", "to": "apple.iphone:SYS", "flow": "semi"},
+    {"decade": "2010s", "from": "arm.lic:DEV", "to": "apple.iphone:DEV", "flow": "ip"},
+    {"decade": "2010s", "from": "intel.ccg:DEV", "to": "apple.mac:SYS", "flow": "semi"},
+    {"decade": "2010s", "from": "toshiba.mem:DEV", "to": "apple.iphone:SYS", "flow": "semi"},
+    {"decade": "2010s", "from": "qualcomm.qct:DEV", "to": "apple.iphone:SYS", "flow": "semi", "note": "モデム"},
+    {"decade": "2010s", "from": "broadcom.semi:DEV", "to": "apple.iphone:SYS", "flow": "semi", "note": "RF・Wi-Fi"},
+    {"decade": "2010s", "from": "foxconn.ems:SYS", "to": "apple.iphone:SYS", "flow": "cap"},
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "apple.iphone:DEV", "flow": "cap"},
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "apple.mac:DEV", "flow": "cap"},
+    {"decade": "2020s", "from": "sony.is:DEV", "to": "apple.iphone:SYS", "flow": "semi"},
+    {"decade": "2020s", "from": "arm.lic:DEV", "to": "apple.mac:DEV", "flow": "ip"},
+    {"decade": "2020s", "from": "arm.lic:DEV", "to": "apple.iphone:DEV", "flow": "ip"},
+    {"decade": "2020s", "from": "qualcomm.qct:DEV", "to": "apple.iphone:SYS", "flow": "semi", "note": "モデム（C1 で置き換え）"},
+    {"decade": "2020s", "from": "broadcom.semi:DEV", "to": "apple.iphone:SYS", "flow": "semi", "note": "RF・Wi-Fi"},
+    {"decade": "2020s", "from": "foxconn.ems:SYS", "to": "apple.iphone:SYS", "flow": "cap"}
+  ]
+}

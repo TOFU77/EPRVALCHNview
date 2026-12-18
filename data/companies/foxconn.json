@@ -1,0 +1,36 @@
+{
+  "id": "foxconn",
+  "name": "鴻海（Foxconn）",
+  "country": "TW",
+  "type": "受託製造",
+  "status": "done",
+  "segments": [
+    {"id": "ems", "name": "電子機器受託製造（EMS）"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1990s": {
+      "ems": [
+        {"layer": "SYS", "label": "PC 筐体・組立", "acts": "SMQ", "in": ["semi"], "out": ["cap"], "themes": ["T10"], "va": 1}
+      ]
+    },
+    "2000s": {
+      "ems": [
+        {"layer": "SYS", "label": "iPod・iPhone・ゲーム機の組立", "acts": "SMQ", "in": ["semi"], "out": ["cap"], "themes": ["T10", "T22"], "va": 2}
+      ]
+    },
+    "2010s": {
+      "ems": [
+        {"layer": "SYS", "label": "iPhone・サーバの組立", "acts": "SMQ", "in": ["semi"], "out": ["cap"], "themes": ["T10", "T22"], "va": 2}
+      ]
+    },
+    "2020s": {
+      "ems": [
+        {"layer": "SYS", "label": "iPhone 組立＋AI サーバ", "acts": "PSMQ", "in": ["semi"], "out": ["cap"], "themes": ["T10", "T11"], "va": 3}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2024, "segment": "ems", "layer": "SYS", "move": "OUT", "dir": 1, "title": "AI サーバ（GB200 ラック）の組立を拡大"}
+  ]
+}

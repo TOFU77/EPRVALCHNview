@@ -1,0 +1,59 @@
+{
+  "id": "hp",
+  "name": "Compaq → HP",
+  "country": "US",
+  "type": "システム・クラウド",
+  "status": "done",
+  "segments": [
+    {"id": "ps", "name": "PC（Compaq → HP Personal Systems）"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1980s": {
+      "ps": [
+        {"layer": "SYS", "label": "Compaq Portable（IBM 互換機）", "acts": "DPMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "note": "利益は CPU と OS に落ち、組立は薄利（系譜 第五章）"}
+      ]
+    },
+    "1990s": {
+      "ps": [
+        {"layer": "SYS", "label": "Compaq Presario・ProLiant", "acts": "DPMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3}
+      ]
+    },
+    "2000s": {
+      "ps": [
+        {"layer": "SYS", "label": "HP Pavilion・Compaq（ODM 活用）", "acts": "DPQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "ps": [
+        {"layer": "SYS", "label": "HP Inc の PC", "acts": "DPQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2}
+      ]
+    },
+    "2020s": {
+      "ps": [
+        {"layer": "SYS", "label": "AI PC", "acts": "DPQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23", "T11"], "va": 2}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1982, "segment": "ps", "layer": "SYS", "move": "OUT", "dir": 1, "title": "Compaq が IBM 互換機を発売（BIOS を独自に再実装）"},
+    {"year": 1994, "segment": "ps", "layer": "SYS", "move": "OUT", "dir": 1, "title": "Compaq が PC 出荷で世界首位に"},
+    {"year": 2002, "segment": "ps", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "HP が Compaq を合併"},
+    {"year": 2015, "segment": "ps", "layer": "SYS", "move": "OUTSOURCE", "dir": 1, "title": "HP Inc と HPE に分割"}
+  ],
+  "links": [
+    {"decade": "1980s", "from": "intel.ccg:DEV", "to": "hp.ps:SYS", "flow": "semi"},
+    {"decade": "1980s", "from": "microsoft.pc:SVC", "to": "hp.ps:SYS", "flow": "svc"},
+    {"decade": "1990s", "from": "intel.ccg:DEV", "to": "hp.ps:SYS", "flow": "semi"},
+    {"decade": "1990s", "from": "microsoft.pc:SVC", "to": "hp.ps:SYS", "flow": "svc"},
+    {"decade": "2000s", "from": "intel.ccg:DEV", "to": "hp.ps:SYS", "flow": "semi"},
+    {"decade": "2000s", "from": "microsoft.pc:SVC", "to": "hp.ps:SYS", "flow": "svc"},
+    {"decade": "2000s", "from": "amd.cpu:DEV", "to": "hp.ps:SYS", "flow": "semi"},
+    {"decade": "2010s", "from": "intel.ccg:DEV", "to": "hp.ps:SYS", "flow": "semi"},
+    {"decade": "2010s", "from": "microsoft.pc:SVC", "to": "hp.ps:SYS", "flow": "svc"},
+    {"decade": "2010s", "from": "foxconn.ems:SYS", "to": "hp.ps:SYS", "flow": "cap", "note": "ODM 組立"},
+    {"decade": "2020s", "from": "intel.ccg:DEV", "to": "hp.ps:SYS", "flow": "semi"},
+    {"decade": "2020s", "from": "microsoft.pc:SVC", "to": "hp.ps:SYS", "flow": "svc"},
+    {"decade": "2020s", "from": "qualcomm.qct:DEV", "to": "hp.ps:SYS", "flow": "semi", "note": "Snapdragon X の AI PC"}
+  ]
+}

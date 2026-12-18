@@ -1,0 +1,69 @@
+{
+  "id": "microsoft",
+  "name": "Microsoft",
+  "country": "US",
+  "type": "システム・クラウド",
+  "status": "done",
+  "segments": [
+    {"id": "pc", "name": "More Personal Computing（Windows・Xbox）"},
+    {"id": "cloud", "name": "Intelligent Cloud（Azure）"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1980s": {
+      "pc": [
+        {"layer": "SVC", "label": "MS-DOS・Windows", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3}
+      ]
+    },
+    "1990s": {
+      "pc": [
+        {"layer": "SVC", "label": "Windows・Office", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "note": "ウィンテル構造（系譜 ケース⑧）"}
+      ]
+    },
+    "2000s": {
+      "pc": [
+        {"layer": "SYS", "label": "Xbox・Xbox 360", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T11", "T10"], "va": 3},
+        {"layer": "SVC", "label": "Windows・Office・Xbox Live", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+      ]
+    },
+    "2010s": {
+      "pc": [
+        {"layer": "SYS", "label": "Xbox One・Surface", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T11", "T10"], "va": 3},
+        {"layer": "SVC", "label": "Windows・Office 365", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+      ],
+      "cloud": [
+        {"layer": "SYS", "label": "自社設計サーバ（FPGA 併用）", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T14"], "va": 3},
+        {"layer": "SVC", "label": "Azure", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "pc": [
+        {"layer": "SYS", "label": "Xbox Series・Surface", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T11", "T10"], "va": 3},
+        {"layer": "SVC", "label": "Windows・Microsoft 365・Copilot", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5}
+      ],
+      "cloud": [
+        {"layer": "DEV", "label": "Maia・Cobalt（自社設計）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11", "T10"], "va": 3},
+        {"layer": "SYS", "label": "AI データセンター", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T23"], "va": 4},
+        {"layer": "SVC", "label": "Azure・Azure OpenAI", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1981, "segment": "pc", "layer": "SVC", "move": "OUT", "dir": 1, "title": "IBM PC に MS-DOS を供給（権利は手元に残す）", "source": "系譜 ケース⑧"},
+    {"year": 1995, "segment": "pc", "layer": "SVC", "move": "VA", "dir": 1, "title": "Windows 95"},
+    {"year": 2001, "segment": "pc", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "Xbox でハードを自社に"},
+    {"year": 2010, "segment": "cloud", "layer": "SVC", "move": "OUT", "dir": 1, "title": "Azure を開始"},
+    {"year": 2023, "segment": "cloud", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Maia・Cobalt を自社設計"}
+  ],
+  "links": [
+    {"decade": "2000s", "from": "nvidia.gfx:DEV", "to": "microsoft.pc:SYS", "flow": "semi", "note": "初代 Xbox の GPU"},
+    {"decade": "2000s", "from": "intel.ccg:DEV", "to": "microsoft.pc:SYS", "flow": "semi", "note": "初代 Xbox の CPU"},
+    {"decade": "2000s", "from": "ibm.infra:DEV", "to": "microsoft.pc:SYS", "flow": "semi", "note": "Xbox 360 の CPU"},
+    {"decade": "2010s", "from": "amd.semi:DEV", "to": "microsoft.pc:SYS", "flow": "semi", "note": "Xbox One の APU"},
+    {"decade": "2010s", "from": "intel.dc:DEV", "to": "microsoft.cloud:SYS", "flow": "semi"},
+    {"decade": "2020s", "from": "amd.cpu:SYS", "to": "microsoft.cloud:SVC", "flow": "prod", "note": "Azure の MI300（AI21）"},
+    {"decade": "2020s", "from": "amd.semi:DEV", "to": "microsoft.pc:SYS", "flow": "semi", "note": "Xbox Series の APU"},
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "microsoft.cloud:DEV", "flow": "cap"},
+    {"decade": "2020s", "from": "nvidia.cn:SYS", "to": "microsoft.cloud:SVC", "flow": "prod", "note": "Azure の GPU"}
+  ]
+}

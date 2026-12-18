@@ -1,0 +1,53 @@
+{
+  "id": "shinetsu",
+  "name": "信越化学",
+  "country": "JP",
+  "type": "素材",
+  "status": "done",
+  "semi_tech_player": "信越化学",
+  "segments": [
+    {"id": "mat", "name": "電子材料（シリコンウェハ・レジスト）"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1960s": {
+      "mat": [
+        {"layer": "MAT", "label": "シリコンウェハ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 2, "serves": "", "note": "1967 信越半導体。結晶・ウェハ"}
+      ]
+    },
+    "1970s": {
+      "mat": [
+        {"layer": "MAT", "label": "シリコンウェハ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 2}
+      ]
+    },
+    "1980s": {
+      "mat": [
+        {"layer": "MAT", "label": "シリコンウェハ（大口径化）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 3}
+      ]
+    },
+    "1990s": {
+      "mat": [
+        {"layer": "MAT", "label": "ウェハ＋KrFレジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T02"], "va": 3}
+      ]
+    },
+    "2000s": {
+      "mat": [
+        {"layer": "MAT", "label": "300mmウェハ＋ArFレジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T02"], "va": 4}
+      ]
+    },
+    "2010s": {
+      "mat": [
+        {"layer": "MAT", "label": "ウェハ・レジスト・マスクブランクス", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T02"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "mat": [
+        {"layer": "MAT", "label": "ウェハ・EUVレジスト・マスクブランクス", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T02"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1967, "segment": "mat", "layer": "MAT", "move": "OUT", "dir": 1, "title": "シリコンウェハ事業を立ち上げ"},
+    {"year": 1998, "segment": "mat", "layer": "MAT", "move": "OUT", "dir": 1, "title": "KrF フォトレジストに参入"}
+  ]
+}

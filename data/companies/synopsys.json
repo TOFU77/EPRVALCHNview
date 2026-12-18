@@ -1,0 +1,51 @@
+{
+  "id": "synopsys",
+  "name": "Synopsys",
+  "country": "US",
+  "type": "IP・EDA",
+  "status": "done",
+  "segments": [
+    {"id": "eda", "name": "設計自動化（EDA）"},
+    {"id": "ip", "name": "設計IP"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1980s": {
+      "eda": [
+        {"layer": "SVC", "label": "論理合成ツール", "acts": "RDC", "in": ["svc"], "out": ["ip"], "themes": ["T09"], "va": 2, "note": "1986 設立。EDA と ASIC の胎動（系譜 第四章）"}
+      ]
+    },
+    "1990s": {
+      "eda": [
+        {"layer": "SVC", "label": "論理合成・検証", "acts": "RDC", "in": ["svc"], "out": ["ip"], "themes": ["T09"], "va": 3}
+      ]
+    },
+    "2000s": {
+      "eda": [
+        {"layer": "SVC", "label": "EDA（配置配線を含む）", "acts": "RDC", "in": ["svc"], "out": ["ip"], "themes": ["T09"], "va": 4}
+      ],
+      "ip": [
+        {"layer": "DEV", "label": "インタフェースIP（DesignWare）", "acts": "DC", "in": ["ip"], "out": ["ip"], "themes": ["T14"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "eda": [
+        {"layer": "SVC", "label": "EDA", "acts": "RDCA", "in": ["svc"], "out": ["ip"], "themes": ["T09"], "va": 4}
+      ],
+      "ip": [
+        {"layer": "DEV", "label": "インタフェースIP", "acts": "DC", "in": ["ip"], "out": ["ip"], "themes": ["T14"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "eda": [
+        {"layer": "SVC", "label": "AI設計（DSO.ai）・シミュレーション", "acts": "RDCA", "in": ["svc"], "out": ["ip"], "themes": ["T09", "T28"], "va": 5}
+      ],
+      "ip": [
+        {"layer": "DEV", "label": "インタフェースIP（UCIe・HBM PHY）", "acts": "DC", "in": ["ip"], "out": ["ip"], "themes": ["T14", "T08"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2025, "segment": "eda", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "Ansys 買収（シミュレーション）"}
+  ]
+}

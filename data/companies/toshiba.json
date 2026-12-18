@@ -1,0 +1,61 @@
+{
+  "id": "toshiba",
+  "name": "東芝（→キオクシア）",
+  "country": "JP",
+  "type": "IDM",
+  "status": "done",
+  "semi_tech_player": "キオクシア",
+  "segments": [
+    {"id": "mem", "name": "メモリ（→キオクシア）"},
+    {"id": "lsi", "name": "システムLSI"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1980s": {
+      "mem": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "DRAM・NAND フラッシュ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 3}
+      ]
+    },
+    "1990s": {
+      "mem": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "DRAM・NAND", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 3}
+      ],
+      "lsi": [
+        {"layer": "MFG", "label": "システムLSI ファブ", "acts": "PMQ", "in": ["mat", "tool", "ip"], "out": ["cap"], "themes": ["T06", "T07"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "システムLSI", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T10"], "va": 3}
+      ]
+    },
+    "2000s": {
+      "mem": [
+        {"layer": "MFG", "label": "四日市（SanDisk と合弁）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "NAND フラッシュ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 4}
+      ],
+      "lsi": [
+        {"layer": "MFG", "label": "システムLSI ファブ（長崎を取得）", "acts": "PMQ", "in": ["mat", "tool", "ip"], "out": ["cap"], "themes": ["T06", "T07"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "Cell・SpursEngine", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "mem": [
+        {"layer": "MFG", "label": "四日市・北上（3D NAND）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "BiCS FLASH", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 4}
+      ],
+      "lsi": [
+        {"layer": "DEV", "label": "車載・産業向け LSI（縮小）", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T15"], "va": 2}
+      ]
+    },
+    "2020s": {
+      "mem": [
+        {"layer": "MFG", "label": "キオクシア 四日市・北上", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "キオクシア BiCS FLASH", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1987, "segment": "mem", "layer": "DEV", "move": "OUT", "dir": 1, "title": "NAND フラッシュを発表"},
+    {"year": 2008, "segment": "lsi", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "ソニーの長崎 Cell ラインを取得"},
+    {"year": 2018, "segment": "mem", "layer": "DEV", "move": "OUTSOURCE", "dir": 1, "title": "メモリ事業を分社・売却（キオクシア）"}
+  ]
+}

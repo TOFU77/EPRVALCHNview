@@ -1,0 +1,46 @@
+{
+  "id": "google",
+  "name": "Google（Alphabet）",
+  "country": "US",
+  "type": "システム・クラウド",
+  "status": "done",
+  "segments": [
+    {"id": "cloud", "name": "Google Cloud・検索"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "2000s": {
+      "cloud": [
+        {"layer": "SYS", "label": "自社設計サーバ", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 2},
+        {"layer": "SVC", "label": "検索・広告", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+      ]
+    },
+    "2010s": {
+      "cloud": [
+        {"layer": "DEV", "label": "TPU（自社設計）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11"], "va": 4, "note": "2015 社内投入"},
+        {"layer": "SYS", "label": "自社設計サーバ・TPU Pod", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T23"], "va": 3},
+        {"layer": "SVC", "label": "検索・広告・Google Cloud", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5}
+      ]
+    },
+    "2020s": {
+      "cloud": [
+        {"layer": "DEV", "label": "TPU v5・Ironwood", "acts": "RDC", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T11"], "va": 5},
+        {"layer": "SYS", "label": "TPU Pod・自社設計サーバ", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T23"], "va": 4},
+        {"layer": "SVC", "label": "Gemini・Google Cloud・検索", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5, "note": "Gemini×TPU×クラウドの垂直統合（AI21）"}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2015, "segment": "cloud", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "TPU を自社設計", "source": "AI21"},
+    {"year": 2023, "segment": "cloud", "layer": "SVC", "move": "VA", "dir": 1, "title": "Gemini を TPU 上で一体開発", "source": "AI21"}
+  ],
+  "links": [
+    {"decade": "2000s", "from": "intel.ccg:DEV", "to": "google.cloud:SYS", "flow": "semi"},
+    {"decade": "2010s", "from": "tsmc.fdy:MFG", "to": "google.cloud:DEV", "flow": "cap"},
+    {"decade": "2010s", "from": "intel.dc:DEV", "to": "google.cloud:SYS", "flow": "semi"},
+    {"decade": "2010s", "from": "broadcom.semi:DEV", "to": "google.cloud:DEV", "flow": "ip", "note": "TPU の共同設計"},
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "google.cloud:DEV", "flow": "cap"},
+    {"decade": "2020s", "from": "nvidia.cn:SYS", "to": "google.cloud:SVC", "flow": "prod", "note": "Google Cloud の GPU 提供"},
+    {"decade": "2020s", "from": "broadcom.semi:DEV", "to": "google.cloud:DEV", "flow": "ip", "note": "TPU の共同設計"}
+  ]
+}

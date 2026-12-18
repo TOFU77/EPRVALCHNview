@@ -1,58 +1,47 @@
-"""データを検査し、画面（docs/index.html）を組み立てる。
+"""企業ファイルを組み立てて検査し、画面（docs/index.html）を作る。
 
-    python tools/build.py              # 既定：data/vc_sample.json
-    python tools/build.py data/xxx.json
+    python tools/build.py            # 組み立て → 検査 → data/vc_data.json と docs/index.html
+    python tools/build.py --check    # 組み立てと検査だけ（書き出さない）
 
-src/template.html の /*__CSS__*/ /*__JS__*/ /*__DATA__*/ を埋め、
-assets/icons を docs/assets/icons へ写す。外部ライブラリは使わない。
+入力：data/master/vc_master.json（共通の定義）と data/companies/*.json（企業 1 社 = 1 ファイル）
+出力：data/vc_data.json（spec/schema.md の形。両エンジンの共通形式）と docs/
+外部ライブラリは使わない。
 """
-import csv
 import json
 import shutil
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import vcdata  # noqa: E402
+
+ROOT = vcdata.ROOT
 
 
-def read_csv(path):
-    with open(path, encoding="utf-8-sig", newline="") as f:
-        return list(csv.DictReader(f))
-
-
-def load_themes():
-    groups = read_csv(ROOT / "data/master/theme_groups.csv")
-    g_of = {}
-    for g in groups:
-        for t in g["theme_ids"].split("|"):
-            g_of[t] = g["group_id"]
-    themes = [
-        {"id": r["id"], "name": r["big_theme"], "group": g_of.get(r["id"], "")}
-        for r in read_csv(ROOT / "data/master/big_themes.csv")
-    ]
-    return themes, [{"id": g["group_id"], "name": g["group_name"]} for g in groups]
-
-
-def validate(d, theme_ids):
-    errs = []
+def validate(d):
+    errs, warns = [], []
+    theme_ids = {t["id"] for t in d["themes"]}
     layers = [l["id"] for l in d["layers"]]
     flows = {f["id"] for f in d["flows"]}
     acts = {a["id"] for a in d["activities"]}
     steps = {s["id"] for s in d["mfgSteps"]}
     moves = {m["id"] for m in d["moves"]}
+    types = set(d["types"])
     segs = {(c["id"], s["id"]) for c in d["companies"] for s in c["segments"]}
+    has_chain = {ch["company"] for ch in d["chains"]}
+    for c in d["companies"]:
+        if c["type"] not in types:
+            errs.append(f'{c["id"]}: 種類「{c["type"]}」が vc_master.json の types に無い')
+        if c["status"] not in ("done", "draft"):
+            errs.append(f'{c["id"]}: status は done か draft')
+        if c["status"] == "done" and c["id"] not in has_chain:
+            errs.append(f'{c["id"]}: status が done なのにチェーンが無い')
     keys = set()
-    seen = set()
     for ch in d["chains"]:
         cid = (ch["company"], ch["segment"])
         where = f'{ch["decade"]} {cid[0]}.{cid[1]}'
-        if ch["decade"] not in d["decades"]:
-            errs.append(f"{where}: 年代が不明")
         if cid not in segs:
-            errs.append(f"{where}: 企業・セグメントが名簿に無い")
-        if (ch["decade"],) + cid in seen:
-            errs.append(f"{where}: チェーンが重複")
-        seen.add((ch["decade"],) + cid)
+            errs.append(f"{where}: セグメントが企業ファイルの segments に無い")
         last = -1
         for b in ch["blocks"]:
             li = layers.index(b["layer"]) if b["layer"] in layers else -9
@@ -74,35 +63,51 @@ def validate(d, theme_ids):
             for t in b.get("themes", []):
                 if t not in theme_ids:
                     errs.append(f"{where}: 不明なテーマ {t}")
-            if not 1 <= b.get("va", 3) <= 5:
+            if not b.get("themes"):
+                warns.append(f'{where}:{b["layer"]} テーマが空')
+            if not 1 <= b.get("va", 0) <= 5:
                 errs.append(f"{where}: va は 1〜5")
+    seen = set()
     for l in d["links"]:
+        k = (l["decade"], l["from"], l["to"])
+        if k in seen:
+            errs.append(f'接続の重複 {l["decade"]} {l["from"]} → {l["to"]}')
+        seen.add(k)
         for end in ("from", "to"):
             if f'{l["decade"]}|{l[end]}' not in keys:
-                errs.append(f'link {l["decade"]} {l[end]}: ブロックが無い')
+                errs.append(f'接続 {l["decade"]} {l[end]}: ブロックが無い')
         if l["flow"] not in flows:
-            errs.append(f'link {l["from"]}: 不明な形')
+            errs.append(f'接続 {l["from"]}: 不明な形')
     for e in d["events"]:
         if e["move"] not in moves:
-            errs.append(f'event {e["title"]}: 不明な動き')
+            errs.append(f'出来事 {e["title"]}: 不明な動き')
         if (e["company"], e["segment"]) not in segs:
-            errs.append(f'event {e["title"]}: 企業・セグメントが無い')
-        if not str(e["year"]).startswith(e["decade"][:3]):
-            errs.append(f'event {e["title"]}: 年と年代が合わない')
-    return errs
+            errs.append(f'出来事 {e["title"]}: セグメントが無い')
+        if e["decade"] not in d["decades"]:
+            errs.append(f'出来事 {e["title"]}: 年が範囲外')
+    for p in d["pendingLinks"]:
+        warns.append(f'保留中の接続（{p["company"]}）：{p.get("partner", "?")} … {p.get("note", "")}')
+    return errs, warns
 
 
 def main():
-    src = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "data/vc_sample.json"
-    d = json.loads(src.read_text(encoding="utf-8"))
-    themes, groups = load_themes()
-    d["themes"], d["themeGroups"] = themes, groups
-    errs = validate(d, {t["id"] for t in themes})
+    check_only = "--check" in sys.argv
+    d = vcdata.assemble()
+    errs, warns = validate(d)
+    n_done = sum(c["status"] == "done" for c in d["companies"])
+    n_draft = len(d["companies"]) - n_done
+    summary = f'企業 {n_done}（下書き {n_draft}）・チェーン {len(d["chains"])}・接続 {len(d["links"])}・出来事 {len(d["events"])}'
+    for w in warns:
+        print("注意:", w)
     if errs:
         print("データの誤り:")
         for e in errs:
             print("  -", e)
         sys.exit(1)
+    if check_only:
+        print("検査 OK：" + summary)
+        return
+    vcdata.ASSEMBLED.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     tpl = (ROOT / "src/template.html").read_text(encoding="utf-8")
     html = (
         tpl.replace("/*__CSS__*/", (ROOT / "src/style.css").read_text(encoding="utf-8"))
@@ -115,7 +120,7 @@ def main():
     shutil.copytree(ROOT / "assets/icons", out / "assets/icons", dirs_exist_ok=True)
     for f in ("mascot.webp", "favicon-32.png", "apple-touch-icon.png"):
         shutil.copy2(ROOT / "assets" / f, out / "assets" / f)
-    print(f'docs/index.html を作成（チェーン {len(d["chains"])}・接続 {len(d["links"])}・出来事 {len(d["events"])}）')
+    print("data/vc_data.json と docs/index.html を作成：" + summary)
 
 
 if __name__ == "__main__":

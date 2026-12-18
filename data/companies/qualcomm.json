@@ -1,0 +1,58 @@
+{
+  "id": "qualcomm",
+  "name": "Qualcomm",
+  "country": "US",
+  "type": "ファブレス",
+  "status": "done",
+  "segments": [
+    {"id": "qct", "name": "QCT（チップ）"},
+    {"id": "qtl", "name": "QTL（特許ライセンス）"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1990s": {
+      "qct": [
+        {"layer": "DEV", "label": "CDMA チップセット", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T22"], "va": 3}
+      ],
+      "qtl": [
+        {"layer": "DEV", "label": "CDMA 特許ライセンス", "acts": "RDC", "in": ["ip"], "out": ["ip"], "themes": ["T22"], "va": 4}
+      ]
+    },
+    "2000s": {
+      "qct": [
+        {"layer": "DEV", "label": "3G モデム・Snapdragon", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T22", "T10"], "va": 4}
+      ],
+      "qtl": [
+        {"layer": "DEV", "label": "3G 特許ライセンス", "acts": "RDC", "in": ["ip"], "out": ["ip"], "themes": ["T22"], "va": 5}
+      ]
+    },
+    "2010s": {
+      "qct": [
+        {"layer": "DEV", "label": "Snapdragon・LTE モデム", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T22", "T10", "T16"], "va": 5}
+      ],
+      "qtl": [
+        {"layer": "DEV", "label": "4G 特許ライセンス", "acts": "RDC", "in": ["ip"], "out": ["ip"], "themes": ["T22"], "va": 5}
+      ]
+    },
+    "2020s": {
+      "qct": [
+        {"layer": "DEV", "label": "Snapdragon（Oryon CPU）・5G モデム", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T22", "T10", "T16", "T25"], "va": 5}
+      ],
+      "qtl": [
+        {"layer": "DEV", "label": "5G 特許ライセンス", "acts": "RDC", "in": ["ip"], "out": ["ip"], "themes": ["T22"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1999, "segment": "qct", "layer": "DEV", "move": "OUTSOURCE", "dir": 1, "title": "端末・基地局事業を売り、チップとライセンスに絞る"},
+    {"year": 2007, "segment": "qct", "layer": "DEV", "move": "OUT", "dir": 1, "title": "Snapdragon（モデム＋アプリプロセッサ）"},
+    {"year": 2021, "segment": "qct", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Nuvia 買収（CPU コアを自社設計）"}
+  ],
+  "links": [
+    {"decade": "2000s", "from": "tsmc.fdy:MFG", "to": "qualcomm.qct:DEV", "flow": "cap"},
+    {"decade": "2000s", "from": "arm.lic:DEV", "to": "qualcomm.qct:DEV", "flow": "ip"},
+    {"decade": "2010s", "from": "samsung.fdy:MFG", "to": "qualcomm.qct:DEV", "flow": "cap", "note": "Snapdragon 835 など"},
+    {"decade": "2010s", "from": "arm.lic:DEV", "to": "qualcomm.qct:DEV", "flow": "ip"},
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "qualcomm.qct:DEV", "flow": "cap"}
+  ]
+}

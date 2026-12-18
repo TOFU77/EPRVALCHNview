@@ -1,0 +1,81 @@
+{
+  "id": "samsung",
+  "name": "Samsung電子",
+  "country": "KR",
+  "type": "IDM",
+  "status": "done",
+  "segments": [
+    {"id": "mem", "name": "DS：メモリ"},
+    {"id": "fdy", "name": "DS：ファウンドリ・System LSI"},
+    {"id": "mx", "name": "DX：MX（スマートフォン）"}
+  ],
+  "sources": ["系譜", "AI21"],
+  "chains": {
+    "1980s": {
+      "mem": [
+        {"layer": "MFG", "label": "DRAMファブ（器興）", "acts": "PMQ", "mfg": "litho depo etch impl dice bond pkg test", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2},
+        {"layer": "DEV", "label": "DRAM（64K から参入）", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T12"], "va": 2}
+      ]
+    },
+    "1990s": {
+      "mem": [
+        {"layer": "MFG", "label": "DRAMファブ（大型投資）", "acts": "PMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3},
+        {"layer": "DEV", "label": "DRAM（世界首位）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12"], "va": 4}
+      ]
+    },
+    "2000s": {
+      "mem": [
+        {"layer": "MFG", "label": "メモリファブ", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 4},
+        {"layer": "DEV", "label": "DRAM・NAND", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 5}
+      ],
+      "fdy": [
+        {"layer": "MFG", "label": "System LSI ファブ", "acts": "PMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "ip"], "out": ["cap"], "themes": ["T06", "T07"], "va": 3},
+        {"layer": "DEV", "label": "モバイルSoC（Apple 向け含む）", "acts": "DPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "mem": [
+        {"layer": "MFG", "label": "メモリファブ（3D NAND）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 5},
+        {"layer": "DEV", "label": "DRAM・NAND・HBM2", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 5}
+      ],
+      "fdy": [
+        {"layer": "MFG", "label": "ファウンドリ（2017 事業部化）", "acts": "PMQC", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "ip"], "out": ["cap"], "themes": ["T06", "T07"], "va": 3},
+        {"layer": "DEV", "label": "Exynos", "acts": "DPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10"], "va": 3}
+      ],
+      "mx": [
+        {"layer": "SYS", "label": "Galaxy", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T22"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "mem": [
+        {"layer": "MFG", "label": "メモリファブ", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T08"], "va": 4},
+        {"layer": "DEV", "label": "DRAM・NAND・HBM", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 4, "note": "HBM 認定で追う側に（AI21）"}
+      ],
+      "fdy": [
+        {"layer": "MFG", "label": "ファウンドリ（3nm GAA）", "acts": "RPMQC", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "ip"], "out": ["cap"], "themes": ["T06", "T07"], "va": 3},
+        {"layer": "DEV", "label": "Exynos", "acts": "DPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10"], "va": 2}
+      ],
+      "mx": [
+        {"layer": "SYS", "label": "Galaxy", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T22"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1983, "segment": "mem", "layer": "DEV", "move": "OUT", "dir": 1, "title": "64K DRAM で参入"},
+    {"year": 1992, "segment": "mem", "layer": "DEV", "move": "VA", "dir": 1, "title": "DRAM 世界首位に"},
+    {"year": 2017, "segment": "fdy", "layer": "MFG", "move": "OUT", "dir": 1, "title": "ファウンドリを独立事業部に"},
+    {"year": 2025, "segment": "mem", "layer": "DEV", "move": "VA", "dir": -1, "title": "HBM 認定で SK hynix に先行を許す", "source": "AI21"}
+  ],
+  "links": [
+    {"decade": "1990s", "from": "tel.spe:MFG", "to": "samsung.mem:MFG", "flow": "tool"},
+    {"decade": "1990s", "from": "shinetsu.mat:MAT", "to": "samsung.mem:MFG", "flow": "mat"},
+    {"decade": "2000s", "from": "asml.sys:MFG", "to": "samsung.mem:MFG", "flow": "tool"},
+    {"decade": "2000s", "from": "arm.lic:DEV", "to": "samsung.fdy:DEV", "flow": "ip"},
+    {"decade": "2010s", "from": "asml.sys:MFG", "to": "samsung.fdy:MFG", "flow": "tool", "note": "EUV 共同出資"},
+    {"decade": "2010s", "from": "samsung.mem:DEV", "to": "samsung.mx:SYS", "flow": "semi", "note": "社内供給"},
+    {"decade": "2010s", "from": "qualcomm.qct:DEV", "to": "samsung.mx:SYS", "flow": "semi"},
+    {"decade": "2020s", "from": "asml.sys:MFG", "to": "samsung.fdy:MFG", "flow": "tool"},
+    {"decade": "2020s", "from": "samsung.mem:DEV", "to": "samsung.mx:SYS", "flow": "semi", "note": "社内供給"},
+    {"decade": "2020s", "from": "qualcomm.qct:DEV", "to": "samsung.mx:SYS", "flow": "semi"}
+  ]
+}

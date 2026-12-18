@@ -1,0 +1,260 @@
+{
+ "meta": {
+  "version": "0.4",
+  "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
+  "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
+  "sources": [
+   {
+    "id": "系譜",
+    "title": "牽引の系譜 ― 半導体産業七十年の構造史（2026-07）"
+   },
+   {
+    "id": "AI21",
+    "title": "この10年、主要21プレイヤーは何を選んだか（2026-11）"
+   }
+  ]
+ },
+ "decades": [
+  "1960s",
+  "1970s",
+  "1980s",
+  "1990s",
+  "2000s",
+  "2010s",
+  "2020s"
+ ],
+ "layers": [
+  {
+   "id": "MAT",
+   "name": "素材",
+   "icon": "grp_G01"
+  },
+  {
+   "id": "MFG",
+   "name": "製造",
+   "icon": "grp_G02"
+  },
+  {
+   "id": "DEV",
+   "name": "デバイス",
+   "icon": "grp_G05"
+  },
+  {
+   "id": "SYS",
+   "name": "システム",
+   "icon": "grp_G08"
+  },
+  {
+   "id": "SVC",
+   "name": "サービス",
+   "icon": "grp_G10"
+  }
+ ],
+ "activities": [
+  {
+   "id": "R",
+   "name": "要素技術研究"
+  },
+  {
+   "id": "D",
+   "name": "設計・IP"
+  },
+  {
+   "id": "P",
+   "name": "プロセス・製品開発"
+  },
+  {
+   "id": "S",
+   "name": "調達"
+  },
+  {
+   "id": "M",
+   "name": "製造"
+  },
+  {
+   "id": "Q",
+   "name": "品質・検査"
+  },
+  {
+   "id": "C",
+   "name": "顧客協働・販売"
+  },
+  {
+   "id": "A",
+   "name": "保守・サービス"
+  }
+ ],
+ "mfgSteps": [
+  {
+   "id": "litho",
+   "name": "リソ",
+   "stage": "前工程"
+  },
+  {
+   "id": "depo",
+   "name": "成膜",
+   "stage": "前工程"
+  },
+  {
+   "id": "etch",
+   "name": "エッチ",
+   "stage": "前工程"
+  },
+  {
+   "id": "cmp",
+   "name": "洗浄・CMP",
+   "stage": "前工程"
+  },
+  {
+   "id": "impl",
+   "name": "注入",
+   "stage": "前工程"
+  },
+  {
+   "id": "dice",
+   "name": "ダイシング",
+   "stage": "後工程"
+  },
+  {
+   "id": "bond",
+   "name": "接合",
+   "stage": "後工程"
+  },
+  {
+   "id": "pkg",
+   "name": "パッケージ",
+   "stage": "後工程"
+  },
+  {
+   "id": "test",
+   "name": "テスト",
+   "stage": "後工程"
+  },
+  {
+   "id": "yield",
+   "name": "歩留まり管理",
+   "stage": "横断"
+  },
+  {
+   "id": "maint",
+   "name": "装置保守",
+   "stage": "横断"
+  }
+ ],
+ "flows": [
+  {
+   "id": "mat",
+   "name": "物質",
+   "desc": "ウェハ・レジスト・ガス・基板",
+   "color": "#d3ad8b"
+  },
+  {
+   "id": "tool",
+   "name": "装置",
+   "desc": "露光機・成膜・エッチ・検査装置",
+   "color": "#84a3a5"
+  },
+  {
+   "id": "ip",
+   "name": "設計資産",
+   "desc": "IP・EDA・PDK・参照設計",
+   "color": "#f2bb4e"
+  },
+  {
+   "id": "cap",
+   "name": "生産能力",
+   "desc": "ファウンドリ・OSAT の受託",
+   "color": "#ff8f46"
+  },
+  {
+   "id": "semi",
+   "name": "部品・チップ",
+   "desc": "ダイ・メモリ・センサ・SoC",
+   "color": "#f3ede3"
+  },
+  {
+   "id": "prod",
+   "name": "完成品",
+   "desc": "サーバ・スマホ・PC・機器",
+   "color": "#f95142"
+  },
+  {
+   "id": "svc",
+   "name": "データ・サービス",
+   "desc": "クラウド・ソフト・保守・データ",
+   "color": "#4d7c71"
+  }
+ ],
+ "moves": [
+  {
+   "id": "IN",
+   "name": "入力を増やす",
+   "glyph": "←"
+  },
+  {
+   "id": "OUT",
+   "name": "出力を増やす",
+   "glyph": "→"
+  },
+  {
+   "id": "COST",
+   "name": "コストを下げる",
+   "glyph": "▼"
+  },
+  {
+   "id": "VA",
+   "name": "付加価値を増やす",
+   "glyph": "▲"
+  },
+  {
+   "id": "OUTSOURCE",
+   "name": "外に切り出す",
+   "glyph": "↗"
+  },
+  {
+   "id": "INSOURCE",
+   "name": "内に取り込む",
+   "glyph": "↙"
+  }
+ ],
+ "types": [
+  "素材",
+  "装置",
+  "受託製造",
+  "IDM",
+  "IP・EDA",
+  "ファブレス",
+  "システム・クラウド"
+ ],
+ "companyOrder": [
+  "shinetsu",
+  "asml",
+  "tel",
+  "tsmc",
+  "ase",
+  "intel",
+  "nec",
+  "samsung",
+  "skhynix",
+  "sony",
+  "arm",
+  "synopsys",
+  "nvidia",
+  "mediatek",
+  "apple",
+  "ibm",
+  "google",
+  "ti",
+  "toshiba",
+  "micron",
+  "amd",
+  "qualcomm",
+  "broadcom",
+  "foxconn",
+  "microsoft",
+  "nintendo",
+  "hp",
+  "dell",
+  "lenovo"
+ ]
+}
