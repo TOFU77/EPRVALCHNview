@@ -1,8 +1,8 @@
 {
 "meta": {
-  "version": "0.2",
+  "version": "0.3",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
-  "note": "『牽引の系譜』（2026-07）と『AI 21プレイヤー』（2026-11）を主な根拠に、主要26社を年代ごとに手で組み立てた試作。va（付加価値の大きさ）は相対的な目安で、数値の根拠はまだ無い。",
+  "note": "『牽引の系譜』（2026-07）と『AI 21プレイヤー』（2026-11）を主な根拠に、主要29社を年代ごとに手で組み立てた試作。va（付加価値の大きさ）は相対的な目安で、数値の根拠はまだ無い。",
   "sources": [
     {
       "id": "系譜",
@@ -96,7 +96,10 @@
   {"id": "broadcom", "name": "Broadcom", "country": "US", "type": "ファブレス", "segments": [{"id": "semi", "name": "半導体ソリューション（カスタムASIC・通信）"}, {"id": "sw", "name": "インフラソフト（VMware）"}]},
   {"id": "foxconn", "name": "鴻海（Foxconn）", "country": "TW", "type": "受託製造", "segments": [{"id": "ems", "name": "電子機器受託製造（EMS）"}]},
   {"id": "microsoft", "name": "Microsoft", "country": "US", "type": "システム・クラウド", "segments": [{"id": "pc", "name": "More Personal Computing（Windows・Xbox）"}, {"id": "cloud", "name": "Intelligent Cloud（Azure）"}]},
-  {"id": "nintendo", "name": "任天堂", "country": "JP", "type": "システム・クラウド", "segments": [{"id": "game", "name": "ゲーム専用機・ソフト"}]}
+  {"id": "nintendo", "name": "任天堂", "country": "JP", "type": "システム・クラウド", "segments": [{"id": "game", "name": "ゲーム専用機・ソフト"}]},
+  {"id": "hp", "name": "Compaq → HP", "country": "US", "type": "システム・クラウド", "segments": [{"id": "ps", "name": "PC（Compaq → HP Personal Systems）"}]},
+  {"id": "dell", "name": "Dell", "country": "US", "type": "システム・クラウド", "segments": [{"id": "csg", "name": "CSG（PC）"}, {"id": "isg", "name": "ISG（サーバ・ストレージ）"}]},
+  {"id": "lenovo", "name": "Lenovo", "country": "CN", "type": "システム・クラウド", "segments": [{"id": "idg", "name": "IDG（PC・スマートフォン）"}, {"id": "isg", "name": "ISG（サーバ）"}]}
 ],
 "chains": [
   {"decade": "1960s", "company": "shinetsu", "segment": "mat", "blocks": [
@@ -203,6 +206,10 @@
   {"decade": "1980s", "company": "nintendo", "segment": "game", "blocks": [
     {"layer": "SYS", "label": "ファミコン（リコー製 6502 カスタム）", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10"], "va": 4, "note": "系譜 第四章"},
     {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}]},
+  {"decade": "1980s", "company": "hp", "segment": "ps", "blocks": [
+    {"layer": "SYS", "label": "Compaq Portable（IBM 互換機）", "acts": "DPMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "note": "利益は CPU と OS に落ち、組立は薄利（系譜 第五章）"}]},
+  {"decade": "1980s", "company": "dell", "segment": "csg", "blocks": [
+    {"layer": "SYS", "label": "PC's Limited（直販）", "acts": "SMC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2}]},
   {"decade": "1990s", "company": "shinetsu", "segment": "mat", "blocks": [
     {"layer": "MAT", "label": "ウェハ＋KrFレジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T02"], "va": 3}]},
   {"decade": "1990s", "company": "asml", "segment": "sys", "blocks": [
@@ -282,6 +289,12 @@
   {"decade": "1990s", "company": "nintendo", "segment": "game", "blocks": [
     {"layer": "SYS", "label": "スーパーファミコン・NINTENDO64", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
     {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}]},
+  {"decade": "1990s", "company": "hp", "segment": "ps", "blocks": [
+    {"layer": "SYS", "label": "Compaq Presario・ProLiant", "acts": "DPMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3}]},
+  {"decade": "1990s", "company": "dell", "segment": "csg", "blocks": [
+    {"layer": "SYS", "label": "受注生産・直販（BTO）", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "note": "部品在庫を持たず、注文を受けてから組む"}]},
+  {"decade": "1990s", "company": "lenovo", "segment": "idg", "blocks": [
+    {"layer": "SYS", "label": "聯想（Legend）PC・中国市場", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2}]},
   {"decade": "2000s", "company": "shinetsu", "segment": "mat", "blocks": [
     {"layer": "MAT", "label": "300mmウェハ＋ArFレジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T02"], "va": 4}]},
   {"decade": "2000s", "company": "asml", "segment": "sys", "blocks": [
@@ -380,6 +393,14 @@
   {"decade": "2000s", "company": "nintendo", "segment": "game", "blocks": [
     {"layer": "SYS", "label": "DS・Wii", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
     {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}]},
+  {"decade": "2000s", "company": "hp", "segment": "ps", "blocks": [
+    {"layer": "SYS", "label": "HP Pavilion・Compaq（ODM 活用）", "acts": "DPQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3}]},
+  {"decade": "2000s", "company": "dell", "segment": "csg", "blocks": [
+    {"layer": "SYS", "label": "PC（組立を ODM へ移行）", "acts": "DSQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3}]},
+  {"decade": "2000s", "company": "dell", "segment": "isg", "blocks": [
+    {"layer": "SYS", "label": "PowerEdge サーバ", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3}]},
+  {"decade": "2000s", "company": "lenovo", "segment": "idg", "blocks": [
+    {"layer": "SYS", "label": "ThinkPad・ThinkCentre", "acts": "RDSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3}]},
   {"decade": "2010s", "company": "shinetsu", "segment": "mat", "blocks": [
     {"layer": "MAT", "label": "ウェハ・レジスト・マスクブランクス", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T02"], "va": 4}]},
   {"decade": "2010s", "company": "asml", "segment": "sys", "blocks": [
@@ -486,6 +507,17 @@
   {"decade": "2010s", "company": "nintendo", "segment": "game", "blocks": [
     {"layer": "SYS", "label": "Nintendo Switch（NVIDIA Tegra）", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
     {"layer": "SVC", "label": "ソフト・オンライン", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}]},
+  {"decade": "2010s", "company": "hp", "segment": "ps", "blocks": [
+    {"layer": "SYS", "label": "HP Inc の PC", "acts": "DPQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2}]},
+  {"decade": "2010s", "company": "dell", "segment": "csg", "blocks": [
+    {"layer": "SYS", "label": "PC", "acts": "DSQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2}]},
+  {"decade": "2010s", "company": "dell", "segment": "isg", "blocks": [
+    {"layer": "SYS", "label": "サーバ・ストレージ（EMC）", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23", "T13"], "va": 3},
+    {"layer": "SVC", "label": "VMware", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}]},
+  {"decade": "2010s", "company": "lenovo", "segment": "idg", "blocks": [
+    {"layer": "SYS", "label": "PC 世界首位・Motorola スマホ", "acts": "RDSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23", "T22"], "va": 3}]},
+  {"decade": "2010s", "company": "lenovo", "segment": "isg", "blocks": [
+    {"layer": "SYS", "label": "サーバ（IBM x86 を取得）", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2}]},
   {"decade": "2020s", "company": "shinetsu", "segment": "mat", "blocks": [
     {"layer": "MAT", "label": "ウェハ・EUVレジスト・マスクブランクス", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T02"], "va": 4}]},
   {"decade": "2020s", "company": "asml", "segment": "sys", "blocks": [
@@ -592,7 +624,17 @@
     {"layer": "SVC", "label": "Azure・Azure OpenAI", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5}]},
   {"decade": "2020s", "company": "nintendo", "segment": "game", "blocks": [
     {"layer": "SYS", "label": "Nintendo Switch 2", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
-    {"layer": "SVC", "label": "ソフト・オンライン", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}]}
+    {"layer": "SVC", "label": "ソフト・オンライン", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}]},
+  {"decade": "2020s", "company": "hp", "segment": "ps", "blocks": [
+    {"layer": "SYS", "label": "AI PC", "acts": "DPQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23", "T11"], "va": 2}]},
+  {"decade": "2020s", "company": "dell", "segment": "csg", "blocks": [
+    {"layer": "SYS", "label": "AI PC", "acts": "DSQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23", "T11"], "va": 2}]},
+  {"decade": "2020s", "company": "dell", "segment": "isg", "blocks": [
+    {"layer": "SYS", "label": "AI サーバ（Dell AI Factory）", "acts": "DSMQCA", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T11", "T23"], "va": 4, "note": "導入基盤の提供に徹する（AI21）"}]},
+  {"decade": "2020s", "company": "lenovo", "segment": "idg", "blocks": [
+    {"layer": "SYS", "label": "AI PC・スマホ", "acts": "RDSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23", "T11", "T22"], "va": 3}]},
+  {"decade": "2020s", "company": "lenovo", "segment": "isg", "blocks": [
+    {"layer": "SYS", "label": "AI サーバ", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T11", "T23"], "va": 3}]}
 ],
 "links": [
   {"decade": "1960s", "from": "shinetsu.mat:MAT", "to": "ibm.infra:MFG", "flow": "mat"},
@@ -606,6 +648,10 @@
   {"decade": "1980s", "from": "tel.spe:MFG", "to": "nec.dram:MFG", "flow": "tool"},
   {"decade": "1980s", "from": "sony.is:DEV", "to": "sony.et:SYS", "flow": "semi", "note": "社内供給"},
   {"decade": "1980s", "from": "microsoft.pc:SVC", "to": "ibm.pc:SYS", "flow": "svc", "note": "MS-DOS"},
+  {"decade": "1980s", "from": "intel.ccg:DEV", "to": "hp.ps:SYS", "flow": "semi"},
+  {"decade": "1980s", "from": "microsoft.pc:SVC", "to": "hp.ps:SYS", "flow": "svc"},
+  {"decade": "1980s", "from": "intel.ccg:DEV", "to": "dell.csg:SYS", "flow": "semi"},
+  {"decade": "1980s", "from": "microsoft.pc:SVC", "to": "dell.csg:SYS", "flow": "svc"},
   {"decade": "1990s", "from": "tsmc.fdy:MFG", "to": "nvidia.gfx:DEV", "flow": "cap", "note": "1998 から製造委託"},
   {"decade": "1990s", "from": "asml.sys:MFG", "to": "tsmc.fdy:MFG", "flow": "tool"},
   {"decade": "1990s", "from": "tel.spe:MFG", "to": "samsung.mem:MFG", "flow": "tool"},
@@ -619,6 +665,12 @@
   {"decade": "1990s", "from": "toshiba.lsi:MFG", "to": "sony.gns:DEV", "flow": "cap", "note": "PlayStation 用 LSI"},
   {"decade": "1990s", "from": "arm.lic:DEV", "to": "apple.newton:SYS", "flow": "ip", "note": "Newton の CPU コア"},
   {"decade": "1990s", "from": "ibm.infra:DEV", "to": "apple.mac:SYS", "flow": "semi", "note": "PowerPC（AIM 連合）"},
+  {"decade": "1990s", "from": "intel.ccg:DEV", "to": "hp.ps:SYS", "flow": "semi"},
+  {"decade": "1990s", "from": "microsoft.pc:SVC", "to": "hp.ps:SYS", "flow": "svc"},
+  {"decade": "1990s", "from": "intel.ccg:DEV", "to": "dell.csg:SYS", "flow": "semi"},
+  {"decade": "1990s", "from": "microsoft.pc:SVC", "to": "dell.csg:SYS", "flow": "svc"},
+  {"decade": "1990s", "from": "intel.ccg:DEV", "to": "lenovo.idg:SYS", "flow": "semi"},
+  {"decade": "1990s", "from": "microsoft.pc:SVC", "to": "lenovo.idg:SYS", "flow": "svc"},
   {"decade": "2000s", "from": "tsmc.fdy:MFG", "to": "nvidia.gfx:DEV", "flow": "cap"},
   {"decade": "2000s", "from": "tsmc.fdy:MFG", "to": "nvidia.cn:DEV", "flow": "cap"},
   {"decade": "2000s", "from": "tsmc.fdy:MFG", "to": "mediatek.soc:DEV", "flow": "cap"},
@@ -646,6 +698,14 @@
   {"decade": "2000s", "from": "ibm.infra:MFG", "to": "sony.gns:DEV", "flow": "cap", "note": "Cell の製造"},
   {"decade": "2000s", "from": "nvidia.gfx:DEV", "to": "sony.gns:SYS", "flow": "semi", "note": "PS3 の RSX"},
   {"decade": "2000s", "from": "foxconn.ems:SYS", "to": "sony.gns:SYS", "flow": "cap", "note": "PlayStation の組立"},
+  {"decade": "2000s", "from": "intel.ccg:DEV", "to": "hp.ps:SYS", "flow": "semi"},
+  {"decade": "2000s", "from": "microsoft.pc:SVC", "to": "hp.ps:SYS", "flow": "svc"},
+  {"decade": "2000s", "from": "intel.ccg:DEV", "to": "dell.csg:SYS", "flow": "semi"},
+  {"decade": "2000s", "from": "microsoft.pc:SVC", "to": "dell.csg:SYS", "flow": "svc"},
+  {"decade": "2000s", "from": "intel.ccg:DEV", "to": "lenovo.idg:SYS", "flow": "semi"},
+  {"decade": "2000s", "from": "microsoft.pc:SVC", "to": "lenovo.idg:SYS", "flow": "svc"},
+  {"decade": "2000s", "from": "intel.ccg:DEV", "to": "dell.isg:SYS", "flow": "semi", "note": "Xeon"},
+  {"decade": "2000s", "from": "amd.cpu:DEV", "to": "hp.ps:SYS", "flow": "semi"},
   {"decade": "2010s", "from": "tsmc.fdy:MFG", "to": "apple.iphone:DEV", "flow": "cap", "note": "2014 A8 から"},
   {"decade": "2010s", "from": "samsung.fdy:MFG", "to": "apple.iphone:DEV", "flow": "cap", "note": "A9 まで二社購買"},
   {"decade": "2010s", "from": "tsmc.fdy:MFG", "to": "nvidia.cn:DEV", "flow": "cap"},
@@ -677,6 +737,16 @@
   {"decade": "2010s", "from": "intel.dc:DEV", "to": "microsoft.cloud:SYS", "flow": "semi"},
   {"decade": "2010s", "from": "nvidia.gfx:DEV", "to": "nintendo.game:SYS", "flow": "semi", "note": "Tegra X1"},
   {"decade": "2010s", "from": "amd.semi:DEV", "to": "sony.gns:SYS", "flow": "semi", "note": "PS4 の APU"},
+  {"decade": "2010s", "from": "intel.ccg:DEV", "to": "hp.ps:SYS", "flow": "semi"},
+  {"decade": "2010s", "from": "microsoft.pc:SVC", "to": "hp.ps:SYS", "flow": "svc"},
+  {"decade": "2010s", "from": "intel.ccg:DEV", "to": "dell.csg:SYS", "flow": "semi"},
+  {"decade": "2010s", "from": "microsoft.pc:SVC", "to": "dell.csg:SYS", "flow": "svc"},
+  {"decade": "2010s", "from": "intel.ccg:DEV", "to": "lenovo.idg:SYS", "flow": "semi"},
+  {"decade": "2010s", "from": "microsoft.pc:SVC", "to": "lenovo.idg:SYS", "flow": "svc"},
+  {"decade": "2010s", "from": "foxconn.ems:SYS", "to": "dell.csg:SYS", "flow": "cap", "note": "ODM 組立"},
+  {"decade": "2010s", "from": "foxconn.ems:SYS", "to": "hp.ps:SYS", "flow": "cap", "note": "ODM 組立"},
+  {"decade": "2010s", "from": "intel.dc:DEV", "to": "dell.isg:SYS", "flow": "semi"},
+  {"decade": "2010s", "from": "qualcomm.qct:DEV", "to": "lenovo.idg:SYS", "flow": "semi", "note": "Motorola スマホ"},
   {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "nvidia.cn:DEV", "flow": "cap", "note": "先端ロジック＋CoWoS"},
   {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "apple.iphone:DEV", "flow": "cap"},
   {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "apple.mac:DEV", "flow": "cap"},
@@ -715,7 +785,18 @@
   {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "microsoft.cloud:DEV", "flow": "cap"},
   {"decade": "2020s", "from": "nvidia.cn:SYS", "to": "microsoft.cloud:SVC", "flow": "prod", "note": "Azure の GPU"},
   {"decade": "2020s", "from": "nvidia.gfx:DEV", "to": "nintendo.game:SYS", "flow": "semi", "note": "カスタム Tegra"},
-  {"decade": "2020s", "from": "amd.semi:DEV", "to": "sony.gns:SYS", "flow": "semi", "note": "PS5 の APU"}
+  {"decade": "2020s", "from": "amd.semi:DEV", "to": "sony.gns:SYS", "flow": "semi", "note": "PS5 の APU"},
+  {"decade": "2020s", "from": "intel.ccg:DEV", "to": "hp.ps:SYS", "flow": "semi"},
+  {"decade": "2020s", "from": "microsoft.pc:SVC", "to": "hp.ps:SYS", "flow": "svc"},
+  {"decade": "2020s", "from": "intel.ccg:DEV", "to": "dell.csg:SYS", "flow": "semi"},
+  {"decade": "2020s", "from": "microsoft.pc:SVC", "to": "dell.csg:SYS", "flow": "svc"},
+  {"decade": "2020s", "from": "intel.ccg:DEV", "to": "lenovo.idg:SYS", "flow": "semi"},
+  {"decade": "2020s", "from": "microsoft.pc:SVC", "to": "lenovo.idg:SYS", "flow": "svc"},
+  {"decade": "2020s", "from": "nvidia.cn:DEV", "to": "dell.isg:SYS", "flow": "semi", "note": "AI Factory（AI21）"},
+  {"decade": "2020s", "from": "amd.cpu:DEV", "to": "dell.isg:SYS", "flow": "semi", "note": "Instinct（AI21）"},
+  {"decade": "2020s", "from": "nvidia.cn:DEV", "to": "lenovo.isg:SYS", "flow": "semi"},
+  {"decade": "2020s", "from": "qualcomm.qct:DEV", "to": "hp.ps:SYS", "flow": "semi", "note": "Snapdragon X の AI PC"},
+  {"decade": "2020s", "from": "amd.cpu:DEV", "to": "lenovo.idg:SYS", "flow": "semi"}
 ],
 "events": [
   {"decade": "1960s", "year": 1964, "company": "ibm", "segment": "infra", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "System/360 で部品から全層を内製", "source": "系譜 ケース②"},
@@ -727,10 +808,12 @@
   {"decade": "1980s", "year": 1981, "company": "microsoft", "segment": "pc", "layer": "SVC", "move": "OUT", "dir": 1, "title": "IBM PC に MS-DOS を供給（権利は手元に残す）", "source": "系譜 ケース⑧"},
   {"decade": "1980s", "year": 1982, "company": "ti", "segment": "semi", "layer": "DEV", "move": "OUT", "dir": 1, "title": "DSP（TMS320）を発売"},
   {"decade": "1980s", "year": 1982, "company": "amd", "segment": "cpu", "layer": "DEV", "move": "IN", "dir": 1, "title": "Intel と x86 のセカンドソース契約"},
+  {"decade": "1980s", "year": 1982, "company": "hp", "segment": "ps", "layer": "SYS", "move": "OUT", "dir": 1, "title": "Compaq が IBM 互換機を発売（BIOS を独自に再実装）"},
   {"decade": "1980s", "year": 1983, "company": "samsung", "segment": "mem", "layer": "DEV", "move": "OUT", "dir": 1, "title": "64K DRAM で参入"},
   {"decade": "1980s", "year": 1983, "company": "nintendo", "segment": "game", "layer": "SYS", "move": "OUT", "dir": 1, "title": "ファミコンを発売", "source": "系譜 第四章"},
   {"decade": "1980s", "year": 1984, "company": "asml", "segment": "sys", "layer": "MFG", "move": "OUTSOURCE", "dir": 1, "title": "モジュールを外部調達する統合者として創業", "note": "光学は Zeiss。界面の設計が後の液浸勝利につながる", "source": "系譜 ケース⑫"},
   {"decade": "1980s", "year": 1984, "company": "apple", "segment": "mac", "layer": "SYS", "move": "OUT", "dir": 1, "title": "Macintosh を発売"},
+  {"decade": "1980s", "year": 1984, "company": "dell", "segment": "csg", "layer": "SYS", "move": "OUT", "dir": 1, "title": "大学寮で PC の直販を始める"},
   {"decade": "1980s", "year": 1985, "company": "intel", "segment": "mem", "layer": "DEV", "move": "OUT", "dir": -1, "title": "DRAM から撤退", "note": "資源配分プロセスが下した決断", "source": "系譜 ケース⑥"},
   {"decade": "1980s", "year": 1985, "company": "nec", "segment": "dram", "layer": "DEV", "move": "VA", "dir": 1, "title": "DRAM 世界首位", "source": "系譜 ケース⑦"},
   {"decade": "1980s", "year": 1985, "company": "tel", "segment": "spe", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "販売代理から自社開発・製造へ"},
@@ -743,7 +826,9 @@
   {"decade": "1990s", "year": 1992, "company": "samsung", "segment": "mem", "layer": "DEV", "move": "VA", "dir": 1, "title": "DRAM 世界首位に"},
   {"decade": "1990s", "year": 1993, "company": "ibm", "segment": "infra", "layer": "SVC", "move": "VA", "dir": 1, "title": "ガースナー改革でサービス中心へ"},
   {"decade": "1990s", "year": 1994, "company": "sony", "segment": "gns", "layer": "SYS", "move": "OUT", "dir": 1, "title": "PlayStation で参入", "source": "系譜 第五章"},
+  {"decade": "1990s", "year": 1994, "company": "hp", "segment": "ps", "layer": "SYS", "move": "OUT", "dir": 1, "title": "Compaq が PC 出荷で世界首位に"},
   {"decade": "1990s", "year": 1995, "company": "microsoft", "segment": "pc", "layer": "SVC", "move": "VA", "dir": 1, "title": "Windows 95"},
+  {"decade": "1990s", "year": 1996, "company": "dell", "segment": "csg", "layer": "SYS", "move": "COST", "dir": 1, "title": "Web 直販の BTO で在庫を減らす"},
   {"decade": "1990s", "year": 1998, "company": "shinetsu", "segment": "mat", "layer": "MAT", "move": "OUT", "dir": 1, "title": "KrF フォトレジストに参入"},
   {"decade": "1990s", "year": 1998, "company": "ti", "segment": "semi", "layer": "DEV", "move": "OUT", "dir": -1, "title": "DRAM 事業を Micron に売却"},
   {"decade": "1990s", "year": 1998, "company": "micron", "segment": "mem", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "TI の DRAM 事業を取得"},
@@ -752,9 +837,11 @@
   {"decade": "1990s", "year": 1999, "company": "qualcomm", "segment": "qct", "layer": "DEV", "move": "OUTSOURCE", "dir": 1, "title": "端末・基地局事業を売り、チップとライセンスに絞る"},
   {"decade": "2000s", "year": 2001, "company": "microsoft", "segment": "pc", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "Xbox でハードを自社に"},
   {"decade": "2000s", "year": 2001, "company": "sony", "segment": "gns", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "Cell を東芝・IBM と開発し、製造まで持つ"},
+  {"decade": "2000s", "year": 2002, "company": "hp", "segment": "ps", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "HP が Compaq を合併"},
   {"decade": "2000s", "year": 2004, "company": "sony", "segment": "is", "layer": "DEV", "move": "VA", "dir": 1, "title": "CCD から CMOS へ軸足を移す", "source": "系譜 別⑨"},
   {"decade": "2000s", "year": 2005, "company": "ibm", "segment": "pc", "layer": "SYS", "move": "OUT", "dir": -1, "title": "PC 事業を Lenovo に売却"},
   {"decade": "2000s", "year": 2005, "company": "mediatek", "segment": "soc", "layer": "DEV", "move": "COST", "dir": 1, "title": "ターンキーで携帯の開発費を下げる", "source": "系譜 ケース⑪"},
+  {"decade": "2000s", "year": 2005, "company": "lenovo", "segment": "idg", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "IBM の PC 事業を取得"},
   {"decade": "2000s", "year": 2006, "company": "nvidia", "segment": "cn", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "CUDA：ソフトの層を自社で持つ", "source": "系譜 ケース⑯／AI21"},
   {"decade": "2000s", "year": 2006, "company": "asml", "segment": "sys", "layer": "MFG", "move": "VA", "dir": 1, "title": "液浸露光でニコンを逆転", "source": "系譜 ケース⑫"},
   {"decade": "2000s", "year": 2006, "company": "apple", "segment": "mac", "layer": "SYS", "move": "OUTSOURCE", "dir": 1, "title": "Mac の CPU を Intel へ移行"},
@@ -766,6 +853,7 @@
   {"decade": "2000s", "year": 2008, "company": "apple", "segment": "iphone", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "P.A. Semi 買収（SoC 設計の取り込み）", "source": "系譜 ケース⑬"},
   {"decade": "2000s", "year": 2008, "company": "toshiba", "segment": "lsi", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "ソニーの長崎 Cell ラインを取得"},
   {"decade": "2000s", "year": 2008, "company": "sony", "segment": "gns", "layer": "MFG", "move": "OUTSOURCE", "dir": 1, "title": "長崎の Cell ラインを東芝へ譲渡"},
+  {"decade": "2000s", "year": 2008, "company": "dell", "segment": "csg", "layer": "SYS", "move": "OUTSOURCE", "dir": 1, "title": "PC の組立を ODM へ（自社工場を売却）"},
   {"decade": "2000s", "year": 2009, "company": "amd", "segment": "cpu", "layer": "MFG", "move": "OUTSOURCE", "dir": 1, "title": "製造を GlobalFoundries として分離（ファブレス化）"},
   {"decade": "2010s", "year": 2010, "company": "apple", "segment": "iphone", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "A4：自社設計 SoC", "source": "系譜 ケース⑬"},
   {"decade": "2010s", "year": 2010, "company": "microsoft", "segment": "cloud", "layer": "SVC", "move": "OUT", "dir": 1, "title": "Azure を開始"},
@@ -778,12 +866,17 @@
   {"decade": "2010s", "year": 2013, "company": "micron", "segment": "mem", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "エルピーダを取得（広島工場）"},
   {"decade": "2010s", "year": 2013, "company": "amd", "segment": "semi", "layer": "DEV", "move": "OUT", "dir": 1, "title": "PS4・Xbox One にセミカスタム APU"},
   {"decade": "2010s", "year": 2013, "company": "sony", "segment": "gns", "layer": "SYS", "move": "OUTSOURCE", "dir": 1, "title": "PS4 は AMD のセミカスタム APU に"},
+  {"decade": "2010s", "year": 2013, "company": "lenovo", "segment": "idg", "layer": "SYS", "move": "VA", "dir": 1, "title": "PC 出荷で世界首位に"},
   {"decade": "2010s", "year": 2014, "company": "ibm", "segment": "infra", "layer": "MFG", "move": "OUTSOURCE", "dir": 1, "title": "半導体製造を GlobalFoundries へ譲渡"},
+  {"decade": "2010s", "year": 2014, "company": "lenovo", "segment": "isg", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "IBM の x86 サーバ事業を取得"},
+  {"decade": "2010s", "year": 2014, "company": "lenovo", "segment": "idg", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "Motorola Mobility を取得"},
   {"decade": "2010s", "year": 2015, "company": "google", "segment": "cloud", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "TPU を自社設計", "source": "AI21"},
   {"decade": "2010s", "year": 2015, "company": "intel", "segment": "dc", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Altera 買収（FPGA）"},
+  {"decade": "2010s", "year": 2015, "company": "hp", "segment": "ps", "layer": "SYS", "move": "OUTSOURCE", "dir": 1, "title": "HP Inc と HPE に分割"},
   {"decade": "2010s", "year": 2016, "company": "tsmc", "segment": "fdy", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "InFO・CoWoS で後工程を取り込む", "source": "系譜 ケース⑱"},
   {"decade": "2010s", "year": 2016, "company": "nvidia", "segment": "cn", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "DGX-1：システムを自社で組む"},
   {"decade": "2010s", "year": 2016, "company": "broadcom", "segment": "semi", "layer": "DEV", "move": "IN", "dir": 1, "title": "Avago が Broadcom を買収"},
+  {"decade": "2010s", "year": 2016, "company": "dell", "segment": "isg", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "EMC 買収（ストレージ・VMware）"},
   {"decade": "2010s", "year": 2017, "company": "samsung", "segment": "fdy", "layer": "MFG", "move": "OUT", "dir": 1, "title": "ファウンドリを独立事業部に"},
   {"decade": "2010s", "year": 2017, "company": "amd", "segment": "cpu", "layer": "DEV", "move": "VA", "dir": 1, "title": "Zen で性能を取り戻す"},
   {"decade": "2010s", "year": 2018, "company": "intel", "segment": "ccg", "layer": "MFG", "move": "VA", "dir": -1, "title": "10nm の遅延", "source": "系譜 ケース⑮"},
@@ -795,6 +888,7 @@
   {"decade": "2020s", "year": 2021, "company": "skhynix", "segment": "nand", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Intel NAND を取得（Solidigm）"},
   {"decade": "2020s", "year": 2021, "company": "sony", "segment": "is", "layer": "MFG", "move": "OUTSOURCE", "dir": 1, "title": "JASM（TSMC 熊本）に出資し、ロジック層を外部からも"},
   {"decade": "2020s", "year": 2021, "company": "qualcomm", "segment": "qct", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Nuvia 買収（CPU コアを自社設計）"},
+  {"decade": "2020s", "year": 2021, "company": "dell", "segment": "isg", "layer": "SVC", "move": "OUTSOURCE", "dir": 1, "title": "VMware を分離"},
   {"decade": "2020s", "year": 2022, "company": "amd", "segment": "cpu", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Xilinx 買収（FPGA）"},
   {"decade": "2020s", "year": 2023, "company": "nvidia", "segment": "cn", "layer": "SVC", "move": "OUT", "dir": 1, "title": "DGX Cloud・NIM でサービスを出力に加える", "source": "AI21"},
   {"decade": "2020s", "year": 2023, "company": "intel", "segment": "ccg", "layer": "DEV", "move": "OUTSOURCE", "dir": 1, "title": "Meteor Lake の一部タイルを TSMC へ"},
@@ -808,6 +902,7 @@
   {"decade": "2020s", "year": 2024, "company": "tsmc", "segment": "fdy", "layer": "MFG", "move": "OUT", "dir": 1, "title": "CoWoS の生産能力を倍増"},
   {"decade": "2020s", "year": 2024, "company": "micron", "segment": "mem", "layer": "DEV", "move": "VA", "dir": 1, "title": "HBM3E を NVIDIA に供給"},
   {"decade": "2020s", "year": 2024, "company": "foxconn", "segment": "ems", "layer": "SYS", "move": "OUT", "dir": 1, "title": "AI サーバ（GB200 ラック）の組立を拡大"},
+  {"decade": "2020s", "year": 2024, "company": "dell", "segment": "isg", "layer": "SYS", "move": "VA", "dir": 1, "title": "Dell AI Factory with NVIDIA", "source": "AI21"},
   {"decade": "2020s", "year": 2025, "company": "samsung", "segment": "mem", "layer": "DEV", "move": "VA", "dir": -1, "title": "HBM 認定で SK hynix に先行を許す", "source": "AI21"},
   {"decade": "2020s", "year": 2025, "company": "intel", "segment": "dc", "layer": "DEV", "move": "OUT", "dir": -1, "title": "Falcon Shores を社内評価用に格下げ", "source": "AI21"},
   {"decade": "2020s", "year": 2025, "company": "apple", "segment": "iphone", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "C1 モデムを自社設計"},

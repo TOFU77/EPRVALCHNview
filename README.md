@@ -1,4 +1,4 @@
-# EPRVALCHNview：バリューチェーン・ブロックビューワー（試作 v0.2）
+# EPRVALCHNview：バリューチェーン・ブロックビューワー（試作 v0.3）
 
 企業の事業（IR セグメント）ごとのバリューチェーンを、結合相手が形で決まるブロック（Scratch のブロックのような凸凹）として描き、企業の戦略を見比べ、企業と企業の接続と、まだ無い有力な接続を見つけるためのビューワーです。半導体産業の技術開発に焦点を置き、semi-tech-dashboard-draft の 5 階層・大テーマ・アイコンを引き継ぎます。
 
@@ -27,7 +27,7 @@ python tools/build.py          # データを検査して docs/index.html を作
 ## フォルダ
 
 ```
-data/vc_sample.json   試作データ（26社×7年代、チェーン188・接続121・転換点95）
+data/vc_sample.json   試作データ（29社×7年代、チェーン207・接続160・転換点109）
 data/master/          大テーマ・グループ（semi-tech-dashboard-draft から写したもの）
 assets/icons/         テーマグループのアイコン（semi-tech-dashboard-draft から写したもの）
 assets/mascot.webp    マスコット（同上）

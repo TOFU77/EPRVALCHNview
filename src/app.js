@@ -543,7 +543,11 @@ document.getElementById("events").addEventListener("click", e => {
 
 function scrollToKey(key) {
   const g = svg.querySelector(`[data-key="${CSS.escape(key)}"]`);
-  if (g) g.scrollIntoView({block: "center", inline: "nearest", behavior: "smooth"});
+  if (!g) return;
+  // 縦だけ動かす（横に動くと左の行ラベルが隠れるため）
+  const wrap = document.getElementById("wrap");
+  const r = g.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+  wrap.scrollTo({top: wrap.scrollTop + (r.top - wr.top) - wr.height / 2 + r.height / 2, behavior: "smooth"});
 }
 
 // ---------- 描画面の操作 ----------
