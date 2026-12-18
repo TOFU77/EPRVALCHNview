@@ -842,8 +842,8 @@ function openForces() {
         return evs2.length ? `<div class="fcallouts">${evs2.map(e => `<div class="fcallout" style="--mc:${MOVE_COLOR[e.move]}">${moveExplain(e, m, sel)}</div>`).join("")}</div>` : "";
       })()}</section>
       <section class="fz fright"><h5>カスタマー（買い手の力）${gauge(m.power.cus)}</h5>${side(m.cus, "down")}</section>
-      <section class="fz fbot1"><h5>新規参入の脅威 ${gauge(m.power.ent)}<span class="cnt">前の年代に無かった競合</span></h5><div class="frow">${m.entrants.map(r => fcard(r.p.b, "", "rival")).join("") || '<div class="hint">この年代に新しく入った競合はいません。</div>'}</div></section>
-      <section class="fz fbot2"><h5>代替の脅威（顧客の内製）${gauge(m.power.sub)}</h5><div class="frow">${m.subs.map(s2 => fcard(s2.b, "同じ階層を自社でも持つ", "sub")).join("") || '<div class="hint">顧客が同じ階層を内製している例はありません。</div>'}</div></section>
+      <div class="fbots"><section class="fz fbot1"><h5>新規参入の脅威 ${gauge(m.power.ent)}<span class="cnt">前の年代に無かった競合</span></h5><div class="frow">${m.entrants.map(r => fcard(r.p.b, "", "rival")).join("") || '<div class="hint">この年代に新しく入った競合はいません。</div>'}</div></section>
+      <section class="fz fbot2"><h5>代替の脅威（顧客の内製）${gauge(m.power.sub)}</h5><div class="frow">${m.subs.map(s2 => fcard(s2.b, "同じ階層を自社でも持つ", "sub")).join("") || '<div class="hint">顧客が同じ階層を内製している例はありません。</div>'}</div></section></div>
     </div>
     <svg class="flines" id="flines"></svg>
     <div class="fnote">力の強さは、データに載っている企業の範囲での目安です（相手が少ないほど、その相手の交渉力は強い）。カードを押すと、その企業のブロックを選びます。</div>`;
