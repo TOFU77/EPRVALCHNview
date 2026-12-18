@@ -113,7 +113,8 @@ def main():
     out.mkdir(exist_ok=True)
     (out / "index.html").write_text(html, encoding="utf-8")
     shutil.copytree(ROOT / "assets/icons", out / "assets/icons", dirs_exist_ok=True)
-    shutil.copy2(ROOT / "assets/mascot.webp", out / "assets/mascot.webp")
+    for f in ("mascot.webp", "favicon-32.png", "apple-touch-icon.png"):
+        shutil.copy2(ROOT / "assets" / f, out / "assets" / f)
     print(f'docs/index.html を作成（チェーン {len(d["chains"])}・接続 {len(d["links"])}・出来事 {len(d["events"])}）')
 
 
