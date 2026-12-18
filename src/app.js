@@ -509,7 +509,7 @@ function renderRight(sel, partners, chains, evs) {
   const f = ifOf(S.decade, sel.ck) || {};
   const on = (k) => f[k] && f[k][sel.layer];
   const opts = DATA.flows.map(fl => `<option value="${fl.id}">${esc(fl.name)}</option>`).join("");
-  h += `<h4>if：もしこの事業がこう動いたら</h4><div class="levers">` +
+  h += `<div class="ifsec"><h4>if：もしこの事業がこう動いたら</h4><div class="levers">` +
     `<button data-if="rm" class="${on("rm") ? "on" : ""}">↗ 外に切り出す</button>` +
     `<button data-if="cost" class="${on("cost") ? "on" : ""}">▼ コストを下げる</button>` +
     `<button data-if="va+">▲ 付加価値を上げる</button>` +
@@ -517,7 +517,7 @@ function renderRight(sel, partners, chains, evs) {
     `<div class="row2"><select id="ifInSel">${opts}</select><button data-if="in">← 入力を増やす</button></div>` +
     `<div class="row2"><select id="ifOutSel">${opts}</select><button data-if="out">→ 出力を増やす</button></div>` +
     `<div class="row2"><button data-if="clear" style="flex:1">この事業の if を消す</button></div></div>` +
-    `<div class="hint" style="margin-top:6px">内に取り込む（↙）は、上の候補の「取り込む」から。if は破線で重ねて描き、このブラウザにだけ年代ごとに保存します。</div>`;
+    `<div class="hint" style="margin-top:6px">内に取り込む（↙）は、上の候補の「取り込む」から。if は破線で重ねて描き、このブラウザにだけ年代ごとに保存します。</div></div>`;
   el.innerHTML = h;
 }
 

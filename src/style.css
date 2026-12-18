@@ -204,4 +204,6 @@ button{font:inherit;color:inherit}
   .ev{font-size:11px;padding:2px 8px}
   .focusbar{font-size:11px;padding:3px 4px 3px 10px;white-space:nowrap}
   .focusbar .k{display:none}
+  /* if の操作は狭い画面では隠す（PC で使う） */
+  .ifsec,.plist button[data-adopt],#btnIfReset{display:none}
 }
