@@ -1,0 +1,48 @@
+{
+  "id": "advantest",
+  "name": "アドバンテスト",
+  "country": "JP",
+  "type": "装置",
+  "status": "done",
+  "semi_tech_player": "アドバンテスト",
+  "segments": [
+    {"id": "ats", "name": "半導体・部品テストシステム"}
+  ],
+  "sources": ["https://www.advantest.com/ja/", "https://www.advantest.com/ja/investors/"],
+  "chains": {
+    "1970s": {
+      "ats": [
+        {"layer": "MFG", "label": "IC テスタ（タケダ理研）", "acts": "RDPMQC", "in": ["semi"], "out": ["tool"], "themes": ["T05"], "va": 2, "serves": "test"}
+      ]
+    },
+    "1980s": {
+      "ats": [
+        {"layer": "MFG", "label": "メモリテスタ", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool"], "themes": ["T05"], "va": 4, "serves": "test"}
+      ]
+    },
+    "1990s": {
+      "ats": [
+        {"layer": "MFG", "label": "メモリ・ロジックテスタ", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool"], "themes": ["T05"], "va": 4, "serves": "test"}
+      ]
+    },
+    "2000s": {
+      "ats": [
+        {"layer": "MFG", "label": "メモリ・SoC テスタ", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool"], "themes": ["T05"], "va": 4, "serves": "test"}
+      ]
+    },
+    "2010s": {
+      "ats": [
+        {"layer": "MFG", "label": "SoC・メモリテスタ（Verigy を統合）", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool"], "themes": ["T05"], "va": 4, "serves": "test"}
+      ]
+    },
+    "2020s": {
+      "ats": [
+        {"layer": "MFG", "label": "AI・HPC 向け SoC テスタ・HBM テスタ", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool", "svc"], "themes": ["T05", "T11"], "va": 5, "serves": "test"}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1985, "segment": "ats", "layer": "MFG", "move": "VA", "dir": 1, "title": "タケダ理研からアドバンテストへ（メモリテスタで伸長）"},
+    {"year": 2011, "segment": "ats", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "Verigy を買収（SoC テスタ）"}
+  ]
+}

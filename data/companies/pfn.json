@@ -1,0 +1,15 @@
+{
+  "id": "pfn",
+  "name": "Preferred Networks",
+  "country": "JP",
+  "type": "ファブレス",
+  "status": "draft",
+  "semi_tech_player": "Preferred Networks",
+  "segments": [
+    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+  ],
+  "sources": ["https://www.preferred.jp/ja/news/"],
+  "memo": ["semi-tech：株式会社Preferred Networks／AI半導体MN-Core・LLM（T11・T10）", "テーマの手がかり：T11・T10", "手順：manual/データ収集手順.md の 2〜7"],
+  "chains": {
+  }
+}

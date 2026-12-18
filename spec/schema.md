@@ -1,6 +1,6 @@
 # データ形式（v0.1 試作）
 
-ビューワーへの入力は 1 つの JSON（`data/vc_sample.json`）です。産業史の読解エンジンと IR 読解エンジンは読み方が違っても、どちらもこの形式に出力します。中心は **年代 × 企業 × IR セグメント × ブロック × 六つの動き** です。
+ビューワーへの入力は 1 つの JSON（`data/vc_data.json`）です。書く側は企業 1 社 = 1 ファイル（`data/companies/<id>.json`）で、`tools/build.py` がこの形に組み立てます（9 節）。産業史の読解エンジンと IR 読解エンジンは読み方が違っても、どちらもこの形式に出力します。中心は **年代 × 企業 × IR セグメント × ブロック × 六つの動き** です。
 
 ## 1. 全体
 
@@ -103,3 +103,20 @@
 ## 8. if（仮説）
 
 ビューワーで入れた「もしこの会社がこの戦略を採るなら」はデータファイルには書かず、ブラウザ内（localStorage）に年代ごとに保存します。形式はブロックへの差分（外部化・va の増減・コスト印・口の追加・他社ブロックの取り込み）で、実績と同じ形のまま破線で重ねて描きます。
+
+## 9. 書く側の形（企業ファイル）
+
+```jsonc
+{ "id": "sumco", "name": "SUMCO", "country": "JP", "type": "素材",
+  "status": "done",                       // draft は名簿にだけ載り、描画されない
+  "semi_tech_player": "SUMCO",            // semi-tech のプレイヤー名（取り込み元）
+  "segments": [ { "id": "si", "name": "高純度シリコン" } ],
+  "sources": [ "https://…", "系譜" ],
+  "memo": [ "要確認の点など" ],
+  "chains": { "2020s": { "si": [ { "layer": "MAT", … } ] } },   // 年代 → セグメント → ブロック
+  "events": [ { "year": 2006, "segment": "si", "layer": "MAT", "move": "INSOURCE", "dir": 1, "title": "…" } ],  // 年代は年から決まる
+  "links": [ { "decade": "2020s", "from": "sumco.si:MAT", "to": "tsmc.fdy:MFG", "flow": "mat" } ],  // この会社が受け取る側の接続
+  "pending_links": [ { "partner": "まだ無い相手", "decade": "2020s", "note": "…" } ] }
+```
+
+共通の定義（階層・主活動・工程・形・動き・種類 `types`・名簿の並び `companyOrder`）は `data/master/vc_master.json` に置きます。

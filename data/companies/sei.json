@@ -1,0 +1,53 @@
+{
+  "id": "sei",
+  "name": "住友電気工業",
+  "country": "JP",
+  "type": "素材",
+  "status": "done",
+  "semi_tech_player": "住友電気工業",
+  "segments": [
+    {"id": "cs", "name": "化合物半導体（基板・GaN HEMT・光デバイス）"}
+  ],
+  "sources": ["https://sumitomoelectric.com/jp/pr-news-articles", "https://www.nedo.go.jp/news/press/AA5_101987.html", "https://eetimes.itmedia.co.jp/ee/spv/2612/14/news020.html"],
+  "memo": ["セグメントの帰属（情報通信・エレクトロニクス・産業素材のどれか）は要確認", "GaN 基板量産開始年・ユーディナ完全子会社化の年は要確認"],
+  "chains": {
+    "1980s": {
+      "cs": [
+        {"layer": "MAT", "label": "GaAs 基板", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T16"], "va": 3}
+      ]
+    },
+    "1990s": {
+      "cs": [
+        {"layer": "MAT", "label": "GaAs・InP 基板", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T16", "T20"], "va": 3},
+        {"layer": "MFG", "label": "光デバイスの製造", "acts": "PMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T20"], "va": 2, "mfg": "litho depo etch dice bond pkg test"},
+        {"layer": "DEV", "label": "光通信デバイス", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T20", "T22"], "va": 3}
+      ]
+    },
+    "2000s": {
+      "cs": [
+        {"layer": "MAT", "label": "GaN 基板（青紫レーザー向け）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T16"], "va": 4},
+        {"layer": "MFG", "label": "GaN HEMT・光デバイスの製造", "acts": "PMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T16", "T20"], "va": 3, "mfg": "litho depo etch dice bond pkg test"},
+        {"layer": "DEV", "label": "GaN HEMT・光デバイス", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T16", "T20", "T22"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "cs": [
+        {"layer": "MAT", "label": "GaN・GaAs・InP 基板", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T16"], "va": 4},
+        {"layer": "MFG", "label": "GaN HEMT・光デバイスの製造", "acts": "PMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T16", "T20"], "va": 3, "mfg": "litho depo etch dice bond pkg test"},
+        {"layer": "DEV", "label": "基地局向け GaN HEMT・光デバイス", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T16", "T20", "T22"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "cs": [
+        {"layer": "MAT", "label": "GaN・InP 基板", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T16"], "va": 4},
+        {"layer": "MFG", "label": "GaN HEMT・光デバイスの製造", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T16", "T20"], "va": 3, "mfg": "litho depo etch dice bond pkg test"},
+        {"layer": "DEV", "label": "5G/6G 向け GaN HEMT・データセンター光デバイス", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T16", "T20", "T22"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2003, "segment": "cs", "layer": "MAT", "move": "OUT", "dir": 1, "title": "GaN 基板の量産を始める"},
+    {"year": 2009, "segment": "cs", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "ユーディナデバイス（富士通と合弁）を完全子会社化"},
+    {"year": 2026, "segment": "cs", "layer": "DEV", "move": "VA", "dir": 1, "title": "窒素極性 GaN HEMT の量産技術（NEDO）"}
+  ]
+}

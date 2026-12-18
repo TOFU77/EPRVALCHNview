@@ -1,0 +1,30 @@
+{
+  "id": "rapidus",
+  "name": "Rapidus",
+  "country": "JP",
+  "type": "受託製造",
+  "status": "done",
+  "semi_tech_player": "Rapidus",
+  "segments": [
+    {"id": "fdy", "name": "2nm ファウンドリ（立ち上げ中）"}
+  ],
+  "sources": ["https://www.rapidus.inc/"],
+  "memo": ["量産開始年は計画値"],
+  "chains": {
+    "2020s": {
+      "fdy": [
+        {"layer": "MFG", "label": "2nm GAA 試作ライン（IIM-1・前後工程一貫）", "acts": "RPMQ", "in": ["mat", "tool", "ip"], "out": ["cap"], "themes": ["T06", "T07", "T08"], "va": 1, "mfg": "litho depo etch cmp impl yield bond pkg", "note": "短納期（RUMS）を掲げる。量産は 2027 年目標"}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2022, "segment": "fdy", "layer": "MFG", "move": "OUT", "dir": 1, "title": "設立（2nm ロジックの受託を目指す）"},
+    {"year": 2025, "segment": "fdy", "layer": "MFG", "move": "OUT", "dir": 1, "title": "千歳の IIM-1 で試作ラインを稼働"}
+  ],
+  "links": [
+    {"decade": "2020s", "from": "asml.sys:MFG", "to": "rapidus.fdy:MFG", "flow": "tool", "note": "EUV"},
+    {"decade": "2020s", "from": "tel.spe:MFG", "to": "rapidus.fdy:MFG", "flow": "tool"},
+    {"decade": "2020s", "from": "dnp.ele:MAT", "to": "rapidus.fdy:MFG", "flow": "mat", "note": "2nm 世代の EUV マスク"},
+    {"decade": "2020s", "from": "ibm.infra:DEV", "to": "rapidus.fdy:MFG", "flow": "ip", "note": "IBM の 2nm 技術を移転"}
+  ]
+}

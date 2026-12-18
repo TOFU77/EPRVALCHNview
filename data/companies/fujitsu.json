@@ -1,0 +1,15 @@
+{
+  "id": "fujitsu",
+  "name": "富士通",
+  "country": "JP",
+  "type": "システム・クラウド",
+  "status": "draft",
+  "semi_tech_player": "富士通",
+  "segments": [
+    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+  ],
+  "sources": ["https://global.fujitsu/ja-jp/"],
+  "memo": ["semi-tech：富士通株式会社／一覧はJavaScript描画", "手順：manual/データ収集手順.md の 2〜7"],
+  "chains": {
+  }
+}

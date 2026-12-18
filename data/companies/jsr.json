@@ -1,0 +1,44 @@
+{
+  "id": "jsr",
+  "name": "JSR",
+  "country": "JP",
+  "type": "素材",
+  "status": "done",
+  "semi_tech_player": "JSR",
+  "segments": [
+    {"id": "ds", "name": "デジタルソリューション（半導体材料）"}
+  ],
+  "sources": ["https://www.jsr.co.jp/news/", "https://www.jsr.co.jp/jsr_e/ir/individual/ataglance", "https://www.jsr.co.jp/jsr_e/company/assets/pdf/251211_JSR_corporate2025_EN.pdf"],
+  "memo": ["1980s の参入時期は要確認"],
+  "chains": {
+    "1980s": {
+      "ds": [
+        {"layer": "MAT", "label": "g線・i線レジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 2, "serves": "litho"}
+      ]
+    },
+    "1990s": {
+      "ds": [
+        {"layer": "MAT", "label": "KrF レジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 4, "serves": "litho"}
+      ]
+    },
+    "2000s": {
+      "ds": [
+        {"layer": "MAT", "label": "ArF・液浸レジスト・CMP 材料", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 5, "serves": "litho cmp"}
+      ]
+    },
+    "2010s": {
+      "ds": [
+        {"layer": "MAT", "label": "ArF 液浸・EUV レジスト・多層材料", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 4, "serves": "litho cmp"}
+      ]
+    },
+    "2020s": {
+      "ds": [
+        {"layer": "MAT", "label": "EUV（金属酸化物）レジスト・実装材料", "acts": "RPMQC", "in": ["mat"], "out": ["mat", "ip"], "themes": ["T02", "T03", "T08"], "va": 5, "serves": "litho cmp pkg"}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2021, "segment": "ds", "layer": "MAT", "move": "INSOURCE", "dir": 1, "title": "Inpria 買収（金属酸化物レジスト）"},
+    {"year": 2024, "segment": "ds", "layer": "MAT", "move": "IN", "dir": 1, "title": "JIC による買収で非公開化（業界再編の受け皿）"}
+  ]
+}

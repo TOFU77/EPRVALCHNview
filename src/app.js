@@ -12,7 +12,7 @@ const MOVE = Object.fromEntries(DATA.moves.map(m => [m.id, m]));
 const THEME = Object.fromEntries(DATA.themes.map(t => [t.id, t]));
 const GROUP = Object.fromEntries(DATA.themeGroups.map(g => [g.id, g]));
 const COMP = Object.fromEntries(DATA.companies.map(c => [c.id, c]));
-const TYPE_ORDER = ["素材", "装置", "受託製造", "IDM", "IP・EDA", "ファブレス", "システム・クラウド"];
+const TYPE_ORDER = DATA.types;
 const MOVE_COLOR = {IN: "#84a3a5", OUT: "#f3ede3", COST: "#d3ad8b", VA: "#fcce8d", OUTSOURCE: "#f95142", INSOURCE: "#ff8f46"};
 const ICON = g => `assets/icons/grp_${g}.png`;
 
@@ -166,8 +166,10 @@ function partnersOf(sel, chains) {
     const shared = (b.themes || []).filter(t => selThemes.has(t));
     const sharedG = [...new Set((b.themes || []).map(t => THEME[t] && THEME[t].group).filter(g => selGroups.has(g)))];
     const sv = [...steps(b.serves)].filter(s => steps(sel.mfg).has(s)).concat([...steps(sel.serves)].filter(s => steps(b.mfg).has(s)));
-    const strong = !!lk || shared.length > 0 || sv.length > 0;   // グループだけの重なりは「形だけ」側に置く
-    out.push({b, up, down, linked: lk, shared, sharedG, serves: sv, strong,
+    // 同じ階層で主入力・主出力が同じ相手は、取引先ではなく競合として分ける
+    const rival = !lk && b.layer === sel.layer && b.in[0] === sel.in[0] && b.out[0] === sel.out[0];
+    const strong = !rival && (!!lk || shared.length > 0 || sv.length > 0);   // グループだけの重なりは「形だけ」側に置く
+    out.push({b, up, down, linked: lk, shared, sharedG, serves: sv, strong, rival,
       score: (lk ? 100 : 0) + shared.length * 10 + sharedG.length * 4 + sv.length * 3});
   });
   out.sort((a, b) => b.score - a.score);
@@ -263,6 +265,7 @@ function render() {
             const p = pmap.get(b.key);
             if (p && p.linked) cls += " linked";
             else if (p && p.strong) cls += " cand";
+            else if (p && p.rival) cls += " rival";
             else if (p && !S.onlyTheme) cls += " weak";
             else if (b.ck !== sel.ck) cls += " dim";
           }
@@ -372,11 +375,19 @@ document.getElementById("decades").addEventListener("click", e => {
 function renderLeft() {
   const present = new Set(byDecade[S.decade].map(ch => ch.company));
   const presentSeg = new Set(byDecade[S.decade].map(chainKey));
+  const q = (document.getElementById("coSearch").value || "").trim().toLowerCase();
+  const labels = {};
+  byDecade[S.decade].forEach(ch => { labels[ch.company] = (labels[ch.company] || "") + " " + ch.blocks.map(b => b.label).join(" "); });
+  const hit = c => !q || (c.name + " " + c.id + " " + c.segments.map(s => s.name).join(" ") + (labels[c.id] || "")).toLowerCase().includes(q);
+  S.grpClosed = S.grpClosed || {draft: true};
   let h = `<h3>企業（${S.decade}）</h3><div class="bulk"><button data-bulk="all">すべて</button><button data-bulk="none">なし</button><button data-bulk="present">この年代の企業</button></div>`;
   TYPE_ORDER.forEach(type => {
-    const cs = DATA.companies.filter(c => c.type === type);
+    const cs = DATA.companies.filter(c => c.type === type && c.status !== "draft" && hit(c));
     if (!cs.length) return;
-    h += `<h3>${esc(type)}</h3>`;
+    const closed = !q && S.grpClosed[type];
+    const nOn = cs.filter(c => !S.off[c.id]).length;
+    h += `<h3 class="grp" data-grp="${esc(type)}">${closed ? "▶" : "▼"} ${esc(type)} <span class="cnt">${nOn}/${cs.length}</span></h3>`;
+    if (closed) return;
     cs.forEach(c => {
       const on = !S.off[c.id], open = !!S.open[c.id];
       h += `<div class="co ${present.has(c.id) ? "" : "absent"}"><div class="co-row">` +
@@ -391,11 +402,21 @@ function renderLeft() {
       h += `</div>`;
     });
   });
+  const drafts = DATA.companies.filter(c => c.status === "draft" && hit(c));
+  if (drafts.length) {
+    const closed = !q && S.grpClosed.draft;
+    h += `<h3 class="grp" data-grp="draft" title="まだブロックを起こしていない企業（manual/データ収集手順.md）">${closed ? "▶" : "▼"} 下書き（未作成） <span class="cnt">${drafts.length}</span></h3>`;
+    if (!closed) h += `<div class="drafts">` + drafts.map(c => `<div>${esc(c.name)}<span class="sub">　${esc(c.type)}</span></div>`).join("") + `</div>`;
+  }
+  if (q && !h.includes('class="co')) h += `<div class="hint">「${esc(q)}」に当たる企業はありません。</div>`;
   document.getElementById("left").innerHTML = h;
 }
+document.getElementById("coSearch").addEventListener("input", () => renderLeft());
 document.getElementById("left").addEventListener("click", e => {
   const o = e.target.closest("[data-open]");
   if (o) { S.open[o.dataset.open] = !S.open[o.dataset.open]; render(); return; }
+  const gp = e.target.closest("[data-grp]");
+  if (gp) { S.grpClosed[gp.dataset.grp] = !S.grpClosed[gp.dataset.grp]; persist(); renderLeft(); return; }
   const bk = e.target.closest("[data-bulk]");
   if (bk) {
     const present = new Set(byDecade[S.decade].map(ch => ch.company));
@@ -460,12 +481,14 @@ function renderRight(sel, partners, chains, evs) {
     if (p.serves.length) why.push("工程 " + p.serves.map(s => DATA.mfgSteps.find(m => m.id === s).name).join("・"));
     const canAdopt = !p.linked || true;
     const adopt = canAdopt && !occupied.has(b.layer) && !b.ifAdopt ? `<button data-adopt="${b.key}" title="このブロックを自社に取り込んだら（if）">取り込む</button>` : "";
-    const color = kind === "linked" ? "var(--a)" : kind === "cand" ? "var(--sign)" : "var(--teal)";
+    const color = kind === "linked" ? "var(--a)" : kind === "cand" ? "var(--sign)" : kind === "rival" ? "var(--gapc)" : "var(--teal)";
     return `<li data-go="${b.key}"><span class="dot" style="background:${color}"></span><div><div class="who">${esc(COMP[b.company].name)}<span class="sub">｜${esc(b.label)}</span>${hidden ? ' <span class="hid">（非表示）</span>' : ""}</div><div class="why">${esc(why.join("　"))}</div></div>${adopt}</li>`;
   };
-  const L = partners.filter(p => p.linked), C = partners.filter(p => !p.linked && p.strong), Wk = partners.filter(p => !p.linked && !p.strong);
+  const L = partners.filter(p => p.linked), C = partners.filter(p => !p.linked && p.strong),
+    Rv = partners.filter(p => p.rival), Wk = partners.filter(p => !p.linked && !p.strong && !p.rival);
   h += `<h4>接続済み（${L.length}）</h4>` + (L.length ? `<ul class="plist">${L.map(p => li(p, "linked")).join("")}</ul>` : `<div class="hint">この年代の接続データはありません。</div>`);
   h += `<h4>未接続の有力候補（${C.length}）</h4><div class="hint">形が合い、大テーマか工程も重なる相手（線は上位10件）。</div>` + (C.length ? `<ul class="plist">${C.slice(0, 14).map(p => li(p, "cand")).join("")}</ul>` : "");
+  if (Rv.length) h += `<h4>同じ形の競合（${Rv.length}）</h4><div class="hint">同じ階層で、入れるもの・出すものが同じ相手。</div><ul class="plist">${Rv.slice(0, 10).map(p => li(p, "rival")).join("")}</ul>`;
   if (!S.onlyTheme && Wk.length) h += `<h4>形だけ合う相手（${Wk.length}）</h4><ul class="plist">${Wk.slice(0, 8).map(p => li(p, "weak")).join("")}</ul>`;
   // if レバー
   const f = ifOf(S.decade, sel.ck) || {};
@@ -497,6 +520,7 @@ function legendHTML() {
     `<div class="lg"><span class="glowkey" style="box-shadow:0 0 6px 2px var(--accent);border:2px solid var(--accent)"></span>選んだブロック</div>` +
     `<div class="lg"><span class="glowkey" style="box-shadow:0 0 6px 2px var(--a);border:2px solid var(--a)"></span>接続済み（データにある取引）</div>` +
     `<div class="lg"><span class="glowkey" style="box-shadow:0 0 6px 2px var(--sign);border:2px dashed var(--sign)"></span>未接続の有力候補（形＋テーマ/工程）</div>` +
+    `<div class="lg"><span class="glowkey" style="border:1.5px dotted var(--gapc)"></span>同じ形の競合（同じ階層・同じ入出力）</div>` +
     `<div class="lg"><span class="glowkey" style="border:1.5px dotted var(--teal)"></span>形だけ合う相手</div></div>`;
   h += `<h4>製造を工程まで展開</h4><div class="hint">製造の列が広がり、前工程・後工程・横断の 11 工程が並びます。塗り = 自社で行う工程、青緑の枠と点 = 装置・材料で供給する工程。</div>`;
   return h;

@@ -1,4 +1,4 @@
-# EPRVALCHNview：バリューチェーン・ブロックビューワー（試作 v0.3）
+# EPRVALCHNview：バリューチェーン・ブロックビューワー（v0.4）
 
 企業の事業（IR セグメント）ごとのバリューチェーンを、結合相手が形で決まるブロック（Scratch のブロックのような凸凹）として描き、企業の戦略を見比べ、企業と企業の接続と、まだ無い有力な接続を見つけるためのビューワーです。半導体産業の技術開発に焦点を置き、semi-tech-dashboard-draft の 5 階層・大テーマ・アイコンを引き継ぎます。
 
@@ -8,8 +8,12 @@
 ## 開き方
 
 ```
-python tools/build.py          # データを検査して docs/index.html を作る
+python tools/build.py          # 企業ファイルを組み立てて検査し、data/vc_data.json と docs/index.html を作る
+python tools/build.py --check  # 検査だけ
+python tools/new_company.py --list-semitech   # semi-tech のプレイヤーのうち未取り込みのもの
 ```
+
+データの起こし方は [manual/データ収集手順.md](manual/データ収集手順.md)。
 
 `docs/index.html` をブラウザで開きます（ファイルを直接開いても動きます）。外部ライブラリは使いません。
 
@@ -27,20 +31,24 @@ python tools/build.py          # データを検査して docs/index.html を作
 ## フォルダ
 
 ```
-data/vc_sample.json   試作データ（29社×7年代、チェーン207・接続160・転換点109）
+data/companies/      企業 1 社 = 1 ファイル（書く側の単位。40 社＋下書き 19 社）
+data/master/vc_master.json  共通の定義（階層・主活動・工程・形・動き・種類）
+data/vc_data.json    組み立て結果（spec/schema.md の形。build.py が作る）
 data/master/          大テーマ・グループ（semi-tech-dashboard-draft から写したもの）
 assets/icons/         テーマグループのアイコン（semi-tech-dashboard-draft から写したもの）
 assets/mascot.webp    マスコット（同上）
 spec/schema.md        データ形式（産業史読解・IR読解の両エンジンが出す共通形式）
 plan/構想.md          検討メモ（決めたこと・未決のこと）
 src/                  画面のテンプレート・CSS・JS
-tools/build.py        検査と組み立て
+tools/build.py        組み立てと検査
+tools/new_company.py  企業ファイルの下書きづくり
+manual/               データ収集手順
 docs/                 公開用（GitHub Pages を想定）
 ```
 
 ## データについて
 
-試作データは『牽引の系譜』と『AI 21プレイヤー』をもとに手で起こしたもので、付加価値（va）は相対的な目安です。元資料（PDF）はリポジトリに入れません。
+データは『牽引の系譜』『AI 21プレイヤー』と各社の IR をもとに起こしたもので、付加価値（va）は相対的な目安です。元資料（PDF）はリポジトリに入れません。
 
 ---
 

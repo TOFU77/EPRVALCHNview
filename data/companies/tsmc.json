@@ -50,6 +50,13 @@
     {"decade": "2010s", "from": "asml.sys:MFG", "to": "tsmc.fdy:MFG", "flow": "tool", "note": "EUV 共同出資"},
     {"decade": "2020s", "from": "asml.sys:MFG", "to": "tsmc.fdy:MFG", "flow": "tool"},
     {"decade": "2020s", "from": "tel.spe:MFG", "to": "tsmc.fdy:MFG", "flow": "tool"},
-    {"decade": "2020s", "from": "shinetsu.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat"}
+    {"decade": "2020s", "from": "shinetsu.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat"},
+    {"decade": "2020s", "from": "sumco.si:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "主要顧客（報道ベース）"},
+    {"decade": "2020s", "from": "tok.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "EUV レジスト（報道ベース）"},
+    {"decade": "2020s", "from": "resonac.semi:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "先端パッケージ材料（報道ベース）"},
+    {"decade": "2020s", "from": "fujifilm.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "CMP スラリ・レジスト（報道ベース）"},
+    {"decade": "2020s", "from": "advantest.ats:MFG", "to": "tsmc.fdy:MFG", "flow": "tool", "note": "AI 半導体のテスト"},
+    {"decade": "2020s", "from": "lasertec.insp:MFG", "to": "tsmc.fdy:MFG", "flow": "tool", "note": "EUV マスク検査"},
+    {"decade": "2020s", "from": "hitachihigh.nano:MFG", "to": "tsmc.fdy:MFG", "flow": "tool", "note": "測長 SEM"}
   ]
 }

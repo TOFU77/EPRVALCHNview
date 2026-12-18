@@ -1,0 +1,38 @@
+{
+  "id": "sumco",
+  "name": "SUMCO",
+  "country": "JP",
+  "type": "素材",
+  "status": "done",
+  "semi_tech_player": "SUMCO",
+  "segments": [
+    {"id": "si", "name": "高純度シリコン"}
+  ],
+  "sources": ["https://www.sumcosi.com/press/", "https://www.sumcosi.com/ir/"],
+  "chains": {
+    "1990s": {
+      "si": [
+        {"layer": "MAT", "label": "シリコンウェハ（住友・三菱の統合）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 3}
+      ]
+    },
+    "2000s": {
+      "si": [
+        {"layer": "MAT", "label": "300mm シリコンウェハ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 4}
+      ]
+    },
+    "2010s": {
+      "si": [
+        {"layer": "MAT", "label": "300mm シリコンウェハ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "si": [
+        {"layer": "MAT", "label": "300mm ウェハ（先端ロジック・メモリ向け）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1999, "segment": "si", "layer": "MAT", "move": "INSOURCE", "dir": 1, "title": "住友金属と三菱マテリアルがウェハ事業を統合"},
+    {"year": 2006, "segment": "si", "layer": "MAT", "move": "INSOURCE", "dir": 1, "title": "コマツ電子金属を取得（SUMCO TECHXIV）"}
+  ]
+}

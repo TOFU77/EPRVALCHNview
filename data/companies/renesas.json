@@ -1,0 +1,15 @@
+{
+  "id": "renesas",
+  "name": "ルネサス",
+  "country": "JP",
+  "type": "IDM",
+  "status": "draft",
+  "semi_tech_player": "ルネサス",
+  "segments": [
+    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+  ],
+  "sources": ["https://www.renesas.com/ja"],
+  "memo": ["semi-tech：ルネサス エレクトロニクス株式会社／マイコン・SoC・アナログ（T10・T15）", "テーマの手がかり：T10・T15", "手順：manual/データ収集手順.md の 2〜7"],
+  "chains": {
+  }
+}

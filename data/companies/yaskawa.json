@@ -1,0 +1,15 @@
+{
+  "id": "yaskawa",
+  "name": "安川電機",
+  "country": "JP",
+  "type": "システム・クラウド",
+  "status": "draft",
+  "semi_tech_player": "安川電機",
+  "segments": [
+    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+  ],
+  "sources": ["https://www.yaskawa.co.jp/newsrelease"],
+  "memo": ["semi-tech：株式会社安川電機／フィジカルAI（産業用ロボット）", "手順：manual/データ収集手順.md の 2〜7"],
+  "chains": {
+  }
+}

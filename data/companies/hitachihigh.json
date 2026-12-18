@@ -1,0 +1,43 @@
+{
+  "id": "hitachihigh",
+  "name": "日立ハイテク",
+  "country": "JP",
+  "type": "装置",
+  "status": "done",
+  "semi_tech_player": "日立ハイテク",
+  "segments": [
+    {"id": "nano", "name": "ナノテクノロジー・ソリューション（半導体製造装置・計測）"}
+  ],
+  "sources": ["https://www.hitachi-hightech.com/jp/ja/news/", "https://www.hitachi-hightech.com/jp/ja/"],
+  "memo": ["2020 年に日立製作所の完全子会社（非上場）。セグメント名は要確認"],
+  "chains": {
+    "1980s": {
+      "nano": [
+        {"layer": "MFG", "label": "測長 SEM（日立製作所）", "acts": "RDPMQC", "in": ["semi"], "out": ["tool"], "themes": ["T05"], "va": 3, "serves": "litho yield"}
+      ]
+    },
+    "1990s": {
+      "nano": [
+        {"layer": "MFG", "label": "測長 SEM・エッチング装置", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool"], "themes": ["T05", "T04"], "va": 4, "serves": "litho etch yield"}
+      ]
+    },
+    "2000s": {
+      "nano": [
+        {"layer": "MFG", "label": "測長 SEM・欠陥レビュー・エッチング", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool"], "themes": ["T05", "T04"], "va": 4, "serves": "litho etch yield"}
+      ]
+    },
+    "2010s": {
+      "nano": [
+        {"layer": "MFG", "label": "測長 SEM・エッチング装置", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool"], "themes": ["T05", "T04"], "va": 4, "serves": "litho etch yield"}
+      ]
+    },
+    "2020s": {
+      "nano": [
+        {"layer": "MFG", "label": "測長 SEM・電子線検査・エッチング", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool", "svc"], "themes": ["T05", "T04"], "va": 4, "serves": "litho etch yield"}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2001, "segment": "nano", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "日立製作所の計測・半導体装置部門と日製産業が統合し発足"}
+  ]
+}

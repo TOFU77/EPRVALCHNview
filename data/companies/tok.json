@@ -1,0 +1,60 @@
+{
+  "id": "tok",
+  "name": "東京応化工業",
+  "country": "JP",
+  "type": "素材",
+  "status": "done",
+  "semi_tech_player": "東京応化",
+  "segments": [
+    {"id": "mat", "name": "材料事業"},
+    {"id": "eqp", "name": "装置事業"}
+  ],
+  "sources": ["https://www.tok.co.jp/news/", "https://www.tok.co.jp/ir/"],
+  "memo": ["1960s の参入年は要確認"],
+  "chains": {
+    "1960s": {
+      "mat": [
+        {"layer": "MAT", "label": "フォトレジストに参入", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 1, "serves": "litho"}
+      ]
+    },
+    "1970s": {
+      "mat": [
+        {"layer": "MAT", "label": "フォトレジスト・高純度薬品", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 2, "serves": "litho cmp"}
+      ]
+    },
+    "1980s": {
+      "mat": [
+        {"layer": "MAT", "label": "g線・i線レジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 4, "serves": "litho cmp"}
+      ]
+    },
+    "1990s": {
+      "mat": [
+        {"layer": "MAT", "label": "KrF レジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 4, "serves": "litho cmp"}
+      ]
+    },
+    "2000s": {
+      "mat": [
+        {"layer": "MAT", "label": "ArF・液浸レジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 4, "serves": "litho cmp"}
+      ]
+    },
+    "2010s": {
+      "mat": [
+        {"layer": "MAT", "label": "ArF 液浸・EUV レジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 4, "serves": "litho cmp"}
+      ],
+      "eqp": [
+        {"layer": "MFG", "label": "塗布・剥離装置（実装向け）", "acts": "DPMC", "in": ["semi"], "out": ["tool"], "themes": ["T08", "T04"], "va": 2, "serves": "pkg"}
+      ]
+    },
+    "2020s": {
+      "mat": [
+        {"layer": "MAT", "label": "EUV レジスト・実装材料", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03", "T08"], "va": 5, "serves": "litho cmp pkg"}
+      ],
+      "eqp": [
+        {"layer": "MFG", "label": "塗布・剥離装置（実装向け）", "acts": "DPMC", "in": ["semi"], "out": ["tool"], "themes": ["T08", "T04"], "va": 2, "serves": "pkg"}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1968, "segment": "mat", "layer": "MAT", "move": "OUT", "dir": 1, "title": "半導体用フォトレジストに参入"}
+  ]
+}

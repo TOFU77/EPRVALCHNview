@@ -69,6 +69,7 @@
     {"decade": "1980s", "from": "nec.dram:DEV", "to": "nec.it:SYS", "flow": "semi", "note": "社内供給"},
     {"decade": "1980s", "from": "shinetsu.mat:MAT", "to": "nec.dram:MFG", "flow": "mat"},
     {"decade": "1980s", "from": "tel.spe:MFG", "to": "nec.dram:MFG", "flow": "tool"},
-    {"decade": "1990s", "from": "nec.dram:DEV", "to": "nec.it:SYS", "flow": "semi", "note": "社内供給"}
+    {"decade": "1990s", "from": "nec.dram:DEV", "to": "nec.it:SYS", "flow": "semi", "note": "社内供給"},
+    {"decade": "1980s", "from": "advantest.ats:MFG", "to": "nec.dram:MFG", "flow": "tool"}
   ]
 }

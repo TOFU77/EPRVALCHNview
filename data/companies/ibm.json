@@ -68,7 +68,7 @@
     },
     "2020s": {
       "infra": [
-        {"layer": "DEV", "label": "Power10・z16 CPU 設計", "acts": "RDP", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3},
+        {"layer": "DEV", "label": "Power10・z16 CPU 設計", "acts": "RDP", "in": ["cap", "ip"], "out": ["semi", "ip"], "themes": ["T10", "T11"], "va": 3},
         {"layer": "SYS", "label": "メインフレーム・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3},
         {"layer": "SVC", "label": "ハイブリッドクラウド・watsonx", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T11"], "va": 4}
       ]

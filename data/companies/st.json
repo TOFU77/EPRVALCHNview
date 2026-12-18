@@ -1,0 +1,15 @@
+{
+  "id": "st",
+  "name": "STMicroelectronics",
+  "country": "CH",
+  "type": "IDM",
+  "status": "draft",
+  "semi_tech_player": "STMicro",
+  "segments": [
+    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+  ],
+  "sources": ["https://newsroom.st.com/all-news/browse"],
+  "memo": ["semi-tech：STMicroelectronics N.V.／車載・産業・MEMS・SiC（T17・T19）", "テーマの手がかり：T17・T19", "手順：manual/データ収集手順.md の 2〜7"],
+  "chains": {
+  }
+}

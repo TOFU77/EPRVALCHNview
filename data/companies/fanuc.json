@@ -1,0 +1,15 @@
+{
+  "id": "fanuc",
+  "name": "ファナック",
+  "country": "JP",
+  "type": "システム・クラウド",
+  "status": "draft",
+  "semi_tech_player": "ファナック",
+  "segments": [
+    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+  ],
+  "sources": ["https://www.fanuc.co.jp/ja/profile/pr/newsrelease/index.html"],
+  "memo": ["semi-tech：ファナック株式会社／フィジカルAI（産業用ロボット）", "手順：manual/データ収集手順.md の 2〜7"],
+  "chains": {
+  }
+}

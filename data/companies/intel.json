@@ -97,6 +97,7 @@
     {"decade": "1990s", "from": "shinetsu.mat:MAT", "to": "intel.ccg:MFG", "flow": "mat"},
     {"decade": "2010s", "from": "asml.sys:MFG", "to": "intel.ccg:MFG", "flow": "tool", "note": "EUV 共同出資"},
     {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "intel.ccg:DEV", "flow": "cap", "note": "一部タイルを委託"},
-    {"decade": "2020s", "from": "asml.sys:MFG", "to": "intel.fdy:MFG", "flow": "tool", "note": "High-NA 初号機"}
+    {"decade": "2020s", "from": "asml.sys:MFG", "to": "intel.fdy:MFG", "flow": "tool", "note": "High-NA 初号機"},
+    {"decade": "2020s", "from": "jsr.ds:MAT", "to": "intel.fdy:MFG", "flow": "mat", "note": "EUV レジスト（報道ベース）"}
   ]
 }

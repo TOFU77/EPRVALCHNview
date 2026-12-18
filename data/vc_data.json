@@ -695,6 +695,400 @@
     }
    ],
    "status": "done"
+  },
+  {
+   "id": "advantest",
+   "name": "アドバンテスト",
+   "country": "JP",
+   "type": "装置",
+   "segments": [
+    {
+     "id": "ats",
+     "name": "半導体・部品テストシステム"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "denso",
+   "name": "デンソー",
+   "country": "JP",
+   "type": "システム・クラウド",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "dnp",
+   "name": "大日本印刷（DNP）",
+   "country": "JP",
+   "type": "素材",
+   "segments": [
+    {
+     "id": "ele",
+     "name": "エレクトロニクス"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "fanuc",
+   "name": "ファナック",
+   "country": "JP",
+   "type": "システム・クラウド",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "fujifilm",
+   "name": "富士フイルム",
+   "country": "JP",
+   "type": "素材",
+   "segments": [
+    {
+     "id": "mat",
+     "name": "マテリアルズ（エレクトロニクス）"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "fujitsu",
+   "name": "富士通",
+   "country": "JP",
+   "type": "システム・クラウド",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "hitachihigh",
+   "name": "日立ハイテク",
+   "country": "JP",
+   "type": "装置",
+   "segments": [
+    {
+     "id": "nano",
+     "name": "ナノテクノロジー・ソリューション（半導体製造装置・計測）"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "infineon",
+   "name": "Infineon",
+   "country": "DE",
+   "type": "IDM",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "jsr",
+   "name": "JSR",
+   "country": "JP",
+   "type": "素材",
+   "segments": [
+    {
+     "id": "ds",
+     "name": "デジタルソリューション（半導体材料）"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "lasertec",
+   "name": "レーザーテック",
+   "country": "JP",
+   "type": "装置",
+   "segments": [
+    {
+     "id": "insp",
+     "name": "半導体関連装置（マスク・ウェハ検査）"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "megachips",
+   "name": "メガチップス",
+   "country": "JP",
+   "type": "ファブレス",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "melco",
+   "name": "三菱電機",
+   "country": "JP",
+   "type": "IDM",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "menlo",
+   "name": "Menlo Research",
+   "country": "SG",
+   "type": "システム・クラウド",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "nttdb",
+   "name": "NTTドコモビジネス",
+   "country": "JP",
+   "type": "システム・クラウド",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "olympus",
+   "name": "オリンパス",
+   "country": "JP",
+   "type": "システム・クラウド",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "pconnect",
+   "name": "パナソニック コネクト",
+   "country": "JP",
+   "type": "システム・クラウド",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "pfn",
+   "name": "Preferred Networks",
+   "country": "JP",
+   "type": "ファブレス",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "rapidus",
+   "name": "Rapidus",
+   "country": "JP",
+   "type": "受託製造",
+   "segments": [
+    {
+     "id": "fdy",
+     "name": "2nm ファウンドリ（立ち上げ中）"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "renesas",
+   "name": "ルネサス",
+   "country": "JP",
+   "type": "IDM",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "resonac",
+   "name": "レゾナック",
+   "country": "JP",
+   "type": "素材",
+   "segments": [
+    {
+     "id": "semi",
+     "name": "半導体・電子材料"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "rohm",
+   "name": "ローム",
+   "country": "JP",
+   "type": "IDM",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "sei",
+   "name": "住友電気工業",
+   "country": "JP",
+   "type": "素材",
+   "segments": [
+    {
+     "id": "cs",
+     "name": "化合物半導体（基板・GaN HEMT・光デバイス）"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "socionext",
+   "name": "ソシオネクスト",
+   "country": "JP",
+   "type": "ファブレス",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "softbank",
+   "name": "ソフトバンク",
+   "country": "JP",
+   "type": "システム・クラウド",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "st",
+   "name": "STMicroelectronics",
+   "country": "CH",
+   "type": "IDM",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "sumco",
+   "name": "SUMCO",
+   "country": "JP",
+   "type": "素材",
+   "segments": [
+    {
+     "id": "si",
+     "name": "高純度シリコン"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "terumo",
+   "name": "テルモ",
+   "country": "JP",
+   "type": "システム・クラウド",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "tok",
+   "name": "東京応化工業",
+   "country": "JP",
+   "type": "素材",
+   "segments": [
+    {
+     "id": "mat",
+     "name": "材料事業"
+    },
+    {
+     "id": "eqp",
+     "name": "装置事業"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "toyota",
+   "name": "トヨタ自動車",
+   "country": "JP",
+   "type": "システム・クラウド",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
+  },
+  {
+   "id": "yaskawa",
+   "name": "安川電機",
+   "country": "JP",
+   "type": "システム・クラウド",
+   "segments": [
+    {
+     "id": "TODO",
+     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+    }
+   ],
+   "status": "draft"
   }
  ],
  "chains": [
@@ -4930,7 +5324,8 @@
       "ip"
      ],
      "out": [
-      "semi"
+      "semi",
+      "ip"
      ],
      "themes": [
       "T10",
@@ -7569,6 +7964,1513 @@
      "va": 3
     }
    ]
+  },
+  {
+   "decade": "1970s",
+   "company": "advantest",
+   "segment": "ats",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "IC テスタ（タケダ理研）",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T05"
+     ],
+     "va": 2,
+     "serves": "test"
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "advantest",
+   "segment": "ats",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "メモリテスタ",
+     "acts": "RDPMQCA",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T05"
+     ],
+     "va": 4,
+     "serves": "test"
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "advantest",
+   "segment": "ats",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "メモリ・ロジックテスタ",
+     "acts": "RDPMQCA",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T05"
+     ],
+     "va": 4,
+     "serves": "test"
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "advantest",
+   "segment": "ats",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "メモリ・SoC テスタ",
+     "acts": "RDPMQCA",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T05"
+     ],
+     "va": 4,
+     "serves": "test"
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "advantest",
+   "segment": "ats",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "SoC・メモリテスタ（Verigy を統合）",
+     "acts": "RDPMQCA",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T05"
+     ],
+     "va": 4,
+     "serves": "test"
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "advantest",
+   "segment": "ats",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "AI・HPC 向け SoC テスタ・HBM テスタ",
+     "acts": "RDPMQCA",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool",
+      "svc"
+     ],
+     "themes": [
+      "T05",
+      "T11"
+     ],
+     "va": 5,
+     "serves": "test"
+    }
+   ]
+  },
+  {
+   "decade": "1970s",
+   "company": "dnp",
+   "segment": "ele",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "フォトマスク",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T03"
+     ],
+     "va": 3,
+     "serves": "litho"
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "dnp",
+   "segment": "ele",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "フォトマスク・リードフレーム",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T03",
+      "T08"
+     ],
+     "va": 3,
+     "serves": "litho pkg"
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "dnp",
+   "segment": "ele",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "フォトマスク・リードフレーム",
+     "acts": "RPMQC",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T03",
+      "T08"
+     ],
+     "va": 3,
+     "serves": "litho pkg"
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "dnp",
+   "segment": "ele",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "先端フォトマスク",
+     "acts": "RPMQC",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T03"
+     ],
+     "va": 3,
+     "serves": "litho"
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "dnp",
+   "segment": "ele",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "フォトマスク・ナノインプリント用モールド",
+     "acts": "RPMQC",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T03"
+     ],
+     "va": 3,
+     "serves": "litho"
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "dnp",
+   "segment": "ele",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "EUV フォトマスク・ガラスコア基板",
+     "acts": "RPMQC",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T03",
+      "T08"
+     ],
+     "va": 4,
+     "serves": "litho pkg"
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "fujifilm",
+   "segment": "mat",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "フォトレジスト（富士ハント）",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T03"
+     ],
+     "va": 2,
+     "serves": "litho"
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "fujifilm",
+   "segment": "mat",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "フォトレジスト・現像液",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T03"
+     ],
+     "va": 2,
+     "serves": "litho"
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "fujifilm",
+   "segment": "mat",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "レジスト・CMP スラリ・高純度薬品",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T03"
+     ],
+     "va": 3,
+     "serves": "litho cmp"
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "fujifilm",
+   "segment": "mat",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "CMP スラリ・イメージセンサ用カラー材料",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T18"
+     ],
+     "va": 3,
+     "serves": "litho cmp"
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "fujifilm",
+   "segment": "mat",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "EUV レジスト・CMP スラリ・ポリイミド",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T03",
+      "T08",
+      "T18"
+     ],
+     "va": 4,
+     "serves": "litho cmp pkg"
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "hitachihigh",
+   "segment": "nano",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "測長 SEM（日立製作所）",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T05"
+     ],
+     "va": 3,
+     "serves": "litho yield"
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "hitachihigh",
+   "segment": "nano",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "測長 SEM・エッチング装置",
+     "acts": "RDPMQCA",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T05",
+      "T04"
+     ],
+     "va": 4,
+     "serves": "litho etch yield"
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "hitachihigh",
+   "segment": "nano",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "測長 SEM・欠陥レビュー・エッチング",
+     "acts": "RDPMQCA",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T05",
+      "T04"
+     ],
+     "va": 4,
+     "serves": "litho etch yield"
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "hitachihigh",
+   "segment": "nano",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "測長 SEM・エッチング装置",
+     "acts": "RDPMQCA",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T05",
+      "T04"
+     ],
+     "va": 4,
+     "serves": "litho etch yield"
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "hitachihigh",
+   "segment": "nano",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "測長 SEM・電子線検査・エッチング",
+     "acts": "RDPMQCA",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool",
+      "svc"
+     ],
+     "themes": [
+      "T05",
+      "T04"
+     ],
+     "va": 4,
+     "serves": "litho etch yield"
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "jsr",
+   "segment": "ds",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "g線・i線レジスト",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T03"
+     ],
+     "va": 2,
+     "serves": "litho"
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "jsr",
+   "segment": "ds",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "KrF レジスト",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T03"
+     ],
+     "va": 4,
+     "serves": "litho"
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "jsr",
+   "segment": "ds",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "ArF・液浸レジスト・CMP 材料",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T03"
+     ],
+     "va": 5,
+     "serves": "litho cmp"
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "jsr",
+   "segment": "ds",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "ArF 液浸・EUV レジスト・多層材料",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T03"
+     ],
+     "va": 4,
+     "serves": "litho cmp"
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "jsr",
+   "segment": "ds",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "EUV（金属酸化物）レジスト・実装材料",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat",
+      "ip"
+     ],
+     "themes": [
+      "T02",
+      "T03",
+      "T08"
+     ],
+     "va": 5,
+     "serves": "litho cmp pkg"
+    }
+   ]
+  },
+  {
+   "decade": "1970s",
+   "company": "lasertec",
+   "segment": "insp",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "フォトマスク欠陥検査装置",
+     "acts": "RDPMC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T05",
+      "T03"
+     ],
+     "va": 2,
+     "serves": "litho"
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "lasertec",
+   "segment": "insp",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "マスク検査装置",
+     "acts": "RDPMCA",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T05",
+      "T03"
+     ],
+     "va": 3,
+     "serves": "litho"
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "lasertec",
+   "segment": "insp",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "マスク・ウェハ検査装置",
+     "acts": "RDPMCA",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T05",
+      "T03"
+     ],
+     "va": 3,
+     "serves": "litho yield"
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "lasertec",
+   "segment": "insp",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "マスクブランクス・マスク検査",
+     "acts": "RDPMCA",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T05",
+      "T03"
+     ],
+     "va": 3,
+     "serves": "litho yield"
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "lasertec",
+   "segment": "insp",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "EUV マスクブランクス検査（ABICS）",
+     "acts": "RDPMCA",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T05",
+      "T03"
+     ],
+     "va": 5,
+     "serves": "litho yield"
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "lasertec",
+   "segment": "insp",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "EUV パターンマスク検査（ACTIS）",
+     "acts": "RDPMCA",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T05",
+      "T03"
+     ],
+     "va": 5,
+     "serves": "litho yield"
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "rapidus",
+   "segment": "fdy",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "2nm GAA 試作ライン（IIM-1・前後工程一貫）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool",
+      "ip"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T06",
+      "T07",
+      "T08"
+     ],
+     "va": 1,
+     "mfg": "litho depo etch cmp impl yield bond pkg",
+     "note": "短納期（RUMS）を掲げる。量産は 2027 年目標"
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "resonac",
+   "segment": "semi",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "封止材・高純度ガス（日立化成・昭和電工）",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T08"
+     ],
+     "va": 3,
+     "serves": "pkg etch depo"
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "resonac",
+   "segment": "semi",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "封止材・ダイボンド材・CMP スラリ",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T08"
+     ],
+     "va": 3,
+     "serves": "pkg bond cmp etch"
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "resonac",
+   "segment": "semi",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "後工程材料・高純度ガス・SiC エピ",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T08",
+      "T01",
+      "T17"
+     ],
+     "va": 3,
+     "serves": "pkg bond cmp etch"
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "resonac",
+   "segment": "semi",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "後工程材料・SiC エピウェハ",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T08",
+      "T01",
+      "T17"
+     ],
+     "va": 3,
+     "serves": "pkg bond cmp etch"
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "resonac",
+   "segment": "semi",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "先端パッケージ材料・SiC エピ（日立化成を統合）",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T08",
+      "T01",
+      "T17"
+     ],
+     "va": 4,
+     "serves": "pkg bond cmp etch",
+     "note": "AI サーバ向けの後工程材料で過去最高益（2025）"
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "sei",
+   "segment": "cs",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "GaAs 基板",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T01",
+      "T16"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "sei",
+   "segment": "cs",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "GaAs・InP 基板",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T01",
+      "T16",
+      "T20"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "MFG",
+     "label": "光デバイスの製造",
+     "acts": "PMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T20"
+     ],
+     "va": 2,
+     "mfg": "litho depo etch dice bond pkg test"
+    },
+    {
+     "layer": "DEV",
+     "label": "光通信デバイス",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T20",
+      "T22"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "sei",
+   "segment": "cs",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "GaN 基板（青紫レーザー向け）",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T01",
+      "T16"
+     ],
+     "va": 4
+    },
+    {
+     "layer": "MFG",
+     "label": "GaN HEMT・光デバイスの製造",
+     "acts": "PMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T16",
+      "T20"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch dice bond pkg test"
+    },
+    {
+     "layer": "DEV",
+     "label": "GaN HEMT・光デバイス",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T16",
+      "T20",
+      "T22"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "sei",
+   "segment": "cs",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "GaN・GaAs・InP 基板",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T01",
+      "T16"
+     ],
+     "va": 4
+    },
+    {
+     "layer": "MFG",
+     "label": "GaN HEMT・光デバイスの製造",
+     "acts": "PMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T16",
+      "T20"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch dice bond pkg test"
+    },
+    {
+     "layer": "DEV",
+     "label": "基地局向け GaN HEMT・光デバイス",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T16",
+      "T20",
+      "T22"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "sei",
+   "segment": "cs",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "GaN・InP 基板",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T01",
+      "T16"
+     ],
+     "va": 4
+    },
+    {
+     "layer": "MFG",
+     "label": "GaN HEMT・光デバイスの製造",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T16",
+      "T20"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch dice bond pkg test"
+    },
+    {
+     "layer": "DEV",
+     "label": "5G/6G 向け GaN HEMT・データセンター光デバイス",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T16",
+      "T20",
+      "T22"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "sumco",
+   "segment": "si",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "シリコンウェハ（住友・三菱の統合）",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T01"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "sumco",
+   "segment": "si",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "300mm シリコンウェハ",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T01"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "sumco",
+   "segment": "si",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "300mm シリコンウェハ",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T01"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "sumco",
+   "segment": "si",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "300mm ウェハ（先端ロジック・メモリ向け）",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T01"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "1960s",
+   "company": "tok",
+   "segment": "mat",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "フォトレジストに参入",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T03"
+     ],
+     "va": 1,
+     "serves": "litho"
+    }
+   ]
+  },
+  {
+   "decade": "1970s",
+   "company": "tok",
+   "segment": "mat",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "フォトレジスト・高純度薬品",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T03"
+     ],
+     "va": 2,
+     "serves": "litho cmp"
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "tok",
+   "segment": "mat",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "g線・i線レジスト",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T03"
+     ],
+     "va": 4,
+     "serves": "litho cmp"
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "tok",
+   "segment": "mat",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "KrF レジスト",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T03"
+     ],
+     "va": 4,
+     "serves": "litho cmp"
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "tok",
+   "segment": "mat",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "ArF・液浸レジスト",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T03"
+     ],
+     "va": 4,
+     "serves": "litho cmp"
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "tok",
+   "segment": "mat",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "ArF 液浸・EUV レジスト",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T03"
+     ],
+     "va": 4,
+     "serves": "litho cmp"
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "tok",
+   "segment": "eqp",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "塗布・剥離装置（実装向け）",
+     "acts": "DPMC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T08",
+      "T04"
+     ],
+     "va": 2,
+     "serves": "pkg"
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "tok",
+   "segment": "mat",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "EUV レジスト・実装材料",
+     "acts": "RPMQC",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T02",
+      "T03",
+      "T08"
+     ],
+     "va": 5,
+     "serves": "litho cmp pkg"
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "tok",
+   "segment": "eqp",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "塗布・剥離装置（実装向け）",
+     "acts": "DPMC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "tool"
+     ],
+     "themes": [
+      "T08",
+      "T04"
+     ],
+     "va": 2,
+     "serves": "pkg"
+    }
+   ]
   }
  ],
  "links": [
@@ -7623,6 +9525,55 @@
    "flow": "mat"
   },
   {
+   "decade": "2020s",
+   "from": "sumco.si:MAT",
+   "to": "tsmc.fdy:MFG",
+   "flow": "mat",
+   "note": "主要顧客（報道ベース）"
+  },
+  {
+   "decade": "2020s",
+   "from": "tok.mat:MAT",
+   "to": "tsmc.fdy:MFG",
+   "flow": "mat",
+   "note": "EUV レジスト（報道ベース）"
+  },
+  {
+   "decade": "2020s",
+   "from": "resonac.semi:MAT",
+   "to": "tsmc.fdy:MFG",
+   "flow": "mat",
+   "note": "先端パッケージ材料（報道ベース）"
+  },
+  {
+   "decade": "2020s",
+   "from": "fujifilm.mat:MAT",
+   "to": "tsmc.fdy:MFG",
+   "flow": "mat",
+   "note": "CMP スラリ・レジスト（報道ベース）"
+  },
+  {
+   "decade": "2020s",
+   "from": "advantest.ats:MFG",
+   "to": "tsmc.fdy:MFG",
+   "flow": "tool",
+   "note": "AI 半導体のテスト"
+  },
+  {
+   "decade": "2020s",
+   "from": "lasertec.insp:MFG",
+   "to": "tsmc.fdy:MFG",
+   "flow": "tool",
+   "note": "EUV マスク検査"
+  },
+  {
+   "decade": "2020s",
+   "from": "hitachihigh.nano:MFG",
+   "to": "tsmc.fdy:MFG",
+   "flow": "tool",
+   "note": "測長 SEM"
+  },
+  {
    "decade": "1990s",
    "from": "shinetsu.mat:MAT",
    "to": "intel.ccg:MFG",
@@ -7650,6 +9601,13 @@
    "note": "High-NA 初号機"
   },
   {
+   "decade": "2020s",
+   "from": "jsr.ds:MAT",
+   "to": "intel.fdy:MFG",
+   "flow": "mat",
+   "note": "EUV レジスト（報道ベース）"
+  },
+  {
    "decade": "1970s",
    "from": "shinetsu.mat:MAT",
    "to": "nec.dram:MFG",
@@ -7693,6 +9651,12 @@
    "to": "nec.it:SYS",
    "flow": "semi",
    "note": "社内供給"
+  },
+  {
+   "decade": "1980s",
+   "from": "advantest.ats:MFG",
+   "to": "nec.dram:MFG",
+   "flow": "tool"
   },
   {
    "decade": "1990s",
@@ -7756,6 +9720,20 @@
    "from": "qualcomm.qct:DEV",
    "to": "samsung.mx:SYS",
    "flow": "semi"
+  },
+  {
+   "decade": "2020s",
+   "from": "tok.mat:MAT",
+   "to": "samsung.fdy:MFG",
+   "flow": "mat",
+   "note": "EUV レジスト（報道ベース）"
+  },
+  {
+   "decade": "2020s",
+   "from": "advantest.ats:MFG",
+   "to": "skhynix.dram:MFG",
+   "flow": "tool",
+   "note": "HBM のテスト"
   },
   {
    "decade": "1980s",
@@ -8602,6 +10580,40 @@
    "from": "amd.cpu:DEV",
    "to": "lenovo.idg:SYS",
    "flow": "semi"
+  },
+  {
+   "decade": "2020s",
+   "from": "lasertec.insp:MFG",
+   "to": "dnp.ele:MAT",
+   "flow": "tool",
+   "note": "マスク検査"
+  },
+  {
+   "decade": "2020s",
+   "from": "asml.sys:MFG",
+   "to": "rapidus.fdy:MFG",
+   "flow": "tool",
+   "note": "EUV"
+  },
+  {
+   "decade": "2020s",
+   "from": "tel.spe:MFG",
+   "to": "rapidus.fdy:MFG",
+   "flow": "tool"
+  },
+  {
+   "decade": "2020s",
+   "from": "dnp.ele:MAT",
+   "to": "rapidus.fdy:MFG",
+   "flow": "mat",
+   "note": "2nm 世代の EUV マスク"
+  },
+  {
+   "decade": "2020s",
+   "from": "ibm.infra:DEV",
+   "to": "rapidus.fdy:MFG",
+   "flow": "ip",
+   "note": "IBM の 2nm 技術を移転"
   }
  ],
  "events": [
@@ -8625,6 +10637,16 @@
    "move": "OUT",
    "dir": 1,
    "title": "シリコンウェハ事業を立ち上げ"
+  },
+  {
+   "decade": "1960s",
+   "company": "tok",
+   "year": 1968,
+   "segment": "mat",
+   "layer": "MAT",
+   "move": "OUT",
+   "dir": 1,
+   "title": "半導体用フォトレジストに参入"
   },
   {
    "decade": "1970s",
@@ -8796,6 +10818,16 @@
    "dir": 1,
    "title": "DRAM 世界首位",
    "source": "系譜 ケース⑦"
+  },
+  {
+   "decade": "1980s",
+   "company": "advantest",
+   "year": 1985,
+   "segment": "ats",
+   "layer": "MFG",
+   "move": "VA",
+   "dir": 1,
+   "title": "タケダ理研からアドバンテストへ（メモリテスタで伸長）"
   },
   {
    "decade": "1980s",
@@ -8984,6 +11016,16 @@
    "title": "端末・基地局事業を売り、チップとライセンスに絞る"
   },
   {
+   "decade": "1990s",
+   "company": "sumco",
+   "year": 1999,
+   "segment": "si",
+   "layer": "MAT",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "住友金属と三菱マテリアルがウェハ事業を統合"
+  },
+  {
    "decade": "2000s",
    "company": "sony",
    "year": 2001,
@@ -9005,6 +11047,16 @@
   },
   {
    "decade": "2000s",
+   "company": "hitachihigh",
+   "year": 2001,
+   "segment": "nano",
+   "layer": "MFG",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "日立製作所の計測・半導体装置部門と日製産業が統合し発足"
+  },
+  {
+   "decade": "2000s",
    "company": "hp",
    "year": 2002,
    "segment": "ps",
@@ -9012,6 +11064,16 @@
    "move": "INSOURCE",
    "dir": 1,
    "title": "HP が Compaq を合併"
+  },
+  {
+   "decade": "2000s",
+   "company": "sei",
+   "year": 2003,
+   "segment": "cs",
+   "layer": "MAT",
+   "move": "OUT",
+   "dir": 1,
+   "title": "GaN 基板の量産を始める"
   },
   {
    "decade": "2000s",
@@ -9023,6 +11085,16 @@
    "dir": 1,
    "title": "CCD から CMOS へ軸足を移す",
    "source": "系譜 別⑨"
+  },
+  {
+   "decade": "2000s",
+   "company": "fujifilm",
+   "year": 2004,
+   "segment": "mat",
+   "layer": "MAT",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Arch Chemicals の電子材料事業を取得"
   },
   {
    "decade": "2000s",
@@ -9109,6 +11181,16 @@
   },
   {
    "decade": "2000s",
+   "company": "sumco",
+   "year": 2006,
+   "segment": "si",
+   "layer": "MAT",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "コマツ電子金属を取得（SUMCO TECHXIV）"
+  },
+  {
+   "decade": "2000s",
    "company": "tsmc",
    "year": 2007,
    "segment": "fdy",
@@ -9189,6 +11271,16 @@
    "title": "製造を GlobalFoundries として分離（ファブレス化）"
   },
   {
+   "decade": "2000s",
+   "company": "sei",
+   "year": 2009,
+   "segment": "cs",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "ユーディナデバイス（富士通と合弁）を完全子会社化"
+  },
+  {
    "decade": "2010s",
    "company": "apple",
    "year": 2010,
@@ -9218,6 +11310,16 @@
    "move": "COST",
    "dir": 1,
    "title": "300mm アナログでコストを下げる"
+  },
+  {
+   "decade": "2010s",
+   "company": "advantest",
+   "year": 2011,
+   "segment": "ats",
+   "layer": "MFG",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Verigy を買収（SoC テスタ）"
   },
   {
    "decade": "2010s",
@@ -9437,6 +11539,16 @@
   },
   {
    "decade": "2010s",
+   "company": "lasertec",
+   "year": 2017,
+   "segment": "insp",
+   "layer": "MFG",
+   "move": "VA",
+   "dir": 1,
+   "title": "EUV 光でのマスクブランクス検査装置"
+  },
+  {
+   "decade": "2010s",
    "company": "intel",
    "year": 2018,
    "segment": "ccg",
@@ -9477,6 +11589,16 @@
    "dir": 1,
    "title": "M1：Mac の CPU を自社設計に",
    "source": "系譜 ケース⑬"
+  },
+  {
+   "decade": "2020s",
+   "company": "resonac",
+   "year": 2020,
+   "segment": "semi",
+   "layer": "MAT",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "昭和電工が日立化成を買収（前工程＋後工程材料）"
   },
   {
    "decade": "2020s",
@@ -9540,6 +11662,16 @@
   },
   {
    "decade": "2020s",
+   "company": "jsr",
+   "year": 2021,
+   "segment": "ds",
+   "layer": "MAT",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Inpria 買収（金属酸化物レジスト）"
+  },
+  {
+   "decade": "2020s",
    "company": "amd",
    "year": 2022,
    "segment": "cpu",
@@ -9547,6 +11679,16 @@
    "move": "INSOURCE",
    "dir": 1,
    "title": "Xilinx 買収（FPGA）"
+  },
+  {
+   "decade": "2020s",
+   "company": "rapidus",
+   "year": 2022,
+   "segment": "fdy",
+   "layer": "MFG",
+   "move": "OUT",
+   "dir": 1,
+   "title": "設立（2nm ロジックの受託を目指す）"
   },
   {
    "decade": "2020s",
@@ -9685,6 +11827,16 @@
   },
   {
    "decade": "2020s",
+   "company": "jsr",
+   "year": 2024,
+   "segment": "ds",
+   "layer": "MAT",
+   "move": "IN",
+   "dir": 1,
+   "title": "JIC による買収で非公開化（業界再編の受け皿）"
+  },
+  {
+   "decade": "2020s",
    "company": "intel",
    "year": 2025,
    "segment": "dc",
@@ -9734,6 +11886,36 @@
    "move": "INSOURCE",
    "dir": 1,
    "title": "ZT Systems 買収（ラック設計）"
+  },
+  {
+   "decade": "2020s",
+   "company": "rapidus",
+   "year": 2025,
+   "segment": "fdy",
+   "layer": "MFG",
+   "move": "OUT",
+   "dir": 1,
+   "title": "千歳の IIM-1 で試作ラインを稼働"
+  },
+  {
+   "decade": "2020s",
+   "company": "resonac",
+   "year": 2025,
+   "segment": "semi",
+   "layer": "MAT",
+   "move": "VA",
+   "dir": 1,
+   "title": "AI 向け後工程材料で半導体材料が過去最高益"
+  },
+  {
+   "decade": "2020s",
+   "company": "sei",
+   "year": 2026,
+   "segment": "cs",
+   "layer": "DEV",
+   "move": "VA",
+   "dir": 1,
+   "title": "窒素極性 GaN HEMT の量産技術（NEDO）"
   }
  ],
  "pendingLinks": [],

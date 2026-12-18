@@ -1,0 +1,15 @@
+{
+  "id": "olympus",
+  "name": "オリンパス",
+  "country": "JP",
+  "type": "システム・クラウド",
+  "status": "draft",
+  "semi_tech_player": "オリンパス",
+  "segments": [
+    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+  ],
+  "sources": ["https://www.olympus.co.jp/news/company/"],
+  "memo": ["semi-tech：オリンパス株式会社／医療", "手順：manual/データ収集手順.md の 2〜7"],
+  "chains": {
+  }
+}

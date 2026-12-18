@@ -1,0 +1,15 @@
+{
+  "id": "infineon",
+  "name": "Infineon",
+  "country": "DE",
+  "type": "IDM",
+  "status": "draft",
+  "semi_tech_player": "Infineon",
+  "segments": [
+    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+  ],
+  "sources": ["https://www.infineon.com/about/press/press-releases"],
+  "memo": ["semi-tech：Infineon Technologies AG／パワー・車載半導体（T17・T15）", "テーマの手がかり：T17・T15", "手順：manual/データ収集手順.md の 2〜7"],
+  "chains": {
+  }
+}

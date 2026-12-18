@@ -1,0 +1,44 @@
+{
+  "id": "resonac",
+  "name": "レゾナック",
+  "country": "JP",
+  "type": "素材",
+  "status": "done",
+  "semi_tech_player": "レゾナック",
+  "segments": [
+    {"id": "semi", "name": "半導体・電子材料"}
+  ],
+  "sources": ["https://www.resonac.com/jp/news/", "https://eetimes.itmedia.co.jp/ee/spv/2602/16/news076_2.html", "https://monoist.itmedia.co.jp/mn/spv/2602/25/news014_2.html"],
+  "memo": ["1980s〜2010s は前身 2 社（昭和電工・日立化成）を合わせて表す"],
+  "chains": {
+    "1980s": {
+      "semi": [
+        {"layer": "MAT", "label": "封止材・高純度ガス（日立化成・昭和電工）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T08"], "va": 3, "serves": "pkg etch depo"}
+      ]
+    },
+    "1990s": {
+      "semi": [
+        {"layer": "MAT", "label": "封止材・ダイボンド材・CMP スラリ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T08"], "va": 3, "serves": "pkg bond cmp etch"}
+      ]
+    },
+    "2000s": {
+      "semi": [
+        {"layer": "MAT", "label": "後工程材料・高純度ガス・SiC エピ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T08", "T01", "T17"], "va": 3, "serves": "pkg bond cmp etch"}
+      ]
+    },
+    "2010s": {
+      "semi": [
+        {"layer": "MAT", "label": "後工程材料・SiC エピウェハ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T08", "T01", "T17"], "va": 3, "serves": "pkg bond cmp etch"}
+      ]
+    },
+    "2020s": {
+      "semi": [
+        {"layer": "MAT", "label": "先端パッケージ材料・SiC エピ（日立化成を統合）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T08", "T01", "T17"], "va": 4, "serves": "pkg bond cmp etch", "note": "AI サーバ向けの後工程材料で過去最高益（2025）"}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2020, "segment": "semi", "layer": "MAT", "move": "INSOURCE", "dir": 1, "title": "昭和電工が日立化成を買収（前工程＋後工程材料）"},
+    {"year": 2025, "segment": "semi", "layer": "MAT", "move": "VA", "dir": 1, "title": "AI 向け後工程材料で半導体材料が過去最高益"}
+  ]
+}

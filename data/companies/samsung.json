@@ -76,6 +76,7 @@
     {"decade": "2010s", "from": "qualcomm.qct:DEV", "to": "samsung.mx:SYS", "flow": "semi"},
     {"decade": "2020s", "from": "asml.sys:MFG", "to": "samsung.fdy:MFG", "flow": "tool"},
     {"decade": "2020s", "from": "samsung.mem:DEV", "to": "samsung.mx:SYS", "flow": "semi", "note": "社内供給"},
-    {"decade": "2020s", "from": "qualcomm.qct:DEV", "to": "samsung.mx:SYS", "flow": "semi"}
+    {"decade": "2020s", "from": "qualcomm.qct:DEV", "to": "samsung.mx:SYS", "flow": "semi"},
+    {"decade": "2020s", "from": "tok.mat:MAT", "to": "samsung.fdy:MFG", "flow": "mat", "note": "EUV レジスト（報道ベース）"}
   ]
 }

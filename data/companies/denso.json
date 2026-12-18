@@ -1,0 +1,15 @@
+{
+  "id": "denso",
+  "name": "デンソー",
+  "country": "JP",
+  "type": "システム・クラウド",
+  "status": "draft",
+  "semi_tech_player": "デンソー",
+  "segments": [
+    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+  ],
+  "sources": ["https://www.denso.com/jp/ja/news/newsroom/"],
+  "memo": ["semi-tech：株式会社デンソー／自動車。自動取得を拒否（Access Denied）のため未収集", "手順：manual/データ収集手順.md の 2〜7"],
+  "chains": {
+  }
+}

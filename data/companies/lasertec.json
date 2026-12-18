@@ -1,0 +1,48 @@
+{
+  "id": "lasertec",
+  "name": "レーザーテック",
+  "country": "JP",
+  "type": "装置",
+  "status": "done",
+  "semi_tech_player": "レーザーテック",
+  "segments": [
+    {"id": "insp", "name": "半導体関連装置（マスク・ウェハ検査）"}
+  ],
+  "sources": ["https://www.lasertec.co.jp/news/", "https://www.lasertec.co.jp/ir/"],
+  "memo": ["参入年代・製品名の年は要確認"],
+  "chains": {
+    "1970s": {
+      "insp": [
+        {"layer": "MFG", "label": "フォトマスク欠陥検査装置", "acts": "RDPMC", "in": ["semi"], "out": ["tool"], "themes": ["T05", "T03"], "va": 2, "serves": "litho"}
+      ]
+    },
+    "1980s": {
+      "insp": [
+        {"layer": "MFG", "label": "マスク検査装置", "acts": "RDPMCA", "in": ["semi"], "out": ["tool"], "themes": ["T05", "T03"], "va": 3, "serves": "litho"}
+      ]
+    },
+    "1990s": {
+      "insp": [
+        {"layer": "MFG", "label": "マスク・ウェハ検査装置", "acts": "RDPMCA", "in": ["semi"], "out": ["tool"], "themes": ["T05", "T03"], "va": 3, "serves": "litho yield"}
+      ]
+    },
+    "2000s": {
+      "insp": [
+        {"layer": "MFG", "label": "マスクブランクス・マスク検査", "acts": "RDPMCA", "in": ["semi"], "out": ["tool"], "themes": ["T05", "T03"], "va": 3, "serves": "litho yield"}
+      ]
+    },
+    "2010s": {
+      "insp": [
+        {"layer": "MFG", "label": "EUV マスクブランクス検査（ABICS）", "acts": "RDPMCA", "in": ["semi"], "out": ["tool"], "themes": ["T05", "T03"], "va": 5, "serves": "litho yield"}
+      ]
+    },
+    "2020s": {
+      "insp": [
+        {"layer": "MFG", "label": "EUV パターンマスク検査（ACTIS）", "acts": "RDPMCA", "in": ["semi"], "out": ["tool"], "themes": ["T05", "T03"], "va": 5, "serves": "litho yield"}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2017, "segment": "insp", "layer": "MFG", "move": "VA", "dir": 1, "title": "EUV 光でのマスクブランクス検査装置"}
+  ]
+}

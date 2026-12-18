@@ -1,0 +1,15 @@
+{
+  "id": "melco",
+  "name": "三菱電機",
+  "country": "JP",
+  "type": "IDM",
+  "status": "draft",
+  "semi_tech_player": "三菱電機",
+  "segments": [
+    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+  ],
+  "sources": ["https://www.mitsubishielectric.co.jp/ja/pr/"],
+  "memo": ["semi-tech：三菱電機株式会社／航空宇宙・防衛（パワー半導体も）", "手順：manual/データ収集手順.md の 2〜7"],
+  "chains": {
+  }
+}

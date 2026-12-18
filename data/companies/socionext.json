@@ -1,0 +1,15 @@
+{
+  "id": "socionext",
+  "name": "ソシオネクスト",
+  "country": "JP",
+  "type": "ファブレス",
+  "status": "draft",
+  "semi_tech_player": "ソシオネクスト",
+  "segments": [
+    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+  ],
+  "sources": ["https://www.socionext.com/jp/topics/"],
+  "memo": ["semi-tech：株式会社ソシオネクスト／カスタムSoC・設計（T09・T10・T14）。/jp/pr/は403。新着一覧のプレスリリース欄を読む", "テーマの手がかり：T09・T10・T14", "手順：manual/データ収集手順.md の 2〜7"],
+  "chains": {
+  }
+}

@@ -54,5 +54,8 @@
     {"year": 2013, "segment": "dram", "layer": "DEV", "move": "VA", "dir": 1, "title": "世界初の HBM", "source": "系譜 ケース⑰"},
     {"year": 2021, "segment": "nand", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Intel NAND を取得（Solidigm）"},
     {"year": 2024, "segment": "dram", "layer": "DEV", "move": "VA", "dir": 1, "title": "NVIDIA と設計段階から HBM を共創", "source": "AI21"}
+  ],
+  "links": [
+    {"decade": "2020s", "from": "advantest.ats:MFG", "to": "skhynix.dram:MFG", "flow": "tool", "note": "HBM のテスト"}
   ]
 }

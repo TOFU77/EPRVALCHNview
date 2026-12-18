@@ -1,0 +1,15 @@
+{
+  "id": "pconnect",
+  "name": "パナソニック コネクト",
+  "country": "JP",
+  "type": "システム・クラウド",
+  "status": "draft",
+  "semi_tech_player": "パナソニック コネクト",
+  "segments": [
+    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+  ],
+  "sources": ["https://connect.panasonic.com/jp-ja/news"],
+  "memo": ["semi-tech：パナソニック コネクト株式会社／フィジカルAI・現場ソリューション。Blue Yonder（子会社）の日本語発表も含む", "手順：manual/データ収集手順.md の 2〜7"],
+  "chains": {
+  }
+}

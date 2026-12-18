@@ -1,0 +1,15 @@
+{
+  "id": "rohm",
+  "name": "ローム",
+  "country": "JP",
+  "type": "IDM",
+  "status": "draft",
+  "semi_tech_player": "ローム",
+  "segments": [
+    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+  ],
+  "sources": ["https://www.rohm.co.jp/"],
+  "memo": ["semi-tech：ローム株式会社／パワー・アナログ（T15・T17）", "テーマの手がかり：T15・T17", "手順：manual/データ収集手順.md の 2〜7"],
+  "chains": {
+  }
+}
