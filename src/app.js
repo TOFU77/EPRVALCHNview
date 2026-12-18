@@ -46,7 +46,7 @@ DATA.chains.forEach(ch => byDecade[ch.decade].push(ch));
 const STORE = "vcview.v1";
 const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } })();
 const S = Object.assign({
-  decade: "2020s", off: {}, segOff: {}, open: {}, mfg: false, diff: false, links: false, onlyTheme: false, sel: null, focus: false, ifs: {}
+  decade: "2020s", off: {}, segOff: {}, open: {}, compact: window.matchMedia("(max-width: 760px)").matches, mfg: false, diff: false, links: false, onlyTheme: false, sel: null, focus: false, ifs: {}
 }, saved);
 const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} };
 
@@ -99,7 +99,8 @@ const PROF = {
 function portPts(cx, cy, t, n, flow, hh, dd) {
   return PROF[flow].map(([u, v]) => [cx + t[0] * u * hh + n[0] * v * dd, cy + t[1] * u * hh + n[1] * v * dd]);
 }
-const PIN_Y = 20, HH = 9, DD = 9, SH = 6, SD = 6, SP0 = 30, SPD = 22;
+let PIN_Y = 20;   // 主入力・主出力の凹凸の高さ位置（コンパクト時は 14）
+const HH = 9, DD = 9, SH = 6, SD = 6, SP0 = 30, SPD = 22;
 function blockPath(x, y, w, h, b) {
   const pts = [[x, y]];
   b.in.slice(1).forEach((f, i) => pts.push(...portPts(x + SP0 + i * SPD, y, [1, 0], [0, 1], f, SH, SD)));
@@ -126,6 +127,7 @@ const COLW = 182, COLW_MFG = 352, HEADH = 54, COHEAD = 22, ROWPAD = 14;
 const colW = l => (l === "MFG" && S.mfg) ? COLW_MFG : COLW;
 function colX(l) { let x = GUT; for (const id of LAYERS) { if (id === l) return x; x += colW(id); } return x; }
 function blockH(b) {
+  if (S.compact) return (S.mfg && b.layer === "MFG" && (b.mfg || b.serves)) ? 46 : 26 + b.va * 2;
   let h = 38 + b.va * 7;
   if (S.mfg && b.layer === "MFG" && (b.mfg || b.serves)) h = Math.max(h, 98);
   return h;
@@ -182,6 +184,7 @@ function partnersOf(sel, chains) {
 const svg = document.getElementById("cv");
 function render() {
   GUT = MQ.matches ? 112 : 172;
+  PIN_Y = S.compact ? 14 : 20;
   persist();
   renderDecades();
   renderLeft();
@@ -230,16 +233,17 @@ function render() {
   const comps = orderCompanies(vis);
   comps.forEach(cid => {
     const c = COMP[cid], col = COLOR[cid];
-    labelParts.push(`<g class="cohead"><rect x="8" y="${y + 4}" width="6" height="14" rx="1" fill="${col.sw}"/>` +
+    if (!S.compact) labelParts.push(`<g class="cohead"><rect x="8" y="${y + 4}" width="6" height="14" rx="1" fill="${col.sw}"/>` +
       `<text x="20" y="${y + 16}">${esc(c.name)}</text>` + (GUT < 150 ? "</g>" :
       `<text x="20" y="${y + 16}" dx="${[...c.name].reduce((a, ch) => a + (ch.charCodeAt(0) < 256 ? 7.5 : 12.5), 0) + 10}" style="font-size:10.5px;font-weight:400;fill:var(--text-muted)">${esc(c.type)}・${esc(c.country)}</text></g>`));
-    y += COHEAD;
+    if (!S.compact) y += COHEAD;
+    let firstRow = true;
     c.segments.forEach(sg => {
       const ch = vis.find(v => v.company === cid && v.segment === sg.id);
       if (!ch) return;
       const rowTop = y + 6;
       const pch = prevChains[ch.ck];
-      let rowH = Math.max(...ch.blocks.map(blockH), 52);
+      let rowH = Math.max(...ch.blocks.map(blockH), S.compact ? 30 : 52);
       const ghosts = [];
       if (S.diff && pch) {
         pch.blocks.forEach(pb => { if (!ch.blocks.some(b => b.layer === pb.layer)) ghosts.push(pb); });
@@ -247,12 +251,19 @@ function render() {
       // 行ラベル
       const segName = sg.name;
       const nc = Math.floor((GUT - 30) / 11);
+      if (S.compact) {
+        const ncs = Math.floor((GUT - 26) / 10.5);
+        if (firstRow) labelParts.push(`<g class="cohead"><rect x="8" y="${rowTop + 3}" width="5" height="12" rx="1" fill="${col.sw}"/><text x="18" y="${rowTop + 13}"><title>${esc(c.name)}</title>${esc(clip(c.name, Math.floor((GUT - 24) / 12)))}</text></g>`);
+        labelParts.push(`<text class="seglabel" x="18" y="${rowTop + (firstRow ? 27 : 14)}" style="font-size:10px"><title>${esc(segName)}</title>${esc(clip(segName, ncs))}</text>`);
+        firstRow = false;
+      } else {
       labelParts.push(`<text class="seglabel" x="22" y="${rowTop + 16}"><title>${esc(segName)}</title>${esc(segName.slice(0, nc))}</text>`);
       if (segName.length > nc) labelParts.push(`<text class="seglabel" x="22" y="${rowTop + 30}">${esc(clip(segName.slice(nc), nc))}</text>`);
-      if (ch.isIf) labelParts.push(`<text x="22" y="${rowTop + 46}" style="font-size:10px;fill:var(--sign)">if 入力あり</text>`);
+      }
+      if (ch.isIf && !S.compact) labelParts.push(`<text x="22" y="${rowTop + 46}" style="font-size:10px;fill:var(--sign)">if 入力あり</text>`);
       // 前年代の影
       ghosts.forEach(pb => {
-        const x = colX(pb.layer), w = colW(pb.layer), h = 38 + pb.va * 7;
+        const x = colX(pb.layer), w = colW(pb.layer), h = S.compact ? 26 + pb.va * 2 : 38 + pb.va * 7;
         parts.push(`<g class="ghost"><path class="body" d="${blockPath(x, rowTop, w, h, pb)}"/>` +
           `<text x="${x + 14}" y="${rowTop + 16}">${esc(clip("前の年代：" + pb.label, Math.floor((w - 24) / 10.5)))}</text></g>`);
       });
@@ -280,10 +291,12 @@ function render() {
         g += `<g class="inner">`;
         const isNew = S.diff && prev && (!pch || !pch.blocks.some(pb => pb.layer === b.layer));
         const maxC = Math.floor((w - 30 - (isNew ? 30 : 0)) / 11.2);
-        g += `<text class="lbl" x="${x + 15}" y="${rowTop + 15}">${esc(clip((b.ifAdopt ? "if 取込：" : "") + b.label, maxC))}</text>`;
-        if (isNew) g += `<rect x="${x + w - 40}" y="${rowTop + 5}" width="30" height="13" rx="3" fill="#84a3a5"/><text class="newtag" x="${x + w - 25}" y="${rowTop + 15}" text-anchor="middle">NEW</text>`;
-        // 主活動のチップ
-        DATA.activities.forEach((a, i) => {
+        const mvs = evs.filter(e => `${e.company}.${e.segment}:${e.layer}` === b.key);
+        const maxCc = S.compact ? Math.floor((w - 30 - mvs.length * 14 - (isNew ? 30 : 0)) / 11.2) : maxC;
+        g += `<text class="lbl" x="${x + 15}" y="${rowTop + (S.compact ? 18 : 15)}">${esc(clip((b.ifAdopt ? "if 取込：" : "") + b.label, maxCc))}</text>`;
+        if (isNew) g += `<rect x="${x + w - 40}" y="${rowTop + (S.compact ? 7 : 5)}" width="30" height="13" rx="3" fill="#84a3a5"/><text class="newtag" x="${x + w - 25}" y="${rowTop + (S.compact ? 17 : 15)}" text-anchor="middle">NEW</text>`;
+        // 主活動のチップ（コンパクトでは出さない）
+        if (!S.compact) DATA.activities.forEach((a, i) => {
           const on = (b.acts || "").includes(a.id);
           const cx = x + 15 + i * 13, cy = rowTop + 23;
           g += `<rect x="${cx}" y="${cy}" width="11" height="11" rx="2" fill="${on ? "#f3ede3" : "none"}" stroke="${on ? "none" : "rgba(243,237,227,.25)"}"/>` +
@@ -294,32 +307,32 @@ function render() {
           const mine = new Set((b.mfg || "").split(/\s+/)), sv = new Set((b.serves || "").split(/\s+/));
           const cw = (w - 30) / DATA.mfgSteps.length;
           DATA.mfgSteps.forEach((s, i) => {
-            const sx = x + 15 + i * cw + (s.stage === "後工程" ? 2 : 0) + (s.stage === "横断" ? 4 : 0), sy = rowTop + 42;
+            const sx = x + 15 + i * cw + (s.stage === "後工程" ? 2 : 0) + (s.stage === "横断" ? 4 : 0), sy = rowTop + (S.compact ? 26 : 42);
             const f = mine.has(s.id) ? "#d3ad8b" : "none";
             const st = sv.has(s.id) ? "#84a3a5" : (mine.has(s.id) ? "none" : "rgba(243,237,227,.2)");
-            g += `<rect x="${sx}" y="${sy}" width="${cw - 3}" height="16" rx="2" fill="${f}" stroke="${st}" stroke-width="${sv.has(s.id) ? 1.6 : 1}"/>`;
-            g += `<text class="stepTxt" x="${sx + (cw - 3) / 2}" y="${sy + 27}">${esc(s.name.slice(0, 3))}</text>`;
-            if (sv.has(s.id)) g += `<circle cx="${sx + (cw - 3) / 2}" cy="${sy + 8}" r="2.5" fill="#84a3a5"/>`;
+            const sh = S.compact ? 12 : 16;
+            g += `<rect x="${sx}" y="${sy}" width="${cw - 3}" height="${sh}" rx="2" fill="${f}" stroke="${st}" stroke-width="${sv.has(s.id) ? 1.6 : 1}"><title>${esc(s.name)}</title></rect>`;
+            if (!S.compact) g += `<text class="stepTxt" x="${sx + (cw - 3) / 2}" y="${sy + 27}">${esc(s.name.slice(0, 3))}</text>`;
+            if (sv.has(s.id)) g += `<circle cx="${sx + (cw - 3) / 2}" cy="${sy + sh / 2}" r="2.5" fill="#84a3a5"/>`;
           });
         }
         // テーマグループのアイコン
-        const gs = [...new Set((b.themes || []).map(t => THEME[t] && THEME[t].group).filter(Boolean))].slice(0, 3);
+        const gs = S.compact ? [] : [...new Set((b.themes || []).map(t => THEME[t] && THEME[t].group).filter(Boolean))].slice(0, 3);
         gs.forEach((gid, i) => {
           g += `<image href="${ICON(gid)}" x="${x + w - 30 - i * 22}" y="${rowTop + h - 26}" width="20" height="20" style="image-rendering:pixelated"><title>${esc(GROUP[gid].name)}</title></image>`;
         });
         // 六つの動き（この年代の出来事）
-        const mv = evs.filter(e => `${e.company}.${e.segment}:${e.layer}` === b.key);
-        mv.forEach((e, i) => {
-          g += `<text class="badge" x="${x + 15 + i * 16}" y="${rowTop + h - 10}" style="fill:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}<title>${e.year} ${esc(e.title)}</title></text>`;
+        mvs.forEach((e, i) => {
+          g += `<text class="badge" x="${S.compact ? x + w - 14 - (mvs.length - i) * 14 - (isNew ? 30 : 0) : x + 15 + i * 16}" y="${S.compact ? rowTop + 18 : rowTop + h - 10}" style="fill:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}<title>${e.year} ${esc(e.title)}</title></text>`;
         });
         if (b.ifCost) g += `<text class="badge" x="${x + w - 30 - gs.length * 22}" y="${rowTop + h - 10}" style="fill:${MOVE_COLOR.COST}">▼</text>`;
-        if (b.ifRemoved) g += `<text x="${x + w - 12}" y="${rowTop + h - 30}" text-anchor="end" style="font-size:11px;font-weight:700;fill:var(--sign)">if 外部化</text>`;
+        if (b.ifRemoved) g += `<text x="${x + w - 12}" y="${rowTop + (S.compact ? h - 4 : h - 30)}" text-anchor="end" style="font-size:11px;font-weight:700;fill:var(--sign)">if 外部化</text>`;
         g += `</g></g>`;
         parts.push(g);
       });
-      y += rowH + ROWPAD;
+      y += rowH + (S.compact ? 6 : ROWPAD);
     });
-    y += 6;
+    y += S.compact ? 6 : 6;
   });
 
   // 接続線
@@ -394,7 +407,7 @@ function renderLeft() {
   byDecade[S.decade].forEach(ch => { labels[ch.company] = (labels[ch.company] || "") + " " + ch.blocks.map(b => b.label).join(" "); });
   const hit = c => !q || (c.name + " " + c.id + " " + c.segments.map(s => s.name).join(" ") + (labels[c.id] || "")).toLowerCase().includes(q);
   S.grpClosed = S.grpClosed || {draft: true};
-  let h = `<h3>企業（${S.decade}）</h3><div class="bulk"><button data-bulk="all">すべて</button><button data-bulk="none">なし</button><button data-bulk="present">この年代の企業</button></div>`;
+  let h = `<h3>企業（${S.decade}）</h3><div class="bulk"><button data-bulk="all">すべて</button><button data-bulk="none">なし</button><button data-bulk="present">この年代の企業</button><button data-bulk="featured" title="${esc((DATA.featured || []).map(id => COMP[id] && COMP[id].name).join("・"))}">代表的な企業</button></div>`;
   TYPE_ORDER.forEach(type => {
     const cs = DATA.companies.filter(c => c.type === type && c.status !== "draft" && hit(c));
     if (!cs.length) return;
@@ -437,6 +450,7 @@ document.getElementById("left").addEventListener("click", e => {
     DATA.companies.forEach(c => {
       if (bk.dataset.bulk === "all") delete S.off[c.id];
       else if (bk.dataset.bulk === "none") S.off[c.id] = true;
+      else if (bk.dataset.bulk === "featured") { if ((DATA.featured || []).includes(c.id)) delete S.off[c.id]; else S.off[c.id] = true; }
       else if (present.has(c.id)) delete S.off[c.id]; else S.off[c.id] = true;
     });
     render();
@@ -656,7 +670,7 @@ const tg = (id, k) => {
   el.checked = !!S[k];
   el.addEventListener("change", () => { S[k] = el.checked; render(); });
 };
-tg("tgMfg", "mfg"); tg("tgDiff", "diff"); tg("tgLinks", "links"); tg("tgTheme", "onlyTheme");
+tg("tgCompact", "compact"); tg("tgMfg", "mfg"); tg("tgDiff", "diff"); tg("tgLinks", "links"); tg("tgTheme", "onlyTheme");
 document.getElementById("btnIfReset").addEventListener("click", () => { delete S.ifs[S.decade]; render(); });
 
 // ---------- スマホ：左パネルとスイッチは「絞り込み」、見方は「見方」に入れる ----------

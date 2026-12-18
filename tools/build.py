@@ -29,6 +29,9 @@ def validate(d):
     types = set(d["types"])
     segs = {(c["id"], s["id"]) for c in d["companies"] for s in c["segments"]}
     has_chain = {ch["company"] for ch in d["chains"]}
+    for cid in d.get("featured", []):
+        if cid not in {c["id"] for c in d["companies"]}:
+            errs.append(f"featured の {cid} が名簿に無い")
     for c in d["companies"]:
         if c["type"] not in types:
             errs.append(f'{c["id"]}: 種類「{c["type"]}」が vc_master.json の types に無い')
