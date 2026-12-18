@@ -228,7 +228,7 @@ button{font:inherit;color:inherit}
 .forces[hidden]{display:none}
 .fhead{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:10px 0 8px;background:#1e1610;border-bottom:1px solid var(--line);font-size:13px}
 .fhead .pclose{display:block;position:static;font-size:22px}
-.fgrid{position:relative;z-index:2;display:grid;grid-template-columns:1fr minmax(260px,1.1fr) 1fr;grid-template-areas:"top top top" "left center right" "b1 b1 b2" "exp exp exp";gap:14px 40px;margin-top:12px}
+.fgrid{position:relative;z-index:2;display:grid;grid-template-columns:1fr minmax(260px,1.1fr) 1fr;grid-template-areas:"top top top" "left center right" "b1 b1 b2";gap:14px 40px;margin-top:12px}
 .fz h5{margin:0 0 8px;font-size:12px;color:var(--accent);font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .fz h5 .cnt{font-weight:400;color:var(--text-muted);font-size:11px}
 .fexp{grid-area:exp;background:#251d16;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.65}
@@ -297,11 +297,17 @@ button{font:inherit;color:inherit}
 .gauge b{font-size:11px;margin-left:3px;color:var(--text-secondary)}
 @media (max-width:760px){
   .forces{padding:0 8px 10px}
-  .fgrid{grid-template-columns:1fr;grid-template-areas:"center" "left" "right" "top" "b1" "b2" "exp";gap:12px}
+  .fgrid{grid-template-columns:1fr;grid-template-areas:"center" "left" "right" "top" "b1" "b2";gap:12px}
   .flines{display:none}
   .frow .fcard{width:calc(50% - 3px)}
   .fhead{font-size:12px}
 }
+
+.fcallouts{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.fcallout{position:relative;font-size:11px;line-height:1.55;color:var(--text-secondary);background:#2a221b;border:1px solid var(--mc);border-radius:10px;padding:6px 10px 6px 26px}
+.fcallout b{color:var(--text-primary);font-weight:600}
+.fcallout .mk{position:absolute;left:9px;top:5px;font-weight:700;font-size:13px}
+.fcallout::before{content:"";position:absolute;top:-6px;left:22px;width:10px;height:10px;background:#2a221b;border-left:1px solid var(--mc);border-top:1px solid var(--mc);transform:rotate(45deg)}
 
 </style>
 </head>
@@ -1132,7 +1138,7 @@ function moveExplain(e, m, sel) {
     case "INSOURCE": body = `供給者側と代替に効く動きです。${q(gone && `前の年代まで外部（${gone}）`, "外部")}が担っていた工程を取り込み、供給者の力を抑えることを志向しています。${q(R_ && `${R_}に対する差別化にもなり、`, "")}${q(gone && `${gone}から見れば代替の脅威です。`, "元の供給者から見れば代替の脅威です。")}`; break;
     default: body = "";
   }
-  return `<li>${head}<br>${body}</li>`;
+  return `<span class="mk" style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span>${head}<br>${body}`;
 }
 function gauge(v) { return `<span class="gauge g${v}" title="目安：データにある相手の数から">${[1, 2, 3].map(i => `<i class="${i <= v ? "on" : ""}"></i>`).join("")}<b>${LV[v]}</b></span>`; }
 function fcard(b, extra, cls, flow) {
@@ -1179,18 +1185,14 @@ function openForces() {
     <div class="fgrid">
       <section class="fz ftop"><h5>競合（同じ形）${gauge(m.power.riv)}<span class="cnt">${new Set(m.rv.map(r => r.p.b.company)).size} 社</span></h5><div class="frow">${m.rv.slice(0, 12).map(r => fcard(r.p.b, "", "rival")).join("") || '<div class="hint">データにある競合はいません。</div>'}</div></section>
       <section class="fz fleft"><h5>サプライヤ（供給者の力）${gauge(m.power.sup)}</h5>${side(m.sup, "up")}</section>
-      <section class="fz fcenter"><h5>選んだブロック<span class="cnt">（薄い枠は自社の前後の工程。押すとその工程で見る）</span></h5>${center}</section>
+      <section class="fz fcenter"><h5>選んだブロック<span class="cnt">（薄い枠は自社の前後の工程。押すとその工程で見る）</span></h5>${center}${(() => {
+        // 選んだブロックに戦略のマークがあるときだけ、その解説を小さな角丸の吹き出しで添える
+        const evs2 = DATA.events.filter(e => e.decade === S.decade && `${e.company}.${e.segment}:${e.layer}` === sel.key);
+        return evs2.length ? `<div class="fcallouts">${evs2.map(e => `<div class="fcallout" style="--mc:${MOVE_COLOR[e.move]}">${moveExplain(e, m, sel)}</div>`).join("")}</div>` : "";
+      })()}</section>
       <section class="fz fright"><h5>カスタマー（買い手の力）${gauge(m.power.cus)}</h5>${side(m.cus, "down")}</section>
       <section class="fz fbot1"><h5>新規参入の脅威 ${gauge(m.power.ent)}<span class="cnt">前の年代に無かった競合</span></h5><div class="frow">${m.entrants.map(r => fcard(r.p.b, "", "rival")).join("") || '<div class="hint">この年代に新しく入った競合はいません。</div>'}</div></section>
       <section class="fz fbot2"><h5>代替の脅威（顧客の内製）${gauge(m.power.sub)}</h5><div class="frow">${m.subs.map(s2 => fcard(s2.b, "同じ階層を自社でも持つ", "sub")).join("") || '<div class="hint">顧客が同じ階層を内製している例はありません。</div>'}</div></section>
-      <section class="fz fexp"><h5>戦略マークの読み方</h5>${(() => {
-        const evs2 = DATA.events.filter(e => e.decade === S.decade && `${e.company}.${e.segment}:${e.layer}` === sel.key);
-        const evsC = evs2.length ? [] : DATA.events.filter(e => e.decade === S.decade && e.company === sel.company && e.segment === sel.segment);
-        const list = evs2.length ? evs2 : evsC;
-        return (list.length ? `<div class="fsub">${evs2.length ? "このブロック" : "この事業"}の動き（${S.decade}）</div><ul class="fexpl">${list.map(e => moveExplain(e, m, sel)).join("")}</ul>`
-            : `<div class="hint">このブロックには ${S.decade} の動きの記録がありません。下の表が考え方です。</div>`) +
-          `<div class="fsub">六つの動きと5つの力</div><table class="fmt">${DATA.moves.map(mv => `<tr><td class="g" style="color:${MOVE_COLOR[mv.id]}">${mv.glyph}</td><td class="n">${esc(mv.name)}</td><td class="f">${esc(MOVE_FORCE[mv.id][0])}</td><td>${esc(MOVE_FORCE[mv.id][1])}</td></tr>`).join("")}</table>`;
-      })()}</section>
     </div>
     <svg class="flines" id="flines"></svg>
     <div class="fnote">力の強さは、データに載っている企業の範囲での目安です（相手が少ないほど、その相手の交渉力は強い）。カードを押すと、その企業のブロックを選びます。</div>`;

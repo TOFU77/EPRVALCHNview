@@ -217,7 +217,7 @@ button{font:inherit;color:inherit}
 .forces[hidden]{display:none}
 .fhead{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:10px 0 8px;background:#1e1610;border-bottom:1px solid var(--line);font-size:13px}
 .fhead .pclose{display:block;position:static;font-size:22px}
-.fgrid{position:relative;z-index:2;display:grid;grid-template-columns:1fr minmax(260px,1.1fr) 1fr;grid-template-areas:"top top top" "left center right" "b1 b1 b2" "exp exp exp";gap:14px 40px;margin-top:12px}
+.fgrid{position:relative;z-index:2;display:grid;grid-template-columns:1fr minmax(260px,1.1fr) 1fr;grid-template-areas:"top top top" "left center right" "b1 b1 b2";gap:14px 40px;margin-top:12px}
 .fz h5{margin:0 0 8px;font-size:12px;color:var(--accent);font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .fz h5 .cnt{font-weight:400;color:var(--text-muted);font-size:11px}
 .fexp{grid-area:exp;background:#251d16;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.65}
@@ -286,8 +286,14 @@ button{font:inherit;color:inherit}
 .gauge b{font-size:11px;margin-left:3px;color:var(--text-secondary)}
 @media (max-width:760px){
   .forces{padding:0 8px 10px}
-  .fgrid{grid-template-columns:1fr;grid-template-areas:"center" "left" "right" "top" "b1" "b2" "exp";gap:12px}
+  .fgrid{grid-template-columns:1fr;grid-template-areas:"center" "left" "right" "top" "b1" "b2";gap:12px}
   .flines{display:none}
   .frow .fcard{width:calc(50% - 3px)}
   .fhead{font-size:12px}
 }
+
+.fcallouts{margin-top:12px;display:flex;flex-direction:column;gap:6px}
+.fcallout{position:relative;font-size:11px;line-height:1.55;color:var(--text-secondary);background:#2a221b;border:1px solid var(--mc);border-radius:10px;padding:6px 10px 6px 26px}
+.fcallout b{color:var(--text-primary);font-weight:600}
+.fcallout .mk{position:absolute;left:9px;top:5px;font-weight:700;font-size:13px}
+.fcallout::before{content:"";position:absolute;top:-6px;left:22px;width:10px;height:10px;background:#2a221b;border-left:1px solid var(--mc);border-top:1px solid var(--mc);transform:rotate(45deg)}
