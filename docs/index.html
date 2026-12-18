@@ -248,6 +248,7 @@ button{font:inherit;color:inherit}
 .fcard .fx{color:var(--text-muted);font-size:10.5px}
 .fcard.linked{box-shadow:0 0 0 1px var(--a) inset}
 .fcard.cand{border-style:dashed;border-left-style:solid}
+.fcard.own{border-left-color:var(--teal);background:#1f2a28}
 .fcard.rival{border-left-color:var(--gapc)}
 .fcard.sub{border-left-color:var(--sign)}
 .fanchor{display:none}
@@ -258,6 +259,9 @@ button{font:inherit;color:inherit}
 .fcard .fx{display:none}
 .frow .fcard{width:auto;max-width:260px;margin-bottom:0}
 .fblock{background:var(--fill);border:1.5px solid var(--st);border-radius:6px;padding:8px 10px;font-size:12px}
+.fblock.ctx{opacity:.55;padding:5px 10px;cursor:pointer;border-style:dashed}
+.fblock.ctx:hover{opacity:.85}
+.fblock .sub{font-weight:400;color:var(--text-secondary);font-size:11px}
 .fblock.on{border-color:var(--accent);box-shadow:0 0 10px rgba(252,206,141,.7)}
 .fblock .fbl{font-weight:700}
 .fblock .lay{display:inline-block;font-size:10px;font-weight:400;color:var(--text-secondary);border:1px solid rgba(243,237,227,.3);border-radius:3px;padding:0 4px;margin-right:6px}
@@ -501,7 +505,8 @@ function partnersOf(sel, chains) {
     const down = [...new Set(sel.out.filter(f => b.in.includes(f)))];   // sel が b に供給できる
     const lk = linked.get(b.key);
     // 同じ階層で主入力・主出力が同じ相手は、取引先ではなく競合として分ける（形が「かみ合わない」相手なので、先に判定する）
-    const rival = !lk && b.layer === sel.layer && b.in[0] === sel.in[0] && b.out[0] === sel.out[0];
+    // 競合は、さらに大テーマが 1 つ以上重なる相手に限る（同じ形でも別の技術なら競合とみなさない）
+    const rival = !lk && b.layer === sel.layer && b.in[0] === sel.in[0] && b.out[0] === sel.out[0] && (b.themes || []).some(t => selThemes.has(t));
     if (!up.length && !down.length && !lk && !rival) return;
     const shared = (b.themes || []).filter(t => selThemes.has(t));
     const sharedG = [...new Set((b.themes || []).map(t => THEME[t] && THEME[t].group).filter(g => selGroups.has(g)))];
@@ -1027,7 +1032,7 @@ function forcesModel(sel) {
     }
   });
   const sup = {}, cus = {}, rivals = new Map(), seen = new Set();
-  blocks.forEach(b => {
+  [sel].forEach(b => {
     partnersOf(b, chains).forEach(p => {
       if (p.b.company === sel.company && p.b.ck === sel.ck) return;
       if (p.rival) { if (!rivals.has(p.b.key)) rivals.set(p.b.key, {p, at: b}); return; }
@@ -1042,27 +1047,34 @@ function forcesModel(sel) {
         (cus[f] = cus[f] || []).push({p, at: b, flow: f, internal: internalOut.has(b.key + "|" + f)}); });
     });
   });
+  // 社内の前後ブロックとかみ合う口は「社内」として載せる（外部の相手がいなくても空欄にしない）
+  const iPrev = blocks.findIndex(b => b.key === sel.key);
+  const pb = blocks[iPrev - 1], nb = blocks[iPrev + 1];
+  const own = (b, f, at) => ({p: {b, linked: {dir: "", flow: f, note: "社内"}, shared: [], serves: [], score: 1000}, at, flow: f, internal: true, own: true});
+  if (pb && internalIn.has(sel.key + "|" + sel.in[0])) (sup[sel.in[0]] = sup[sel.in[0]] || []).unshift(own(pb, sel.in[0], sel));
+  if (nb && internalOut.has(sel.key + "|" + sel.out[0])) (cus[sel.out[0]] = cus[sel.out[0]] || []).unshift(own(nb, sel.out[0], sel));
   const sortL = a => a.sort((x, y) => (y.p.linked ? 1 : 0) - (x.p.linked ? 1 : 0) || y.p.score - x.p.score);
   Object.values(sup).forEach(sortL); Object.values(cus).forEach(sortL);
   const rv = [...rivals.values()].sort((x, y) => y.p.score - x.p.score);
   const entrants = rv.filter(r => prev && !prevKeys.has(r.p.b.key));
   // 代替：カスタマー（接続済み・有力候補）が、自社チェーンの中に同じ階層のブロックを持っている＝内製できる
   const subs = [], sseen = new Set();
-  Object.values(cus).flat().forEach(c => {
+  Object.values(cus).flat().filter(c => !c.own).forEach(c => {
     const own = chains.find(ch => ch.ck === c.p.b.ck);
     const same = own && own.blocks.find(x => x.layer === c.at.layer && !x.ifRemoved);
     if (same && !sseen.has(same.key)) { sseen.add(same.key); subs.push({b: same, cust: c.p.b, at: c.at}); }
   });
   // 力の強さ（目安）
   const lvl = (n, strongAt, midAt, inverse) => inverse ? (n <= strongAt ? 3 : n <= midAt ? 2 : 1) : (n >= strongAt ? 3 : n >= midAt ? 2 : 1);
-  const uniq = arr => new Set(arr.map(x => x.p.b.company)).size;
-  const supFlows = Object.entries(sup).filter(([f, a]) => !a.every(x => x.internal));
+  const uniq = arr => new Set(arr.filter(x => !x.own).map(x => x.p.b.company)).size;
+  const supFlows = Object.entries(sup).filter(([f, a]) => !a.some(x => x.internal));
   const supMin = supFlows.length ? Math.min(...supFlows.map(([f, a]) => uniq(a))) : 99;
-  const cusFlows = Object.entries(cus).filter(([f, a]) => !a.every(x => x.internal));
+  const cusFlows = Object.entries(cus).filter(([f, a]) => !a.some(x => x.internal));
   const cusMin = cusFlows.length ? Math.min(...cusFlows.map(([f, a]) => uniq(a))) : 99;
   const power = {
-    sup: supFlows.length ? lvl(supMin, 1, 3, true) : 0,
-    cus: cusFlows.length ? lvl(cusMin, 2, 5, true) : 0,
+    // 社内で賄える口しか無ければ、相手の交渉力は弱い
+    sup: supFlows.length ? lvl(supMin, 1, 3, true) : (Object.keys(sup).length ? 1 : 0),
+    cus: cusFlows.length ? lvl(cusMin, 2, 5, true) : (Object.keys(cus).length ? 1 : 0),
     riv: lvl(new Set(rv.map(r => r.p.b.company)).size, 5, 2),
     ent: lvl(new Set(entrants.map(r => r.p.b.company)).size, 2, 1),
     sub: lvl(new Set(subs.map(s => s.b.company)).size, 2, 1),
@@ -1087,47 +1099,35 @@ function openForces() {
     if (!fl.length) return `<div class="hint">データにある相手はいません。</div>`;
     return fl.sort((a, b) => new Set(groups[a].map(x => x.p.b.company)).size - new Set(groups[b].map(x => x.p.b.company)).size).map(gkey => {
       const [f, th] = gkey.split("|");
-      const arr = groups[gkey], n = new Set(arr.map(x => x.p.b.company)).size, internal = arr.some(x => x.internal);
-      return `<div class="fgroup"><div class="fgh">${flowSwatch(f, 14)}${esc(FLOW[f].name)}${th ? `<span class="th">${esc(th)} ${esc(THEME[th].name)}</span>` : ""}<span class="cnt ${n <= 1 ? "mono" : ""}">${n} 社${n <= 1 ? "（独占）" : ""}</span>${internal ? '<span class="tag">社内でも賄う</span>' : ""}</div>` +
-        arr.slice(0, 8).map(x => fcard(x.p.b, x.p.linked ? (x.p.linked.note ? esc(x.p.linked.note) : "接続済み") : "候補（" + (x.p.shared.length ? "テーマ " + x.p.shared.join("・") : "工程 " + x.p.serves.map(s2 => DATA.mfgSteps.find(z => z.id === s2).name).join("・")) + "）",
+      const arr = groups[gkey], n = new Set(arr.filter(x => !x.own).map(x => x.p.b.company)).size, internal = arr.some(x => x.internal);
+      return `<div class="fgroup"><div class="fgh">${flowSwatch(f, 14)}${esc(FLOW[f].name)}${th ? `<span class="th">${esc(th)} ${esc(THEME[th].name)}</span>` : ""}<span class="cnt ${n === 1 && !internal ? "mono" : ""}">外部 ${n} 社${n === 1 && !internal ? "（独占）" : ""}</span>${internal ? '<span class="tag">社内でも賄う</span>' : ""}</div>` +
+        arr.slice(0, 8).map(x => x.own ? fcard(x.p.b, "社内の工程", "own " + dir, f) : fcard(x.p.b, x.p.linked ? (x.p.linked.note ? esc(x.p.linked.note) : "接続済み") : "候補（" + (x.p.shared.length ? "テーマ " + x.p.shared.join("・") : "工程 " + x.p.serves.map(s2 => DATA.mfgSteps.find(z => z.id === s2).name).join("・")) + "）",
           (x.p.linked ? "linked" : "cand") + " " + dir, f) + `<i class="fanchor" data-to="${x.at.key}" data-from="${x.p.b.key}" data-flow="${f}" data-kind="${x.p.linked ? "real" : "cand"}" data-dir="${dir}"></i>`).join("") +
         (arr.length > 8 ? `<div class="hint">ほか ${arr.length - 8} 件</div>` : "") + `</div>`;
     }).join("");
   };
-  // 中央は 5 階層すべての枠で並べる。自社のブロックが無い階層（前後の工程・途中の空き）には、誰が担っているかを出す
-  const blockCard = b => {
+  // 中央：選んだブロックを主役に、自社の前後の工程（同じ事業の他ブロック、無ければ自社の別事業）を文脈として並べる。
+  // 5つの力は選んだブロックひとつに対して数えるので、前後の工程には相手との出入りを出さない。
+  const blockCard = (b, ctx, segName) => {
     const mv = DATA.events.filter(e => e.decade === S.decade && `${e.company}.${e.segment}:${e.layer}` === b.key);
-    return `<div class="fblock ${b.key === sel.key ? "on" : ""}" data-ckey="${b.key}" style="--fill:${COLOR[b.company].fill};--st:${COLOR[b.company].stroke}">` +
-      `<div class="fbl"><span class="lay">${esc(LAYER[b.layer].name)}</span>${esc(b.label)}</div>` +
-      `<div class="fio"><span>${b.in.map(f => flowSwatch(f, 12)).join("")}</span><span>→</span><span>${b.out.map(f => flowSwatch(f, 12)).join("")}</span></div>` +
-      (mv.length ? `<div class="fmv">${mv.map(e => `<span style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span> ${e.year} ${esc(e.title)}`).join("<br>")}</div>` : "") + `</div>`;
+    return `<div class="fblock ${b.key === sel.key ? "on" : ""} ${ctx ? "ctx" : ""}" data-ckey="${b.key}" ${ctx ? `data-fkey="${b.key}" title="この工程を中心に見る"` : ""} style="--fill:${COLOR[b.company].fill};--st:${COLOR[b.company].stroke}">` +
+      `<div class="fbl"><span class="lay">${esc(LAYER[b.layer].name)}</span>${segName ? `<span class="sub">${esc(segName)}：</span>` : ""}${esc(b.label)}</div>` +
+      (ctx ? "" : `<div class="fio"><span>${b.in.map(f => flowSwatch(f, 12)).join("")}</span><span>→</span><span>${b.out.map(f => flowSwatch(f, 12)).join("")}</span></div>` +
+      (mv.length ? `<div class="fmv">${mv.map(e => `<span style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span> ${e.year} ${esc(e.title)}`).join("<br>")}</div>` : "")) + `</div>`;
   };
-  const own = new Set(m.blocks.map(b => b.layer));
-  const li0 = Math.min(...m.blocks.map(b => LAYERS.indexOf(b.layer))), li1 = Math.max(...m.blocks.map(b => LAYERS.indexOf(b.layer)));
-  const allBlocks = effChains(S.decade).flatMap(ch => ch.blocks.filter(b => !b.ifRemoved));
-  const slot = (layer, li) => {
-    const where = li < li0 ? "前の工程（外部から受け取る）" : li > li1 ? "後の工程（外部へ渡す）" : "途中の工程（自社に無い）";
-    const mine = allBlocks.filter(b => b.company === sel.company && b.ck !== sel.ck && b.layer === layer);
-    const pick = arr => arr.filter(x => x.p.b.layer === layer && x.p.b.company !== sel.company);
-    const ext = [...Object.values(li < li0 || (li <= li1) ? m.sup : {}).flatMap(pick), ...Object.values(li > li1 || (li >= li0) ? m.cus : {}).flatMap(pick)];
-    const seenC = new Set(), extU = [];
-    ext.sort((a, b) => (b.p.linked ? 1 : 0) - (a.p.linked ? 1 : 0)).forEach(x => { if (!seenC.has(x.p.b.key)) { seenC.add(x.p.b.key); extU.push(x); } });
-    const chip = (b, cls, t) => `<span class="fchip ${cls}" data-fkey="${b.key}" title="${esc(COMP[b.company].name + "｜" + b.label)}">${esc(t || COMP[b.company].name)}</span>`;
-    const body = (mine.length ? `<div class="fsl"><b>自社の別事業</b> ${mine.map(b => chip(b, "own", c.segments.find(x => x.id === b.segment).name + "：" + b.label)).join("")}</div>` : "") +
-      (extU.length ? `<div class="fsl"><b>外部</b> ${extU.slice(0, 8).map(x => chip(x.p.b, x.p.linked ? "linked" : "cand")).join("")}${extU.length > 8 ? `<span class="more">ほか ${extU.length - 8}</span>` : ""}</div>` : "") +
-      (!mine.length && !extU.length ? `<div class="fsl hint">データにある担い手はいません</div>` : "");
-    return `<div class="fslot"><div class="fbl"><span class="lay">${esc(LAYER[layer].name)}</span><span class="sub">${where}</span></div>${body}</div>`;
-  };
-  const center = LAYERS.map((layer, li) => {
+  const ownAll = effChains(S.decade).flatMap(ch => ch.blocks.filter(b => !b.ifRemoved && b.company === sel.company));
+  const center = LAYERS.map(layer => {
     const b = m.blocks.find(x => x.layer === layer);
-    return b ? blockCard(b) : slot(layer, li);
-  }).join(`<div class="fjoint">⇣</div>`);
+    if (b) return blockCard(b, b.key !== sel.key);
+    const other = ownAll.filter(x => x.layer === layer && x.ck !== sel.ck);
+    return other.map(x => blockCard(x, true, c.segments.find(z => z.id === x.segment).name)).join("");
+  }).filter(Boolean).join(`<div class="fjoint">⇣</div>`);
   const el = document.getElementById("forces");
   el.innerHTML = `<div class="fhead"><div><b>5つの力で見る</b>　${esc(c.name)}｜${esc(sg.name)}｜${S.decade}</div><button class="pclose fclose" aria-label="閉じる">×</button></div>
     <div class="fgrid">
       <section class="fz ftop"><h5>競合（同じ形）${gauge(m.power.riv)}<span class="cnt">${new Set(m.rv.map(r => r.p.b.company)).size} 社</span></h5><div class="frow">${m.rv.slice(0, 12).map(r => fcard(r.p.b, "", "rival")).join("") || '<div class="hint">データにある競合はいません。</div>'}</div></section>
       <section class="fz fleft"><h5>サプライヤ（供給者の力）${gauge(m.power.sup)}</h5>${side(m.sup, "up")}</section>
-      <section class="fz fcenter"><h5>この事業のチェーン</h5>${center}</section>
+      <section class="fz fcenter"><h5>選んだブロック<span class="cnt">（薄い枠は自社の前後の工程。押すとその工程で見る）</span></h5>${center}</section>
       <section class="fz fright"><h5>カスタマー（買い手の力）${gauge(m.power.cus)}</h5>${side(m.cus, "down")}</section>
       <section class="fz fbot1"><h5>新規参入の脅威 ${gauge(m.power.ent)}<span class="cnt">前の年代に無かった競合</span></h5><div class="frow">${m.entrants.map(r => fcard(r.p.b, "", "rival")).join("") || '<div class="hint">この年代に新しく入った競合はいません。</div>'}</div></section>
       <section class="fz fbot2"><h5>代替の脅威（顧客の内製）${gauge(m.power.sub)}</h5><div class="frow">${m.subs.map(s2 => fcard(s2.b, "同じ階層を自社でも持つ", "sub")).join("") || '<div class="hint">顧客が同じ階層を内製している例はありません。</div>'}</div></section>

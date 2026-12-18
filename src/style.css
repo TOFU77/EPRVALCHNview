@@ -237,6 +237,7 @@ button{font:inherit;color:inherit}
 .fcard .fx{color:var(--text-muted);font-size:10.5px}
 .fcard.linked{box-shadow:0 0 0 1px var(--a) inset}
 .fcard.cand{border-style:dashed;border-left-style:solid}
+.fcard.own{border-left-color:var(--teal);background:#1f2a28}
 .fcard.rival{border-left-color:var(--gapc)}
 .fcard.sub{border-left-color:var(--sign)}
 .fanchor{display:none}
@@ -247,6 +248,9 @@ button{font:inherit;color:inherit}
 .fcard .fx{display:none}
 .frow .fcard{width:auto;max-width:260px;margin-bottom:0}
 .fblock{background:var(--fill);border:1.5px solid var(--st);border-radius:6px;padding:8px 10px;font-size:12px}
+.fblock.ctx{opacity:.55;padding:5px 10px;cursor:pointer;border-style:dashed}
+.fblock.ctx:hover{opacity:.85}
+.fblock .sub{font-weight:400;color:var(--text-secondary);font-size:11px}
 .fblock.on{border-color:var(--accent);box-shadow:0 0 10px rgba(252,206,141,.7)}
 .fblock .fbl{font-weight:700}
 .fblock .lay{display:inline-block;font-size:10px;font-weight:400;color:var(--text-secondary);border:1px solid rgba(243,237,227,.3);border-radius:3px;padding:0 4px;margin-right:6px}
