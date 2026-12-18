@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>バリューチェーン・ブロックビューワー（試作）</title>
+<style>
+/*__CSS__*/
+</style>
+</head>
+<body>
+<div class="viz-root">
+  <header class="top">
+    <div class="brand">
+      <div class="t1">バリューチェーン・ブロックビューワー</div>
+      <div class="t2">半導体 企業×事業 ／ 試作 v0.1</div>
+    </div>
+    <nav class="decades" id="decades" aria-label="年代"></nav>
+    <div class="toggles">
+      <label><input type="checkbox" id="tgMfg"> 製造を工程まで展開</label>
+      <label><input type="checkbox" id="tgDiff"> 前の年代との差分</label>
+      <label><input type="checkbox" id="tgLinks"> 接続線をすべて表示</label>
+      <label><input type="checkbox" id="tgTheme"> 候補はテーマ一致のみ</label>
+      <button id="btnIfReset" class="ghostbtn" title="この年代の if をすべて消す">if を消す</button>
+    </div>
+  </header>
+  <div class="main">
+    <aside class="left" id="left"></aside>
+    <section class="canvas-wrap" id="wrap"><svg id="cv" xmlns="http://www.w3.org/2000/svg"></svg></section>
+    <aside class="right" id="right"></aside>
+  </div>
+  <footer class="events" id="events"></footer>
+</div>
+<script>
+/*__DATA__*/
+/*__JS__*/
+</script>
+</body>
+</html>

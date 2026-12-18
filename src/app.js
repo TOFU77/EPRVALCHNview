@@ -1,0 +1,559 @@
+/* バリューチェーン・ブロックビューワー（試作 v0.1）
+   DATA（tools/build.py が埋め込む）を読み、SVG にブロックを描く。外部ライブラリなし。 */
+(() => {
+"use strict";
+
+// ---------- 索引 ----------
+const LAYERS = DATA.layers.map(l => l.id);
+const LAYER = Object.fromEntries(DATA.layers.map(l => [l.id, l]));
+const FLOW = Object.fromEntries(DATA.flows.map(f => [f.id, f]));
+const ACT = Object.fromEntries(DATA.activities.map(a => [a.id, a]));
+const MOVE = Object.fromEntries(DATA.moves.map(m => [m.id, m]));
+const THEME = Object.fromEntries(DATA.themes.map(t => [t.id, t]));
+const GROUP = Object.fromEntries(DATA.themeGroups.map(g => [g.id, g]));
+const COMP = Object.fromEntries(DATA.companies.map(c => [c.id, c]));
+const TYPE_ORDER = ["素材", "装置", "ファウンドリ・OSAT", "IDM", "IP・EDA", "ファブレス", "システム・クラウド"];
+const MOVE_COLOR = {IN: "#7fc79a", OUT: "#8fb0dc", COST: "#d3ad8b", VA: "#fcce8d", OUTSOURCE: "#f95142", INSOURCE: "#ff8f46"};
+const ICON = g => `assets/icons/grp_${g}.png`;
+
+// 企業の色：黄金角で色相を散らし、暗い面に沈む彩度で塗る
+const COLOR = {};
+DATA.companies.forEach((c, i) => {
+  const h = Math.round((i * 137.5 + 20) % 360);
+  COLOR[c.id] = {fill: `hsl(${h},30%,30%)`, fill2: `hsl(${h},30%,25%)`, stroke: `hsl(${h},38%,52%)`, sw: `hsl(${h},45%,58%)`};
+});
+
+const chainKey = ch => `${ch.company}.${ch.segment}`;
+const blockKey = (ck, layer) => `${ck}:${layer}`;
+const byDecade = {};
+DATA.decades.forEach(d => byDecade[d] = []);
+DATA.chains.forEach(ch => byDecade[ch.decade].push(ch));
+
+// ---------- 状態（ブラウザ内に保存） ----------
+const STORE = "vcview.v1";
+const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } })();
+const S = Object.assign({
+  decade: "2020s", off: {}, segOff: {}, open: {}, mfg: false, diff: false, links: false, onlyTheme: false, sel: null, ifs: {}
+}, saved);
+const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} };
+
+// ---------- if を反映したチェーン ----------
+function ifOf(decade, ck) { return ((S.ifs[decade] || {})[ck]) || null; }
+function ifMut(ck) {
+  const d = S.ifs[S.decade] || (S.ifs[S.decade] = {});
+  return d[ck] || (d[ck] = {rm: {}, va: {}, cost: {}, addIn: {}, addOut: {}, adopt: {}});
+}
+function findRawBlock(decade, key) {
+  const [ck, layer] = key.split(":");
+  const ch = byDecade[decade].find(c => chainKey(c) === ck);
+  return ch && ch.blocks.find(b => b.layer === layer);
+}
+function effChains(decade) {
+  return byDecade[decade].map(ch => {
+    const ck = chainKey(ch), f = ifOf(decade, ck);
+    let blocks = ch.blocks.map(b => Object.assign({}, b, {key: blockKey(ck, b.layer), ck, company: ch.company, segment: ch.segment}));
+    if (f) {
+      Object.entries(f.adopt || {}).forEach(([layer, srcKey]) => {
+        if (blocks.some(b => b.layer === layer)) return;
+        const src = findRawBlock(decade, srcKey);
+        if (!src) return;
+        blocks.push(Object.assign({}, src, {key: blockKey(ck, layer), ck, company: ch.company, segment: ch.segment, ifAdopt: srcKey}));
+      });
+      blocks.sort((a, b) => LAYERS.indexOf(a.layer) - LAYERS.indexOf(b.layer));
+      blocks.forEach(b => {
+        if (f.rm && f.rm[b.layer]) b.ifRemoved = true;
+        if (f.va && f.va[b.layer]) { b.ifVa = f.va[b.layer]; b.va = Math.max(1, Math.min(5, b.va + b.ifVa)); }
+        if (f.cost && f.cost[b.layer]) b.ifCost = true;
+        if (f.addIn && f.addIn[b.layer]) { b.ifIn = f.addIn[b.layer].slice(); b.in = b.in.concat(b.ifIn); }
+        if (f.addOut && f.addOut[b.layer]) { b.ifOut = f.addOut[b.layer].slice(); b.out = b.out.concat(b.ifOut); }
+      });
+    }
+    return {ck, company: ch.company, segment: ch.segment, blocks, isIf: !!f};
+  });
+}
+
+// ---------- 接続の形 ----------
+const PROF = {
+  mat: (() => { const p = []; for (let i = 0; i <= 10; i++) { const t = Math.PI - Math.PI * i / 10; p.push([Math.cos(t), Math.sin(t)]); } return p; })(),
+  tool: [[-.75, 0], [-.75, 1], [.75, 1], [.75, 0]],
+  ip: [[-1, 0], [0, 1], [1, 0]],
+  cap: [[-.55, 0], [-1, 1], [1, 1], [.55, 0]],
+  semi: [[-1, 0], [-1, 1], [-.28, 1], [-.28, .35], [.28, .35], [.28, 1], [1, 1], [1, 0]],
+  prod: [[-1, 0], [-.5, 1], [.5, 1], [1, 0]],
+  svc: [[-1, 0], [-.7, 1], [0, .3], [.7, 1], [1, 0]],
+};
+// 中心 c、辺の向き t、法線 n に沿って形の点を並べる（u は t 方向に増える）
+function portPts(cx, cy, t, n, flow, hh, dd) {
+  return PROF[flow].map(([u, v]) => [cx + t[0] * u * hh + n[0] * v * dd, cy + t[1] * u * hh + n[1] * v * dd]);
+}
+const PIN_Y = 20, HH = 9, DD = 9, SH = 6, SD = 6, SP0 = 30, SPD = 22;
+function blockPath(x, y, w, h, b) {
+  const pts = [[x, y]];
+  b.in.slice(1).forEach((f, i) => pts.push(...portPts(x + SP0 + i * SPD, y, [1, 0], [0, 1], f, SH, SD)));
+  pts.push([x + w, y]);
+  pts.push(...portPts(x + w, y + PIN_Y, [0, 1], [1, 0], b.out[0], HH, DD));
+  pts.push([x + w, y + h]);
+  const sec = b.out.slice(1).map((f, i) => [x + SP0 + i * SPD, f]).reverse();
+  sec.forEach(([px, f]) => pts.push(...portPts(px, y + h, [-1, 0], [0, 1], f, SH, SD)));
+  pts.push([x, y + h]);
+  pts.push(...portPts(x, y + PIN_Y, [0, -1], [1, 0], b.in[0], HH, DD));
+  return "M" + pts.map(p => p[0].toFixed(1) + "," + p[1].toFixed(1)).join("L") + "Z";
+}
+function flowSwatch(flow, size = 16) {
+  // 右向きの凸を小さく描いた見本
+  const p = portPts(4, size / 2, [0, 1], [1, 0], flow, size * .38, size * .42);
+  const pts = [[0, 2], [4, 2], ...p, [4, size - 2], [0, size - 2]];
+  return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}"><path d="M${pts.map(q => q.join(",")).join("L")}Z" fill="${FLOW[flow].color}"/></svg>`;
+}
+
+// ---------- 配置 ----------
+const GUT = 172, COLW = 182, COLW_MFG = 352, HEADH = 54, COHEAD = 22, ROWPAD = 14;
+const colW = l => (l === "MFG" && S.mfg) ? COLW_MFG : COLW;
+function colX(l) { let x = GUT; for (const id of LAYERS) { if (id === l) return x; x += colW(id); } return x; }
+function blockH(b) {
+  let h = 38 + b.va * 7;
+  if (S.mfg && b.layer === "MFG" && (b.mfg || b.serves)) h = Math.max(h, 98);
+  return h;
+}
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]));
+const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+
+function visibleChains(chains) {
+  return chains.filter(ch => !S.off[ch.company] && !S.segOff[ch.ck]);
+}
+function orderCompanies(chains) {
+  const minL = {};
+  chains.forEach(ch => ch.blocks.forEach(b => {
+    const i = LAYERS.indexOf(b.layer);
+    if (minL[ch.company] == null || i < minL[ch.company]) minL[ch.company] = i;
+  }));
+  const idx = Object.fromEntries(DATA.companies.map((c, i) => [c.id, i]));
+  return Object.keys(minL).sort((a, b) => minL[a] - minL[b] || idx[a] - idx[b]);
+}
+
+// ---------- 相手探し ----------
+function partnersOf(sel, chains) {
+  const all = chains.flatMap(ch => ch.blocks.filter(b => !b.ifRemoved));
+  const links = DATA.links.filter(l => l.decade === S.decade);
+  const linked = new Map();
+  links.forEach(l => {
+    if (l.from === sel.key) linked.set(l.to, {dir: "down", flow: l.flow, note: l.note});
+    if (l.to === sel.key) linked.set(l.from, {dir: "up", flow: l.flow, note: l.note});
+  });
+  const selThemes = new Set(sel.themes || []);
+  const selGroups = new Set((sel.themes || []).map(t => THEME[t] && THEME[t].group));
+  const steps = s => new Set((s || "").split(/\s+/).filter(Boolean));
+  const out = [];
+  all.forEach(b => {
+    if (b.ck === sel.ck) return;
+    const up = [...new Set(sel.in.filter(f => b.out.includes(f)))];     // b が sel に供給できる
+    const down = [...new Set(sel.out.filter(f => b.in.includes(f)))];   // sel が b に供給できる
+    const lk = linked.get(b.key);
+    if (!up.length && !down.length && !lk) return;
+    const shared = (b.themes || []).filter(t => selThemes.has(t));
+    const sharedG = [...new Set((b.themes || []).map(t => THEME[t] && THEME[t].group).filter(g => selGroups.has(g)))];
+    const sv = [...steps(b.serves)].filter(s => steps(sel.mfg).has(s)).concat([...steps(sel.serves)].filter(s => steps(b.mfg).has(s)));
+    const strong = !!lk || shared.length > 0 || sv.length > 0;   // グループだけの重なりは「形だけ」側に置く
+    out.push({b, up, down, linked: lk, shared, sharedG, serves: sv, strong,
+      score: (lk ? 100 : 0) + shared.length * 10 + sharedG.length * 4 + sv.length * 3});
+  });
+  out.sort((a, b) => b.score - a.score);
+  return out;
+}
+
+// ---------- 描画 ----------
+const svg = document.getElementById("cv");
+function render() {
+  persist();
+  renderDecades();
+  renderLeft();
+  const chains = effChains(S.decade);
+  const vis = visibleChains(chains);
+  const prev = DATA.decades[DATA.decades.indexOf(S.decade) - 1];
+  const prevChains = prev ? Object.fromEntries(byDecade[prev].map(ch => [chainKey(ch), ch])) : {};
+  const evs = DATA.events.filter(e => e.decade === S.decade);
+
+  let sel = null;
+  if (S.sel) sel = chains.flatMap(c => c.blocks).find(b => b.key === S.sel) || null;
+  if (!sel) S.sel = null;
+  const partners = sel ? partnersOf(sel, chains) : [];
+  const pmap = new Map(partners.map(p => [p.b.key, p]));
+
+  const W = colX("SVC") + COLW + 40;
+  const parts = [];
+  const pos = {};   // blockKey -> {x,y,w,h}
+  let y = HEADH;
+
+  // 列の帯
+  const bandParts = [];
+  LAYERS.forEach((l, i) => {
+    bandParts.push(`<rect class="colband ${i % 2 ? "alt" : ""}" x="${colX(l)}" y="0" width="${colW(l)}" height="__H__"/>`);
+  });
+  // 列見出し
+  const head = LAYERS.map(l => {
+    const x = colX(l), L = LAYER[l];
+    let s = `<g class="colhead"><image href="${ICON(L.icon.replace("grp_", ""))}" x="${x + 10}" y="8" width="36" height="36" style="image-rendering:pixelated"/>` +
+      `<text x="${x + 52}" y="26">${esc(L.name)}</text>`;
+    if (l === "MFG" && S.mfg) s += `<text x="${x + 52}" y="42" style="font-size:10px;font-weight:400;fill:var(--text-secondary)">前工程 ｜ 後工程 ｜ 横断</text>`;
+    return s + "</g>";
+  }).join("");
+
+  if (!vis.length) {
+    parts.push(`<text class="empty" x="${GUT + 20}" y="${HEADH + 40}">この年代に表示する企業がありません。左の一覧で企業を ON にしてください。</text>`);
+    y += 80;
+  }
+
+  const comps = orderCompanies(vis);
+  comps.forEach(cid => {
+    const c = COMP[cid], col = COLOR[cid];
+    parts.push(`<g class="cohead"><rect x="8" y="${y + 4}" width="6" height="14" rx="1" fill="${col.sw}"/>` +
+      `<text x="20" y="${y + 16}">${esc(c.name)}</text>` +
+      `<text x="20" y="${y + 16}" dx="${[...c.name].reduce((a, ch) => a + (ch.charCodeAt(0) < 256 ? 7.5 : 12.5), 0) + 10}" style="font-size:10.5px;font-weight:400;fill:var(--text-muted)">${esc(c.type)}・${esc(c.country)}</text></g>`);
+    y += COHEAD;
+    c.segments.forEach(sg => {
+      const ch = vis.find(v => v.company === cid && v.segment === sg.id);
+      if (!ch) return;
+      const rowTop = y + 6;
+      const pch = prevChains[ch.ck];
+      let rowH = Math.max(...ch.blocks.map(blockH), 52);
+      const ghosts = [];
+      if (S.diff && pch) {
+        pch.blocks.forEach(pb => { if (!ch.blocks.some(b => b.layer === pb.layer)) ghosts.push(pb); });
+      }
+      // 行ラベル
+      const segName = sg.name;
+      parts.push(`<text class="seglabel" x="22" y="${rowTop + 16}"><title>${esc(segName)}</title>${esc(clip(segName, 13))}</text>`);
+      if (segName.length > 13) parts.push(`<text class="seglabel" x="22" y="${rowTop + 30}">${esc(clip(segName.slice(12), 13))}</text>`);
+      if (ch.isIf) parts.push(`<text x="22" y="${rowTop + 46}" style="font-size:10px;fill:var(--sign)">if 入力あり</text>`);
+      // 前年代の影
+      ghosts.forEach(pb => {
+        const x = colX(pb.layer), w = colW(pb.layer), h = 38 + pb.va * 7;
+        parts.push(`<g class="ghost"><path class="body" d="${blockPath(x, rowTop, w, h, pb)}"/>` +
+          `<text x="${x + 14}" y="${rowTop + 16}">${esc(clip("前の年代：" + pb.label, Math.floor((w - 24) / 10.5)))}</text></g>`);
+      });
+      // ブロック
+      ch.blocks.forEach(b => {
+        const x = colX(b.layer), w = colW(b.layer), h = blockH(b);
+        pos[b.key] = {x, y: rowTop, w, h};
+        let cls = "blk";
+        if (b.ifAdopt || b.ifVa || b.ifCost || b.ifIn || b.ifOut) cls += " if";
+        if (b.ifRemoved) cls += " removed";
+        if (sel) {
+          if (b.key === sel.key) cls += " sel";
+          else {
+            const p = pmap.get(b.key);
+            if (p && p.linked) cls += " linked";
+            else if (p && p.strong) cls += " cand";
+            else if (p && !S.onlyTheme) cls += " weak";
+            else if (b.ck !== sel.ck) cls += " dim";
+          }
+        }
+        const fillC = b.ifAdopt ? COLOR[b.ifAdopt.split(".")[0]].fill : col.fill;
+        let g = `<g class="${cls}" data-key="${b.key}"><title>${esc(c.name)}｜${esc(b.label)}</title>` +
+          `<path class="body" d="${blockPath(x, rowTop, w, h, b)}" fill="${fillC}" stroke="${col.stroke}"/>`;
+        g += `<g class="inner">`;
+        const isNew = S.diff && prev && (!pch || !pch.blocks.some(pb => pb.layer === b.layer));
+        const maxC = Math.floor((w - 30 - (isNew ? 30 : 0)) / 11.2);
+        g += `<text class="lbl" x="${x + 15}" y="${rowTop + 15}">${esc(clip((b.ifAdopt ? "if 取込：" : "") + b.label, maxC))}</text>`;
+        if (isNew) g += `<rect x="${x + w - 40}" y="${rowTop + 5}" width="30" height="13" rx="3" fill="#7fc79a"/><text class="newtag" x="${x + w - 25}" y="${rowTop + 15}" text-anchor="middle">NEW</text>`;
+        // 主活動のチップ
+        DATA.activities.forEach((a, i) => {
+          const on = (b.acts || "").includes(a.id);
+          const cx = x + 15 + i * 13, cy = rowTop + 23;
+          g += `<rect x="${cx}" y="${cy}" width="11" height="11" rx="2" fill="${on ? "#e9dcc6" : "none"}" stroke="${on ? "none" : "rgba(243,237,227,.25)"}"/>` +
+            `<text class="chip" x="${cx + 5.5}" y="${cy + 8.5}" style="fill:${on ? "#1e1610" : "rgba(243,237,227,.35)"}">${a.id}</text>`;
+        });
+        // 製造の工程（展開時）
+        if (S.mfg && b.layer === "MFG" && (b.mfg || b.serves)) {
+          const mine = new Set((b.mfg || "").split(/\s+/)), sv = new Set((b.serves || "").split(/\s+/));
+          const cw = (w - 30) / DATA.mfgSteps.length;
+          DATA.mfgSteps.forEach((s, i) => {
+            const sx = x + 15 + i * cw + (s.stage === "後工程" ? 2 : 0) + (s.stage === "横断" ? 4 : 0), sy = rowTop + 42;
+            const f = mine.has(s.id) ? "#d9a066" : "none";
+            const st = sv.has(s.id) ? "#84a3a5" : (mine.has(s.id) ? "none" : "rgba(243,237,227,.2)");
+            g += `<rect x="${sx}" y="${sy}" width="${cw - 3}" height="16" rx="2" fill="${f}" stroke="${st}" stroke-width="${sv.has(s.id) ? 1.6 : 1}"/>`;
+            g += `<text class="stepTxt" x="${sx + (cw - 3) / 2}" y="${sy + 27}">${esc(s.name.slice(0, 3))}</text>`;
+            if (sv.has(s.id)) g += `<circle cx="${sx + (cw - 3) / 2}" cy="${sy + 8}" r="2.5" fill="#84a3a5"/>`;
+          });
+        }
+        // テーマグループのアイコン
+        const gs = [...new Set((b.themes || []).map(t => THEME[t] && THEME[t].group).filter(Boolean))].slice(0, 3);
+        gs.forEach((gid, i) => {
+          g += `<image href="${ICON(gid)}" x="${x + w - 30 - i * 22}" y="${rowTop + h - 26}" width="20" height="20" style="image-rendering:pixelated"><title>${esc(GROUP[gid].name)}</title></image>`;
+        });
+        // 六つの動き（この年代の出来事）
+        const mv = evs.filter(e => `${e.company}.${e.segment}:${e.layer}` === b.key);
+        mv.forEach((e, i) => {
+          g += `<text class="badge" x="${x + 15 + i * 16}" y="${rowTop + h - 10}" style="fill:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}<title>${e.year} ${esc(e.title)}</title></text>`;
+        });
+        if (b.ifCost) g += `<text class="badge" x="${x + w - 30 - gs.length * 22}" y="${rowTop + h - 10}" style="fill:${MOVE_COLOR.COST}">▼</text>`;
+        if (b.ifRemoved) g += `<text x="${x + w - 12}" y="${rowTop + h - 30}" text-anchor="end" style="font-size:11px;font-weight:700;fill:var(--sign)">if 外部化</text>`;
+        g += `</g></g>`;
+        parts.push(g);
+      });
+      y += rowH + ROWPAD;
+    });
+    y += 6;
+  });
+
+  // 接続線
+  const lines = [];
+  const curve = (a, b2, cls, flow) => {
+    const pa = pos[a], pb = pos[b2];
+    if (!pa || !pb) return;
+    const x1 = pa.x + pa.w + DD, y1 = pa.y + PIN_Y, x2 = pb.x, y2 = pb.y + PIN_Y;
+    const dx = Math.max(60, Math.abs(x2 - x1) * .45);
+    const c1 = x2 > x1 ? x1 + dx : x1 + 90, c2 = x2 > x1 ? x2 - dx : x2 - 90;
+    const color = cls === "real" && flow ? `style="stroke:${FLOW[flow].color}"` : "";
+    lines.push(`<path class="lnk ${cls}" ${color} d="M${x1},${y1} C${c1},${y1} ${c2},${y2} ${x2},${y2}"/>`);
+  };
+  if (S.links && !sel) DATA.links.filter(l => l.decade === S.decade).forEach(l => curve(l.from, l.to, "all"));
+  let candLines = 0;
+  if (sel) partners.forEach(p => {
+    if (!(p.linked || p.strong)) return;
+    if (!p.linked && ++candLines > 10) return;   // 候補の線は点数の高い 10 本まで
+    const upstream = p.linked ? p.linked.dir === "up" : p.up.length > 0;
+    const [a, b2] = upstream ? [p.b.key, sel.key] : [sel.key, p.b.key];
+    curve(a, b2, p.linked ? "real" : "cand", p.linked && p.linked.flow);
+  });
+
+  const H = Math.max(y + 30, 300);
+  svg.setAttribute("width", W);
+  svg.setAttribute("height", H);
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  svg.innerHTML = bandParts.join("").replace(/__H__/g, H) + head + parts.join("") + lines.join("");
+
+  renderRight(sel, partners, chains, evs);
+  renderEvents(evs);
+}
+
+// ---------- 年代 ----------
+function renderDecades() {
+  const el = document.getElementById("decades");
+  el.innerHTML = DATA.decades.map(d => {
+    const n = DATA.events.filter(e => e.decade === d).length;
+    return `<button data-d="${d}" class="${d === S.decade ? "on" : ""}" title="転換点 ${n} 件">${d}<span class="dots">${"<i></i>".repeat(Math.min(n, 8))}</span></button>`;
+  }).join("");
+}
+document.getElementById("decades").addEventListener("click", e => {
+  const b = e.target.closest("button[data-d]");
+  if (!b) return;
+  S.decade = b.dataset.d;
+  render();
+});
+
+// ---------- 左パネル ----------
+function renderLeft() {
+  const present = new Set(byDecade[S.decade].map(ch => ch.company));
+  const presentSeg = new Set(byDecade[S.decade].map(chainKey));
+  let h = `<h3>企業（${S.decade}）</h3><div class="bulk"><button data-bulk="all">すべて</button><button data-bulk="none">なし</button><button data-bulk="present">この年代の企業</button></div>`;
+  TYPE_ORDER.forEach(type => {
+    const cs = DATA.companies.filter(c => c.type === type);
+    if (!cs.length) return;
+    h += `<h3>${esc(type)}</h3>`;
+    cs.forEach(c => {
+      const on = !S.off[c.id], open = !!S.open[c.id];
+      h += `<div class="co ${present.has(c.id) ? "" : "absent"}"><div class="co-row">` +
+        `<button class="caret" data-open="${c.id}" title="事業を開く・閉じる">${open ? "▼" : "▶"}</button>` +
+        `<label><input type="checkbox" data-co="${c.id}" ${on ? "checked" : ""}><span class="sw" style="background:${COLOR[c.id].sw}"></span><span class="nm">${esc(c.name)}</span></label></div>`;
+      if (open) {
+        h += `<div class="segs">` + c.segments.map(sg => {
+          const k = `${c.id}.${sg.id}`;
+          return `<label class="${presentSeg.has(k) ? "" : "absent"}"><input type="checkbox" data-seg="${k}" ${S.segOff[k] ? "" : "checked"} ${on ? "" : "disabled"}>${esc(sg.name)}</label>`;
+        }).join("") + `</div>`;
+      }
+      h += `</div>`;
+    });
+  });
+  document.getElementById("left").innerHTML = h;
+}
+document.getElementById("left").addEventListener("click", e => {
+  const o = e.target.closest("[data-open]");
+  if (o) { S.open[o.dataset.open] = !S.open[o.dataset.open]; render(); return; }
+  const bk = e.target.closest("[data-bulk]");
+  if (bk) {
+    const present = new Set(byDecade[S.decade].map(ch => ch.company));
+    DATA.companies.forEach(c => {
+      if (bk.dataset.bulk === "all") delete S.off[c.id];
+      else if (bk.dataset.bulk === "none") S.off[c.id] = true;
+      else if (present.has(c.id)) delete S.off[c.id]; else S.off[c.id] = true;
+    });
+    render();
+  }
+});
+document.getElementById("left").addEventListener("change", e => {
+  const t = e.target;
+  if (t.dataset.co) { if (t.checked) delete S.off[t.dataset.co]; else S.off[t.dataset.co] = true; }
+  if (t.dataset.seg) { if (t.checked) delete S.segOff[t.dataset.seg]; else S.segOff[t.dataset.seg] = true; }
+  render();
+});
+
+// ---------- 右パネル ----------
+function flowTags(list, ifList) {
+  const n = list.length - (ifList ? ifList.length : 0);
+  return list.map((f, i) => `<span class="flowtag ${i >= n ? "if" : ""}">${flowSwatch(f)}${esc(FLOW[f].name)}${i === 0 ? "" : (i >= n ? "（if）" : "")}</span>`).join("");
+}
+function blockName(b) { return `${COMP[b.company].name}｜${b.label}`; }
+
+function renderRight(sel, partners, chains, evs) {
+  const el = document.getElementById("right");
+  if (!sel) { el.innerHTML = legendHTML(); return; }
+  const c = COMP[sel.company], sg = c.segments.find(s => s.id === sel.segment);
+  let h = `<h2>${esc(sel.label)}</h2><div class="sub">${esc(c.name)}｜${esc(sg.name)}｜${S.decade}｜${esc(LAYER[sel.layer].name)}</div>`;
+  if (sel.ifAdopt) h += `<div class="note">if：${esc(blockName(Object.assign({company: sel.ifAdopt.split(".")[0]}, findRawBlock(S.decade, sel.ifAdopt))))} を取り込んだ仮説のブロック</div>`;
+  if (sel.note) h += `<div class="note">${esc(sel.note)}</div>`;
+  h += `<div class="kv"><b>主活動</b><span>${(sel.acts || "").split("").map(a => esc(ACT[a].name)).join("・") || "—"}</span>` +
+    `<b>入力</b><span>${flowTags(sel.in, sel.ifIn)}</span><b>出力</b><span>${flowTags(sel.out, sel.ifOut)}</span>` +
+    `<b>付加価値</b><span>${"■".repeat(sel.va)}${"□".repeat(5 - sel.va)}${sel.ifVa ? "（if " + (sel.ifVa > 0 ? "+" : "") + sel.ifVa + "）" : ""}</span>`;
+  if (sel.mfg) h += `<b>自社工程</b><span>${sel.mfg.split(/\s+/).map(s => esc(DATA.mfgSteps.find(m => m.id === s).name)).join("・")}</span>`;
+  if (sel.serves) h += `<b>供給工程</b><span>${sel.serves.split(/\s+/).map(s => esc(DATA.mfgSteps.find(m => m.id === s).name)).join("・")}</span>`;
+  h += `</div>`;
+  if ((sel.themes || []).length) {
+    h += `<h4>要素技術（semi-tech の大テーマ）</h4><div class="themes">` + sel.themes.map(t => {
+      const th = THEME[t];
+      return `<div class="theme"><img src="${ICON(th.group)}" alt="">${esc(t)} ${esc(th.name)}</div>`;
+    }).join("") + `</div>`;
+  }
+  const mine = evs.filter(e => e.company === sel.company && e.segment === sel.segment);
+  if (mine.length) {
+    h += `<h4>この年代の動き（${esc(sg.name)}）</h4><ul class="evlist">` + mine.map(e =>
+      `<li><span class="mv" style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span>${e.year} ${esc(e.title)}${e.source ? `<span class="sub">（${esc(e.source)}）</span>` : ""}</li>`).join("") + `</ul>`;
+  }
+  // 相手
+  const occupied = new Set(chains.find(ch => ch.ck === sel.ck).blocks.map(b => b.layer));
+  const li = (p, kind) => {
+    const b = p.b, hidden = S.off[b.company] || S.segOff[b.ck];
+    const why = [];
+    if (p.linked) why.push((p.linked.dir === "up" ? "← " : "→ ") + FLOW[p.linked.flow].name + (p.linked.note ? "：" + p.linked.note : ""));
+    else {
+      if (p.up.length) why.push("← " + p.up.map(f => FLOW[f].name).join("・"));
+      if (p.down.length) why.push("→ " + p.down.map(f => FLOW[f].name).join("・"));
+    }
+    if (p.shared.length) why.push("テーマ " + p.shared.join("・"));
+    else if (p.sharedG.length) why.push("グループ " + p.sharedG.map(g => GROUP[g].name).join("・"));
+    if (p.serves.length) why.push("工程 " + p.serves.map(s => DATA.mfgSteps.find(m => m.id === s).name).join("・"));
+    const canAdopt = !p.linked || true;
+    const adopt = canAdopt && !occupied.has(b.layer) && !b.ifAdopt ? `<button data-adopt="${b.key}" title="このブロックを自社に取り込んだら（if）">取り込む</button>` : "";
+    const color = kind === "linked" ? "var(--a)" : kind === "cand" ? "var(--sign)" : "var(--teal)";
+    return `<li data-go="${b.key}"><span class="dot" style="background:${color}"></span><div><div class="who">${esc(COMP[b.company].name)}<span class="sub">｜${esc(b.label)}</span>${hidden ? ' <span class="hid">（非表示）</span>' : ""}</div><div class="why">${esc(why.join("　"))}</div></div>${adopt}</li>`;
+  };
+  const L = partners.filter(p => p.linked), C = partners.filter(p => !p.linked && p.strong), Wk = partners.filter(p => !p.linked && !p.strong);
+  h += `<h4>接続済み（${L.length}）</h4>` + (L.length ? `<ul class="plist">${L.map(p => li(p, "linked")).join("")}</ul>` : `<div class="hint">この年代の接続データはありません。</div>`);
+  h += `<h4>未接続の有力候補（${C.length}）</h4><div class="hint">形が合い、大テーマか工程も重なる相手（線は上位10件）。</div>` + (C.length ? `<ul class="plist">${C.slice(0, 14).map(p => li(p, "cand")).join("")}</ul>` : "");
+  if (!S.onlyTheme && Wk.length) h += `<h4>形だけ合う相手（${Wk.length}）</h4><ul class="plist">${Wk.slice(0, 8).map(p => li(p, "weak")).join("")}</ul>`;
+  // if レバー
+  const f = ifOf(S.decade, sel.ck) || {};
+  const on = (k) => f[k] && f[k][sel.layer];
+  const opts = DATA.flows.map(fl => `<option value="${fl.id}">${esc(fl.name)}</option>`).join("");
+  h += `<h4>if：もしこの事業がこう動いたら</h4><div class="levers">` +
+    `<button data-if="rm" class="${on("rm") ? "on" : ""}">↗ 外に切り出す</button>` +
+    `<button data-if="cost" class="${on("cost") ? "on" : ""}">▼ コストを下げる</button>` +
+    `<button data-if="va+">▲ 付加価値を上げる</button>` +
+    `<button data-if="va-">△ 付加価値を下げる</button>` +
+    `<div class="row2"><select id="ifInSel">${opts}</select><button data-if="in">← 入力を増やす</button></div>` +
+    `<div class="row2"><select id="ifOutSel">${opts}</select><button data-if="out">→ 出力を増やす</button></div>` +
+    `<div class="row2"><button data-if="clear" style="flex:1">この事業の if を消す</button></div></div>` +
+    `<div class="hint" style="margin-top:6px">内に取り込む（↙）は、上の候補の「取り込む」から。if は破線で重ねて描き、このブラウザにだけ年代ごとに保存します。</div>`;
+  el.innerHTML = h;
+}
+
+function legendHTML() {
+  let h = `<h2>見方</h2><div class="hint">ブロックを押すと、かみ合う相手が光ります。左の一覧で企業と事業を ON/OFF、上で年代を切り替えます。</div>`;
+  h += `<h4>ブロック</h4><div class="hint">1 行 = 1 企業の 1 事業（IR セグメント）。列 = 5 階層。高さ = 付加価値の大きさ。小さな文字は自社で持つ主活動：` +
+    DATA.activities.map(a => `<b>${a.id}</b> ${esc(a.name)}`).join("、") + `。右下のアイコンは要素技術のグループ。</div>`;
+  h += `<h4>凸凹の形 = やりとりされるもの</h4><div class="legend">` +
+    DATA.flows.map(f => `<div class="lg">${flowSwatch(f.id, 20)}<span><b>${esc(f.name)}</b>　<span class="sub">${esc(f.desc)}</span></span></div>`).join("") +
+    `<div class="hint">左端の凹 = 主な入力、右端の凸 = 主な出力。上辺の凹・下辺の凸は副次の入力・出力。同じ事業の隣り合うブロックは凸凹がかみ合います（社内の接続）。</div></div>`;
+  h += `<h4>六つの動き</h4><div class="legend">` +
+    DATA.moves.map(m => `<div class="lg"><span class="mv" style="color:${MOVE_COLOR[m.id]}">${m.glyph}</span>${esc(m.name)}</div>`).join("") +
+    `<div class="hint">「−」付きは逆向き（撤退・低下）。下の帯は、この年代の転換点です。</div></div>`;
+  h += `<h4>光り方</h4><div class="legend">` +
+    `<div class="lg"><span class="glowkey" style="box-shadow:0 0 6px 2px var(--accent);border:2px solid var(--accent)"></span>選んだブロック</div>` +
+    `<div class="lg"><span class="glowkey" style="box-shadow:0 0 6px 2px var(--a);border:2px solid var(--a)"></span>接続済み（データにある取引）</div>` +
+    `<div class="lg"><span class="glowkey" style="box-shadow:0 0 6px 2px var(--sign);border:2px dashed var(--sign)"></span>未接続の有力候補（形＋テーマ/工程）</div>` +
+    `<div class="lg"><span class="glowkey" style="border:1.5px dotted var(--teal)"></span>形だけ合う相手</div></div>`;
+  h += `<h4>製造を工程まで展開</h4><div class="hint">製造の列が広がり、前工程・後工程・横断の 11 工程が並びます。塗り = 自社で行う工程、青緑の枠と点 = 装置・材料で供給する工程。</div>`;
+  return h;
+}
+
+document.getElementById("right").addEventListener("click", e => {
+  const go = e.target.closest("[data-go]");
+  const ad = e.target.closest("[data-adopt]");
+  const iv = e.target.closest("[data-if]");
+  if (ad) {
+    const sel = S.sel, ck = sel.split(":")[0], src = ad.dataset.adopt, layer = src.split(":")[1];
+    ifMut(ck).adopt[layer] = src;
+    render();
+    return;
+  }
+  if (iv) {
+    const [ck, layer] = S.sel.split(":");
+    const m = ifMut(ck), k = iv.dataset.if;
+    const toggle = (o) => { if (o[layer]) delete o[layer]; else o[layer] = 1; };
+    if (k === "rm") toggle(m.rm);
+    else if (k === "cost") toggle(m.cost);
+    else if (k === "va+" || k === "va-") { m.va[layer] = (m.va[layer] || 0) + (k === "va+" ? 1 : -1); if (!m.va[layer]) delete m.va[layer]; }
+    else if (k === "in" || k === "out") {
+      const f = document.getElementById(k === "in" ? "ifInSel" : "ifOutSel").value;
+      const o = k === "in" ? m.addIn : m.addOut;
+      o[layer] = (o[layer] || []).concat(f).slice(-4);
+    }
+    else if (k === "clear") {
+      delete S.ifs[S.decade][ck];
+      const blk = byDecade[S.decade].find(c => chainKey(c) === ck);
+      if (!blk || !blk.blocks.some(b => b.layer === layer)) S.sel = null;
+    }
+    render();
+    return;
+  }
+  if (go && !e.target.closest("button")) {
+    const key = go.dataset.go, ck = key.split(":")[0], cid = ck.split(".")[0];
+    delete S.off[cid]; delete S.segOff[ck];
+    S.sel = key;
+    render();
+    scrollToKey(key);
+  }
+});
+
+// ---------- 下の帯：転換点 ----------
+function renderEvents(evs) {
+  const el = document.getElementById("events");
+  const list = evs.slice().sort((a, b) => a.year - b.year);
+  el.innerHTML = `<span class="lab">${S.decade} の転換点</span>` + (list.length ? list.map(e =>
+    `<span class="ev" data-ev="${e.company}.${e.segment}:${e.layer}" title="${esc(e.note || e.title)}"><span class="y">${e.year}</span><span class="mv" style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span> ${esc(COMP[e.company].name)}：${esc(e.title)}</span>`).join("")
+    : `<span class="hint">この年代の転換点はまだ入っていません。</span>`);
+}
+document.getElementById("events").addEventListener("click", e => {
+  const ev = e.target.closest("[data-ev]");
+  if (!ev) return;
+  const key = ev.dataset.ev, ck = key.split(":")[0];
+  delete S.off[ck.split(".")[0]]; delete S.segOff[ck];
+  const exists = effChains(S.decade).some(ch => ch.blocks.some(b => b.key === key));
+  S.sel = exists ? key : null;
+  render();
+  if (exists) scrollToKey(key);
+});
+
+function scrollToKey(key) {
+  const g = svg.querySelector(`[data-key="${CSS.escape(key)}"]`);
+  if (g) g.scrollIntoView({block: "center", inline: "nearest", behavior: "smooth"});
+}
+
+// ---------- 描画面の操作 ----------
+svg.addEventListener("click", e => {
+  const g = e.target.closest(".blk");
+  S.sel = g ? (S.sel === g.dataset.key ? null : g.dataset.key) : null;
+  render();
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && S.sel) { S.sel = null; render(); } });
+
+const tg = (id, k) => {
+  const el = document.getElementById(id);
+  el.checked = !!S[k];
+  el.addEventListener("change", () => { S[k] = el.checked; render(); });
+};
+tg("tgMfg", "mfg"); tg("tgDiff", "diff"); tg("tgLinks", "links"); tg("tgTheme", "onlyTheme");
+document.getElementById("btnIfReset").addEventListener("click", () => { delete S.ifs[S.decade]; render(); });
+
+render();
+})();
