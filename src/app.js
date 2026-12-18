@@ -748,6 +748,49 @@ function forcesModel(sel) {
   return {chain, blocks, sup, cus, rv, entrants, subs, power, supMin, cusMin};
 }
 const LV = ["—", "弱", "中", "強"];
+// 六つの動きが 5 つの力のどこに効くか（考え方の表）
+const MOVE_FORCE = {
+  IN: ["供給者", "供給元や入力を増やし、特定のサプライヤへの依存を薄める（供給者の力を弱める）"],
+  OUT: ["買い手", "売り先・出力を増やし、特定の顧客への依存を薄める（買い手の力を弱める）"],
+  COST: ["競合・新規参入", "コスト優位で価格競争に備え、新規参入の壁を高くする"],
+  VA: ["競合・買い手", "差別化で競合との正面衝突を避け、顧客に対する価格決定力を持つ"],
+  OUTSOURCE: ["供給者", "工程を外に任せて身軽になる代わりに、その担い手への依存が生まれる（供給者の力が強まりうる）"],
+  INSOURCE: ["供給者・代替", "外部が担っていた工程を取り込み、供給者の力を抑える。元の供給者にとっては代替の脅威になる"],
+};
+function namesOf(arr, n = 3) {
+  const names = [...new Set(arr.map(b => COMP[b.company].name))];
+  if (!names.length) return "";
+  return names.slice(0, n).join("・") + (names.length > n ? " など" : "");
+}
+function moveExplain(e, m, sel) {
+  const ext = groups => Object.values(groups).flat().filter(x => !x.own).sort((a, b) => (b.p.linked ? 1 : 0) - (a.p.linked ? 1 : 0)).map(x => x.p.b);
+  const S_ = namesOf(ext(m.sup)), C_ = namesOf(ext(m.cus)), R_ = namesOf(m.rv.map(r => r.p.b)), E_ = namesOf(m.entrants.map(r => r.p.b)), Sb = namesOf(m.subs.map(x => x.b));
+  const q = (t, alt) => t ? `${t}` : alt;
+  // 前の年代との接続の差：取り込みで消えた供給元、切り出しで新しく現れた担い手
+  const prevDec = DATA.decades[DATA.decades.indexOf(e.decade) - 1];
+  const inLinks = dec => DATA.links.filter(l => l.decade === dec && l.to.split(":")[0] === sel.ck && l.from.split(".")[0] !== sel.company);
+  const nowFrom = new Set(inLinks(e.decade).map(l => l.from.split(".")[0]));
+  const prevFrom = new Set(prevDec ? inLinks(prevDec).map(l => l.from.split(".")[0]) : []);
+  const gone = [...prevFrom].filter(cid => !nowFrom.has(cid)).map(cid => COMP[cid].name).join("・");
+  const fresh = [...nowFrom].filter(cid => !prevFrom.has(cid)).map(cid => COMP[cid].name).join("・");
+  const neg = e.dir < 0;
+  const head = `<b>${e.year}　${esc(e.title)}</b>（${esc(MOVE[e.move].name)}${neg ? "の逆＝撤退・低下" : ""}）`;
+  let body;
+  switch (e.move) {
+    case "IN": body = `供給者側に効く動きです。${q(S_ && `いま見えているサプライヤ（${S_}）`, "供給元")}への依存を分散し、供給者の力を弱めることを志向しています。`; break;
+    case "OUT": body = neg
+      ? `出力を絞る動きです。${q(R_ && `${R_}`, "競合")}との競争から退き、資源を別の事業へ移すことを意味します。`
+      : `買い手側に効く動きです。${q(C_ && `${C_}`, "既存の顧客")}に加えて売り先を広げ、買い手の力を弱めることを志向しています。新しい市場では${q(R_ && `${R_}`, "既存の競合")}と競う局面も生まれます。`; break;
+    case "COST": body = `競合と新規参入に効く動きです。${q(R_ && `${R_}`, "競合")}との価格競争に備え、${q(E_ && `新しく入ってきた${E_}`, "新規参入")}に対する壁を高くすることを志向しています。`; break;
+    case "VA": body = neg
+      ? `付加価値が下がる局面です。${q(R_ && `${R_}`, "競合")}に対する優位が薄れ、${q(C_ && `${C_}`, "顧客")}の交渉力が強まります。`
+      : `競合と買い手に効く動きです。${q(R_ && `${R_}`, "競合")}との差別化で正面衝突を避け、${q(C_ && `${C_}`, "顧客")}に対する価格決定力を高めることを志向しています。`; break;
+    case "OUTSOURCE": body = `供給者側に効く動きです。工程を外に任せて固定費を軽くする代わりに、${q(fresh && `新しく現れた担い手（${fresh}）`, q(S_ && `${S_}`, "外部の担い手"))}への依存が生まれ、供給者の力は強まりえます。`; break;
+    case "INSOURCE": body = `供給者側と代替に効く動きです。${q(gone && `前の年代まで外部（${gone}）`, "外部")}が担っていた工程を取り込み、供給者の力を抑えることを志向しています。${q(R_ && `${R_}に対する差別化にもなり、`, "")}${q(gone && `${gone}から見れば代替の脅威です。`, "元の供給者から見れば代替の脅威です。")}`; break;
+    default: body = "";
+  }
+  return `<li>${head}<br>${body}</li>`;
+}
 function gauge(v) { return `<span class="gauge g${v}" title="目安：データにある相手の数から">${[1, 2, 3].map(i => `<i class="${i <= v ? "on" : ""}"></i>`).join("")}<b>${LV[v]}</b></span>`; }
 function fcard(b, extra, cls, flow) {
   const c = COMP[b.company];
@@ -797,6 +840,14 @@ function openForces() {
       <section class="fz fright"><h5>カスタマー（買い手の力）${gauge(m.power.cus)}</h5>${side(m.cus, "down")}</section>
       <section class="fz fbot1"><h5>新規参入の脅威 ${gauge(m.power.ent)}<span class="cnt">前の年代に無かった競合</span></h5><div class="frow">${m.entrants.map(r => fcard(r.p.b, "", "rival")).join("") || '<div class="hint">この年代に新しく入った競合はいません。</div>'}</div></section>
       <section class="fz fbot2"><h5>代替の脅威（顧客の内製）${gauge(m.power.sub)}</h5><div class="frow">${m.subs.map(s2 => fcard(s2.b, "同じ階層を自社でも持つ", "sub")).join("") || '<div class="hint">顧客が同じ階層を内製している例はありません。</div>'}</div></section>
+      <section class="fz fexp"><h5>戦略マークの読み方</h5>${(() => {
+        const evs2 = DATA.events.filter(e => e.decade === S.decade && `${e.company}.${e.segment}:${e.layer}` === sel.key);
+        const evsC = evs2.length ? [] : DATA.events.filter(e => e.decade === S.decade && e.company === sel.company && e.segment === sel.segment);
+        const list = evs2.length ? evs2 : evsC;
+        return (list.length ? `<div class="fsub">${evs2.length ? "このブロック" : "この事業"}の動き（${S.decade}）</div><ul class="fexpl">${list.map(e => moveExplain(e, m, sel)).join("")}</ul>`
+            : `<div class="hint">このブロックには ${S.decade} の動きの記録がありません。下の表が考え方です。</div>`) +
+          `<div class="fsub">六つの動きと5つの力</div><table class="fmt">${DATA.moves.map(mv => `<tr><td class="g" style="color:${MOVE_COLOR[mv.id]}">${mv.glyph}</td><td class="n">${esc(mv.name)}</td><td class="f">${esc(MOVE_FORCE[mv.id][0])}</td><td>${esc(MOVE_FORCE[mv.id][1])}</td></tr>`).join("")}</table>`;
+      })()}</section>
     </div>
     <svg class="flines" id="flines"></svg>
     <div class="fnote">力の強さは、データに載っている企業の範囲での目安です（相手が少ないほど、その相手の交渉力は強い）。カードを押すと、その企業のブロックを選びます。</div>`;
