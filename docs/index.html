@@ -38,7 +38,14 @@ button{font:inherit;color:inherit}
 .main{flex:1;display:flex;min-height:0}
 
 /* 左パネル：企業の ON/OFF */
-.left{flex:none;width:236px;overflow:auto;border-right:2px solid var(--line);padding:10px 10px 20px;background:var(--surface-1)}
+.left{flex:none;width:236px;overflow:auto;border-right:2px solid var(--line);padding:10px 10px 12px;background:var(--surface-1);display:flex;flex-direction:column}
+.left .note{font-size:11px;color:var(--text-muted);margin:12px 0 0}
+.mascot{margin-top:auto;padding:14px 0 4px;text-align:center}
+.mascot a{display:inline-block;border-radius:12px;transition:transform .15s}
+.mascot a:hover{transform:translateY(-2px)}
+.mascot img{width:120px;height:120px;display:inline-block}
+.mascot .copy{font-size:11px;color:var(--text-secondary);margin-top:4px}
+.mascot .copy2{font-size:9.5px;color:var(--text-secondary);margin-top:2px;line-height:1.4;padding:0 6px}
 .left h3{margin:14px 0 4px;font-size:11px;font-weight:600;color:var(--text-secondary);letter-spacing:.05em}
 .left h3:first-of-type{margin-top:4px}
 .left .bulk{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
@@ -158,7 +165,10 @@ button{font:inherit;color:inherit}
     </div>
   </header>
   <div class="main">
-    <aside class="left" id="left"></aside>
+    <aside class="left"><div id="left"></div>
+      <p class="note">選択と if は、このブラウザの中にだけ保存されます。</p>
+      <div class="mascot"><a href="https://tofu77.github.io/semi-tech-dashboard-draft/" target="_blank" rel="noopener" title="シーズ・アプリ俯瞰ダッシュボードを新しいタブで開く"><img alt="マスコット（シーズ・アプリ俯瞰ダッシュボードへ）" src="assets/mascot.webp"></a><div class="copy">© 2026 福田徹</div><div class="copy2">企業名・製品名は各社の商標です。出来事の解釈は資料に基づく試案です。</div></div>
+    </aside>
     <section class="canvas-wrap" id="wrap"><svg id="cv" xmlns="http://www.w3.org/2000/svg"></svg></section>
     <aside class="right" id="right"></aside>
   </div>
