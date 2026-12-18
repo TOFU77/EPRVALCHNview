@@ -42,7 +42,7 @@
     },
     "2020s": {
       "spe": [
-        {"layer": "MFG", "label": "成膜・エッチ・洗浄・EUV塗布現像・接合", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool", "svc"], "themes": ["T04", "T03", "T08"], "va": 4, "serves": "litho depo etch cmp bond"}
+        {"layer": "MFG", "label": "成膜・エッチ・洗浄・EUV塗布現像・接合", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool"], "themes": ["T04", "T03", "T08"], "va": 4, "serves": "litho depo etch cmp bond"}
       ]
     }
   },

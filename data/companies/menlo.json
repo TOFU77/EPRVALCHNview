@@ -14,7 +14,7 @@
     "2020s": {
       "ai": [
         {"layer": "SYS", "label": "Asimov（OSS ヒューマノイド）", "acts": "RD", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T25"], "va": 1},
-        {"layer": "SVC", "label": "Jan（LLM のローカル実行）", "acts": "RDC", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 1}
+        {"layer": "SVC", "label": "Jan（LLM のローカル実行）", "acts": "RDC", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 1, "role": "platform"}
       ]
     }
   },

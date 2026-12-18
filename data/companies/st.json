@@ -37,7 +37,7 @@
     },
     "2010s": {
       "apms": [
-        {"layer": "MFG", "label": "自社ファブ（SiC 着手）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "MFG", "label": "自社ファブ（SiC 着手）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "MEMS センサ・車載パワー", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T19", "T17", "T15"], "va": 4}
       ],
       "mdrf": [
@@ -47,7 +47,7 @@
     "2020s": {
       "apms": [
         {"layer": "MAT", "label": "SiC 基板（Norstel）", "acts": "RPMQ", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T17"], "va": 3},
-        {"layer": "MFG", "label": "SiC・アナログファブ（カターニア）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "MFG", "label": "SiC・アナログファブ（カターニア）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "SiC MOSFET・MEMS・アナログ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T19", "T15"], "va": 4}
       ],
       "mdrf": [

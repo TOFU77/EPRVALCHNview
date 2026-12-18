@@ -34,7 +34,7 @@
       ],
       "isg": [
         {"layer": "SYS", "label": "サーバ・ストレージ（EMC）", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23", "T13"], "va": 3},
-        {"layer": "SVC", "label": "VMware", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+        {"layer": "SVC", "label": "VMware", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "role": "platform"}
       ]
     },
     "2020s": {

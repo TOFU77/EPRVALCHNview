@@ -68,6 +68,8 @@ def validate(d):
                     errs.append(f"{where}: 不明なテーマ {t}")
             if not b.get("themes"):
                 warns.append(f'{where}:{b["layer"]} テーマが空')
+            if b.get("role") not in (None, "platform", "captive", "aftermarket"):
+                errs.append(f'{where}:{b["layer"]} role は platform・captive・aftermarket のどれか')
             if not 1 <= b.get("va", 0) <= 5:
                 errs.append(f"{where}: va は 1〜5")
     seen = set()

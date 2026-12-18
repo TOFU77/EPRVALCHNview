@@ -31,7 +31,7 @@
         {"layer": "MFG", "label": "EUV 露光装置", "acts": "RDPSMQC", "in": ["semi"], "out": ["tool"], "themes": ["T03"], "va": 5, "serves": "litho", "note": "顧客が出資する供給者（系譜 ケース⑭）"}
       ],
       "ibm": [
-        {"layer": "SVC", "label": "保守・アップグレード", "acts": "CA", "in": ["tool"], "out": ["svc"], "themes": ["T03", "T05"], "va": 4}
+        {"layer": "SVC", "label": "保守・アップグレード", "acts": "CA", "in": ["tool"], "out": ["svc"], "themes": ["T03", "T05"], "va": 4, "role": "aftermarket"}
       ]
     },
     "2020s": {
@@ -39,7 +39,7 @@
         {"layer": "MFG", "label": "EUV・High-NA EUV", "acts": "RDPSMQC", "in": ["semi"], "out": ["tool"], "themes": ["T03"], "va": 5, "serves": "litho"}
       ],
       "ibm": [
-        {"layer": "SVC", "label": "保守・アップグレード", "acts": "CA", "in": ["tool"], "out": ["svc"], "themes": ["T03", "T05"], "va": 4}
+        {"layer": "SVC", "label": "保守・アップグレード", "acts": "CA", "in": ["tool"], "out": ["svc"], "themes": ["T03", "T05"], "va": 4, "role": "aftermarket"}
       ]
     }
   },

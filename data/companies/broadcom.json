@@ -20,7 +20,7 @@
         {"layer": "DEV", "label": "カスタム AI アクセラレータ・Tomahawk", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi", "ip"], "themes": ["T11", "T22", "T08"], "va": 5}
       ],
       "sw": [
-        {"layer": "SVC", "label": "VMware（仮想化）", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+        {"layer": "SVC", "label": "VMware（仮想化）", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "role": "platform"}
       ]
     }
   },

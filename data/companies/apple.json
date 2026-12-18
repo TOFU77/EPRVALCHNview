@@ -27,7 +27,7 @@
     "2000s": {
       "iphone": [
         {"layer": "SYS", "label": "iPod・iPhone（組立は外部委託）", "acts": "DPQC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T22"], "va": 5},
-        {"layer": "SVC", "label": "iTunes・App Store", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+        {"layer": "SVC", "label": "iTunes・App Store", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "role": "captive"}
       ],
       "mac": [
         {"layer": "SYS", "label": "Mac（Intel 移行）", "acts": "DPQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 4}
@@ -37,7 +37,7 @@
       "iphone": [
         {"layer": "DEV", "label": "Aシリーズ SoC", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 5, "note": "2010 A4。まだ十分でない次元では統合が勝つ（系譜 ケース⑬）"},
         {"layer": "SYS", "label": "iPhone", "acts": "DPQC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T22", "T18"], "va": 5},
-        {"layer": "SVC", "label": "App Store・iCloud", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+        {"layer": "SVC", "label": "App Store・iCloud", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "captive"}
       ],
       "mac": [
         {"layer": "SYS", "label": "Mac（Intel CPU）", "acts": "DPQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 3}
@@ -47,7 +47,7 @@
       "iphone": [
         {"layer": "DEV", "label": "Aシリーズ・C1モデム", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11", "T22"], "va": 5},
         {"layer": "SYS", "label": "iPhone", "acts": "DPQC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T22", "T18"], "va": 5},
-        {"layer": "SVC", "label": "サービス", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+        {"layer": "SVC", "label": "サービス", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "captive"}
       ],
       "mac": [
         {"layer": "DEV", "label": "Mシリーズ", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 5},

@@ -51,29 +51,29 @@
     },
     "2010s": {
       "ccg": [
-        {"layer": "MFG", "label": "ロジックファブ（10nm遅延）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T06"], "va": 3},
+        {"layer": "MFG", "label": "ロジックファブ（10nm遅延）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T06"], "va": 3},
         {"layer": "DEV", "label": "Core", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10"], "va": 4}
       ],
       "dc": [
-        {"layer": "MFG", "label": "ロジックファブ（共用）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T06"], "va": 3},
+        {"layer": "MFG", "label": "ロジックファブ（共用）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T06"], "va": 3},
         {"layer": "DEV", "label": "Xeon・FPGA（Altera）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T14"], "va": 5}
       ],
       "mem": [
-        {"layer": "MFG", "label": "NANDファブ（大連）", "acts": "PMQ", "mfg": "litho depo etch cmp impl", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2},
+        {"layer": "MFG", "label": "NANDファブ（大連）", "acts": "PMQ", "mfg": "litho depo etch cmp impl", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 2},
         {"layer": "DEV", "label": "NAND・Optane", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 2}
       ]
     },
     "2020s": {
       "ccg": [
-        {"layer": "MFG", "label": "Intel 7/4・Foveros", "acts": "RPMQ", "mfg": "litho depo etch cmp impl bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T06", "T08"], "va": 3},
+        {"layer": "MFG", "label": "Intel 7/4・Foveros", "acts": "RPMQ", "mfg": "litho depo etch cmp impl bond pkg test yield", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T06", "T08"], "va": 3},
         {"layer": "DEV", "label": "Core Ultra（一部タイルは TSMC）", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T08"], "va": 3}
       ],
       "dc": [
-        {"layer": "MFG", "label": "ロジックファブ（共用）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T06"], "va": 3},
+        {"layer": "MFG", "label": "ロジックファブ（共用）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl bond pkg test yield", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T06"], "va": 3},
         {"layer": "DEV", "label": "Xeon・Gaudi", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3}
       ],
       "fdy": [
-        {"layer": "MFG", "label": "外部向けファウンドリ（18A）", "acts": "RPMQC", "mfg": "litho depo etch cmp impl yield bond pkg test", "in": ["mat", "tool", "ip"], "out": ["cap"], "themes": ["T07", "T06", "T08"], "va": 2}
+        {"layer": "MFG", "label": "外部向けファウンドリ（18A）", "acts": "RPMQC", "mfg": "litho depo etch cmp impl yield bond pkg test", "in": ["mat", "tool", "ip", "svc"], "out": ["cap"], "themes": ["T07", "T06", "T08"], "va": 2}
       ],
       "mem": [
         {"layer": "DEV", "label": "NAND（SK hynix へ段階的売却）", "acts": "DC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 1}

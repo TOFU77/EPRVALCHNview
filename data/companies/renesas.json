@@ -23,7 +23,7 @@
     },
     "2010s": {
       "auto": [
-        {"layer": "MFG", "label": "自社ファブ（先端は外部へ）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "MFG", "label": "自社ファブ（先端は外部へ）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "車載マイコン（R-Car・RH850）", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T15"], "va": 4}
       ],
       "iiot": [
@@ -32,12 +32,12 @@
     },
     "2020s": {
       "auto": [
-        {"layer": "MFG", "label": "自社ファブ（甲府でパワー再稼働）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "MFG", "label": "自社ファブ（甲府でパワー再稼働）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "車載 SoC・マイコン", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T15", "T25"], "va": 4}
       ],
       "iiot": [
         {"layer": "DEV", "label": "マイコン・アナログ・接続（Dialog）", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T15", "T22"], "va": 4},
-        {"layer": "SVC", "label": "電子設計環境（Altium）", "acts": "RDCA", "in": ["prod"], "out": ["ip"], "themes": ["T09"], "va": 3}
+        {"layer": "SVC", "label": "電子設計環境（Altium）", "acts": "RDCA", "in": ["ip"], "out": ["ip"], "themes": ["T09"], "va": 3}
       ]
     }
   },

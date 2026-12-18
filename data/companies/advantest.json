@@ -37,7 +37,7 @@
     },
     "2020s": {
       "ats": [
-        {"layer": "MFG", "label": "AI・HPC 向け SoC テスタ・HBM テスタ", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool", "svc"], "themes": ["T05", "T11"], "va": 5, "serves": "test"}
+        {"layer": "MFG", "label": "AI・HPC 向け SoC テスタ・HBM テスタ", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool"], "themes": ["T05", "T11"], "va": 5, "serves": "test"}
       ]
     }
   },

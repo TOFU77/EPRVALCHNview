@@ -17,7 +17,7 @@
       ],
       "it": [
         {"layer": "SYS", "label": "電話交換機・コンピュータ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T22", "T10"], "va": 4},
-        {"layer": "SVC", "label": "電電公社向け保守", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T22"], "va": 3}
+        {"layer": "SVC", "label": "電電公社向け保守", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T22"], "va": 3, "role": "aftermarket"}
       ]
     },
     "1980s": {
@@ -27,7 +27,7 @@
       ],
       "it": [
         {"layer": "SYS", "label": "PC-9800・メインフレーム・交換機", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T22"], "va": 4},
-        {"layer": "SVC", "label": "保守・SI", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3}
+        {"layer": "SVC", "label": "保守・SI", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "role": "aftermarket"}
       ]
     },
     "1990s": {
@@ -37,7 +37,7 @@
       ],
       "it": [
         {"layer": "SYS", "label": "PC-9800・サーバ・通信", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T22"], "va": 3},
-        {"layer": "SVC", "label": "SI・保守", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3}
+        {"layer": "SVC", "label": "SI・保守", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "role": "aftermarket"}
       ]
     },
     "2000s": {
@@ -52,7 +52,7 @@
     },
     "2010s": {
       "dram": [
-        {"layer": "MFG", "label": "エルピーダ 広島工場", "acts": "PMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 1},
+        {"layer": "MFG", "label": "エルピーダ 広島工場", "acts": "PMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 1},
         {"layer": "DEV", "label": "エルピーダ DRAM（2012 破綻）", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T12"], "va": 1}
       ]
     }

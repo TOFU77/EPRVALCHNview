@@ -22,7 +22,7 @@
       ],
       "cn": [
         {"layer": "DEV", "label": "Tesla（GPGPU）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11"], "va": 3},
-        {"layer": "SVC", "label": "CUDA", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 3, "note": "2006 発表。補完財が築く堀（系譜 ケース⑯）"}
+        {"layer": "SVC", "label": "CUDA", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 3, "note": "2006 発表。補完財が築く堀（系譜 ケース⑯）", "role": "platform"}
       ]
     },
     "2010s": {
@@ -32,7 +32,7 @@
       "cn": [
         {"layer": "DEV", "label": "Tesla V100（Tensor Core）", "acts": "RDC", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T11"], "va": 5},
         {"layer": "SYS", "label": "DGX-1", "acts": "DPC", "in": ["semi"], "out": ["prod"], "themes": ["T11"], "va": 4},
-        {"layer": "SVC", "label": "CUDA・cuDNN", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 5}
+        {"layer": "SVC", "label": "CUDA・cuDNN", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 5, "role": "platform"}
       ]
     },
     "2020s": {
@@ -42,7 +42,7 @@
       "cn": [
         {"layer": "DEV", "label": "H100・Blackwell・Grace", "acts": "RDC", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T11", "T08"], "va": 5},
         {"layer": "SYS", "label": "DGX・NVL72・InfiniBand/Spectrum-X", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T11", "T22"], "va": 5},
-        {"layer": "SVC", "label": "CUDA・DGX Cloud・NIM", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 5}
+        {"layer": "SVC", "label": "CUDA・DGX Cloud・NIM", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 5, "role": "platform"}
       ]
     }
   },

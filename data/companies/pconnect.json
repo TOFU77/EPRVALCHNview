@@ -14,7 +14,7 @@
     "2020s": {
       "gemba": [
         {"layer": "SYS", "label": "実装機・TOUGHBOOK・プロジェクタ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T08"], "va": 3},
-        {"layer": "SVC", "label": "Blue Yonder（サプライチェーン SaaS）", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T28", "T23"], "va": 4}
+        {"layer": "SVC", "label": "Blue Yonder（サプライチェーン SaaS）", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T28", "T23"], "va": 4, "role": "captive"}
       ]
     }
   },

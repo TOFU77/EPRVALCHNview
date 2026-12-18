@@ -32,7 +32,7 @@
       "gns": [
         {"layer": "DEV", "label": "PlayStation 用 LSI（共同設計）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3},
         {"layer": "SYS", "label": "PlayStation", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 5},
-        {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+        {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "role": "captive"}
       ]
     },
     "2000s": {
@@ -47,12 +47,12 @@
         {"layer": "MFG", "label": "長崎で Emotion Engine・Cell を製造", "acts": "PMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "Emotion Engine・Cell（東芝・IBM と共同）", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 4},
         {"layer": "SYS", "label": "PlayStation 2・PlayStation 3", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 5},
-        {"layer": "SVC", "label": "PlayStation Network", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+        {"layer": "SVC", "label": "PlayStation Network", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "role": "captive"}
       ]
     },
     "2010s": {
       "is": [
-        {"layer": "MFG", "label": "センサファブ（ウェハ積層）", "acts": "RPMQ", "mfg": "litho depo etch impl bond dice pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T18", "T08"], "va": 4},
+        {"layer": "MFG", "label": "センサファブ（ウェハ積層）", "acts": "RPMQ", "mfg": "litho depo etch impl bond dice pkg test yield", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T18", "T08"], "va": 4},
         {"layer": "DEV", "label": "積層型CMOSセンサ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T18"], "va": 5, "note": "周縁の必要が本流の方法になる（系譜 別⑩）"}
       ],
       "et": [
@@ -60,12 +60,12 @@
       ],
       "gns": [
         {"layer": "SYS", "label": "PlayStation 4（AMD APU）", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
-        {"layer": "SVC", "label": "PlayStation Network・PS Plus", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+        {"layer": "SVC", "label": "PlayStation Network・PS Plus", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "captive"}
       ]
     },
     "2020s": {
       "is": [
-        {"layer": "MFG", "label": "センサファブ（ロジック層は外部も）", "acts": "RPMQ", "mfg": "litho depo etch impl bond dice pkg test yield", "in": ["mat", "tool", "cap"], "out": ["cap"], "themes": ["T04", "T18", "T08"], "va": 4},
+        {"layer": "MFG", "label": "センサファブ（ロジック層は外部も）", "acts": "RPMQ", "mfg": "litho depo etch impl bond dice pkg test yield", "in": ["mat", "tool", "cap", "svc"], "out": ["cap"], "themes": ["T04", "T18", "T08"], "va": 4},
         {"layer": "DEV", "label": "積層CMOS・車載センサ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T18", "T25"], "va": 5}
       ],
       "et": [
@@ -73,7 +73,7 @@
       ],
       "gns": [
         {"layer": "SYS", "label": "PlayStation 5", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
-        {"layer": "SVC", "label": "PlayStation Network・PS Plus", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+        {"layer": "SVC", "label": "PlayStation Network・PS Plus", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "captive"}
       ]
     }
   },

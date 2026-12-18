@@ -33,7 +33,7 @@
     },
     "2020s": {
       "nano": [
-        {"layer": "MFG", "label": "測長 SEM・電子線検査・エッチング", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool", "svc"], "themes": ["T05", "T04"], "va": 4, "serves": "litho etch yield"}
+        {"layer": "MFG", "label": "測長 SEM・電子線検査・エッチング", "acts": "RDPMQCA", "in": ["semi"], "out": ["tool"], "themes": ["T05", "T04"], "va": 4, "serves": "litho etch yield"}
       ]
     }
   },

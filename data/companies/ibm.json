@@ -15,7 +15,7 @@
         {"layer": "MFG", "label": "SLTモジュール自社製造", "acts": "RPMQ", "mfg": "litho depo etch impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06", "T04", "T08"], "va": 3},
         {"layer": "DEV", "label": "ロジック回路設計", "acts": "RDP", "in": ["cap"], "out": ["semi"], "themes": ["T10"], "va": 3},
         {"layer": "SYS", "label": "System/360", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 5, "note": "互換性のある一族を全層内製で作る（系譜 ケース②）"},
-        {"layer": "SVC", "label": "リース・保守・ソフト", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+        {"layer": "SVC", "label": "リース・保守・ソフト", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "role": "aftermarket"}
       ]
     },
     "1970s": {
@@ -23,7 +23,7 @@
         {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "mfg": "litho depo etch impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06", "T04"], "va": 3},
         {"layer": "DEV", "label": "ロジック・メモリ設計", "acts": "RDP", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T12"], "va": 3},
         {"layer": "SYS", "label": "System/370", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 5},
-        {"layer": "SVC", "label": "リース・保守・ソフト", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+        {"layer": "SVC", "label": "リース・保守・ソフト", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "role": "aftermarket"}
       ]
     },
     "1980s": {
@@ -31,7 +31,7 @@
         {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06", "T04"], "va": 3},
         {"layer": "DEV", "label": "ロジック・メモリ設計", "acts": "RDP", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T12"], "va": 3},
         {"layer": "SYS", "label": "メインフレーム", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 5},
-        {"layer": "SVC", "label": "保守・ソフト", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+        {"layer": "SVC", "label": "保守・ソフト", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "role": "aftermarket"}
       ],
       "pc": [
         {"layer": "SYS", "label": "IBM PC（オープン構成）", "acts": "DPC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "note": "CPU を Intel、OS を Microsoft から調達"}
@@ -63,14 +63,14 @@
       "infra": [
         {"layer": "DEV", "label": "POWER・z CPU 設計", "acts": "RDP", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10"], "va": 3},
         {"layer": "SYS", "label": "メインフレーム・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3},
-        {"layer": "SVC", "label": "サービス・Watson・クラウド", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T11"], "va": 4}
+        {"layer": "SVC", "label": "サービス・Watson・クラウド", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 4}
       ]
     },
     "2020s": {
       "infra": [
         {"layer": "DEV", "label": "Power10・z16 CPU 設計", "acts": "RDP", "in": ["cap", "ip"], "out": ["semi", "ip"], "themes": ["T10", "T11"], "va": 3},
         {"layer": "SYS", "label": "メインフレーム・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3},
-        {"layer": "SVC", "label": "ハイブリッドクラウド・watsonx", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T11"], "va": 4}
+        {"layer": "SVC", "label": "ハイブリッドクラウド・watsonx", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 4}
       ]
     }
   },

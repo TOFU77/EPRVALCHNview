@@ -12,39 +12,39 @@
   "chains": {
     "1980s": {
       "pc": [
-        {"layer": "SVC", "label": "MS-DOS・Windows", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3}
+        {"layer": "SVC", "label": "MS-DOS・Windows", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "role": "platform"}
       ]
     },
     "1990s": {
       "pc": [
-        {"layer": "SVC", "label": "Windows・Office", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "note": "ウィンテル構造（系譜 ケース⑧）"}
+        {"layer": "SVC", "label": "Windows・Office", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "note": "ウィンテル構造（系譜 ケース⑧）", "role": "platform"}
       ]
     },
     "2000s": {
       "pc": [
         {"layer": "SYS", "label": "Xbox・Xbox 360", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T11", "T10"], "va": 3},
-        {"layer": "SVC", "label": "Windows・Office・Xbox Live", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+        {"layer": "SVC", "label": "Windows・Office・Xbox Live", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "platform"}
       ]
     },
     "2010s": {
       "pc": [
         {"layer": "SYS", "label": "Xbox One・Surface", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T11", "T10"], "va": 3},
-        {"layer": "SVC", "label": "Windows・Office 365", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+        {"layer": "SVC", "label": "Windows・Office 365", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "platform"}
       ],
       "cloud": [
         {"layer": "SYS", "label": "自社設計サーバ（FPGA 併用）", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T14"], "va": 3},
-        {"layer": "SVC", "label": "Azure", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+        {"layer": "SVC", "label": "Azure", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23"], "va": 4}
       ]
     },
     "2020s": {
       "pc": [
         {"layer": "SYS", "label": "Xbox Series・Surface", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T11", "T10"], "va": 3},
-        {"layer": "SVC", "label": "Windows・Microsoft 365・Copilot", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5}
+        {"layer": "SVC", "label": "Windows・Microsoft 365・Copilot", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5, "role": "platform"}
       ],
       "cloud": [
         {"layer": "DEV", "label": "Maia・Cobalt（自社設計）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11", "T10"], "va": 3},
         {"layer": "SYS", "label": "AI データセンター", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T23"], "va": 4},
-        {"layer": "SVC", "label": "Azure・Azure OpenAI", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5}
+        {"layer": "SVC", "label": "Azure・Azure OpenAI", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5}
       ]
     }
   },

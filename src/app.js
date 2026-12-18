@@ -153,6 +153,20 @@ function orderCompanies(chains) {
 }
 
 // ---------- 相手探し ----------
+// サービスの入力のうち「買うもの」だけを取り出す。
+// platform（OS・CUDA・アプリストアなど機器に載るソフト）の完成品は「載る先」、aftermarket（保守）の完成品・装置は「面倒を見る対象」で、
+// どちらも買う相手ではないので、供給者探しから外す（外さないと、PC メーカーが Windows のサプライヤに見えるなど向きが逆に見える）
+// captive（アプリストア・ゲームソフト・車載ソフトなど自社機器の上のサービス）は、自社の利用者に向けたもので、他社と売り買いする口を持たない
+const buyIn = x => x.role === "captive" ? [] : (x.role === "platform" || x.role === "aftermarket") ? x.in.filter(f => f !== "prod" && f !== "tool") : x.in;
+const sellOut = x => x.role === "captive" ? [] : x.out;
+// サービス列の「データ・サービス」の行き先：platform（ソフト）は機器とサービスへ、aftermarket（保守）は工場へ、
+// 運営型のサービス（クラウド・通信・SI）は他のサービスへだけ渡る（PC やサーバに「差さる」のはソフトだけ）
+const canSell = (seller, buyer, f) => {
+  if (f !== "svc" || seller.layer !== "SVC") return true;
+  if (seller.role === "platform") return buyer.layer === "SYS" || buyer.layer === "SVC";
+  if (seller.role === "aftermarket") return buyer.layer === "MFG";
+  return buyer.layer === "SVC";
+};
 function partnersOf(sel, chains) {
   const all = chains.flatMap(ch => ch.blocks.filter(b => !b.ifRemoved));
   const links = DATA.links.filter(l => l.decade === S.decade);
@@ -167,12 +181,12 @@ function partnersOf(sel, chains) {
   const out = [];
   all.forEach(b => {
     if (b.ck === sel.ck) return;
-    const up = [...new Set(sel.in.filter(f => b.out.includes(f)))];     // b が sel に供給できる
-    const down = [...new Set(sel.out.filter(f => b.in.includes(f)))];   // sel が b に供給できる
+    const up = [...new Set(buyIn(sel).filter(f => sellOut(b).includes(f) && canSell(b, sel, f)))];     // b が sel に供給できる
+    const down = [...new Set(sellOut(sel).filter(f => buyIn(b).includes(f) && canSell(sel, b, f)))];   // sel が b に供給できる
     const lk = linked.get(b.key);
     // 同じ階層で主入力・主出力が同じ相手は、取引先ではなく競合として分ける（形が「かみ合わない」相手なので、先に判定する）
     // 競合は、さらに大テーマが 1 つ以上重なる相手に限る（同じ形でも別の技術なら競合とみなさない）
-    const rival = !lk && b.layer === sel.layer && b.in[0] === sel.in[0] && b.out[0] === sel.out[0] && (b.themes || []).some(t => selThemes.has(t));
+    const rival = !lk && b.layer === sel.layer && b.in[0] === sel.in[0] && b.out[0] === sel.out[0] && (b.role || "") === (sel.role || "") && (b.themes || []).some(t => selThemes.has(t));
     if (!up.length && !down.length && !lk && !rival) return;
     const shared = (b.themes || []).filter(t => selThemes.has(t));
     const sharedG = [...new Set((b.themes || []).map(t => THEME[t] && THEME[t].group).filter(g => selGroups.has(g)))];

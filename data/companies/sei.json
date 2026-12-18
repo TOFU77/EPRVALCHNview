@@ -33,14 +33,14 @@
     "2010s": {
       "cs": [
         {"layer": "MAT", "label": "GaN・GaAs・InP 基板", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T16"], "va": 4},
-        {"layer": "MFG", "label": "GaN HEMT・光デバイスの製造", "acts": "PMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T16", "T20"], "va": 3, "mfg": "litho depo etch dice bond pkg test"},
+        {"layer": "MFG", "label": "GaN HEMT・光デバイスの製造", "acts": "PMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T16", "T20"], "va": 3, "mfg": "litho depo etch dice bond pkg test"},
         {"layer": "DEV", "label": "基地局向け GaN HEMT・光デバイス", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T16", "T20", "T22"], "va": 4}
       ]
     },
     "2020s": {
       "cs": [
         {"layer": "MAT", "label": "GaN・InP 基板", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T16"], "va": 4},
-        {"layer": "MFG", "label": "GaN HEMT・光デバイスの製造", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T16", "T20"], "va": 3, "mfg": "litho depo etch dice bond pkg test"},
+        {"layer": "MFG", "label": "GaN HEMT・光デバイスの製造", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T16", "T20"], "va": 3, "mfg": "litho depo etch dice bond pkg test"},
         {"layer": "DEV", "label": "5G/6G 向け GaN HEMT・データセンター光デバイス", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T16", "T20", "T22"], "va": 4}
       ]
     }

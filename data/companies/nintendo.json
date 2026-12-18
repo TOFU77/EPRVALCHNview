@@ -12,31 +12,31 @@
     "1980s": {
       "game": [
         {"layer": "SYS", "label": "ファミコン（リコー製 6502 カスタム）", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10"], "va": 4, "note": "系譜 第四章"},
-        {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+        {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "captive"}
       ]
     },
     "1990s": {
       "game": [
         {"layer": "SYS", "label": "スーパーファミコン・NINTENDO64", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
-        {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+        {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "captive"}
       ]
     },
     "2000s": {
       "game": [
         {"layer": "SYS", "label": "DS・Wii", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
-        {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+        {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "captive"}
       ]
     },
     "2010s": {
       "game": [
         {"layer": "SYS", "label": "Nintendo Switch（NVIDIA Tegra）", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
-        {"layer": "SVC", "label": "ソフト・オンライン", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+        {"layer": "SVC", "label": "ソフト・オンライン", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "captive"}
       ]
     },
     "2020s": {
       "game": [
         {"layer": "SYS", "label": "Nintendo Switch 2", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
-        {"layer": "SVC", "label": "ソフト・オンライン", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+        {"layer": "SVC", "label": "ソフト・オンライン", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "captive"}
       ]
     }
   },

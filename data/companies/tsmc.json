@@ -27,12 +27,12 @@
     },
     "2010s": {
       "fdy": [
-        {"layer": "MFG", "label": "先端ロジック受託＋先端パッケージ", "acts": "RPSMQC", "mfg": "litho depo etch cmp impl yield bond pkg", "in": ["mat", "tool", "ip"], "out": ["cap", "ip"], "themes": ["T07", "T06", "T08", "T03"], "va": 5, "note": "CoWoS（2012）・InFO（2016）で後工程を取り込む"}
+        {"layer": "MFG", "label": "先端ロジック受託＋先端パッケージ", "acts": "RPSMQC", "mfg": "litho depo etch cmp impl yield bond pkg", "in": ["mat", "tool", "ip", "svc"], "out": ["cap", "ip"], "themes": ["T07", "T06", "T08", "T03"], "va": 5, "note": "CoWoS（2012）・InFO（2016）で後工程を取り込む"}
       ]
     },
     "2020s": {
       "fdy": [
-        {"layer": "MFG", "label": "3nm/2nm 受託＋CoWoS・SoIC", "acts": "RPSMQC", "mfg": "litho depo etch cmp impl yield dice bond pkg test", "in": ["mat", "tool", "ip"], "out": ["cap", "ip"], "themes": ["T07", "T06", "T08", "T03"], "va": 5, "note": "バリューチェーンの物理的な再配線（系譜 ケース⑱）"}
+        {"layer": "MFG", "label": "3nm/2nm 受託＋CoWoS・SoIC", "acts": "RPSMQC", "mfg": "litho depo etch cmp impl yield dice bond pkg test", "in": ["mat", "tool", "ip", "svc"], "out": ["cap", "ip"], "themes": ["T07", "T06", "T08", "T03"], "va": 5, "note": "バリューチェーンの物理的な再配線（系譜 ケース⑱）"}
       ]
     }
   },

@@ -38,7 +38,7 @@
     "2020s": {
       "med": [
         {"layer": "SYS", "label": "内視鏡・AI 診断支援", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T18", "T25"], "va": 5},
-        {"layer": "SVC", "label": "保守・AI 支援", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T27"], "va": 3}
+        {"layer": "SVC", "label": "保守・AI 支援", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T27"], "va": 3, "role": "aftermarket"}
       ]
     }
   },

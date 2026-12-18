@@ -40,7 +40,7 @@
     },
     "2010s": {
       "dev": [
-        {"layer": "MFG", "label": "パワー半導体ファブ（SiC）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "MFG", "label": "パワー半導体ファブ（SiC）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "IGBT・SiC パワーモジュール", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T20"], "va": 4}
       ],
       "fa": [
@@ -49,7 +49,7 @@
     },
     "2020s": {
       "dev": [
-        {"layer": "MFG", "label": "8 インチ SiC 新工場", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "MFG", "label": "8 インチ SiC 新工場", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "SiC・IGBT モジュール・光デバイス", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T20"], "va": 4}
       ],
       "fa": [

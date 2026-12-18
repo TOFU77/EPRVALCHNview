@@ -13,7 +13,7 @@
   "chains": {
     "2020s": {
       "fdy": [
-        {"layer": "MFG", "label": "2nm GAA 試作ライン（IIM-1・前後工程一貫）", "acts": "RPMQ", "in": ["mat", "tool", "ip"], "out": ["cap"], "themes": ["T06", "T07", "T08"], "va": 1, "mfg": "litho depo etch cmp impl yield bond pkg", "note": "短納期（RUMS）を掲げる。量産は 2027 年目標"}
+        {"layer": "MFG", "label": "2nm GAA 試作ライン（IIM-1・前後工程一貫）", "acts": "RPMQ", "in": ["mat", "tool", "ip", "svc"], "out": ["cap"], "themes": ["T06", "T07", "T08"], "va": 1, "mfg": "litho depo etch cmp impl yield bond pkg", "note": "短納期（RUMS）を掲げる。量産は 2027 年目標"}
       ]
     }
   },

@@ -18,13 +18,13 @@
     },
     "2010s": {
       "tel": [
-        {"layer": "SVC", "label": "モバイル通信（iPhone）", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T22"], "va": 4}
+        {"layer": "SVC", "label": "モバイル通信（iPhone）", "acts": "DCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T22"], "va": 4}
       ]
     },
     "2020s": {
       "tel": [
         {"layer": "SYS", "label": "AI データセンター（DGX SuperPOD）", "acts": "DPC", "in": ["semi", "prod"], "out": ["prod"], "themes": ["T11", "T22"], "va": 3},
-        {"layer": "SVC", "label": "通信・AI 計算基盤", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T22", "T11"], "va": 4}
+        {"layer": "SVC", "label": "通信・AI 計算基盤", "acts": "DCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T22", "T11"], "va": 4}
       ]
     }
   },

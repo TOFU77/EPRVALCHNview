@@ -19,7 +19,7 @@
       ],
       "sys": [
         {"layer": "SYS", "label": "メインフレーム（IBM 互換）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4},
-        {"layer": "SVC", "label": "SI・保守", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3}
+        {"layer": "SVC", "label": "SI・保守", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "role": "aftermarket"}
       ]
     },
     "1980s": {
@@ -29,7 +29,7 @@
       ],
       "sys": [
         {"layer": "SYS", "label": "メインフレーム・スパコン", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4},
-        {"layer": "SVC", "label": "SI・保守", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3}
+        {"layer": "SVC", "label": "SI・保守", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "role": "aftermarket"}
       ]
     },
     "1990s": {
@@ -54,20 +54,20 @@
     },
     "2010s": {
       "dev": [
-        {"layer": "MFG", "label": "三重工場（ファウンドリ化）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 1, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "MFG", "label": "三重工場（ファウンドリ化）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 1, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "ロジック（ソシオネクストへ）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10"], "va": 1}
       ],
       "sys": [
         {"layer": "DEV", "label": "SPARC64・A64FX（富岳）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3},
         {"layer": "SYS", "label": "スパコン京・富岳・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3},
-        {"layer": "SVC", "label": "SI・クラウド", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+        {"layer": "SVC", "label": "SI・クラウド", "acts": "CA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23"], "va": 4}
       ]
     },
     "2020s": {
       "sys": [
         {"layer": "DEV", "label": "A64FX・MONAKA（Arm）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3},
         {"layer": "SYS", "label": "富岳・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3},
-        {"layer": "SVC", "label": "Uvance・SI", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T28", "T21"], "va": 4}
+        {"layer": "SVC", "label": "Uvance・SI", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T28", "T21"], "va": 4}
       ]
     }
   },

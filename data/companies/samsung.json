@@ -35,11 +35,11 @@
     },
     "2010s": {
       "mem": [
-        {"layer": "MFG", "label": "メモリファブ（3D NAND）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 5},
+        {"layer": "MFG", "label": "メモリファブ（3D NAND）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 5},
         {"layer": "DEV", "label": "DRAM・NAND・HBM2", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 5}
       ],
       "fdy": [
-        {"layer": "MFG", "label": "ファウンドリ（2017 事業部化）", "acts": "PMQC", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "ip"], "out": ["cap"], "themes": ["T06", "T07"], "va": 3},
+        {"layer": "MFG", "label": "ファウンドリ（2017 事業部化）", "acts": "PMQC", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "ip", "svc"], "out": ["cap"], "themes": ["T06", "T07"], "va": 3},
         {"layer": "DEV", "label": "Exynos", "acts": "DPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10"], "va": 3}
       ],
       "mx": [
@@ -48,11 +48,11 @@
     },
     "2020s": {
       "mem": [
-        {"layer": "MFG", "label": "メモリファブ", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T08"], "va": 4},
+        {"layer": "MFG", "label": "メモリファブ", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T08"], "va": 4},
         {"layer": "DEV", "label": "DRAM・NAND・HBM", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 4, "note": "HBM 認定で追う側に（AI21）"}
       ],
       "fdy": [
-        {"layer": "MFG", "label": "ファウンドリ（3nm GAA）", "acts": "RPMQC", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "ip"], "out": ["cap"], "themes": ["T06", "T07"], "va": 3},
+        {"layer": "MFG", "label": "ファウンドリ（3nm GAA）", "acts": "RPMQC", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "ip", "svc"], "out": ["cap"], "themes": ["T06", "T07"], "va": 3},
         {"layer": "DEV", "label": "Exynos", "acts": "DPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10"], "va": 2}
       ],
       "mx": [
