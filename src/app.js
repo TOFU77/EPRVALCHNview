@@ -400,6 +400,7 @@ document.getElementById("decades").addEventListener("click", e => {
   S.decade = b.dataset.d;
   render();
   showDecade();
+  if (!document.getElementById("forces").hidden) { if (S.sel) openForces(); else closeForces(); }
 });
 
 // ---------- 左パネル ----------
@@ -479,7 +480,7 @@ function renderRight(sel, partners, chains, evs) {
   document.body.classList.toggle("has-sel", !!sel);
   if (!sel) { el.innerHTML = MQ.matches ? "" : legendHTML(); return; }
   const c = COMP[sel.company], sg = c.segments.find(s => s.id === sel.segment);
-  let h = `<button class="pclose" data-desel="1" aria-label="選択を外す">×</button><h2>${esc(sel.label)}</h2><div class="sub">${esc(c.name)}｜${esc(sg.name)}｜${S.decade}｜${esc(LAYER[sel.layer].name)}</div>`;
+  let h = `<button class="pclose" data-desel="1" aria-label="選択を外す">×</button><h2>${esc(sel.label)}</h2><button class="forceslink" data-forces="1">5つの力で見る ›</button><div class="sub">${esc(c.name)}｜${esc(sg.name)}｜${S.decade}｜${esc(LAYER[sel.layer].name)}</div>`;
   if (sel.ifAdopt) h += `<div class="note">if：${esc(blockName(Object.assign({company: sel.ifAdopt.split(".")[0]}, findRawBlock(S.decade, sel.ifAdopt))))} を取り込んだ仮説のブロック</div>`;
   if (sel.note) h += `<div class="note">${esc(sel.note)}</div>`;
   h += `<div class="kv"><b>主活動</b><span>${(sel.acts || "").split("").map(a => esc(ACT[a].name)).join("・") || "—"}</span>` +
@@ -561,6 +562,7 @@ function legendHTML() {
 
 document.getElementById("right").addEventListener("click", e => {
   if (e.target.closest("[data-desel]")) { S.sel = null; render(); return; }
+  if (e.target.closest("[data-forces]")) { openForces(); return; }
   const go = e.target.closest("[data-go]");
   const ad = e.target.closest("[data-adopt]");
   const iv = e.target.closest("[data-if]");
@@ -636,6 +638,7 @@ svg.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
+  if (!document.getElementById("forces").hidden) { closeForces(); return; }
   if (S.focus) S.focus = false; else S.sel = null;   // 1 回目で絞り込みを解き、2 回目で選択を外す
   render();
 });
@@ -645,14 +648,14 @@ document.addEventListener("keydown", e => {
 // 絞り込み中は描画面の上に帯を出し、いつでも「すべて表示」に戻せる。
 let focusFresh = false;
 function renderFocus(sel, pos, nRows) {
-  const btn = document.getElementById("focusBtn"), bar = document.getElementById("focusBar");
-  if (!sel || !pos[sel.key]) { btn.hidden = true; bar.hidden = true; return; }
+  const btn = document.getElementById("focusBtn"), bar = document.getElementById("focusBar"), grp = document.getElementById("focusGroup");
+  if (!sel || !pos[sel.key]) { grp.hidden = true; bar.hidden = true; return; }
   const p = pos[sel.key];
-  btn.hidden = false;
-  btn.style.left = (p.x + p.w + 16) + "px";
-  btn.style.top = Math.max(2, p.y - 26) + "px";
+  grp.hidden = false;
+  grp.style.left = (p.x + p.w + 16) + "px";
+  grp.style.top = Math.max(2, p.y - 26) + "px";
   btn.textContent = S.focus ? "すべて表示に戻す" : "ハイライトだけに絞る";
-  if (focusFresh) { btn.classList.remove("fade"); void btn.offsetWidth; btn.classList.add("fade"); focusFresh = false; }
+  if (focusFresh) { grp.classList.remove("fade"); void grp.offsetWidth; grp.classList.add("fade"); focusFresh = false; }
   bar.hidden = !S.focus;
   if (S.focus) bar.innerHTML = `ハイライトだけを表示中（${nRows} 行）<button id="focusOff">すべて表示に戻す</button><span class="k">Esc</span>`;
 }
@@ -676,6 +679,148 @@ const tg = (id, k) => {
 };
 tg("tgCompact", "compact"); tg("tgMfg", "mfg"); tg("tgDiff", "diff"); tg("tgLinks", "links"); tg("tgTheme", "onlyTheme");
 document.getElementById("btnIfReset").addEventListener("click", () => { delete S.ifs[S.decade]; render(); });
+
+// ---------- 5つの力ビュー ----------
+// 選んだ事業のチェーンを中央に縦に並べ、左にサプライヤ、右にカスタマー、上に競合、下に新規参入と代替（顧客の内製）を置く。
+// 力の強さは「データにある相手の数」からの目安：相手が少ないほど、その相手の交渉力は強い。
+function forcesModel(sel) {
+  const chains = effChains(S.decade);
+  const chain = chains.find(ch => ch.ck === sel.ck);
+  const blocks = chain.blocks.filter(b => !b.ifRemoved);
+  const prev = DATA.decades[DATA.decades.indexOf(S.decade) - 1];
+  const prevKeys = new Set(prev ? byDecade[prev].flatMap(ch => ch.blocks.map(b => blockKey(chainKey(ch), b.layer))) : []);
+  const internalIn = new Set(), internalOut = new Set();   // 社内でまかなっている口（隣のブロックとかみ合う）
+  blocks.forEach((b, i) => {
+    const nx = blocks[i + 1];
+    if (nx && LAYERS.indexOf(nx.layer) === LAYERS.indexOf(b.layer) + 1 && nx.in[0] === b.out[0]) {
+      internalOut.add(b.key + "|" + b.out[0]); internalIn.add(nx.key + "|" + nx.in[0]);
+    }
+  });
+  const sup = {}, cus = {}, rivals = new Map(), seen = new Set();
+  blocks.forEach(b => {
+    partnersOf(b, chains).forEach(p => {
+      if (p.b.company === sel.company && p.b.ck === sel.ck) return;
+      if (p.rival) { if (!rivals.has(p.b.key)) rivals.set(p.b.key, {p, at: b}); return; }
+      if (!(p.linked || p.strong)) return;
+      const ups = p.linked ? (p.linked.dir === "up" ? [p.linked.flow] : []) : p.up;
+      const downs = p.linked ? (p.linked.dir === "down" ? [p.linked.flow] : []) : p.down;
+      // 物質・装置は「何の」物質・装置かで分ける（相手ブロックの主テーマ）。EUV 露光のような独占が見えるように
+      const gk = f => (f === "tool" || f === "mat") && p.b.themes && p.b.themes[0] ? f + "|" + p.b.themes[0] : f;
+      ups.forEach(f => { const k = "u" + p.b.key + f + b.key; if (seen.has(k)) return; seen.add(k);
+        (sup[gk(f)] = sup[gk(f)] || []).push({p, at: b, flow: f, internal: internalIn.has(b.key + "|" + f)}); });
+      downs.forEach(f => { const k = "d" + p.b.key + f + b.key; if (seen.has(k)) return; seen.add(k);
+        (cus[f] = cus[f] || []).push({p, at: b, flow: f, internal: internalOut.has(b.key + "|" + f)}); });
+    });
+  });
+  const sortL = a => a.sort((x, y) => (y.p.linked ? 1 : 0) - (x.p.linked ? 1 : 0) || y.p.score - x.p.score);
+  Object.values(sup).forEach(sortL); Object.values(cus).forEach(sortL);
+  const rv = [...rivals.values()].sort((x, y) => y.p.score - x.p.score);
+  const entrants = rv.filter(r => prev && !prevKeys.has(r.p.b.key));
+  // 代替：カスタマー（接続済み・有力候補）が、自社チェーンの中に同じ階層のブロックを持っている＝内製できる
+  const subs = [], sseen = new Set();
+  Object.values(cus).flat().forEach(c => {
+    const own = chains.find(ch => ch.ck === c.p.b.ck);
+    const same = own && own.blocks.find(x => x.layer === c.at.layer && !x.ifRemoved);
+    if (same && !sseen.has(same.key)) { sseen.add(same.key); subs.push({b: same, cust: c.p.b, at: c.at}); }
+  });
+  // 力の強さ（目安）
+  const lvl = (n, strongAt, midAt, inverse) => inverse ? (n <= strongAt ? 3 : n <= midAt ? 2 : 1) : (n >= strongAt ? 3 : n >= midAt ? 2 : 1);
+  const uniq = arr => new Set(arr.map(x => x.p.b.company)).size;
+  const supFlows = Object.entries(sup).filter(([f, a]) => !a.every(x => x.internal));
+  const supMin = supFlows.length ? Math.min(...supFlows.map(([f, a]) => uniq(a))) : 99;
+  const cusFlows = Object.entries(cus).filter(([f, a]) => !a.every(x => x.internal));
+  const cusMin = cusFlows.length ? Math.min(...cusFlows.map(([f, a]) => uniq(a))) : 99;
+  const power = {
+    sup: supFlows.length ? lvl(supMin, 1, 3, true) : 0,
+    cus: cusFlows.length ? lvl(cusMin, 2, 5, true) : 0,
+    riv: lvl(new Set(rv.map(r => r.p.b.company)).size, 5, 2),
+    ent: lvl(new Set(entrants.map(r => r.p.b.company)).size, 2, 1),
+    sub: lvl(new Set(subs.map(s => s.b.company)).size, 2, 1),
+  };
+  return {chain, blocks, sup, cus, rv, entrants, subs, power, supMin, cusMin};
+}
+const LV = ["—", "弱", "中", "強"];
+function gauge(v) { return `<span class="gauge g${v}" title="目安：データにある相手の数から">${[1, 2, 3].map(i => `<i class="${i <= v ? "on" : ""}"></i>`).join("")}<b>${LV[v]}</b></span>`; }
+function fcard(b, extra, cls, flow) {
+  const c = COMP[b.company];
+  return `<div class="fcard ${cls || ""}" data-fkey="${b.key}" data-fflow="${flow || ""}" style="--sw:${COLOR[b.company].sw}">` +
+    `<div class="fn">${esc(c.name)}</div><div class="fl">${esc(b.label)}</div>${extra ? `<div class="fx">${extra}</div>` : ""}</div>`;
+}
+function openForces() {
+  if (!S.sel) return;
+  const sel = effChains(S.decade).flatMap(c => c.blocks).find(b => b.key === S.sel);
+  if (!sel) return;
+  const m = forcesModel(sel), c = COMP[sel.company], sg = c.segments.find(x => x.id === sel.segment);
+  const side = (groups, dir) => {
+    const fl = Object.keys(groups);
+    if (!fl.length) return `<div class="hint">データにある相手はいません。</div>`;
+    return fl.sort((a, b) => new Set(groups[a].map(x => x.p.b.company)).size - new Set(groups[b].map(x => x.p.b.company)).size).map(gkey => {
+      const [f, th] = gkey.split("|");
+      const arr = groups[gkey], n = new Set(arr.map(x => x.p.b.company)).size, internal = arr.some(x => x.internal);
+      return `<div class="fgroup"><div class="fgh">${flowSwatch(f, 14)}${esc(FLOW[f].name)}${th ? `<span class="th">${esc(th)} ${esc(THEME[th].name)}</span>` : ""}<span class="cnt ${n <= 1 ? "mono" : ""}">${n} 社${n <= 1 ? "（独占）" : ""}</span>${internal ? '<span class="tag">社内でも賄う</span>' : ""}</div>` +
+        arr.slice(0, 8).map(x => fcard(x.p.b, x.p.linked ? (x.p.linked.note ? esc(x.p.linked.note) : "接続済み") : "候補（" + (x.p.shared.length ? "テーマ " + x.p.shared.join("・") : "工程 " + x.p.serves.map(s2 => DATA.mfgSteps.find(z => z.id === s2).name).join("・")) + "）",
+          (x.p.linked ? "linked" : "cand") + " " + dir, f) + `<i class="fanchor" data-to="${x.at.key}" data-from="${x.p.b.key}" data-flow="${f}" data-kind="${x.p.linked ? "real" : "cand"}" data-dir="${dir}"></i>`).join("") +
+        (arr.length > 8 ? `<div class="hint">ほか ${arr.length - 8} 件</div>` : "") + `</div>`;
+    }).join("");
+  };
+  const center = m.blocks.map(b => {
+    const mv = DATA.events.filter(e => e.decade === S.decade && `${e.company}.${e.segment}:${e.layer}` === b.key);
+    return `<div class="fblock ${b.key === sel.key ? "on" : ""}" data-ckey="${b.key}" style="--fill:${COLOR[b.company].fill};--st:${COLOR[b.company].stroke}">` +
+      `<div class="fbl"><span class="lay">${esc(LAYER[b.layer].name)}</span>${esc(b.label)}</div>` +
+      `<div class="fio"><span>${b.in.map(f => flowSwatch(f, 12)).join("")}</span><span>→</span><span>${b.out.map(f => flowSwatch(f, 12)).join("")}</span></div>` +
+      (mv.length ? `<div class="fmv">${mv.map(e => `<span style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span> ${e.year} ${esc(e.title)}`).join("<br>")}</div>` : "") + `</div>`;
+  }).join(`<div class="fjoint">⇣</div>`);
+  const el = document.getElementById("forces");
+  el.innerHTML = `<div class="fhead"><div><b>5つの力で見る</b>　${esc(c.name)}｜${esc(sg.name)}｜${S.decade}</div><button class="pclose fclose" aria-label="閉じる">×</button></div>
+    <div class="fgrid">
+      <section class="fz ftop"><h5>競合（同じ形）${gauge(m.power.riv)}<span class="cnt">${new Set(m.rv.map(r => r.p.b.company)).size} 社</span></h5><div class="frow">${m.rv.slice(0, 12).map(r => fcard(r.p.b, "", "rival")).join("") || '<div class="hint">データにある競合はいません。</div>'}</div></section>
+      <section class="fz fleft"><h5>サプライヤ（供給者の力）${gauge(m.power.sup)}</h5>${side(m.sup, "up")}</section>
+      <section class="fz fcenter"><h5>この事業のチェーン</h5>${center}</section>
+      <section class="fz fright"><h5>カスタマー（買い手の力）${gauge(m.power.cus)}</h5>${side(m.cus, "down")}</section>
+      <section class="fz fbot1"><h5>新規参入の脅威 ${gauge(m.power.ent)}<span class="cnt">前の年代に無かった競合</span></h5><div class="frow">${m.entrants.map(r => fcard(r.p.b, "", "rival")).join("") || '<div class="hint">この年代に新しく入った競合はいません。</div>'}</div></section>
+      <section class="fz fbot2"><h5>代替の脅威（顧客の内製）${gauge(m.power.sub)}</h5><div class="frow">${m.subs.map(s2 => fcard(s2.b, "同じ階層を自社でも持つ", "sub")).join("") || '<div class="hint">顧客が同じ階層を内製している例はありません。</div>'}</div></section>
+    </div>
+    <svg class="flines" id="flines"></svg>
+    <div class="fnote">力の強さは、データに載っている企業の範囲での目安です（相手が少ないほど、その相手の交渉力は強い）。カードを押すと、その企業のブロックを選びます。</div>`;
+  el.hidden = false;
+  document.body.classList.add("forces-open");
+  requestAnimationFrame(drawForceLines);
+}
+function drawForceLines() {
+  const el = document.getElementById("forces"), svgL = document.getElementById("flines");
+  if (!svgL || el.hidden) return;
+  const R = el.getBoundingClientRect();
+  svgL.setAttribute("width", el.scrollWidth); svgL.setAttribute("height", el.scrollHeight);
+  const out = [];
+  el.querySelectorAll(".fanchor").forEach(a => {
+    const card = a.previousElementSibling, blk = el.querySelector(`.fblock[data-ckey="${CSS.escape(a.dataset.to)}"]`);
+    if (!card || !blk) return;
+    const rc = card.getBoundingClientRect(), rb = blk.getBoundingClientRect();
+    const up = a.dataset.dir === "up";
+    const x1 = (up ? rc.right : rc.left) - R.left + el.scrollLeft, y1 = rc.top + rc.height / 2 - R.top + el.scrollTop;
+    const x2 = (up ? rb.left : rb.right) - R.left + el.scrollLeft, y2 = rb.top + Math.min(22, rb.height / 2) - R.top + el.scrollTop;
+    const dx = Math.abs(x2 - x1) * .5;
+    out.push(`<path d="M${x1},${y1} C${x1 + (up ? dx : -dx)},${y1} ${x2 + (up ? -dx : dx)},${y2} ${x2},${y2}" stroke="${FLOW[a.dataset.flow].color}" ${a.dataset.kind === "cand" ? 'stroke-dasharray="5 4" opacity=".55"' : 'opacity=".85"'} stroke-width="1.6" fill="none"/>`);
+  });
+  svgL.innerHTML = out.join("");
+}
+function closeForces() {
+  const el = document.getElementById("forces");
+  el.hidden = true; el.innerHTML = "";
+  document.body.classList.remove("forces-open");
+}
+document.getElementById("forcesBtn").addEventListener("click", e => { e.stopPropagation(); openForces(); });
+document.getElementById("forces").addEventListener("click", e => {
+  if (e.target.closest(".fclose")) { closeForces(); return; }
+  const card = e.target.closest("[data-fkey]");
+  if (card) {
+    const key = card.dataset.fkey, ck = key.split(":")[0];
+    delete S.off[ck.split(".")[0]]; delete S.segOff[ck];
+    S.sel = key; focusFresh = true;
+    render(); openForces();
+  }
+});
+window.addEventListener("resize", () => requestAnimationFrame(drawForceLines));
 
 // ---------- スマホ：左パネルとスイッチは「絞り込み」、見方は「見方」に入れる ----------
 function placeToggles() {
