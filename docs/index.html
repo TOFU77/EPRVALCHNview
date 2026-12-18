@@ -301,10 +301,14 @@ DATA.decades.forEach(d => byDecade[d] = []);
 DATA.chains.forEach(ch => byDecade[ch.decade].push(ch));
 
 // ---------- 状態（ブラウザ内に保存） ----------
-const STORE = "vcview.v1";
-const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } })();
+// 保存の鍵を v2 に上げ、初期表示（代表的な企業・コンパクト）を全員に効かせる。v1 の if だけは引き継ぐ
+const STORE = "vcview.v2";
+const readStore = k => { try { return JSON.parse(localStorage.getItem(k)) || null; } catch (e) { return null; } };
+const saved = readStore(STORE) || (() => { const old = readStore("vcview.v1"); return old && old.ifs ? {ifs: old.ifs} : {}; })();
+// 初期値：代表的な企業だけ ON（featured 以外を OFF）
+const FEATURED_OFF = Object.fromEntries(DATA.companies.filter(c => !(DATA.featured || []).includes(c.id)).map(c => [c.id, true]));
 const S = Object.assign({
-  decade: "2020s", off: {}, segOff: {}, open: {}, compact: window.matchMedia("(max-width: 760px)").matches, mfg: false, diff: false, links: false, onlyTheme: false, sel: null, focus: false, ifs: {}
+  decade: "2020s", off: FEATURED_OFF, segOff: {}, open: {}, compact: true, mfg: false, diff: false, links: false, onlyTheme: false, sel: null, focus: false, ifs: {}
 }, saved);
 const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} };
 
