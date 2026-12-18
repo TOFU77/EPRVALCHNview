@@ -170,12 +170,12 @@ function partnersOf(sel, chains) {
     const up = [...new Set(sel.in.filter(f => b.out.includes(f)))];     // b が sel に供給できる
     const down = [...new Set(sel.out.filter(f => b.in.includes(f)))];   // sel が b に供給できる
     const lk = linked.get(b.key);
-    if (!up.length && !down.length && !lk) return;
+    // 同じ階層で主入力・主出力が同じ相手は、取引先ではなく競合として分ける（形が「かみ合わない」相手なので、先に判定する）
+    const rival = !lk && b.layer === sel.layer && b.in[0] === sel.in[0] && b.out[0] === sel.out[0];
+    if (!up.length && !down.length && !lk && !rival) return;
     const shared = (b.themes || []).filter(t => selThemes.has(t));
     const sharedG = [...new Set((b.themes || []).map(t => THEME[t] && THEME[t].group).filter(g => selGroups.has(g)))];
     const sv = [...steps(b.serves)].filter(s => steps(sel.mfg).has(s)).concat([...steps(sel.serves)].filter(s => steps(b.mfg).has(s)));
-    // 同じ階層で主入力・主出力が同じ相手は、取引先ではなく競合として分ける
-    const rival = !lk && b.layer === sel.layer && b.in[0] === sel.in[0] && b.out[0] === sel.out[0];
     const strong = !rival && (!!lk || shared.length > 0 || sv.length > 0);   // グループだけの重なりは「形だけ」側に置く
     out.push({b, up, down, linked: lk, shared, sharedG, serves: sv, strong, rival,
       score: (lk ? 100 : 0) + shared.length * 10 + sharedG.length * 4 + sv.length * 3});
@@ -764,12 +764,33 @@ function openForces() {
         (arr.length > 8 ? `<div class="hint">ほか ${arr.length - 8} 件</div>` : "") + `</div>`;
     }).join("");
   };
-  const center = m.blocks.map(b => {
+  // 中央は 5 階層すべての枠で並べる。自社のブロックが無い階層（前後の工程・途中の空き）には、誰が担っているかを出す
+  const blockCard = b => {
     const mv = DATA.events.filter(e => e.decade === S.decade && `${e.company}.${e.segment}:${e.layer}` === b.key);
     return `<div class="fblock ${b.key === sel.key ? "on" : ""}" data-ckey="${b.key}" style="--fill:${COLOR[b.company].fill};--st:${COLOR[b.company].stroke}">` +
       `<div class="fbl"><span class="lay">${esc(LAYER[b.layer].name)}</span>${esc(b.label)}</div>` +
       `<div class="fio"><span>${b.in.map(f => flowSwatch(f, 12)).join("")}</span><span>→</span><span>${b.out.map(f => flowSwatch(f, 12)).join("")}</span></div>` +
       (mv.length ? `<div class="fmv">${mv.map(e => `<span style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span> ${e.year} ${esc(e.title)}`).join("<br>")}</div>` : "") + `</div>`;
+  };
+  const own = new Set(m.blocks.map(b => b.layer));
+  const li0 = Math.min(...m.blocks.map(b => LAYERS.indexOf(b.layer))), li1 = Math.max(...m.blocks.map(b => LAYERS.indexOf(b.layer)));
+  const allBlocks = effChains(S.decade).flatMap(ch => ch.blocks.filter(b => !b.ifRemoved));
+  const slot = (layer, li) => {
+    const where = li < li0 ? "前の工程（外部から受け取る）" : li > li1 ? "後の工程（外部へ渡す）" : "途中の工程（自社に無い）";
+    const mine = allBlocks.filter(b => b.company === sel.company && b.ck !== sel.ck && b.layer === layer);
+    const pick = arr => arr.filter(x => x.p.b.layer === layer && x.p.b.company !== sel.company);
+    const ext = [...Object.values(li < li0 || (li <= li1) ? m.sup : {}).flatMap(pick), ...Object.values(li > li1 || (li >= li0) ? m.cus : {}).flatMap(pick)];
+    const seenC = new Set(), extU = [];
+    ext.sort((a, b) => (b.p.linked ? 1 : 0) - (a.p.linked ? 1 : 0)).forEach(x => { if (!seenC.has(x.p.b.key)) { seenC.add(x.p.b.key); extU.push(x); } });
+    const chip = (b, cls, t) => `<span class="fchip ${cls}" data-fkey="${b.key}" title="${esc(COMP[b.company].name + "｜" + b.label)}">${esc(t || COMP[b.company].name)}</span>`;
+    const body = (mine.length ? `<div class="fsl"><b>自社の別事業</b> ${mine.map(b => chip(b, "own", c.segments.find(x => x.id === b.segment).name + "：" + b.label)).join("")}</div>` : "") +
+      (extU.length ? `<div class="fsl"><b>外部</b> ${extU.slice(0, 8).map(x => chip(x.p.b, x.p.linked ? "linked" : "cand")).join("")}${extU.length > 8 ? `<span class="more">ほか ${extU.length - 8}</span>` : ""}</div>` : "") +
+      (!mine.length && !extU.length ? `<div class="fsl hint">データにある担い手はいません</div>` : "");
+    return `<div class="fslot"><div class="fbl"><span class="lay">${esc(LAYER[layer].name)}</span><span class="sub">${where}</span></div>${body}</div>`;
+  };
+  const center = LAYERS.map((layer, li) => {
+    const b = m.blocks.find(x => x.layer === layer);
+    return b ? blockCard(b) : slot(layer, li);
   }).join(`<div class="fjoint">⇣</div>`);
   const el = document.getElementById("forces");
   el.innerHTML = `<div class="fhead"><div><b>5つの力で見る</b>　${esc(c.name)}｜${esc(sg.name)}｜${S.decade}</div><button class="pclose fclose" aria-label="閉じる">×</button></div>
