@@ -72,6 +72,11 @@ button{font:inherit;color:inherit}
 .canvas-wrap{flex:1;position:relative;overflow:auto;min-width:0;background:
   radial-gradient(circle at 1px 1px, #2c241c 1px, transparent 0) 0 0/18px 18px, var(--surface-1)}
 #cv{display:block}
+.cvhead{display:block;position:sticky;top:0;z-index:2;pointer-events:none}
+.cvhead text{font-family:inherit;fill:var(--text-primary)}
+.cvhead .colhead text{font-size:12px;font-weight:700}
+.cvhead .colband{fill:#251d16}
+.cvhead .colband.alt{fill:#211a14}
 #cv text{font-family:inherit;fill:var(--text-primary)}
 #cv .colhead text{font-size:12px;font-weight:700}
 #cv .colband{fill:#251d16}
@@ -185,7 +190,7 @@ button{font:inherit;color:inherit}
       <div class="mascot"><a href="https://tofu77.github.io/semi-tech-dashboard-draft/" target="_blank" rel="noopener" title="シーズ・アプリ俯瞰ダッシュボードを新しいタブで開く"><img alt="マスコット（シーズ・アプリ俯瞰ダッシュボードへ）" src="assets/mascot.webp"></a><div class="copy">© 2026 福田徹</div><div class="copy2">企業名・製品名は各社の商標です。出来事の解釈は資料に基づく試案です。</div></div>
     </aside>
     <section class="canvas-area">
-      <div class="canvas-wrap" id="wrap"><svg id="cv" xmlns="http://www.w3.org/2000/svg"></svg><button id="focusBtn" class="focusbtn" hidden></button></div>
+      <div class="canvas-wrap" id="wrap"><svg id="cvHead" class="cvhead" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg><svg id="cv" xmlns="http://www.w3.org/2000/svg"></svg><button id="focusBtn" class="focusbtn" hidden></button></div>
       <div id="focusBar" class="focusbar" hidden></div>
     </section>
     <aside class="right" id="right"></aside>
@@ -537,6 +542,12 @@ function render() {
   svg.setAttribute("height", H);
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.innerHTML = bandParts.join("").replace(/__H__/g, H) + head + parts.join("") + lines.join("");
+  // 列見出しは別の SVG に描き、スクロールしても上端に残す（本体の見出し部分に重ねる）
+  const hs = document.getElementById("cvHead");
+  hs.setAttribute("width", W); hs.setAttribute("height", HEADH); hs.setAttribute("viewBox", `0 0 ${W} ${HEADH}`);
+  hs.style.marginBottom = -HEADH + "px";
+  hs.innerHTML = `<rect x="0" y="0" width="${W}" height="${HEADH}" fill="#1e1610"/>` + bandParts.join("").replace(/__H__/g, HEADH) + head +
+    `<line x1="0" y1="${HEADH - .5}" x2="${W}" y2="${HEADH - .5}" stroke="#4a3d31"/>`;
 
   renderFocus(sel, pos, vis.length);
   renderRight(sel, partners, chains, evs);

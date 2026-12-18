@@ -341,6 +341,12 @@ function render() {
   svg.setAttribute("height", H);
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.innerHTML = bandParts.join("").replace(/__H__/g, H) + head + parts.join("") + lines.join("");
+  // 列見出しは別の SVG に描き、スクロールしても上端に残す（本体の見出し部分に重ねる）
+  const hs = document.getElementById("cvHead");
+  hs.setAttribute("width", W); hs.setAttribute("height", HEADH); hs.setAttribute("viewBox", `0 0 ${W} ${HEADH}`);
+  hs.style.marginBottom = -HEADH + "px";
+  hs.innerHTML = `<rect x="0" y="0" width="${W}" height="${HEADH}" fill="#1e1610"/>` + bandParts.join("").replace(/__H__/g, HEADH) + head +
+    `<line x1="0" y1="${HEADH - .5}" x2="${W}" y2="${HEADH - .5}" stroke="#4a3d31"/>`;
 
   renderFocus(sel, pos, vis.length);
   renderRight(sel, partners, chains, evs);
