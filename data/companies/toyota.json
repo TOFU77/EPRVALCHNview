@@ -3,13 +3,63 @@
   "name": "トヨタ自動車",
   "country": "JP",
   "type": "システム・クラウド",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "トヨタ",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "auto", "name": "自動車"}
   ],
-  "sources": ["https://global.toyota/jp/newsroom/"],
-  "memo": ["semi-tech：トヨタ自動車株式会社／自動車。一覧の続きは検索APIのため直近分のみ", "手順：manual/データ収集手順.md の 2〜7"],
+  "sources": ["https://global.toyota/jp/newsroom/", "https://global.toyota/jp/ir/", "https://monoist.itmedia.co.jp/mn/spv/1806/04/news035.html"],
+  "memo": ["広瀬工場の稼働年（1989）は要確認"],
   "chains": {
-  }
+    "1970s": {
+      "auto": [
+        {"layer": "SYS", "label": "自動車", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4}
+      ]
+    },
+    "1980s": {
+      "auto": [
+        {"layer": "SYS", "label": "自動車（車載半導体の内製に着手）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 5}
+      ]
+    },
+    "1990s": {
+      "auto": [
+        {"layer": "MFG", "label": "広瀬工場（車載半導体）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "パワー半導体（IGBT）・制御 IC", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 3},
+        {"layer": "SYS", "label": "自動車・プリウス", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T17"], "va": 5}
+      ]
+    },
+    "2000s": {
+      "auto": [
+        {"layer": "MFG", "label": "広瀬工場（車載半導体）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "HV 用パワー半導体・PCU", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 3},
+        {"layer": "SYS", "label": "自動車（HV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T17"], "va": 5}
+      ]
+    },
+    "2010s": {
+      "auto": [
+        {"layer": "MFG", "label": "広瀬工場（SiC 試作）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "HV 用パワー半導体・PCU", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 3},
+        {"layer": "SYS", "label": "自動車（HV・FCV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T17", "T26"], "va": 5}
+      ]
+    },
+    "2020s": {
+      "auto": [
+        {"layer": "SYS", "label": "自動車（電動化・SDV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T17", "T25"], "va": 5},
+        {"layer": "SVC", "label": "コネクティッド・Arene（車載ソフト）", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1989, "segment": "auto", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "広瀬工場で車載半導体の内製を始める"},
+    {"year": 1997, "segment": "auto", "layer": "DEV", "move": "VA", "dir": 1, "title": "プリウス：HV 用パワー半導体を自社開発"},
+    {"year": 2020, "segment": "auto", "layer": "MFG", "move": "OUTSOURCE", "dir": 1, "title": "電子部品事業（広瀬工場）をデンソーへ移管"}
+  ],
+  "links": [
+    {"decade": "1970s", "from": "denso.auto:SYS", "to": "toyota.auto:SYS", "flow": "semi", "note": "ECU・車載部品"},
+    {"decade": "1980s", "from": "denso.auto:SYS", "to": "toyota.auto:SYS", "flow": "semi", "note": "ECU・車載部品"},
+    {"decade": "1990s", "from": "denso.auto:SYS", "to": "toyota.auto:SYS", "flow": "semi", "note": "ECU・車載部品"},
+    {"decade": "2000s", "from": "denso.auto:SYS", "to": "toyota.auto:SYS", "flow": "semi", "note": "ECU・車載部品"},
+    {"decade": "2010s", "from": "denso.auto:SYS", "to": "toyota.auto:SYS", "flow": "semi", "note": "ECU・車載部品"},
+    {"decade": "2020s", "from": "denso.auto:SYS", "to": "toyota.auto:SYS", "flow": "semi", "note": "ECU・車載部品"}
+  ]
 }

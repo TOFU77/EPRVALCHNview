@@ -3,13 +3,86 @@
   "name": "富士通",
   "country": "JP",
   "type": "システム・クラウド",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "富士通",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "dev", "name": "デバイスソリューション（半導体）"},
+    {"id": "sys", "name": "ハードウェア・サービスソリューション"}
   ],
-  "sources": ["https://global.fujitsu/ja-jp/"],
-  "memo": ["semi-tech：富士通株式会社／一覧はJavaScript描画", "手順：manual/データ収集手順.md の 2〜7"],
+  "sources": ["https://global.fujitsu/ja-jp/", "https://pr.fujitsu.com/jp/ir/"],
+  "memo": ["2010s の三重工場・会津の扱いは要確認"],
   "chains": {
-  }
+    "1970s": {
+      "dev": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "ロジック・メモリ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T12"], "va": 3}
+      ],
+      "sys": [
+        {"layer": "SYS", "label": "メインフレーム（IBM 互換）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4},
+        {"layer": "SVC", "label": "SI・保守", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3}
+      ]
+    },
+    "1980s": {
+      "dev": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "DRAM・ロジック", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T10"], "va": 4}
+      ],
+      "sys": [
+        {"layer": "SYS", "label": "メインフレーム・スパコン", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4},
+        {"layer": "SVC", "label": "SI・保守", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3}
+      ]
+    },
+    "1990s": {
+      "dev": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "ロジック・DRAM", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T12"], "va": 3}
+      ],
+      "sys": [
+        {"layer": "SYS", "label": "サーバ・PC・スパコン", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3},
+        {"layer": "SVC", "label": "SI・アウトソーシング", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+      ]
+    },
+    "2000s": {
+      "dev": [
+        {"layer": "MFG", "label": "自社ファブ（三重）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "ロジック・FRAM", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T13"], "va": 2}
+      ],
+      "sys": [
+        {"layer": "SYS", "label": "サーバ・スパコン", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3},
+        {"layer": "SVC", "label": "SI・サービス", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+      ]
+    },
+    "2010s": {
+      "dev": [
+        {"layer": "MFG", "label": "三重工場（ファウンドリ化）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 1, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "ロジック（ソシオネクストへ）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10"], "va": 1}
+      ],
+      "sys": [
+        {"layer": "DEV", "label": "SPARC64・A64FX（富岳）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3},
+        {"layer": "SYS", "label": "スパコン京・富岳・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3},
+        {"layer": "SVC", "label": "SI・クラウド", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "sys": [
+        {"layer": "DEV", "label": "A64FX・MONAKA（Arm）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3},
+        {"layer": "SYS", "label": "富岳・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3},
+        {"layer": "SVC", "label": "Uvance・SI", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T28", "T21"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1972, "segment": "sys", "layer": "SYS", "move": "OUTSOURCE", "dir": 1, "title": "NC 部門をファナックとして分離", "source": "ファナックの起源"},
+    {"year": 2008, "segment": "dev", "layer": "DEV", "move": "OUTSOURCE", "dir": 1, "title": "半導体を富士通マイクロエレクトロニクスとして分社"},
+    {"year": 2014, "segment": "dev", "layer": "MFG", "move": "OUTSOURCE", "dir": 1, "title": "三重工場をファウンドリとして UMC と合弁へ"},
+    {"year": 2015, "segment": "dev", "layer": "DEV", "move": "OUTSOURCE", "dir": 1, "title": "SoC 設計をソシオネクストへ統合"}
+  ],
+  "links": [
+    {"decade": "2020s", "from": "arm.lic:DEV", "to": "fujitsu.sys:DEV", "flow": "ip", "note": "A64FX・MONAKA"},
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "fujitsu.sys:DEV", "flow": "cap"},
+    {"decade": "2010s", "from": "tsmc.fdy:MFG", "to": "fujitsu.sys:DEV", "flow": "cap", "note": "A64FX"},
+    {"decade": "1970s", "from": "fujitsu.dev:DEV", "to": "fujitsu.sys:SYS", "flow": "semi", "note": "社内供給"},
+    {"decade": "1980s", "from": "fujitsu.dev:DEV", "to": "fujitsu.sys:SYS", "flow": "semi", "note": "社内供給"},
+    {"decade": "1990s", "from": "fujitsu.dev:DEV", "to": "fujitsu.sys:SYS", "flow": "semi", "note": "社内供給"}
+  ]
 }

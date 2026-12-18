@@ -3,13 +3,61 @@
   "name": "STMicroelectronics",
   "country": "CH",
   "type": "IDM",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "STMicro",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "apms", "name": "Analog, Power & Discrete, MEMS and Sensors"},
+    {"id": "mdrf", "name": "Microcontrollers, Digital ICs and RF"}
   ],
-  "sources": ["https://newsroom.st.com/all-news/browse"],
-  "memo": ["semi-tech：STMicroelectronics N.V.／車載・産業・MEMS・SiC（T17・T19）", "テーマの手がかり：T17・T19", "手順：manual/データ収集手順.md の 2〜7"],
+  "sources": ["https://newsroom.st.com/all-news/browse", "https://investors.st.com/"],
   "chains": {
-  }
+    "1980s": {
+      "apms": [
+        {"layer": "MFG", "label": "自社ファブ（SGS・Thomson）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "アナログ・個別半導体", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T17"], "va": 2}
+      ]
+    },
+    "1990s": {
+      "apms": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "アナログ・パワー・車載", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T17"], "va": 3}
+      ],
+      "mdrf": [
+        {"layer": "DEV", "label": "マイコン・デジタル IC", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10"], "va": 3}
+      ]
+    },
+    "2000s": {
+      "apms": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "アナログ・パワー・MEMS", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T17", "T19"], "va": 3}
+      ],
+      "mdrf": [
+        {"layer": "DEV", "label": "マイコン・無線（ST-Ericsson）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T22"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "apms": [
+        {"layer": "MFG", "label": "自社ファブ（SiC 着手）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "MEMS センサ・車載パワー", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T19", "T17", "T15"], "va": 4}
+      ],
+      "mdrf": [
+        {"layer": "DEV", "label": "STM32 マイコン", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "apms": [
+        {"layer": "MAT", "label": "SiC 基板（Norstel）", "acts": "RPMQ", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T17"], "va": 3},
+        {"layer": "MFG", "label": "SiC・アナログファブ（カターニア）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "SiC MOSFET・MEMS・アナログ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T19", "T15"], "va": 4}
+      ],
+      "mdrf": [
+        {"layer": "DEV", "label": "STM32 マイコン・RF", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T22"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1987, "segment": "apms", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "SGS と Thomson の半導体部門が合併"},
+    {"year": 2009, "segment": "mdrf", "layer": "DEV", "move": "OUTSOURCE", "dir": 1, "title": "無線を ST-Ericsson（合弁）へ切り出す"},
+    {"year": 2019, "segment": "apms", "layer": "MAT", "move": "INSOURCE", "dir": 1, "title": "Norstel 買収（SiC 基板を内製）"}
+  ]
 }

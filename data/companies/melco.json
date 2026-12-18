@@ -3,13 +3,68 @@
   "name": "三菱電機",
   "country": "JP",
   "type": "IDM",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "三菱電機",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "dev", "name": "電子デバイス（パワー半導体・光デバイス）"},
+    {"id": "fa", "name": "インダストリー・モビリティ（FA・自動車機器）"}
   ],
-  "sources": ["https://www.mitsubishielectric.co.jp/ja/pr/"],
-  "memo": ["semi-tech：三菱電機株式会社／航空宇宙・防衛（パワー半導体も）", "手順：manual/データ収集手順.md の 2〜7"],
+  "sources": ["https://www.mitsubishielectric.co.jp/ja/pr/", "https://www.mitsubishielectric.co.jp/ir/"],
   "chains": {
-  }
+    "1980s": {
+      "dev": [
+        {"layer": "MFG", "label": "自社ファブ（北伊丹）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "DRAM・マイコン・パワー", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T10", "T17"], "va": 3}
+      ],
+      "fa": [
+        {"layer": "SYS", "label": "FA 機器・シーケンサ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 4}
+      ]
+    },
+    "1990s": {
+      "dev": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "DRAM・マイコン・IGBT モジュール", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T10", "T17"], "va": 3}
+      ],
+      "fa": [
+        {"layer": "SYS", "label": "FA 機器・サーボ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 4}
+      ]
+    },
+    "2000s": {
+      "dev": [
+        {"layer": "MFG", "label": "パワー・光デバイスのファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "IGBT モジュール・光デバイス", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T20"], "va": 4}
+      ],
+      "fa": [
+        {"layer": "SYS", "label": "FA 機器・自動車機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 4}
+      ]
+    },
+    "2010s": {
+      "dev": [
+        {"layer": "MFG", "label": "パワー半導体ファブ（SiC）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "IGBT・SiC パワーモジュール", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T20"], "va": 4}
+      ],
+      "fa": [
+        {"layer": "SYS", "label": "FA・e-F@ctory", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T28"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "dev": [
+        {"layer": "MFG", "label": "8 インチ SiC 新工場", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "SiC・IGBT モジュール・光デバイス", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T20"], "va": 4}
+      ],
+      "fa": [
+        {"layer": "SYS", "label": "FA・自動車機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T28"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2003, "segment": "dev", "layer": "DEV", "move": "OUTSOURCE", "dir": 1, "title": "マイコン・ロジックをルネサスへ移す"},
+    {"year": 2003, "segment": "dev", "layer": "DEV", "move": "OUT", "dir": -1, "title": "DRAM をエルピーダへ譲渡"},
+    {"year": 2023, "segment": "dev", "layer": "MFG", "move": "OUT", "dir": 1, "title": "8 インチ SiC の新工場を決定"}
+  ],
+  "links": [
+    {"decade": "1980s", "from": "melco.dev:DEV", "to": "melco.fa:SYS", "flow": "semi", "note": "社内供給"},
+    {"decade": "2010s", "from": "melco.dev:DEV", "to": "melco.fa:SYS", "flow": "semi", "note": "社内供給"},
+    {"decade": "2020s", "from": "melco.dev:DEV", "to": "melco.fa:SYS", "flow": "semi", "note": "社内供給"}
+  ]
 }

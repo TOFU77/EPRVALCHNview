@@ -3,13 +3,50 @@
   "name": "オリンパス",
   "country": "JP",
   "type": "システム・クラウド",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "オリンパス",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "med", "name": "医療（内視鏡・治療機器）"}
   ],
-  "sources": ["https://www.olympus.co.jp/news/company/"],
-  "memo": ["semi-tech：オリンパス株式会社／医療", "手順：manual/データ収集手順.md の 2〜7"],
+  "sources": ["https://www.olympus.co.jp/news/company/", "https://www.olympus.co.jp/ir/"],
   "chains": {
-  }
+    "1970s": {
+      "med": [
+        {"layer": "SYS", "label": "ファイバー内視鏡", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27"], "va": 4}
+      ]
+    },
+    "1980s": {
+      "med": [
+        {"layer": "SYS", "label": "ビデオ内視鏡", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T18"], "va": 5}
+      ]
+    },
+    "1990s": {
+      "med": [
+        {"layer": "SYS", "label": "内視鏡", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T18"], "va": 5}
+      ]
+    },
+    "2000s": {
+      "med": [
+        {"layer": "SYS", "label": "内視鏡（NBI）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T18"], "va": 5}
+      ]
+    },
+    "2010s": {
+      "med": [
+        {"layer": "SYS", "label": "内視鏡（4K・3D）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T18"], "va": 5}
+      ]
+    },
+    "2020s": {
+      "med": [
+        {"layer": "SYS", "label": "内視鏡・AI 診断支援", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T18", "T25"], "va": 5},
+        {"layer": "SVC", "label": "保守・AI 支援", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T27"], "va": 3}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2021, "segment": "med", "layer": "SYS", "move": "OUT", "dir": -1, "title": "映像（カメラ）事業を売却"},
+    {"year": 2023, "segment": "med", "layer": "SYS", "move": "OUT", "dir": -1, "title": "科学事業（エビデント）を売却し医療に絞る"}
+  ],
+  "links": [
+    {"decade": "2010s", "from": "sony.is:DEV", "to": "olympus.med:SYS", "flow": "semi", "note": "ソニー・オリンパスメディカル"}
+  ]
 }

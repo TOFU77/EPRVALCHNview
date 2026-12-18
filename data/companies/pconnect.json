@@ -3,13 +3,23 @@
   "name": "パナソニック コネクト",
   "country": "JP",
   "type": "システム・クラウド",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "パナソニック コネクト",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "gemba", "name": "現場ソリューション・Blue Yonder"}
   ],
-  "sources": ["https://connect.panasonic.com/jp-ja/news"],
-  "memo": ["semi-tech：パナソニック コネクト株式会社／フィジカルAI・現場ソリューション。Blue Yonder（子会社）の日本語発表も含む", "手順：manual/データ収集手順.md の 2〜7"],
+  "sources": ["https://connect.panasonic.com/jp-ja/news", "https://connect.panasonic.com/jp-ja/"],
+  "memo": ["前身（パナソニックの法人向け事業）の年代はまだ起こしていない"],
   "chains": {
-  }
+    "2020s": {
+      "gemba": [
+        {"layer": "SYS", "label": "実装機・TOUGHBOOK・プロジェクタ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T08"], "va": 3},
+        {"layer": "SVC", "label": "Blue Yonder（サプライチェーン SaaS）", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T28", "T23"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2021, "segment": "gemba", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "Blue Yonder を買収"},
+    {"year": 2022, "segment": "gemba", "layer": "SYS", "move": "OUT", "dir": 1, "title": "パナソニックの法人事業としてパナソニック コネクト発足"}
+  ]
 }

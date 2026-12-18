@@ -61,6 +61,11 @@ button{font:inherit;color:inherit}
 .canvas-wrap{flex:1;position:relative;overflow:auto;min-width:0;background:
   radial-gradient(circle at 1px 1px, #2c241c 1px, transparent 0) 0 0/18px 18px, var(--surface-1)}
 #cv{display:block}
+.cvbody{display:flex;align-items:flex-start;width:max-content}
+.cvlabels{display:block;flex:none;position:sticky;left:0;z-index:1}
+.cvlabels text{font-family:inherit;fill:var(--text-primary)}
+.cvlabels .cohead text{font-size:12px;font-weight:700}
+.cvlabels .seglabel{font-size:11px;fill:var(--text-secondary)}
 .cvhead{display:block;position:sticky;top:0;z-index:2;pointer-events:none}
 .cvhead text{font-family:inherit;fill:var(--text-primary)}
 .cvhead .colhead text{font-size:12px;font-weight:700}

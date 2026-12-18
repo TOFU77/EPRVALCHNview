@@ -3,13 +3,39 @@
   "name": "ソフトバンク",
   "country": "JP",
   "type": "システム・クラウド",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "ソフトバンク",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "tel", "name": "コンシューマ・エンタープライズ（通信）"}
   ],
-  "sources": ["https://www.softbank.jp/"],
-  "memo": ["semi-tech：ソフトバンク株式会社／", "手順：manual/データ収集手順.md の 2〜7"],
+  "sources": ["https://www.softbank.jp/", "https://www.softbank.jp/corp/ir/"],
+  "memo": ["親会社ソフトバンクグループが 2016 年に Arm を買収（別会社のためここには載せない）"],
   "chains": {
-  }
+    "2000s": {
+      "tel": [
+        {"layer": "SVC", "label": "ブロードバンド・モバイル通信", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T22"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "tel": [
+        {"layer": "SVC", "label": "モバイル通信（iPhone）", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T22"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "tel": [
+        {"layer": "SYS", "label": "AI データセンター（DGX SuperPOD）", "acts": "DPC", "in": ["semi", "prod"], "out": ["prod"], "themes": ["T11", "T22"], "va": 3},
+        {"layer": "SVC", "label": "通信・AI 計算基盤", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T22", "T11"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2006, "segment": "tel", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "ボーダフォン日本法人を買収（モバイル網）"},
+    {"year": 2008, "segment": "tel", "layer": "SVC", "move": "OUT", "dir": 1, "title": "iPhone を国内で発売"},
+    {"year": 2024, "segment": "tel", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "AI 計算基盤を自社で構築"}
+  ],
+  "links": [
+    {"decade": "2000s", "from": "apple.iphone:SYS", "to": "softbank.tel:SVC", "flow": "prod", "note": "iPhone 国内独占（当初）"},
+    {"decade": "2010s", "from": "apple.iphone:SYS", "to": "softbank.tel:SVC", "flow": "prod"},
+    {"decade": "2020s", "from": "nvidia.cn:SYS", "to": "softbank.tel:SYS", "flow": "prod", "note": "DGX SuperPOD"}
+  ]
 }

@@ -3,13 +3,37 @@
   "name": "NTTドコモビジネス",
   "country": "JP",
   "type": "システム・クラウド",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "NTTドコモビジネス",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "ict", "name": "法人向け通信・ICT"}
   ],
   "sources": ["https://www.ntt.com/"],
-  "memo": ["semi-tech：NTTドコモビジネス株式会社／", "手順：manual/データ収集手順.md の 2〜7"],
+  "memo": ["2025 年の改称・統合の扱いは要確認"],
   "chains": {
-  }
+    "1990s": {
+      "ict": [
+        {"layer": "SVC", "label": "長距離・国際通信", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T22"], "va": 3}
+      ]
+    },
+    "2000s": {
+      "ict": [
+        {"layer": "SVC", "label": "法人ネットワーク・データセンター", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T22", "T23"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "ict": [
+        {"layer": "SVC", "label": "クラウド・データセンター", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T22", "T23"], "va": 3}
+      ]
+    },
+    "2020s": {
+      "ict": [
+        {"layer": "SVC", "label": "法人 ICT・IOWN（光電融合）", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T22", "T20", "T29"], "va": 3}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1999, "segment": "ict", "layer": "SVC", "move": "OUT", "dir": 1, "title": "NTT 再編で NTT コミュニケーションズとして発足"},
+    {"year": 2025, "segment": "ict", "layer": "SVC", "move": "IN", "dir": 1, "title": "NTT ドコモビジネスに改称（ドコモの法人事業と一体化）"}
+  ]
 }

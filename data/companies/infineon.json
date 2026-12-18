@@ -3,13 +3,56 @@
   "name": "Infineon",
   "country": "DE",
   "type": "IDM",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "Infineon",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "atv", "name": "Automotive"},
+    {"id": "power", "name": "Green Industrial Power・Power & Sensor Systems"}
   ],
-  "sources": ["https://www.infineon.com/about/press/press-releases"],
-  "memo": ["semi-tech：Infineon Technologies AG／パワー・車載半導体（T17・T15）", "テーマの手がかり：T17・T15", "手順：manual/データ収集手順.md の 2〜7"],
+  "sources": ["https://www.infineon.com/about/press/press-releases", "https://www.infineon.com/cms/en/about-infineon/investor/"],
   "chains": {
-  }
+    "1990s": {
+      "atv": [
+        {"layer": "MFG", "label": "自社ファブ（Siemens から分社）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "車載・パワー・メモリ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T12", "T10"], "va": 3}
+      ]
+    },
+    "2000s": {
+      "atv": [
+        {"layer": "MFG", "label": "自社ファブ（300mm パワー）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "車載マイコン・パワー", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T10"], "va": 3}
+      ],
+      "power": [
+        {"layer": "DEV", "label": "産業向けパワー", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "atv": [
+        {"layer": "MFG", "label": "300mm パワーファブ（ドレスデン・フィラッハ）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "車載パワー・AURIX マイコン", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T17", "T10"], "va": 4}
+      ],
+      "power": [
+        {"layer": "DEV", "label": "パワー（IR を統合）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "atv": [
+        {"layer": "MFG", "label": "300mm パワー・SiC ファブ（クリム）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 5, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "車載半導体（首位）・SiC・マイコン", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T17", "T10", "T15"], "va": 5}
+      ],
+      "power": [
+        {"layer": "DEV", "label": "SiC・GaN パワー（GaN Systems）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1999, "segment": "atv", "layer": "DEV", "move": "OUTSOURCE", "dir": 1, "title": "Siemens から半導体部門として分社"},
+    {"year": 2006, "segment": "atv", "layer": "DEV", "move": "OUTSOURCE", "dir": 1, "title": "メモリを Qimonda として分離"},
+    {"year": 2015, "segment": "power", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "International Rectifier 買収"},
+    {"year": 2020, "segment": "atv", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Cypress 買収（マイコン・接続）"},
+    {"year": 2023, "segment": "power", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "GaN Systems 買収"}
+  ],
+  "links": [
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "infineon.atv:DEV", "flow": "cap", "note": "AURIX マイコン"}
+  ]
 }

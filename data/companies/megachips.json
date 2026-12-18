@@ -3,13 +3,35 @@
   "name": "メガチップス",
   "country": "JP",
   "type": "ファブレス",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "メガチップス",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "asic", "name": "ASIC・LSI"}
   ],
-  "sources": ["https://www.megachips.co.jp/product/product_news/"],
-  "memo": ["semi-tech：株式会社メガチップス／ASIC・IP（T14）", "テーマの手がかり：T14", "手順：manual/データ収集手順.md の 2〜7"],
+  "sources": ["https://www.megachips.co.jp/product/product_news/", "https://www.megachips.co.jp/ir/"],
   "chains": {
-  }
+    "1990s": {
+      "asic": [
+        {"layer": "DEV", "label": "カスタム ASIC（ファブレス）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T14", "T10"], "va": 2}
+      ]
+    },
+    "2000s": {
+      "asic": [
+        {"layer": "DEV", "label": "ゲーム機向け ASIC", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T14", "T10"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "asic": [
+        {"layer": "DEV", "label": "ゲーム機向け ASIC・カスタム LSI", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T14", "T10"], "va": 3}
+      ]
+    },
+    "2020s": {
+      "asic": [
+        {"layer": "DEV", "label": "ASIC（ゲーム機・産業）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T14", "T10"], "va": 3}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1990, "segment": "asic", "layer": "DEV", "move": "OUT", "dir": 1, "title": "ファブレスの ASIC 会社として設立"}
+  ]
 }

@@ -3,13 +3,41 @@
   "name": "テルモ",
   "country": "JP",
   "type": "システム・クラウド",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "テルモ",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "med", "name": "医療機器（心臓血管・ホスピタルケア）"}
   ],
-  "sources": ["https://www.terumo.co.jp/newsrelease"],
-  "memo": ["semi-tech：テルモ株式会社／医療", "手順：manual/データ収集手順.md の 2〜7"],
+  "sources": ["https://www.terumo.co.jp/newsrelease", "https://www.terumo.co.jp/investors"],
+  "memo": ["半導体との関わりは機器に入るセンサが中心。発売年は要確認"],
   "chains": {
-  }
+    "1980s": {
+      "med": [
+        {"layer": "SYS", "label": "電子体温計・輸液機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T19"], "va": 3}
+      ]
+    },
+    "1990s": {
+      "med": [
+        {"layer": "SYS", "label": "カテーテル・医療機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27"], "va": 3}
+      ]
+    },
+    "2000s": {
+      "med": [
+        {"layer": "SYS", "label": "カテーテル・医療機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27"], "va": 4}
+      ]
+    },
+    "2010s": {
+      "med": [
+        {"layer": "SYS", "label": "カテーテル・血液システム", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "med": [
+        {"layer": "SYS", "label": "カテーテル・医療機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T19"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1983, "segment": "med", "layer": "SYS", "move": "OUT", "dir": 1, "title": "電子体温計を発売"}
+  ]
 }

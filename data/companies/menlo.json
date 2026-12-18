@@ -3,13 +3,22 @@
   "name": "Menlo Research",
   "country": "SG",
   "type": "システム・クラウド",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "Menlo",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "ai", "name": "ローカル AI・ヒューマノイド"}
   ],
-  "sources": ["https://menlo.ai/blog"],
-  "memo": ["semi-tech：Menlo Research／AI 21社資料に登場。LLMローカル実行Jan、OSSヒューマノイドAsimov", "手順：manual/データ収集手順.md の 2〜7"],
+  "sources": ["https://menlo.ai/blog", "AI21"],
+  "memo": ["公開年は要確認"],
   "chains": {
-  }
+    "2020s": {
+      "ai": [
+        {"layer": "SYS", "label": "Asimov（OSS ヒューマノイド）", "acts": "RD", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T25"], "va": 1},
+        {"layer": "SVC", "label": "Jan（LLM のローカル実行）", "acts": "RDC", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 1}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2024, "segment": "ai", "layer": "SVC", "move": "OUT", "dir": 1, "title": "Jan でローカル LLM の実行環境を公開", "source": "AI21"}
+  ]
 }

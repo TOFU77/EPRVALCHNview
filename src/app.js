@@ -204,7 +204,7 @@ function render() {
   }
 
   const W = colX("SVC") + COLW + 40;
-  const parts = [];
+  const parts = [], labelParts = [];   // labelParts：左の行ラベル（横にスクロールしても残す）
   const pos = {};   // blockKey -> {x,y,w,h}
   let y = HEADH;
 
@@ -230,9 +230,9 @@ function render() {
   const comps = orderCompanies(vis);
   comps.forEach(cid => {
     const c = COMP[cid], col = COLOR[cid];
-    parts.push(`<g class="cohead"><rect x="8" y="${y + 4}" width="6" height="14" rx="1" fill="${col.sw}"/>` +
-      `<text x="20" y="${y + 16}">${esc(c.name)}</text>` +
-      `<text x="20" y="${y + 16}" dx="${[...c.name].reduce((a, ch) => a + (ch.charCodeAt(0) < 256 ? 7.5 : 12.5), 0) + 10}" style="font-size:10.5px;font-weight:400;fill:var(--text-muted)">${esc(c.type)}・${esc(c.country)}</text></g>`);
+    labelParts.push(`<g class="cohead"><rect x="8" y="${y + 4}" width="6" height="14" rx="1" fill="${col.sw}"/>` +
+      `<text x="20" y="${y + 16}">${esc(c.name)}</text>` + (GUT < 150 ? "</g>" :
+      `<text x="20" y="${y + 16}" dx="${[...c.name].reduce((a, ch) => a + (ch.charCodeAt(0) < 256 ? 7.5 : 12.5), 0) + 10}" style="font-size:10.5px;font-weight:400;fill:var(--text-muted)">${esc(c.type)}・${esc(c.country)}</text></g>`));
     y += COHEAD;
     c.segments.forEach(sg => {
       const ch = vis.find(v => v.company === cid && v.segment === sg.id);
@@ -247,9 +247,9 @@ function render() {
       // 行ラベル
       const segName = sg.name;
       const nc = Math.floor((GUT - 30) / 11);
-      parts.push(`<text class="seglabel" x="22" y="${rowTop + 16}"><title>${esc(segName)}</title>${esc(segName.slice(0, nc))}</text>`);
-      if (segName.length > nc) parts.push(`<text class="seglabel" x="22" y="${rowTop + 30}">${esc(clip(segName.slice(nc), nc))}</text>`);
-      if (ch.isIf) parts.push(`<text x="22" y="${rowTop + 46}" style="font-size:10px;fill:var(--sign)">if 入力あり</text>`);
+      labelParts.push(`<text class="seglabel" x="22" y="${rowTop + 16}"><title>${esc(segName)}</title>${esc(segName.slice(0, nc))}</text>`);
+      if (segName.length > nc) labelParts.push(`<text class="seglabel" x="22" y="${rowTop + 30}">${esc(clip(segName.slice(nc), nc))}</text>`);
+      if (ch.isIf) labelParts.push(`<text x="22" y="${rowTop + 46}" style="font-size:10px;fill:var(--sign)">if 入力あり</text>`);
       // 前年代の影
       ghosts.forEach(pb => {
         const x = colX(pb.layer), w = colW(pb.layer), h = 38 + pb.va * 7;
@@ -348,6 +348,11 @@ function render() {
   svg.setAttribute("height", H);
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.innerHTML = bandParts.join("").replace(/__H__/g, H) + head + parts.join("") + lines.join("");
+  // 行ラベルは別の SVG に描き、横にスクロールしても左端に残す（縦は本体と一緒に動く）
+  const ls = document.getElementById("cvLabels");
+  ls.setAttribute("width", GUT); ls.setAttribute("height", H); ls.setAttribute("viewBox", `0 0 ${GUT} ${H}`);
+  svg.style.marginLeft = -GUT + "px";
+  ls.innerHTML = `<rect x="0" y="0" width="${GUT}" height="${H}" fill="#1e1610"/><line x1="${GUT - .5}" y1="0" x2="${GUT - .5}" y2="${H}" stroke="#4a3d31"/>` + labelParts.join("");
   // 列見出しは別の SVG に描き、スクロールしても上端に残す（本体の見出し部分に重ねる）
   const hs = document.getElementById("cvHead");
   hs.setAttribute("width", W); hs.setAttribute("height", HEADH); hs.setAttribute("viewBox", `0 0 ${W} ${HEADH}`);

@@ -3,13 +3,56 @@
   "name": "ローム",
   "country": "JP",
   "type": "IDM",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "ローム",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "sc", "name": "半導体素子・LSI"}
   ],
-  "sources": ["https://www.rohm.co.jp/"],
-  "memo": ["semi-tech：ローム株式会社／パワー・アナログ（T15・T17）", "テーマの手がかり：T15・T17", "手順：manual/データ収集手順.md の 2〜7"],
+  "sources": ["https://www.rohm.co.jp/", "https://www.rohm.co.jp/ir"],
+  "memo": ["セグメントは LSI・半導体素子・モジュールをまとめて表す"],
   "chains": {
-  }
+    "1970s": {
+      "sc": [
+        {"layer": "MFG", "label": "自社ファブ（京都）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "トランジスタ・ダイオード・IC", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15"], "va": 2}
+      ]
+    },
+    "1980s": {
+      "sc": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "カスタム LSI・個別半導体", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T10"], "va": 3}
+      ]
+    },
+    "1990s": {
+      "sc": [
+        {"layer": "MFG", "label": "自社ファブ（垂直統合）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "アナログ LSI・個別半導体", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15"], "va": 3}
+      ]
+    },
+    "2000s": {
+      "sc": [
+        {"layer": "MAT", "label": "SiC 基板（SiCrystal）", "acts": "RPMQ", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T17"], "va": 3},
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "アナログ・パワー（SiC 着手）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T17"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "sc": [
+        {"layer": "MAT", "label": "SiC 基板（SiCrystal）", "acts": "RPMQ", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T17"], "va": 4},
+        {"layer": "MFG", "label": "自社ファブ（SiC 一貫）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "SiC MOSFET・アナログ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "sc": [
+        {"layer": "MAT", "label": "SiC 基板（8 インチ化）", "acts": "RPMQ", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T17"], "va": 4},
+        {"layer": "MFG", "label": "SiC ファブ（国富工場を取得）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "車載 SiC MOSFET・電源 IC", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2009, "segment": "sc", "layer": "MAT", "move": "INSOURCE", "dir": 1, "title": "SiCrystal を買収（SiC 基板を内製）"},
+    {"year": 2023, "segment": "sc", "layer": "MFG", "move": "IN", "dir": 1, "title": "ソーラーフロンティアの国富工場を取得（SiC 増産）"}
+  ]
 }

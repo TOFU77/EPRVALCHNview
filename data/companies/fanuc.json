@@ -3,13 +3,48 @@
   "name": "ファナック",
   "country": "JP",
   "type": "システム・クラウド",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "ファナック",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "fa", "name": "FA・ロボット"}
   ],
-  "sources": ["https://www.fanuc.co.jp/ja/profile/pr/newsrelease/index.html"],
-  "memo": ["semi-tech：ファナック株式会社／フィジカルAI（産業用ロボット）", "手順：manual/データ収集手順.md の 2〜7"],
+  "sources": ["https://www.fanuc.co.jp/ja/profile/pr/newsrelease/index.html", "https://www.fanuc.co.jp/ja/ir/"],
   "chains": {
-  }
+    "1970s": {
+      "fa": [
+        {"layer": "SYS", "label": "NC 装置", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 4}
+      ]
+    },
+    "1980s": {
+      "fa": [
+        {"layer": "SYS", "label": "NC 装置・産業用ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 5}
+      ]
+    },
+    "1990s": {
+      "fa": [
+        {"layer": "SYS", "label": "CNC・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 5}
+      ]
+    },
+    "2000s": {
+      "fa": [
+        {"layer": "SYS", "label": "CNC・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 5}
+      ]
+    },
+    "2010s": {
+      "fa": [
+        {"layer": "SYS", "label": "CNC・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 5},
+        {"layer": "SVC", "label": "FIELD system（工場 IoT）", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T28", "T24"], "va": 2}
+      ]
+    },
+    "2020s": {
+      "fa": [
+        {"layer": "SYS", "label": "ロボット・協働ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T25"], "va": 4},
+        {"layer": "SVC", "label": "工場 IoT・AI", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T28", "T24"], "va": 2}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1972, "segment": "fa", "layer": "SYS", "move": "OUT", "dir": 1, "title": "富士通から独立"},
+    {"year": 2015, "segment": "fa", "layer": "SVC", "move": "IN", "dir": 1, "title": "Preferred Networks に出資（AI）"}
+  ]
 }

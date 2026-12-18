@@ -47,6 +47,9 @@
     {"decade": "2000s", "from": "amd.semi:DEV", "to": "nintendo.game:SYS", "flow": "semi", "note": "Wii の GPU（旧 ATI）"},
     {"decade": "2000s", "from": "ibm.infra:DEV", "to": "nintendo.game:SYS", "flow": "semi", "note": "Wii の CPU"},
     {"decade": "2010s", "from": "nvidia.gfx:DEV", "to": "nintendo.game:SYS", "flow": "semi", "note": "Tegra X1"},
-    {"decade": "2020s", "from": "nvidia.gfx:DEV", "to": "nintendo.game:SYS", "flow": "semi", "note": "カスタム Tegra"}
+    {"decade": "2020s", "from": "nvidia.gfx:DEV", "to": "nintendo.game:SYS", "flow": "semi", "note": "カスタム Tegra"},
+    {"decade": "2000s", "from": "megachips.asic:DEV", "to": "nintendo.game:SYS", "flow": "semi", "note": "ゲームカード用 ASIC"},
+    {"decade": "2010s", "from": "megachips.asic:DEV", "to": "nintendo.game:SYS", "flow": "semi", "note": "ゲームカード用 ASIC"},
+    {"decade": "2020s", "from": "megachips.asic:DEV", "to": "nintendo.game:SYS", "flow": "semi", "note": "ゲームカード用 ASIC"}
   ]
 }

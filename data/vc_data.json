@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "0.4",
+  "version": "0.5",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -716,11 +716,11 @@
    "type": "システム・クラウド",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "auto",
+     "name": "車載製品（エレクトロニクス・パワートレイン）"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "dnp",
@@ -742,11 +742,11 @@
    "type": "システム・クラウド",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "fa",
+     "name": "FA・ロボット"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "fujifilm",
@@ -768,11 +768,15 @@
    "type": "システム・クラウド",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "dev",
+     "name": "デバイスソリューション（半導体）"
+    },
+    {
+     "id": "sys",
+     "name": "ハードウェア・サービスソリューション"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "hitachihigh",
@@ -794,11 +798,15 @@
    "type": "IDM",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "atv",
+     "name": "Automotive"
+    },
+    {
+     "id": "power",
+     "name": "Green Industrial Power・Power & Sensor Systems"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "jsr",
@@ -833,11 +841,11 @@
    "type": "ファブレス",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "asic",
+     "name": "ASIC・LSI"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "melco",
@@ -846,11 +854,15 @@
    "type": "IDM",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "dev",
+     "name": "電子デバイス（パワー半導体・光デバイス）"
+    },
+    {
+     "id": "fa",
+     "name": "インダストリー・モビリティ（FA・自動車機器）"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "menlo",
@@ -859,11 +871,11 @@
    "type": "システム・クラウド",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "ai",
+     "name": "ローカル AI・ヒューマノイド"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "nttdb",
@@ -872,11 +884,11 @@
    "type": "システム・クラウド",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "ict",
+     "name": "法人向け通信・ICT"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "olympus",
@@ -885,11 +897,11 @@
    "type": "システム・クラウド",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "med",
+     "name": "医療（内視鏡・治療機器）"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "pconnect",
@@ -898,11 +910,11 @@
    "type": "システム・クラウド",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "gemba",
+     "name": "現場ソリューション・Blue Yonder"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "pfn",
@@ -911,11 +923,11 @@
    "type": "ファブレス",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "ai",
+     "name": "AI ソリューション・MN-Core"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "rapidus",
@@ -937,11 +949,15 @@
    "type": "IDM",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "auto",
+     "name": "自動車向け事業"
+    },
+    {
+     "id": "iiot",
+     "name": "産業・インフラ・IoT 向け事業"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "resonac",
@@ -963,11 +979,11 @@
    "type": "IDM",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "sc",
+     "name": "半導体素子・LSI"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "sei",
@@ -989,11 +1005,11 @@
    "type": "ファブレス",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "soc",
+     "name": "カスタム SoC（ソリューション SoC）"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "softbank",
@@ -1002,11 +1018,11 @@
    "type": "システム・クラウド",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "tel",
+     "name": "コンシューマ・エンタープライズ（通信）"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "st",
@@ -1015,11 +1031,15 @@
    "type": "IDM",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "apms",
+     "name": "Analog, Power & Discrete, MEMS and Sensors"
+    },
+    {
+     "id": "mdrf",
+     "name": "Microcontrollers, Digital ICs and RF"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "sumco",
@@ -1041,11 +1061,11 @@
    "type": "システム・クラウド",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "med",
+     "name": "医療機器（心臓血管・ホスピタルケア）"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "tok",
@@ -1071,11 +1091,11 @@
    "type": "システム・クラウド",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "auto",
+     "name": "自動車"
     }
    ],
-   "status": "draft"
+   "status": "done"
   },
   {
    "id": "yaskawa",
@@ -1084,11 +1104,11 @@
    "type": "システム・クラウド",
    "segments": [
     {
-     "id": "TODO",
-     "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"
+     "id": "mc",
+     "name": "モーションコントロール・ロボット"
     }
    ],
-   "status": "draft"
+   "status": "done"
   }
  ],
  "chains": [
@@ -8107,6 +8127,344 @@
   },
   {
    "decade": "1970s",
+   "company": "denso",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社 IC ラインを持つ",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 2,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "車載 IC",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T15"
+     ],
+     "va": 2
+    },
+    {
+     "layer": "SYS",
+     "label": "エンジン制御 ECU",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "denso",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社 IC ファブ",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 2,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "車載 IC・センサ",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T15",
+      "T19"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SYS",
+     "label": "ECU・車載部品",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "denso",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社 IC ファブ",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "車載 IC・センサ",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T15",
+      "T19"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SYS",
+     "label": "ECU・車載部品",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "denso",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "車載 IC・センサ・パワー",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T15",
+      "T19",
+      "T17"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SYS",
+     "label": "ECU・HV 部品",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T23",
+      "T17"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "denso",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "車載 IC・センサ・パワー",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T15",
+      "T19",
+      "T17"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SYS",
+     "label": "ECU・ADAS 部品",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T23",
+      "T25"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "denso",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ（旧トヨタ広瀬を統合）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "パワー半導体・車載 SoC・センサ",
+     "acts": "RDPC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T15",
+      "T19"
+     ],
+     "va": 4
+    },
+    {
+     "layer": "SYS",
+     "label": "電動化・ADAS 部品",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T23",
+      "T25",
+      "T17"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "1970s",
    "company": "dnp",
    "segment": "ele",
    "blocks": [
@@ -8251,6 +8609,171 @@
    ]
   },
   {
+   "decade": "1970s",
+   "company": "fanuc",
+   "segment": "fa",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "NC 装置",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "fanuc",
+   "segment": "fa",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "NC 装置・産業用ロボット",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24"
+     ],
+     "va": 5
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "fanuc",
+   "segment": "fa",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "CNC・ロボット",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24"
+     ],
+     "va": 5
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "fanuc",
+   "segment": "fa",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "CNC・ロボット",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24"
+     ],
+     "va": 5
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "fanuc",
+   "segment": "fa",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "CNC・ロボット",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24"
+     ],
+     "va": 5
+    },
+    {
+     "layer": "SVC",
+     "label": "FIELD system（工場 IoT）",
+     "acts": "DCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T28",
+      "T24"
+     ],
+     "va": 2
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "fanuc",
+   "segment": "fa",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "ロボット・協働ロボット",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24",
+      "T25"
+     ],
+     "va": 4
+    },
+    {
+     "layer": "SVC",
+     "label": "工場 IoT・AI",
+     "acts": "DCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T28",
+      "T24"
+     ],
+     "va": 2
+    }
+   ]
+  },
+  {
    "decade": "1980s",
    "company": "fujifilm",
    "segment": "mat",
@@ -8373,6 +8896,469 @@
    ]
   },
   {
+   "decade": "1970s",
+   "company": "fujitsu",
+   "segment": "dev",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "ロジック・メモリ",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10",
+      "T12"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1970s",
+   "company": "fujitsu",
+   "segment": "sys",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "メインフレーム（IBM 互換）",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T10",
+      "T23"
+     ],
+     "va": 4
+    },
+    {
+     "layer": "SVC",
+     "label": "SI・保守",
+     "acts": "CA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "fujitsu",
+   "segment": "dev",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 4,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "DRAM・ロジック",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T12",
+      "T10"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "fujitsu",
+   "segment": "sys",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "メインフレーム・スパコン",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T10",
+      "T23"
+     ],
+     "va": 4
+    },
+    {
+     "layer": "SVC",
+     "label": "SI・保守",
+     "acts": "CA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "fujitsu",
+   "segment": "dev",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "ロジック・DRAM",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10",
+      "T12"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "fujitsu",
+   "segment": "sys",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "サーバ・PC・スパコン",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T10",
+      "T23"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SVC",
+     "label": "SI・アウトソーシング",
+     "acts": "CA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "fujitsu",
+   "segment": "dev",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ（三重）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 2,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "ロジック・FRAM",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10",
+      "T13"
+     ],
+     "va": 2
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "fujitsu",
+   "segment": "sys",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "サーバ・スパコン",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T10",
+      "T23"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SVC",
+     "label": "SI・サービス",
+     "acts": "CA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "fujitsu",
+   "segment": "dev",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "三重工場（ファウンドリ化）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 1,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "ロジック（ソシオネクストへ）",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10"
+     ],
+     "va": 1
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "fujitsu",
+   "segment": "sys",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "SPARC64・A64FX（富岳）",
+     "acts": "RD",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10",
+      "T11"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SYS",
+     "label": "スパコン京・富岳・サーバ",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T10",
+      "T23"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SVC",
+     "label": "SI・クラウド",
+     "acts": "CA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "fujitsu",
+   "segment": "sys",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "A64FX・MONAKA（Arm）",
+     "acts": "RD",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10",
+      "T11"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SYS",
+     "label": "富岳・サーバ",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T10",
+      "T23"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SVC",
+     "label": "Uvance・SI",
+     "acts": "RDCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T23",
+      "T28",
+      "T21"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
    "decade": "1980s",
    "company": "hitachihigh",
    "segment": "nano",
@@ -8489,6 +9475,239 @@
      ],
      "va": 4,
      "serves": "litho etch yield"
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "infineon",
+   "segment": "atv",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ（Siemens から分社）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "車載・パワー・メモリ",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T12",
+      "T10"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "infineon",
+   "segment": "atv",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ（300mm パワー）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "車載マイコン・パワー",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T10"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "infineon",
+   "segment": "power",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "産業向けパワー",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "infineon",
+   "segment": "atv",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "300mm パワーファブ（ドレスデン・フィラッハ）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 4,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "車載パワー・AURIX マイコン",
+     "acts": "RDPC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T10"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "infineon",
+   "segment": "power",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "パワー（IR を統合）",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "infineon",
+   "segment": "atv",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "300mm パワー・SiC ファブ（クリム）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 5,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "車載半導体（首位）・SiC・マイコン",
+     "acts": "RDPC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T10",
+      "T15"
+     ],
+     "va": 5
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "infineon",
+   "segment": "power",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "SiC・GaN パワー（GaN Systems）",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17"
+     ],
+     "va": 4
     }
    ]
   },
@@ -8759,6 +9978,836 @@
    ]
   },
   {
+   "decade": "1990s",
+   "company": "megachips",
+   "segment": "asic",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "カスタム ASIC（ファブレス）",
+     "acts": "RDC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T14",
+      "T10"
+     ],
+     "va": 2
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "megachips",
+   "segment": "asic",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "ゲーム機向け ASIC",
+     "acts": "RDC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T14",
+      "T10"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "megachips",
+   "segment": "asic",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "ゲーム機向け ASIC・カスタム LSI",
+     "acts": "RDC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T14",
+      "T10"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "megachips",
+   "segment": "asic",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "ASIC（ゲーム機・産業）",
+     "acts": "RDC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T14",
+      "T10"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "melco",
+   "segment": "dev",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ（北伊丹）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "DRAM・マイコン・パワー",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T12",
+      "T10",
+      "T17"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "melco",
+   "segment": "fa",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "FA 機器・シーケンサ",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "melco",
+   "segment": "dev",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "DRAM・マイコン・IGBT モジュール",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T12",
+      "T10",
+      "T17"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "melco",
+   "segment": "fa",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "FA 機器・サーボ",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "melco",
+   "segment": "dev",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "パワー・光デバイスのファブ",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "IGBT モジュール・光デバイス",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T20"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "melco",
+   "segment": "fa",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "FA 機器・自動車機器",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "melco",
+   "segment": "dev",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "パワー半導体ファブ（SiC）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 4,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "IGBT・SiC パワーモジュール",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T20"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "melco",
+   "segment": "fa",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "FA・e-F@ctory",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24",
+      "T28"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "melco",
+   "segment": "dev",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "8 インチ SiC 新工場",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 4,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "SiC・IGBT モジュール・光デバイス",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T20"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "melco",
+   "segment": "fa",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "FA・自動車機器",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24",
+      "T28"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "menlo",
+   "segment": "ai",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "Asimov（OSS ヒューマノイド）",
+     "acts": "RD",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24",
+      "T25"
+     ],
+     "va": 1
+    },
+    {
+     "layer": "SVC",
+     "label": "Jan（LLM のローカル実行）",
+     "acts": "RDC",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T11",
+      "T23"
+     ],
+     "va": 1
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "nttdb",
+   "segment": "ict",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "長距離・国際通信",
+     "acts": "DCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T22"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "nttdb",
+   "segment": "ict",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "法人ネットワーク・データセンター",
+     "acts": "DCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T22",
+      "T23"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "nttdb",
+   "segment": "ict",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "クラウド・データセンター",
+     "acts": "DCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T22",
+      "T23"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "nttdb",
+   "segment": "ict",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "法人 ICT・IOWN（光電融合）",
+     "acts": "RDCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T22",
+      "T20",
+      "T29"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1970s",
+   "company": "olympus",
+   "segment": "med",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "ファイバー内視鏡",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T27"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "olympus",
+   "segment": "med",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "ビデオ内視鏡",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T27",
+      "T18"
+     ],
+     "va": 5
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "olympus",
+   "segment": "med",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "内視鏡",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T27",
+      "T18"
+     ],
+     "va": 5
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "olympus",
+   "segment": "med",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "内視鏡（NBI）",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T27",
+      "T18"
+     ],
+     "va": 5
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "olympus",
+   "segment": "med",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "内視鏡（4K・3D）",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T27",
+      "T18"
+     ],
+     "va": 5
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "olympus",
+   "segment": "med",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "内視鏡・AI 診断支援",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T27",
+      "T18",
+      "T25"
+     ],
+     "va": 5
+    },
+    {
+     "layer": "SVC",
+     "label": "保守・AI 支援",
+     "acts": "DCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T27"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "pconnect",
+   "segment": "gemba",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "実装機・TOUGHBOOK・プロジェクタ",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24",
+      "T08"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SVC",
+     "label": "Blue Yonder（サプライチェーン SaaS）",
+     "acts": "RDCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T28",
+      "T23"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "pfn",
+   "segment": "ai",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "MN-Core（自社設計 AI チップ）",
+     "acts": "RD",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T11"
+     ],
+     "va": 2
+    },
+    {
+     "layer": "SVC",
+     "label": "深層学習（Chainer）・共同研究",
+     "acts": "RDCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T11",
+      "T23"
+     ],
+     "va": 2
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "pfn",
+   "segment": "ai",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "MN-Core 2・推論チップ",
+     "acts": "RDC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T11",
+      "T10"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SYS",
+     "label": "MN-3 スーパーコンピュータ",
+     "acts": "DP",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T11"
+     ],
+     "va": 2
+    },
+    {
+     "layer": "SVC",
+     "label": "PLaMo（LLM）・AI ソリューション",
+     "acts": "RDCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T11",
+      "T23"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
    "decade": "2020s",
    "company": "rapidus",
    "segment": "fdy",
@@ -8783,6 +10832,217 @@
      "va": 1,
      "mfg": "litho depo etch cmp impl yield bond pkg",
      "note": "短納期（RUMS）を掲げる。量産は 2027 年目標"
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "renesas",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "那珂など自社ファブ（日立・三菱の統合）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T06"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "車載マイコン・SoC",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10",
+      "T15"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "renesas",
+   "segment": "iiot",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "産業向けマイコン",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "renesas",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ（先端は外部へ）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 2,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "車載マイコン（R-Car・RH850）",
+     "acts": "RDPC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10",
+      "T15"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "renesas",
+   "segment": "iiot",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "マイコン・アナログ・電源（Intersil・IDT）",
+     "acts": "RDPC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10",
+      "T15"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "renesas",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ（甲府でパワー再稼働）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 2,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "車載 SoC・マイコン",
+     "acts": "RDPC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10",
+      "T15",
+      "T25"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "renesas",
+   "segment": "iiot",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "マイコン・アナログ・接続（Dialog）",
+     "acts": "RDPC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10",
+      "T15",
+      "T22"
+     ],
+     "va": 4
+    },
+    {
+     "layer": "SVC",
+     "label": "電子設計環境（Altium）",
+     "acts": "RDCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T09"
+     ],
+     "va": 3
     }
    ]
   },
@@ -8910,6 +11170,295 @@
      "va": 4,
      "serves": "pkg bond cmp etch",
      "note": "AI サーバ向けの後工程材料で過去最高益（2025）"
+    }
+   ]
+  },
+  {
+   "decade": "1970s",
+   "company": "rohm",
+   "segment": "sc",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ（京都）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 2,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "トランジスタ・ダイオード・IC",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T15"
+     ],
+     "va": 2
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "rohm",
+   "segment": "sc",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "カスタム LSI・個別半導体",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T15",
+      "T10"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "rohm",
+   "segment": "sc",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ（垂直統合）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "アナログ LSI・個別半導体",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T15"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "rohm",
+   "segment": "sc",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "SiC 基板（SiCrystal）",
+     "acts": "RPMQ",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T01",
+      "T17"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "MFG",
+     "label": "自社ファブ",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "アナログ・パワー（SiC 着手）",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T15",
+      "T17"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "rohm",
+   "segment": "sc",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "SiC 基板（SiCrystal）",
+     "acts": "RPMQ",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T01",
+      "T17"
+     ],
+     "va": 4
+    },
+    {
+     "layer": "MFG",
+     "label": "自社ファブ（SiC 一貫）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 4,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "SiC MOSFET・アナログ",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T15"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "rohm",
+   "segment": "sc",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "SiC 基板（8 インチ化）",
+     "acts": "RPMQ",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T01",
+      "T17"
+     ],
+     "va": 4
+    },
+    {
+     "layer": "MFG",
+     "label": "SiC ファブ（国富工場を取得）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 4,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "車載 SiC MOSFET・電源 IC",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T15"
+     ],
+     "va": 4
     }
    ]
   },
@@ -9168,6 +11717,452 @@
    ]
   },
   {
+   "decade": "2010s",
+   "company": "socionext",
+   "segment": "soc",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "カスタム SoC（富士通・パナソニックの統合）",
+     "acts": "RDC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10",
+      "T14",
+      "T09"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "socionext",
+   "segment": "soc",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "先端カスタム SoC（車載・データセンター）",
+     "acts": "RDC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10",
+      "T14",
+      "T08",
+      "T11"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "softbank",
+   "segment": "tel",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "ブロードバンド・モバイル通信",
+     "acts": "DCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T22"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "softbank",
+   "segment": "tel",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "モバイル通信（iPhone）",
+     "acts": "DCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T22"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "softbank",
+   "segment": "tel",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "AI データセンター（DGX SuperPOD）",
+     "acts": "DPC",
+     "in": [
+      "semi",
+      "prod"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T11",
+      "T22"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SVC",
+     "label": "通信・AI 計算基盤",
+     "acts": "DCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T22",
+      "T11"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "st",
+   "segment": "apms",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ（SGS・Thomson）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 2,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "アナログ・個別半導体",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T15",
+      "T17"
+     ],
+     "va": 2
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "st",
+   "segment": "apms",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "アナログ・パワー・車載",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T15",
+      "T17"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "st",
+   "segment": "mdrf",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "マイコン・デジタル IC",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "st",
+   "segment": "apms",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "アナログ・パワー・MEMS",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T15",
+      "T17",
+      "T19"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "st",
+   "segment": "mdrf",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "マイコン・無線（ST-Ericsson）",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10",
+      "T22"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "st",
+   "segment": "apms",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ（SiC 着手）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "MEMS センサ・車載パワー",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T19",
+      "T17",
+      "T15"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "st",
+   "segment": "mdrf",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "STM32 マイコン",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "st",
+   "segment": "apms",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "SiC 基板（Norstel）",
+     "acts": "RPMQ",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T01",
+      "T17"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "MFG",
+     "label": "SiC・アナログファブ（カターニア）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 4,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "SiC MOSFET・MEMS・アナログ",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T19",
+      "T15"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "st",
+   "segment": "mdrf",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "STM32 マイコン・RF",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10",
+      "T22"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
    "decade": "1990s",
    "company": "sumco",
    "segment": "si",
@@ -9250,6 +12245,118 @@
      ],
      "themes": [
       "T01"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "terumo",
+   "segment": "med",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "電子体温計・輸液機器",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T27",
+      "T19"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "terumo",
+   "segment": "med",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "カテーテル・医療機器",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T27"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "terumo",
+   "segment": "med",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "カテーテル・医療機器",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T27"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "terumo",
+   "segment": "med",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "カテーテル・血液システム",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T27"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "terumo",
+   "segment": "med",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "カテーテル・医療機器",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T27",
+      "T19"
      ],
      "va": 4
     }
@@ -9469,6 +12576,414 @@
      ],
      "va": 2,
      "serves": "pkg"
+    }
+   ]
+  },
+  {
+   "decade": "1970s",
+   "company": "toyota",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "自動車",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "toyota",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "自動車（車載半導体の内製に着手）",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 5
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "toyota",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "広瀬工場（車載半導体）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 2,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "パワー半導体（IGBT）・制御 IC",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T15"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SYS",
+     "label": "自動車・プリウス",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23",
+      "T17"
+     ],
+     "va": 5
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "toyota",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "広瀬工場（車載半導体）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 2,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "HV 用パワー半導体・PCU",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T15"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SYS",
+     "label": "自動車（HV）",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23",
+      "T17"
+     ],
+     "va": 5
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "toyota",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "広瀬工場（SiC 試作）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 2,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "HV 用パワー半導体・PCU",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T15"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SYS",
+     "label": "自動車（HV・FCV）",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23",
+      "T17",
+      "T26"
+     ],
+     "va": 5
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "toyota",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "自動車（電動化・SDV）",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23",
+      "T17",
+      "T25"
+     ],
+     "va": 5
+    },
+    {
+     "layer": "SVC",
+     "label": "コネクティッド・Arene（車載ソフト）",
+     "acts": "RDCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1970s",
+   "company": "yaskawa",
+   "segment": "mc",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "サーボ・MOTOMAN",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "yaskawa",
+   "segment": "mc",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "サーボ・インバータ・ロボット",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24",
+      "T17"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "yaskawa",
+   "segment": "mc",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "サーボ・インバータ・ロボット",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24",
+      "T17"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "yaskawa",
+   "segment": "mc",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "サーボ・インバータ・ロボット（半導体搬送も）",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24",
+      "T17"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "yaskawa",
+   "segment": "mc",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "サーボ・インバータ・ロボット",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24",
+      "T17"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "yaskawa",
+   "segment": "mc",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "ロボット・サーボ",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T24",
+      "T17",
+      "T25"
+     ],
+     "va": 4
+    },
+    {
+     "layer": "SVC",
+     "label": "i³-Mechatronics（データ活用）",
+     "acts": "DCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T28"
+     ],
+     "va": 2
     }
    ]
   }
@@ -10078,6 +13593,13 @@
    "flow": "cap"
   },
   {
+   "decade": "2010s",
+   "from": "st.apms:DEV",
+   "to": "apple.iphone:SYS",
+   "flow": "semi",
+   "note": "MEMS センサ"
+  },
+  {
    "decade": "1960s",
    "from": "shinetsu.mat:MAT",
    "to": "ibm.infra:MFG",
@@ -10341,6 +13863,27 @@
    "note": "カスタム Tegra"
   },
   {
+   "decade": "2000s",
+   "from": "megachips.asic:DEV",
+   "to": "nintendo.game:SYS",
+   "flow": "semi",
+   "note": "ゲームカード用 ASIC"
+  },
+  {
+   "decade": "2010s",
+   "from": "megachips.asic:DEV",
+   "to": "nintendo.game:SYS",
+   "flow": "semi",
+   "note": "ゲームカード用 ASIC"
+  },
+  {
+   "decade": "2020s",
+   "from": "megachips.asic:DEV",
+   "to": "nintendo.game:SYS",
+   "flow": "semi",
+   "note": "ゲームカード用 ASIC"
+  },
+  {
    "decade": "1980s",
    "from": "intel.ccg:DEV",
    "to": "hp.ps:SYS",
@@ -10582,11 +14125,121 @@
    "flow": "semi"
   },
   {
+   "decade": "2010s",
+   "from": "renesas.auto:DEV",
+   "to": "denso.auto:SYS",
+   "flow": "semi",
+   "note": "車載マイコン"
+  },
+  {
+   "decade": "2020s",
+   "from": "renesas.auto:DEV",
+   "to": "denso.auto:SYS",
+   "flow": "semi",
+   "note": "車載マイコン"
+  },
+  {
+   "decade": "2020s",
+   "from": "tsmc.fdy:MFG",
+   "to": "denso.auto:DEV",
+   "flow": "cap",
+   "note": "JASM"
+  },
+  {
+   "decade": "2020s",
+   "from": "infineon.atv:DEV",
+   "to": "denso.auto:SYS",
+   "flow": "semi"
+  },
+  {
    "decade": "2020s",
    "from": "lasertec.insp:MFG",
    "to": "dnp.ele:MAT",
    "flow": "tool",
    "note": "マスク検査"
+  },
+  {
+   "decade": "2020s",
+   "from": "arm.lic:DEV",
+   "to": "fujitsu.sys:DEV",
+   "flow": "ip",
+   "note": "A64FX・MONAKA"
+  },
+  {
+   "decade": "2020s",
+   "from": "tsmc.fdy:MFG",
+   "to": "fujitsu.sys:DEV",
+   "flow": "cap"
+  },
+  {
+   "decade": "2010s",
+   "from": "tsmc.fdy:MFG",
+   "to": "fujitsu.sys:DEV",
+   "flow": "cap",
+   "note": "A64FX"
+  },
+  {
+   "decade": "1970s",
+   "from": "fujitsu.dev:DEV",
+   "to": "fujitsu.sys:SYS",
+   "flow": "semi",
+   "note": "社内供給"
+  },
+  {
+   "decade": "1980s",
+   "from": "fujitsu.dev:DEV",
+   "to": "fujitsu.sys:SYS",
+   "flow": "semi",
+   "note": "社内供給"
+  },
+  {
+   "decade": "1990s",
+   "from": "fujitsu.dev:DEV",
+   "to": "fujitsu.sys:SYS",
+   "flow": "semi",
+   "note": "社内供給"
+  },
+  {
+   "decade": "2020s",
+   "from": "tsmc.fdy:MFG",
+   "to": "infineon.atv:DEV",
+   "flow": "cap",
+   "note": "AURIX マイコン"
+  },
+  {
+   "decade": "1980s",
+   "from": "melco.dev:DEV",
+   "to": "melco.fa:SYS",
+   "flow": "semi",
+   "note": "社内供給"
+  },
+  {
+   "decade": "2010s",
+   "from": "melco.dev:DEV",
+   "to": "melco.fa:SYS",
+   "flow": "semi",
+   "note": "社内供給"
+  },
+  {
+   "decade": "2020s",
+   "from": "melco.dev:DEV",
+   "to": "melco.fa:SYS",
+   "flow": "semi",
+   "note": "社内供給"
+  },
+  {
+   "decade": "2010s",
+   "from": "sony.is:DEV",
+   "to": "olympus.med:SYS",
+   "flow": "semi",
+   "note": "ソニー・オリンパスメディカル"
+  },
+  {
+   "decade": "2020s",
+   "from": "tsmc.fdy:MFG",
+   "to": "pfn.ai:DEV",
+   "flow": "cap",
+   "note": "MN-Core"
   },
   {
    "decade": "2020s",
@@ -10614,6 +14267,100 @@
    "to": "rapidus.fdy:MFG",
    "flow": "ip",
    "note": "IBM の 2nm 技術を移転"
+  },
+  {
+   "decade": "2010s",
+   "from": "tsmc.fdy:MFG",
+   "to": "renesas.auto:DEV",
+   "flow": "cap",
+   "note": "先端マイコン"
+  },
+  {
+   "decade": "2020s",
+   "from": "tsmc.fdy:MFG",
+   "to": "renesas.auto:DEV",
+   "flow": "cap",
+   "note": "先端マイコン・車載 SoC"
+  },
+  {
+   "decade": "2020s",
+   "from": "tsmc.fdy:MFG",
+   "to": "socionext.soc:DEV",
+   "flow": "cap"
+  },
+  {
+   "decade": "2010s",
+   "from": "arm.lic:DEV",
+   "to": "socionext.soc:DEV",
+   "flow": "ip"
+  },
+  {
+   "decade": "2020s",
+   "from": "arm.lic:DEV",
+   "to": "socionext.soc:DEV",
+   "flow": "ip"
+  },
+  {
+   "decade": "2000s",
+   "from": "apple.iphone:SYS",
+   "to": "softbank.tel:SVC",
+   "flow": "prod",
+   "note": "iPhone 国内独占（当初）"
+  },
+  {
+   "decade": "2010s",
+   "from": "apple.iphone:SYS",
+   "to": "softbank.tel:SVC",
+   "flow": "prod"
+  },
+  {
+   "decade": "2020s",
+   "from": "nvidia.cn:SYS",
+   "to": "softbank.tel:SYS",
+   "flow": "prod",
+   "note": "DGX SuperPOD"
+  },
+  {
+   "decade": "1970s",
+   "from": "denso.auto:SYS",
+   "to": "toyota.auto:SYS",
+   "flow": "semi",
+   "note": "ECU・車載部品"
+  },
+  {
+   "decade": "1980s",
+   "from": "denso.auto:SYS",
+   "to": "toyota.auto:SYS",
+   "flow": "semi",
+   "note": "ECU・車載部品"
+  },
+  {
+   "decade": "1990s",
+   "from": "denso.auto:SYS",
+   "to": "toyota.auto:SYS",
+   "flow": "semi",
+   "note": "ECU・車載部品"
+  },
+  {
+   "decade": "2000s",
+   "from": "denso.auto:SYS",
+   "to": "toyota.auto:SYS",
+   "flow": "semi",
+   "note": "ECU・車載部品"
+  },
+  {
+   "decade": "2010s",
+   "from": "denso.auto:SYS",
+   "to": "toyota.auto:SYS",
+   "flow": "semi",
+   "note": "ECU・車載部品"
+  },
+  {
+   "decade": "2020s",
+   "from": "denso.auto:SYS",
+   "to": "toyota.auto:SYS",
+   "flow": "semi",
+   "note": "ECU・車載部品"
   }
  ],
  "events": [
@@ -10679,6 +14426,37 @@
    "dir": 1,
    "title": "電卓を自社で売る（チップから完成品へ）",
    "source": "系譜 ケース⑤"
+  },
+  {
+   "decade": "1970s",
+   "company": "fanuc",
+   "year": 1972,
+   "segment": "fa",
+   "layer": "SYS",
+   "move": "OUT",
+   "dir": 1,
+   "title": "富士通から独立"
+  },
+  {
+   "decade": "1970s",
+   "company": "fujitsu",
+   "year": 1972,
+   "segment": "sys",
+   "layer": "SYS",
+   "move": "OUTSOURCE",
+   "dir": 1,
+   "title": "NC 部門をファナックとして分離",
+   "source": "ファナックの起源"
+  },
+  {
+   "decade": "1970s",
+   "company": "yaskawa",
+   "year": 1977,
+   "segment": "mc",
+   "layer": "SYS",
+   "move": "OUT",
+   "dir": 1,
+   "title": "全電気式の産業用ロボット MOTOMAN"
   },
   {
    "decade": "1980s",
@@ -10753,6 +14531,16 @@
    "dir": 1,
    "title": "ファミコンを発売",
    "source": "系譜 第四章"
+  },
+  {
+   "decade": "1980s",
+   "company": "terumo",
+   "year": 1983,
+   "segment": "med",
+   "layer": "SYS",
+   "move": "OUT",
+   "dir": 1,
+   "title": "電子体温計を発売"
   },
   {
    "decade": "1980s",
@@ -10862,6 +14650,26 @@
    "title": "NAND フラッシュを発表"
   },
   {
+   "decade": "1980s",
+   "company": "st",
+   "year": 1987,
+   "segment": "apms",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "SGS と Thomson の半導体部門が合併"
+  },
+  {
+   "decade": "1980s",
+   "company": "toyota",
+   "year": 1989,
+   "segment": "auto",
+   "layer": "MFG",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "広瀬工場で車載半導体の内製を始める"
+  },
+  {
    "decade": "1990s",
    "company": "arm",
    "year": 1990,
@@ -10882,6 +14690,16 @@
    "dir": 1,
    "title": "Acorn・VLSI と Arm を共同設立（Newton 向け）",
    "source": "系譜 ケース⑩"
+  },
+  {
+   "decade": "1990s",
+   "company": "megachips",
+   "year": 1990,
+   "segment": "asic",
+   "layer": "DEV",
+   "move": "OUT",
+   "dir": 1,
+   "title": "ファブレスの ASIC 会社として設立"
   },
   {
    "decade": "1990s",
@@ -10957,6 +14775,16 @@
   },
   {
    "decade": "1990s",
+   "company": "toyota",
+   "year": 1997,
+   "segment": "auto",
+   "layer": "DEV",
+   "move": "VA",
+   "dir": 1,
+   "title": "プリウス：HV 用パワー半導体を自社開発"
+  },
+  {
+   "decade": "1990s",
    "company": "shinetsu",
    "year": 1998,
    "segment": "mat",
@@ -11017,6 +14845,26 @@
   },
   {
    "decade": "1990s",
+   "company": "infineon",
+   "year": 1999,
+   "segment": "atv",
+   "layer": "DEV",
+   "move": "OUTSOURCE",
+   "dir": 1,
+   "title": "Siemens から半導体部門として分社"
+  },
+  {
+   "decade": "1990s",
+   "company": "nttdb",
+   "year": 1999,
+   "segment": "ict",
+   "layer": "SVC",
+   "move": "OUT",
+   "dir": 1,
+   "title": "NTT 再編で NTT コミュニケーションズとして発足"
+  },
+  {
+   "decade": "1990s",
    "company": "sumco",
    "year": 1999,
    "segment": "si",
@@ -11064,6 +14912,36 @@
    "move": "INSOURCE",
    "dir": 1,
    "title": "HP が Compaq を合併"
+  },
+  {
+   "decade": "2000s",
+   "company": "melco",
+   "year": 2003,
+   "segment": "dev",
+   "layer": "DEV",
+   "move": "OUTSOURCE",
+   "dir": 1,
+   "title": "マイコン・ロジックをルネサスへ移す"
+  },
+  {
+   "decade": "2000s",
+   "company": "melco",
+   "year": 2003,
+   "segment": "dev",
+   "layer": "DEV",
+   "move": "OUT",
+   "dir": -1,
+   "title": "DRAM をエルピーダへ譲渡"
+  },
+  {
+   "decade": "2000s",
+   "company": "renesas",
+   "year": 2003,
+   "segment": "auto",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "日立と三菱の半導体（マイコン・ロジック）を統合して発足"
   },
   {
    "decade": "2000s",
@@ -11181,6 +15059,26 @@
   },
   {
    "decade": "2000s",
+   "company": "infineon",
+   "year": 2006,
+   "segment": "atv",
+   "layer": "DEV",
+   "move": "OUTSOURCE",
+   "dir": 1,
+   "title": "メモリを Qimonda として分離"
+  },
+  {
+   "decade": "2000s",
+   "company": "softbank",
+   "year": 2006,
+   "segment": "tel",
+   "layer": "SVC",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "ボーダフォン日本法人を買収（モバイル網）"
+  },
+  {
+   "decade": "2000s",
    "company": "sumco",
    "year": 2006,
    "segment": "si",
@@ -11262,6 +15160,26 @@
   },
   {
    "decade": "2000s",
+   "company": "fujitsu",
+   "year": 2008,
+   "segment": "dev",
+   "layer": "DEV",
+   "move": "OUTSOURCE",
+   "dir": 1,
+   "title": "半導体を富士通マイクロエレクトロニクスとして分社"
+  },
+  {
+   "decade": "2000s",
+   "company": "softbank",
+   "year": 2008,
+   "segment": "tel",
+   "layer": "SVC",
+   "move": "OUT",
+   "dir": 1,
+   "title": "iPhone を国内で発売"
+  },
+  {
+   "decade": "2000s",
    "company": "amd",
    "year": 2009,
    "segment": "cpu",
@@ -11272,6 +15190,16 @@
   },
   {
    "decade": "2000s",
+   "company": "rohm",
+   "year": 2009,
+   "segment": "sc",
+   "layer": "MAT",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "SiCrystal を買収（SiC 基板を内製）"
+  },
+  {
+   "decade": "2000s",
    "company": "sei",
    "year": 2009,
    "segment": "cs",
@@ -11279,6 +15207,16 @@
    "move": "INSOURCE",
    "dir": 1,
    "title": "ユーディナデバイス（富士通と合弁）を完全子会社化"
+  },
+  {
+   "decade": "2000s",
+   "company": "st",
+   "year": 2009,
+   "segment": "mdrf",
+   "layer": "DEV",
+   "move": "OUTSOURCE",
+   "dir": 1,
+   "title": "無線を ST-Ericsson（合弁）へ切り出す"
   },
   {
    "decade": "2010s",
@@ -11300,6 +15238,16 @@
    "move": "OUT",
    "dir": 1,
    "title": "Azure を開始"
+  },
+  {
+   "decade": "2010s",
+   "company": "renesas",
+   "year": 2010,
+   "segment": "auto",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "NEC エレクトロニクスと統合"
   },
   {
    "decade": "2010s",
@@ -11363,6 +15311,16 @@
    "move": "OUT",
    "dir": -1,
    "title": "携帯向け OMAP から撤退"
+  },
+  {
+   "decade": "2010s",
+   "company": "renesas",
+   "year": 2012,
+   "segment": "auto",
+   "layer": "MFG",
+   "move": "OUTSOURCE",
+   "dir": 1,
+   "title": "40nm 以降の先端マイコンを TSMC へ委託"
   },
   {
    "decade": "2010s",
@@ -11447,6 +15405,16 @@
   },
   {
    "decade": "2010s",
+   "company": "fujitsu",
+   "year": 2014,
+   "segment": "dev",
+   "layer": "MFG",
+   "move": "OUTSOURCE",
+   "dir": 1,
+   "title": "三重工場をファウンドリとして UMC と合弁へ"
+  },
+  {
+   "decade": "2010s",
    "company": "intel",
    "year": 2015,
    "segment": "dc",
@@ -11475,6 +15443,46 @@
    "move": "OUTSOURCE",
    "dir": 1,
    "title": "HP Inc と HPE に分割"
+  },
+  {
+   "decade": "2010s",
+   "company": "fanuc",
+   "year": 2015,
+   "segment": "fa",
+   "layer": "SVC",
+   "move": "IN",
+   "dir": 1,
+   "title": "Preferred Networks に出資（AI）"
+  },
+  {
+   "decade": "2010s",
+   "company": "fujitsu",
+   "year": 2015,
+   "segment": "dev",
+   "layer": "DEV",
+   "move": "OUTSOURCE",
+   "dir": 1,
+   "title": "SoC 設計をソシオネクストへ統合"
+  },
+  {
+   "decade": "2010s",
+   "company": "infineon",
+   "year": 2015,
+   "segment": "power",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "International Rectifier 買収"
+  },
+  {
+   "decade": "2010s",
+   "company": "socionext",
+   "year": 2015,
+   "segment": "soc",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "富士通とパナソニックの SoC 事業を統合して発足"
   },
   {
    "decade": "2010s",
@@ -11549,6 +15557,16 @@
   },
   {
    "decade": "2010s",
+   "company": "renesas",
+   "year": 2017,
+   "segment": "iiot",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Intersil 買収（アナログ・電源）"
+  },
+  {
+   "decade": "2010s",
    "company": "intel",
    "year": 2018,
    "segment": "ccg",
@@ -11567,6 +15585,36 @@
    "move": "OUTSOURCE",
    "dir": 1,
    "title": "メモリ事業を分社・売却（キオクシア）"
+  },
+  {
+   "decade": "2010s",
+   "company": "pfn",
+   "year": 2018,
+   "segment": "ai",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "MN-Core を自社設計"
+  },
+  {
+   "decade": "2010s",
+   "company": "renesas",
+   "year": 2019,
+   "segment": "iiot",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "IDT 買収"
+  },
+  {
+   "decade": "2010s",
+   "company": "st",
+   "year": 2019,
+   "segment": "apms",
+   "layer": "MAT",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Norstel 買収（SiC 基板を内製）"
   },
   {
    "decade": "2020s",
@@ -11592,6 +15640,36 @@
   },
   {
    "decade": "2020s",
+   "company": "denso",
+   "year": 2020,
+   "segment": "auto",
+   "layer": "MFG",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "トヨタの電子部品事業（広瀬工場）を集約"
+  },
+  {
+   "decade": "2020s",
+   "company": "denso",
+   "year": 2020,
+   "segment": "auto",
+   "layer": "DEV",
+   "move": "IN",
+   "dir": 1,
+   "title": "トヨタとミライズテクノロジーズを設立（次世代半導体の研究）"
+  },
+  {
+   "decade": "2020s",
+   "company": "infineon",
+   "year": 2020,
+   "segment": "atv",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Cypress 買収（マイコン・接続）"
+  },
+  {
+   "decade": "2020s",
    "company": "resonac",
    "year": 2020,
    "segment": "semi",
@@ -11599,6 +15677,16 @@
    "move": "INSOURCE",
    "dir": 1,
    "title": "昭和電工が日立化成を買収（前工程＋後工程材料）"
+  },
+  {
+   "decade": "2020s",
+   "company": "toyota",
+   "year": 2020,
+   "segment": "auto",
+   "layer": "MFG",
+   "move": "OUTSOURCE",
+   "dir": 1,
+   "title": "電子部品事業（広瀬工場）をデンソーへ移管"
   },
   {
    "decade": "2020s",
@@ -11662,6 +15750,16 @@
   },
   {
    "decade": "2020s",
+   "company": "denso",
+   "year": 2021,
+   "segment": "auto",
+   "layer": "DEV",
+   "move": "IN",
+   "dir": 1,
+   "title": "JASM（TSMC 熊本）に出資"
+  },
+  {
+   "decade": "2020s",
    "company": "jsr",
    "year": 2021,
    "segment": "ds",
@@ -11672,6 +15770,36 @@
   },
   {
    "decade": "2020s",
+   "company": "olympus",
+   "year": 2021,
+   "segment": "med",
+   "layer": "SYS",
+   "move": "OUT",
+   "dir": -1,
+   "title": "映像（カメラ）事業を売却"
+  },
+  {
+   "decade": "2020s",
+   "company": "pconnect",
+   "year": 2021,
+   "segment": "gemba",
+   "layer": "SVC",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Blue Yonder を買収"
+  },
+  {
+   "decade": "2020s",
+   "company": "renesas",
+   "year": 2021,
+   "segment": "iiot",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Dialog 買収（電源・接続）"
+  },
+  {
+   "decade": "2020s",
    "company": "amd",
    "year": 2022,
    "segment": "cpu",
@@ -11679,6 +15807,16 @@
    "move": "INSOURCE",
    "dir": 1,
    "title": "Xilinx 買収（FPGA）"
+  },
+  {
+   "decade": "2020s",
+   "company": "pconnect",
+   "year": 2022,
+   "segment": "gemba",
+   "layer": "SYS",
+   "move": "OUT",
+   "dir": 1,
+   "title": "パナソニックの法人事業としてパナソニック コネクト発足"
   },
   {
    "decade": "2020s",
@@ -11775,6 +15913,46 @@
   },
   {
    "decade": "2020s",
+   "company": "infineon",
+   "year": 2023,
+   "segment": "power",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "GaN Systems 買収"
+  },
+  {
+   "decade": "2020s",
+   "company": "melco",
+   "year": 2023,
+   "segment": "dev",
+   "layer": "MFG",
+   "move": "OUT",
+   "dir": 1,
+   "title": "8 インチ SiC の新工場を決定"
+  },
+  {
+   "decade": "2020s",
+   "company": "olympus",
+   "year": 2023,
+   "segment": "med",
+   "layer": "SYS",
+   "move": "OUT",
+   "dir": -1,
+   "title": "科学事業（エビデント）を売却し医療に絞る"
+  },
+  {
+   "decade": "2020s",
+   "company": "rohm",
+   "year": 2023,
+   "segment": "sc",
+   "layer": "MFG",
+   "move": "IN",
+   "dir": 1,
+   "title": "ソーラーフロンティアの国富工場を取得（SiC 増産）"
+  },
+  {
+   "decade": "2020s",
    "company": "tsmc",
    "year": 2024,
    "segment": "fdy",
@@ -11837,6 +16015,37 @@
   },
   {
    "decade": "2020s",
+   "company": "menlo",
+   "year": 2024,
+   "segment": "ai",
+   "layer": "SVC",
+   "move": "OUT",
+   "dir": 1,
+   "title": "Jan でローカル LLM の実行環境を公開",
+   "source": "AI21"
+  },
+  {
+   "decade": "2020s",
+   "company": "renesas",
+   "year": 2024,
+   "segment": "iiot",
+   "layer": "SVC",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Altium 買収（電子設計ソフト）"
+  },
+  {
+   "decade": "2020s",
+   "company": "softbank",
+   "year": 2024,
+   "segment": "tel",
+   "layer": "SYS",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "AI 計算基盤を自社で構築"
+  },
+  {
+   "decade": "2020s",
    "company": "intel",
    "year": 2025,
    "segment": "dc",
@@ -11886,6 +16095,16 @@
    "move": "INSOURCE",
    "dir": 1,
    "title": "ZT Systems 買収（ラック設計）"
+  },
+  {
+   "decade": "2020s",
+   "company": "nttdb",
+   "year": 2025,
+   "segment": "ict",
+   "layer": "SVC",
+   "move": "IN",
+   "dir": 1,
+   "title": "NTT ドコモビジネスに改称（ドコモの法人事業と一体化）"
   },
   {
    "decade": "2020s",

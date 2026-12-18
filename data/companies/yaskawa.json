@@ -3,13 +3,46 @@
   "name": "安川電機",
   "country": "JP",
   "type": "システム・クラウド",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "安川電機",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "mc", "name": "モーションコントロール・ロボット"}
   ],
-  "sources": ["https://www.yaskawa.co.jp/newsrelease"],
-  "memo": ["semi-tech：株式会社安川電機／フィジカルAI（産業用ロボット）", "手順：manual/データ収集手順.md の 2〜7"],
+  "sources": ["https://www.yaskawa.co.jp/newsrelease", "https://www.yaskawa.co.jp/ir"],
   "chains": {
-  }
+    "1970s": {
+      "mc": [
+        {"layer": "SYS", "label": "サーボ・MOTOMAN", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 3}
+      ]
+    },
+    "1980s": {
+      "mc": [
+        {"layer": "SYS", "label": "サーボ・インバータ・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T17"], "va": 4}
+      ]
+    },
+    "1990s": {
+      "mc": [
+        {"layer": "SYS", "label": "サーボ・インバータ・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T17"], "va": 4}
+      ]
+    },
+    "2000s": {
+      "mc": [
+        {"layer": "SYS", "label": "サーボ・インバータ・ロボット（半導体搬送も）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T17"], "va": 4}
+      ]
+    },
+    "2010s": {
+      "mc": [
+        {"layer": "SYS", "label": "サーボ・インバータ・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T17"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "mc": [
+        {"layer": "SYS", "label": "ロボット・サーボ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T17", "T25"], "va": 4},
+        {"layer": "SVC", "label": "i³-Mechatronics（データ活用）", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T28"], "va": 2}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1977, "segment": "mc", "layer": "SYS", "move": "OUT", "dir": 1, "title": "全電気式の産業用ロボット MOTOMAN"}
+  ]
 }

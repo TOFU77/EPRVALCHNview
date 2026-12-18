@@ -3,13 +3,66 @@
   "name": "デンソー",
   "country": "JP",
   "type": "システム・クラウド",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "デンソー",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "auto", "name": "車載製品（エレクトロニクス・パワートレイン）"}
   ],
-  "sources": ["https://www.denso.com/jp/ja/news/newsroom/"],
-  "memo": ["semi-tech：株式会社デンソー／自動車。自動取得を拒否（Access Denied）のため未収集", "手順：manual/データ収集手順.md の 2〜7"],
+  "sources": ["https://www.denso.com/jp/ja/news/newsroom/", "https://www.denso.com/jp/ja/about-us/investors/", "https://monoist.itmedia.co.jp/mn/articles/1904/09/news012.html"],
+  "memo": ["ECU は完成車メーカーに入る部品として出力を「部品・チップ」にしている"],
   "chains": {
-  }
+    "1970s": {
+      "auto": [
+        {"layer": "MFG", "label": "自社 IC ラインを持つ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "車載 IC", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15"], "va": 2},
+        {"layer": "SYS", "label": "エンジン制御 ECU", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23"], "va": 3}
+      ]
+    },
+    "1980s": {
+      "auto": [
+        {"layer": "MFG", "label": "自社 IC ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "車載 IC・センサ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T19"], "va": 3},
+        {"layer": "SYS", "label": "ECU・車載部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23"], "va": 4}
+      ]
+    },
+    "1990s": {
+      "auto": [
+        {"layer": "MFG", "label": "自社 IC ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "車載 IC・センサ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T19"], "va": 3},
+        {"layer": "SYS", "label": "ECU・車載部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23"], "va": 4}
+      ]
+    },
+    "2000s": {
+      "auto": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "車載 IC・センサ・パワー", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T19", "T17"], "va": 3},
+        {"layer": "SYS", "label": "ECU・HV 部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23", "T17"], "va": 4}
+      ]
+    },
+    "2010s": {
+      "auto": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "車載 IC・センサ・パワー", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T19", "T17"], "va": 3},
+        {"layer": "SYS", "label": "ECU・ADAS 部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23", "T25"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "auto": [
+        {"layer": "MFG", "label": "自社ファブ（旧トヨタ広瀬を統合）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "パワー半導体・車載 SoC・センサ", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T17", "T15", "T19"], "va": 4},
+        {"layer": "SYS", "label": "電動化・ADAS 部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23", "T25", "T17"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2020, "segment": "auto", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "トヨタの電子部品事業（広瀬工場）を集約"},
+    {"year": 2020, "segment": "auto", "layer": "DEV", "move": "IN", "dir": 1, "title": "トヨタとミライズテクノロジーズを設立（次世代半導体の研究）"},
+    {"year": 2021, "segment": "auto", "layer": "DEV", "move": "IN", "dir": 1, "title": "JASM（TSMC 熊本）に出資"}
+  ],
+  "links": [
+    {"decade": "2010s", "from": "renesas.auto:DEV", "to": "denso.auto:SYS", "flow": "semi", "note": "車載マイコン"},
+    {"decade": "2020s", "from": "renesas.auto:DEV", "to": "denso.auto:SYS", "flow": "semi", "note": "車載マイコン"},
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "denso.auto:DEV", "flow": "cap", "note": "JASM"},
+    {"decade": "2020s", "from": "infineon.atv:DEV", "to": "denso.auto:SYS", "flow": "semi"}
+  ]
 }

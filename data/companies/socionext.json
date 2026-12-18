@@ -3,13 +3,30 @@
   "name": "ソシオネクスト",
   "country": "JP",
   "type": "ファブレス",
-  "status": "draft",
+  "status": "done",
   "semi_tech_player": "ソシオネクスト",
   "segments": [
-    {"id": "TODO", "name": "IR 上のセグメント名（最新の有価証券報告書・Annual Report）"}
+    {"id": "soc", "name": "カスタム SoC（ソリューション SoC）"}
   ],
-  "sources": ["https://www.socionext.com/jp/topics/"],
-  "memo": ["semi-tech：株式会社ソシオネクスト／カスタムSoC・設計（T09・T10・T14）。/jp/pr/は403。新着一覧のプレスリリース欄を読む", "テーマの手がかり：T09・T10・T14", "手順：manual/データ収集手順.md の 2〜7"],
+  "sources": ["https://www.socionext.com/jp/topics/", "https://www.socionext.com/jp/ir/"],
   "chains": {
-  }
+    "2010s": {
+      "soc": [
+        {"layer": "DEV", "label": "カスタム SoC（富士通・パナソニックの統合）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T14", "T09"], "va": 3}
+      ]
+    },
+    "2020s": {
+      "soc": [
+        {"layer": "DEV", "label": "先端カスタム SoC（車載・データセンター）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T14", "T08", "T11"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2015, "segment": "soc", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "富士通とパナソニックの SoC 事業を統合して発足"}
+  ],
+  "links": [
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "socionext.soc:DEV", "flow": "cap"},
+    {"decade": "2010s", "from": "arm.lic:DEV", "to": "socionext.soc:DEV", "flow": "ip"},
+    {"decade": "2020s", "from": "arm.lic:DEV", "to": "socionext.soc:DEV", "flow": "ip"}
+  ]
 }

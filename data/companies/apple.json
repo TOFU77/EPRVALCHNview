@@ -88,6 +88,7 @@
     {"decade": "2020s", "from": "arm.lic:DEV", "to": "apple.iphone:DEV", "flow": "ip"},
     {"decade": "2020s", "from": "qualcomm.qct:DEV", "to": "apple.iphone:SYS", "flow": "semi", "note": "モデム（C1 で置き換え）"},
     {"decade": "2020s", "from": "broadcom.semi:DEV", "to": "apple.iphone:SYS", "flow": "semi", "note": "RF・Wi-Fi"},
-    {"decade": "2020s", "from": "foxconn.ems:SYS", "to": "apple.iphone:SYS", "flow": "cap"}
+    {"decade": "2020s", "from": "foxconn.ems:SYS", "to": "apple.iphone:SYS", "flow": "cap"},
+    {"decade": "2010s", "from": "st.apms:DEV", "to": "apple.iphone:SYS", "flow": "semi", "note": "MEMS センサ"}
   ]
 }
