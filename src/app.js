@@ -13,14 +13,27 @@ const THEME = Object.fromEntries(DATA.themes.map(t => [t.id, t]));
 const GROUP = Object.fromEntries(DATA.themeGroups.map(g => [g.id, g]));
 const COMP = Object.fromEntries(DATA.companies.map(c => [c.id, c]));
 const TYPE_ORDER = ["素材", "装置", "受託製造", "IDM", "IP・EDA", "ファブレス", "システム・クラウド"];
-const MOVE_COLOR = {IN: "#7fc79a", OUT: "#8fb0dc", COST: "#d3ad8b", VA: "#fcce8d", OUTSOURCE: "#f95142", INSOURCE: "#ff8f46"};
+const MOVE_COLOR = {IN: "#84a3a5", OUT: "#f3ede3", COST: "#d3ad8b", VA: "#fcce8d", OUTSOURCE: "#f95142", INSOURCE: "#ff8f46"};
 const ICON = g => `assets/icons/grp_${g}.png`;
 
-// 企業の色：黄金角で色相を散らし、暗い面に沈む彩度で塗る
+// 配色は toru 指定の 11 色だけを使う（semi-tech-dashboard-draft と同じ。ダーク固定）
+const PAL = {bg: "#1e1610", sand: "#d3ad8b", cream: "#fcce8d", paper: "#f3ede3", red: "#f95142", orange: "#ff8f46",
+  yellow: "#f2bb4e", teal: "#84a3a5", green: "#4d7c71", blue: "#405987", navy: "#1f2f49"};
+function mix(a, b, t) {   // a を t、b を 1-t の割合で混ぜる
+  const h = x => [1, 3, 5].map(i => parseInt(x.slice(i, i + 2), 16));
+  const A = h(a), Bc = h(b);
+  return "#" + A.map((v, i) => Math.round(v * t + Bc[i] * (1 - t)).toString(16).padStart(2, "0")).join("");
+}
+// 企業の色：種類ごとにパレットの 1 色を割り当て、同じ種類の中は濃さで分ける
+const TYPE_HUE = {"素材": [PAL.sand, .34], "装置": [PAL.teal, .40], "受託製造": [PAL.yellow, .30], "IDM": [PAL.blue, .62],
+  "IP・EDA": [PAL.cream, .28], "ファブレス": [PAL.green, .58], "システム・クラウド": [PAL.red, .30]};
 const COLOR = {};
-DATA.companies.forEach((c, i) => {
-  const h = Math.round((i * 137.5 + 20) % 360);
-  COLOR[c.id] = {fill: `hsl(${h},30%,30%)`, fill2: `hsl(${h},30%,25%)`, stroke: `hsl(${h},38%,52%)`, sw: `hsl(${h},45%,58%)`};
+const typeCount = {};
+DATA.companies.forEach(c => {
+  const [hue, t0] = TYPE_HUE[c.type] || [PAL.sand, .34];
+  const k = typeCount[c.type] = (typeCount[c.type] || 0) + 1;
+  const t = t0 + ((k - 1) % 4) * .08;
+  COLOR[c.id] = {fill: mix(hue, PAL.bg, t), stroke: mix(hue, PAL.bg, .8), sw: mix(hue, PAL.bg, Math.min(1, t + .35))};
 });
 
 const chainKey = ch => `${ch.company}.${ch.segment}`;
@@ -261,12 +274,12 @@ function render() {
         const isNew = S.diff && prev && (!pch || !pch.blocks.some(pb => pb.layer === b.layer));
         const maxC = Math.floor((w - 30 - (isNew ? 30 : 0)) / 11.2);
         g += `<text class="lbl" x="${x + 15}" y="${rowTop + 15}">${esc(clip((b.ifAdopt ? "if 取込：" : "") + b.label, maxC))}</text>`;
-        if (isNew) g += `<rect x="${x + w - 40}" y="${rowTop + 5}" width="30" height="13" rx="3" fill="#7fc79a"/><text class="newtag" x="${x + w - 25}" y="${rowTop + 15}" text-anchor="middle">NEW</text>`;
+        if (isNew) g += `<rect x="${x + w - 40}" y="${rowTop + 5}" width="30" height="13" rx="3" fill="#84a3a5"/><text class="newtag" x="${x + w - 25}" y="${rowTop + 15}" text-anchor="middle">NEW</text>`;
         // 主活動のチップ
         DATA.activities.forEach((a, i) => {
           const on = (b.acts || "").includes(a.id);
           const cx = x + 15 + i * 13, cy = rowTop + 23;
-          g += `<rect x="${cx}" y="${cy}" width="11" height="11" rx="2" fill="${on ? "#e9dcc6" : "none"}" stroke="${on ? "none" : "rgba(243,237,227,.25)"}"/>` +
+          g += `<rect x="${cx}" y="${cy}" width="11" height="11" rx="2" fill="${on ? "#f3ede3" : "none"}" stroke="${on ? "none" : "rgba(243,237,227,.25)"}"/>` +
             `<text class="chip" x="${cx + 5.5}" y="${cy + 8.5}" style="fill:${on ? "#1e1610" : "rgba(243,237,227,.35)"}">${a.id}</text>`;
         });
         // 製造の工程（展開時）
@@ -275,7 +288,7 @@ function render() {
           const cw = (w - 30) / DATA.mfgSteps.length;
           DATA.mfgSteps.forEach((s, i) => {
             const sx = x + 15 + i * cw + (s.stage === "後工程" ? 2 : 0) + (s.stage === "横断" ? 4 : 0), sy = rowTop + 42;
-            const f = mine.has(s.id) ? "#d9a066" : "none";
+            const f = mine.has(s.id) ? "#d3ad8b" : "none";
             const st = sv.has(s.id) ? "#84a3a5" : (mine.has(s.id) ? "none" : "rgba(243,237,227,.2)");
             g += `<rect x="${sx}" y="${sy}" width="${cw - 3}" height="16" rx="2" fill="${f}" stroke="${st}" stroke-width="${sv.has(s.id) ? 1.6 : 1}"/>`;
             g += `<text class="stepTxt" x="${sx + (cw - 3) / 2}" y="${sy + 27}">${esc(s.name.slice(0, 3))}</text>`;

@@ -4,7 +4,7 @@
   color-scheme:dark;
   --surface-1:#1e1610; --surface-2:#2a221b; --surface-3:#342a21; --line:#4a3d31;
   --text-primary:#f3ede3; --text-secondary:#b3a899; --text-muted:#857a6d;
-  --a:#ff8f46; --accent:#fcce8d; --sign:#f2bb4e; --teal:#84a3a5; --gapc:#f95142; --head:#1f2f49;
+  --a:#ff8f46; --accent:#fcce8d; --sand:#d3ad8b; --paper:#f3ede3; --green:#4d7c71; --blue:#405987; --sign:#f2bb4e; --teal:#84a3a5; --gapc:#f95142; --head:#1f2f49;
 }
 *{box-sizing:border-box}
 html,body{margin:0;height:100%}
@@ -92,7 +92,7 @@ button{font:inherit;color:inherit}
 #cv .lnk{fill:none;pointer-events:none}
 #cv .lnk.real{stroke:var(--a);stroke-width:2;opacity:.9}
 #cv .lnk.cand{stroke:var(--sign);stroke-width:1.4;stroke-dasharray:5 4;opacity:.8}
-#cv .lnk.all{stroke:#a7896b;stroke-width:1.1;opacity:.45}
+#cv .lnk.all{stroke:var(--sand);stroke-width:1.1;opacity:.45}
 #cv .empty{fill:var(--text-muted);font-size:13px}
 
 /* 右パネル：詳細・if */

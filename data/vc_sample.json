@@ -58,9 +58,9 @@
   {"id": "tool", "name": "装置", "desc": "露光機・成膜・エッチ・検査装置", "color": "#84a3a5"},
   {"id": "ip", "name": "設計資産", "desc": "IP・EDA・PDK・参照設計", "color": "#f2bb4e"},
   {"id": "cap", "name": "生産能力", "desc": "ファウンドリ・OSAT の受託", "color": "#ff8f46"},
-  {"id": "semi", "name": "部品・チップ", "desc": "ダイ・メモリ・センサ・SoC", "color": "#8fb0dc"},
-  {"id": "prod", "name": "完成品", "desc": "サーバ・スマホ・PC・機器", "color": "#c39ad8"},
-  {"id": "svc", "name": "データ・サービス", "desc": "クラウド・ソフト・保守・データ", "color": "#7fc79a"}
+  {"id": "semi", "name": "部品・チップ", "desc": "ダイ・メモリ・センサ・SoC", "color": "#f3ede3"},
+  {"id": "prod", "name": "完成品", "desc": "サーバ・スマホ・PC・機器", "color": "#f95142"},
+  {"id": "svc", "name": "データ・サービス", "desc": "クラウド・ソフト・保守・データ", "color": "#4d7c71"}
 ],
 "moves": [
   {"id": "IN", "name": "入力を増やす", "glyph": "←"},
