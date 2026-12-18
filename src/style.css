@@ -165,3 +165,38 @@ button{font:inherit;color:inherit}
 .left h3.grp .cnt{font-weight:400;color:var(--text-muted);margin-left:4px}
 .left .drafts{font-size:12px;color:var(--text-muted);padding-left:14px;line-height:1.7}
 .left .drafts .sub{font-size:10.5px}
+
+/* スマホ：描画面を主役にする */
+.mbar,.help,.scrim,.pclose{display:none}
+@media (max-width:760px){
+  .top{gap:6px;padding:6px 8px;flex-wrap:nowrap}
+  .brand{display:none}
+  .brand .t2{display:none}
+  .decades{flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}
+  .decades button{flex:none;padding:4px 7px 6px;font-size:11.5px}
+  .mbar{display:flex;gap:4px;flex:none}
+  .mbar button{border:1px solid var(--line);background:var(--surface-1);border-radius:6px;padding:4px 8px;font-size:12px;cursor:pointer;white-space:nowrap}
+  .left{position:fixed;left:0;top:0;bottom:0;width:min(84vw,310px);z-index:30;transform:translateX(-102%);transition:transform .2s;box-shadow:4px 0 18px rgba(0,0,0,.5);padding-top:12px}
+  body.m-left .left{transform:none}
+  .left .toggles{display:flex;flex-direction:column;align-items:flex-start;gap:7px;margin:4px 0 10px;padding:0 0 10px;border-bottom:1px solid var(--line);font-size:12.5px}
+  .right{display:none}
+  body.has-sel .right{display:block;width:33.4vw;min-width:0;padding:8px 8px 20px;font-size:11px;line-height:1.5}
+  .right h2{font-size:12.5px;padding-right:18px}
+  .right .kv{grid-template-columns:1fr}
+  .right .levers{grid-template-columns:1fr}
+  .right .levers .row2{flex-direction:column}
+  .plist li{flex-wrap:wrap}
+  .help{position:fixed;left:4vw;right:4vw;top:6vh;bottom:6vh;z-index:30;overflow:auto;background:var(--surface-1);border:1.5px solid var(--line);border-radius:10px;padding:14px 14px 20px;font-size:12.5px;line-height:1.55}
+  .help h2{font-size:15px;margin:0 0 4px}
+  .help h4{font-size:11px;font-weight:600;color:var(--text-secondary);margin:14px 0 5px;border-bottom:1px solid var(--line);padding-bottom:2px}
+  body.m-help .help{display:block}
+  body.m-left .scrim,body.m-help .scrim{display:block;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:29}
+  .pclose{display:block;position:absolute;top:6px;right:6px;border:none;background:none;color:var(--text-secondary);font-size:20px;line-height:1;cursor:pointer;padding:2px 6px;z-index:2}
+  .left,.right{position:relative}
+  body.has-sel .right{position:relative}
+  .left{position:fixed}
+  .events{min-height:34px;padding:4px 6px}
+  .ev{font-size:11px;padding:2px 8px}
+  .focusbar{font-size:11px;padding:3px 4px 3px 10px;white-space:nowrap}
+  .focusbar .k{display:none}
+}

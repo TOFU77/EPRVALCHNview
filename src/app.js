@@ -120,7 +120,9 @@ function flowSwatch(flow, size = 16) {
 }
 
 // ---------- 配置 ----------
-const GUT = 172, COLW = 182, COLW_MFG = 352, HEADH = 54, COHEAD = 22, ROWPAD = 14;
+const MQ = window.matchMedia("(max-width: 760px)");
+let GUT = 172;   // 行ラベルの幅（スマホでは狭める）
+const COLW = 182, COLW_MFG = 352, HEADH = 54, COHEAD = 22, ROWPAD = 14;
 const colW = l => (l === "MFG" && S.mfg) ? COLW_MFG : COLW;
 function colX(l) { let x = GUT; for (const id of LAYERS) { if (id === l) return x; x += colW(id); } return x; }
 function blockH(b) {
@@ -179,6 +181,7 @@ function partnersOf(sel, chains) {
 // ---------- 描画 ----------
 const svg = document.getElementById("cv");
 function render() {
+  GUT = MQ.matches ? 112 : 172;
   persist();
   renderDecades();
   renderLeft();
@@ -243,8 +246,9 @@ function render() {
       }
       // 行ラベル
       const segName = sg.name;
-      parts.push(`<text class="seglabel" x="22" y="${rowTop + 16}"><title>${esc(segName)}</title>${esc(clip(segName, 13))}</text>`);
-      if (segName.length > 13) parts.push(`<text class="seglabel" x="22" y="${rowTop + 30}">${esc(clip(segName.slice(12), 13))}</text>`);
+      const nc = Math.floor((GUT - 30) / 11);
+      parts.push(`<text class="seglabel" x="22" y="${rowTop + 16}"><title>${esc(segName)}</title>${esc(segName.slice(0, nc))}</text>`);
+      if (segName.length > nc) parts.push(`<text class="seglabel" x="22" y="${rowTop + 30}">${esc(clip(segName.slice(nc), nc))}</text>`);
       if (ch.isIf) parts.push(`<text x="22" y="${rowTop + 46}" style="font-size:10px;fill:var(--sign)">if 入力あり</text>`);
       // 前年代の影
       ghosts.forEach(pb => {
@@ -364,11 +368,16 @@ function renderDecades() {
     return `<button data-d="${d}" class="${d === S.decade ? "on" : ""}" title="転換点 ${n} 件">${d}<span class="dots">${"<i></i>".repeat(Math.min(n, 8))}</span></button>`;
   }).join("");
 }
+function showDecade() {
+  const on = document.querySelector("#decades button.on");
+  if (on && MQ.matches) on.scrollIntoView({inline: "center", block: "nearest"});
+}
 document.getElementById("decades").addEventListener("click", e => {
   const b = e.target.closest("button[data-d]");
   if (!b) return;
   S.decade = b.dataset.d;
   render();
+  showDecade();
 });
 
 // ---------- 左パネル ----------
@@ -444,9 +453,10 @@ function blockName(b) { return `${COMP[b.company].name}｜${b.label}`; }
 
 function renderRight(sel, partners, chains, evs) {
   const el = document.getElementById("right");
-  if (!sel) { el.innerHTML = legendHTML(); return; }
+  document.body.classList.toggle("has-sel", !!sel);
+  if (!sel) { el.innerHTML = MQ.matches ? "" : legendHTML(); return; }
   const c = COMP[sel.company], sg = c.segments.find(s => s.id === sel.segment);
-  let h = `<h2>${esc(sel.label)}</h2><div class="sub">${esc(c.name)}｜${esc(sg.name)}｜${S.decade}｜${esc(LAYER[sel.layer].name)}</div>`;
+  let h = `<button class="pclose" data-desel="1" aria-label="選択を外す">×</button><h2>${esc(sel.label)}</h2><div class="sub">${esc(c.name)}｜${esc(sg.name)}｜${S.decade}｜${esc(LAYER[sel.layer].name)}</div>`;
   if (sel.ifAdopt) h += `<div class="note">if：${esc(blockName(Object.assign({company: sel.ifAdopt.split(".")[0]}, findRawBlock(S.decade, sel.ifAdopt))))} を取り込んだ仮説のブロック</div>`;
   if (sel.note) h += `<div class="note">${esc(sel.note)}</div>`;
   h += `<div class="kv"><b>主活動</b><span>${(sel.acts || "").split("").map(a => esc(ACT[a].name)).join("・") || "—"}</span>` +
@@ -527,6 +537,7 @@ function legendHTML() {
 }
 
 document.getElementById("right").addEventListener("click", e => {
+  if (e.target.closest("[data-desel]")) { S.sel = null; render(); return; }
   const go = e.target.closest("[data-go]");
   const ad = e.target.closest("[data-adopt]");
   const iv = e.target.closest("[data-if]");
@@ -643,5 +654,21 @@ const tg = (id, k) => {
 tg("tgMfg", "mfg"); tg("tgDiff", "diff"); tg("tgLinks", "links"); tg("tgTheme", "onlyTheme");
 document.getElementById("btnIfReset").addEventListener("click", () => { delete S.ifs[S.decade]; render(); });
 
+// ---------- スマホ：左パネルとスイッチは「絞り込み」、見方は「見方」に入れる ----------
+function placeToggles() {
+  const tg = document.querySelector(".toggles");
+  if (MQ.matches) document.getElementById("leftPane").insertBefore(tg, document.getElementById("coSearch"));
+  else document.querySelector(".top").appendChild(tg);
+  if (!MQ.matches) document.body.classList.remove("m-left", "m-help");
+}
+const closeSheets = () => document.body.classList.remove("m-left", "m-help");
+document.getElementById("btnFilter").addEventListener("click", () => { document.body.classList.remove("m-help"); document.body.classList.toggle("m-left"); });
+document.getElementById("btnHelp").addEventListener("click", () => { document.body.classList.remove("m-left"); document.body.classList.toggle("m-help"); });
+["scrim", "leftClose", "helpClose"].forEach(id => document.getElementById(id).addEventListener("click", closeSheets));
+document.getElementById("helpBody").innerHTML = legendHTML();
+MQ.addEventListener("change", () => { placeToggles(); render(); });
+placeToggles();
+
 render();
+showDecade();
 })();
