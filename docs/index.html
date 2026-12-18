@@ -251,6 +251,12 @@ button{font:inherit;color:inherit}
 .fcard.rival{border-left-color:var(--gapc)}
 .fcard.sub{border-left-color:var(--sign)}
 .fanchor{display:none}
+/* 中央以外は 1 行のコンパクト表示（詳しくはカードに載せると出る） */
+.fcard{display:flex;gap:6px;align-items:baseline;white-space:nowrap;overflow:hidden;padding:3px 8px;margin-bottom:3px}
+.fcard .fn{flex:none}
+.fcard .fl{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.fcard .fx{display:none}
+.frow .fcard{width:auto;max-width:260px;margin-bottom:0}
 .fblock{background:var(--fill);border:1.5px solid var(--st);border-radius:6px;padding:8px 10px;font-size:12px}
 .fblock.on{border-color:var(--accent);box-shadow:0 0 10px rgba(252,206,141,.7)}
 .fblock .fbl{font-weight:700}
@@ -1056,7 +1062,8 @@ const LV = ["—", "弱", "中", "強"];
 function gauge(v) { return `<span class="gauge g${v}" title="目安：データにある相手の数から">${[1, 2, 3].map(i => `<i class="${i <= v ? "on" : ""}"></i>`).join("")}<b>${LV[v]}</b></span>`; }
 function fcard(b, extra, cls, flow) {
   const c = COMP[b.company];
-  return `<div class="fcard ${cls || ""}" data-fkey="${b.key}" data-fflow="${flow || ""}" style="--sw:${COLOR[b.company].sw}">` +
+  const tip = `${c.name}｜${b.label}` + (extra ? `\n${extra.replace(/<[^>]+>/g, "")}` : "");
+  return `<div class="fcard ${cls || ""}" data-fkey="${b.key}" data-fflow="${flow || ""}" style="--sw:${COLOR[b.company].sw}" title="${esc(tip)}">` +
     `<div class="fn">${esc(c.name)}</div><div class="fl">${esc(b.label)}</div>${extra ? `<div class="fx">${extra}</div>` : ""}</div>`;
 }
 function openForces() {

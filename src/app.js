@@ -743,7 +743,8 @@ const LV = ["—", "弱", "中", "強"];
 function gauge(v) { return `<span class="gauge g${v}" title="目安：データにある相手の数から">${[1, 2, 3].map(i => `<i class="${i <= v ? "on" : ""}"></i>`).join("")}<b>${LV[v]}</b></span>`; }
 function fcard(b, extra, cls, flow) {
   const c = COMP[b.company];
-  return `<div class="fcard ${cls || ""}" data-fkey="${b.key}" data-fflow="${flow || ""}" style="--sw:${COLOR[b.company].sw}">` +
+  const tip = `${c.name}｜${b.label}` + (extra ? `\n${extra.replace(/<[^>]+>/g, "")}` : "");
+  return `<div class="fcard ${cls || ""}" data-fkey="${b.key}" data-fflow="${flow || ""}" style="--sw:${COLOR[b.company].sw}" title="${esc(tip)}">` +
     `<div class="fn">${esc(c.name)}</div><div class="fl">${esc(b.label)}</div>${extra ? `<div class="fx">${extra}</div>` : ""}</div>`;
 }
 function openForces() {
