@@ -395,6 +395,7 @@ function render() {
   renderFocus(sel, pos, vis.length);
   renderRight(sel, partners, chains, evs);
   renderEvents(evs);
+  markLauncher();
 }
 
 // ---------- 年代 ----------
@@ -564,7 +565,7 @@ function legendHTML() {
     `<div class="hint">左端の凹 = 主な入力、右端の凸 = 主な出力。上辺の凹・下辺の凸は副次の入力・出力。同じ事業の隣り合うブロックは凸凹がかみ合います（社内の接続）。</div></div>`;
   h += `<h4>六つの動き</h4><div class="legend">` +
     DATA.moves.map(m => `<div class="lg"><span class="mv" style="color:${MOVE_COLOR[m.id]}">${m.glyph}</span>${esc(m.name)}</div>`).join("") +
-    `<div class="hint">「−」付きは逆向き（撤退・低下）。下の帯は、この年代の転換点です。</div></div>`;
+    `<div class="hint">「−」付きは逆向き（撤退・低下）。下の帯は、この年代の転換点です。見出しの「産業の転換点」を押すと、全年代を縦に並べたランチャーが開きます。</div></div>`;
   h += `<h4>光り方</h4><div class="legend">` +
     `<div class="lg"><span class="glowkey" style="box-shadow:0 0 6px 2px var(--accent);border:2px solid var(--accent)"></span>選んだブロック</div>` +
     `<div class="lg"><span class="glowkey" style="box-shadow:0 0 6px 2px var(--a);border:2px solid var(--a)"></span>接続済み（データにある取引）</div>` +
@@ -620,28 +621,109 @@ document.getElementById("right").addEventListener("click", e => {
 function renderEvents(evs) {
   const el = document.getElementById("events");
   const list = evs.slice().sort((a, b) => a.year - b.year);
-  el.innerHTML = `<span class="lab">${S.decade} の転換点</span>` + (list.length ? list.map(e =>
+  el.innerHTML = `<button class="lab" data-launch="1" title="全年代の転換点を縦に並べて開く" aria-haspopup="dialog">産業の転換点 <span class="d">${S.decade}</span> ⧉</button>` + (list.length ? list.map(e =>
     `<span class="ev" data-ev="${e.company}.${e.segment}:${e.layer}" title="${esc(e.note || e.title)}"><span class="y">${e.year}</span><span class="mv" style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span> ${esc(COMP[e.company].name)}：${esc(e.title)}</span>`).join("")
     : `<span class="hint">この年代の転換点はまだ入っていません。</span>`);
 }
 document.getElementById("events").addEventListener("click", e => {
+  if (e.target.closest("[data-launch]")) { toggleLauncher(); return; }
   const ev = e.target.closest("[data-ev]");
-  if (!ev) return;
-  const key = ev.dataset.ev, ck = key.split(":")[0];
-  delete S.off[ck.split(".")[0]]; delete S.segOff[ck];
-  const exists = effChains(S.decade).some(ch => ch.blocks.some(b => b.key === key));
-  S.sel = exists ? key : null; focusFresh = true;
-  render();
-  if (exists) scrollToKey(key);
+  if (ev) jumpTo(S.decade, ev.dataset.ev);
 });
+
+// 転換点へ移る：年代を切り替え、企業を表示に戻し、ブロックを選ぶ。
+// 切り出し・撤退でその年代にブロックが残っていないときは、同じ事業の近い階層のブロックを選ぶ
+function jumpTo(decade, key) {
+  const [ck, layer] = key.split(":");
+  if (!document.getElementById("forces").hidden) closeForces();
+  closeSheets();
+  S.decade = decade;
+  delete S.off[ck.split(".")[0]]; delete S.segOff[ck];
+  const ch = effChains(decade).find(c => c.ck === ck);
+  const dist = b => Math.abs(LAYERS.indexOf(b.layer) - LAYERS.indexOf(layer));
+  const hit = ch && ch.blocks.slice().sort((a, b) => dist(a) - dist(b))[0];
+  S.sel = hit ? hit.key : null; focusFresh = true;
+  render();
+  showDecade();
+  if (hit) scrollToKey(hit.key);
+}
+
+// ---------- 転換点ランチャー（全年代を縦に並べた独立のポップアップ） ----------
+const EVENTS = DATA.events.map(e => ({e, key: `${e.company}.${e.segment}:${e.layer}`})).sort((a, b) => a.e.year - b.e.year);
+let launched = null;   // 最後に押した項目 {i, decade, sel}
+const launcher = document.getElementById("launcher");
+function buildLauncher() {
+  document.getElementById("launcherList").innerHTML = DATA.decades.map(d => {
+    const items = EVENTS.map((x, i) => ({...x, i})).filter(x => x.e.decade === d);
+    return items.length ? `<h4 data-ldec="${d}">${d}<span>${items.length} 件</span></h4>` + items.map(({e, i}) =>
+      `<button class="lev" data-li="${i}" title="${esc(e.note || e.title)}"><span class="y">${e.year}</span><span class="mv" style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span><span class="tx"><b>${esc(COMP[e.company].name)}</b>${esc(e.title)}</span></button>`).join("") : "";
+  }).join("");
+  document.getElementById("launcherCount").textContent = `全 ${EVENTS.length} 件`;
+}
+function markLauncher() {
+  if (launcher.hidden) return;
+  const on = launched && launched.decade === S.decade && launched.sel === S.sel ? launched.i : -1;
+  launcher.querySelectorAll(".lev").forEach(b => b.classList.toggle("on", +b.dataset.li === on));
+  launcher.querySelectorAll("h4").forEach(h => h.classList.toggle("on", h.dataset.ldec === S.decade));
+}
+function toggleLauncher() {
+  launcher.hidden = !launcher.hidden;
+  if (launcher.hidden) return;
+  const list = document.getElementById("launcherList");
+  if (!list.firstChild) buildLauncher();
+  markLauncher();
+  const h = list.querySelector(`[data-ldec="${S.decade}"]`);   // いまの年代から読み始める
+  const first = h && h.nextElementSibling;
+  if (first) list.scrollTop = first.offsetTop - h.offsetHeight;
+  clampLauncher();
+}
+// 画面の外へ出ないように収める（動かしていないときは CSS の既定位置のまま）
+function clampLauncher() {
+  if (launcher.hidden || !launcher.style.left) return;
+  const r = launcher.getBoundingClientRect();
+  launcher.style.left = Math.max(0, Math.min(innerWidth - r.width, r.left)) + "px";
+  launcher.style.top = Math.max(0, Math.min(innerHeight - r.height, r.top)) + "px";
+}
+document.getElementById("launcherClose").addEventListener("click", () => { launcher.hidden = true; });
+document.getElementById("launcherList").addEventListener("click", e => {
+  const b = e.target.closest("[data-li]");
+  if (!b) return;
+  const i = +b.dataset.li, x = EVENTS[i];
+  jumpTo(x.e.decade, x.key);
+  launched = {i, decade: S.decade, sel: S.sel};
+  markLauncher();
+});
+(() => {   // 見出しをつかんで動かす
+  const head = document.getElementById("launcherHead");
+  let d = null;
+  head.addEventListener("pointerdown", e => {
+    if (e.target.closest("button")) return;
+    const r = launcher.getBoundingClientRect();
+    d = {x: e.clientX - r.left, y: e.clientY - r.top};
+    head.setPointerCapture(e.pointerId);
+  });
+  head.addEventListener("pointermove", e => {
+    if (!d) return;
+    launcher.style.left = (e.clientX - d.x) + "px"; launcher.style.top = (e.clientY - d.y) + "px";
+    launcher.style.right = launcher.style.bottom = "auto";
+    clampLauncher();
+  });
+  ["pointerup", "pointercancel"].forEach(t => head.addEventListener(t, () => { d = null; }));
+  window.addEventListener("resize", clampLauncher);
+})();
 
 function scrollToKey(key) {
   const g = svg.querySelector(`[data-key="${CSS.escape(key)}"]`);
   if (!g) return;
-  // 縦だけ動かす（横に動くと左の行ラベルが隠れるため）
   const wrap = document.getElementById("wrap");
-  const r = g.getBoundingClientRect(), wr = wrap.getBoundingClientRect();
-  wrap.scrollTo({top: wrap.scrollTop + (r.top - wr.top) - wr.height / 2 + r.height / 2, behavior: "smooth"});
+  const r = (g.querySelector(".body") || g).getBoundingClientRect(), wr = wrap.getBoundingClientRect();
+  // 見えている範囲：上は列見出し、左は行ラベル、スマホで開いているランチャーの下を除く
+  const top = wr.top + HEADH, left = wr.left + GUT;
+  const bottom = MQ.matches && !launcher.hidden ? Math.min(wr.bottom, launcher.getBoundingClientRect().top) : wr.bottom;
+  const right = wr.left + wrap.clientWidth;
+  // 横は、はみ出しているときだけ動かす
+  const dx = r.left < left || r.width > right - left ? r.left - left - 8 : r.right > right ? r.right - right + 16 : 0;
+  wrap.scrollTo({top: wrap.scrollTop + r.top + r.height / 2 - (top + bottom) / 2, left: wrap.scrollLeft + dx, behavior: "smooth"});
 }
 
 // ---------- 描画面の操作 ----------
@@ -654,6 +736,7 @@ svg.addEventListener("click", e => {
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
   if (!document.getElementById("forces").hidden) { closeForces(); return; }
+  if (!launcher.hidden) { launcher.hidden = true; return; }
   if (S.focus) S.focus = false; else S.sel = null;   // 1 回目で絞り込みを解き、2 回目で選択を外す
   render();
 });
