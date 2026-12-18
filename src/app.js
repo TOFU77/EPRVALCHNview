@@ -12,7 +12,7 @@ const MOVE = Object.fromEntries(DATA.moves.map(m => [m.id, m]));
 const THEME = Object.fromEntries(DATA.themes.map(t => [t.id, t]));
 const GROUP = Object.fromEntries(DATA.themeGroups.map(g => [g.id, g]));
 const COMP = Object.fromEntries(DATA.companies.map(c => [c.id, c]));
-const TYPE_ORDER = ["素材", "装置", "ファウンドリ・OSAT", "IDM", "IP・EDA", "ファブレス", "システム・クラウド"];
+const TYPE_ORDER = ["素材", "装置", "受託製造", "IDM", "IP・EDA", "ファブレス", "システム・クラウド"];
 const MOVE_COLOR = {IN: "#7fc79a", OUT: "#8fb0dc", COST: "#d3ad8b", VA: "#fcce8d", OUTSOURCE: "#f95142", INSOURCE: "#ff8f46"};
 const ICON = g => `assets/icons/grp_${g}.png`;
 
@@ -33,7 +33,7 @@ DATA.chains.forEach(ch => byDecade[ch.decade].push(ch));
 const STORE = "vcview.v1";
 const saved = (() => { try { return JSON.parse(localStorage.getItem(STORE)) || {}; } catch (e) { return {}; } })();
 const S = Object.assign({
-  decade: "2020s", off: {}, segOff: {}, open: {}, mfg: false, diff: false, links: false, onlyTheme: false, sel: null, ifs: {}
+  decade: "2020s", off: {}, segOff: {}, open: {}, mfg: false, diff: false, links: false, onlyTheme: false, sel: null, focus: false, ifs: {}
 }, saved);
 const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} };
 
@@ -168,7 +168,7 @@ function render() {
   renderDecades();
   renderLeft();
   const chains = effChains(S.decade);
-  const vis = visibleChains(chains);
+  let vis = visibleChains(chains);
   const prev = DATA.decades[DATA.decades.indexOf(S.decade) - 1];
   const prevChains = prev ? Object.fromEntries(byDecade[prev].map(ch => [chainKey(ch), ch])) : {};
   const evs = DATA.events.filter(e => e.decade === S.decade);
@@ -178,6 +178,12 @@ function render() {
   if (!sel) S.sel = null;
   const partners = sel ? partnersOf(sel, chains) : [];
   const pmap = new Map(partners.map(p => [p.b.key, p]));
+  if (!sel) S.focus = false;
+  // 「ハイライトだけに絞る」：選んだ事業と、接続済み・有力候補のある事業の行だけ残す
+  if (sel && S.focus) {
+    const keep = new Set([sel.ck, ...partners.filter(p => p.linked || p.strong).map(p => p.b.ck)]);
+    vis = vis.filter(ch => keep.has(ch.ck));
+  }
 
   const W = colX("SVC") + COLW + 40;
   const parts = [];
@@ -323,6 +329,7 @@ function render() {
   svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
   svg.innerHTML = bandParts.join("").replace(/__H__/g, H) + head + parts.join("") + lines.join("");
 
+  renderFocus(sel, pos, vis.length);
   renderRight(sel, partners, chains, evs);
   renderEvents(evs);
 }
@@ -509,7 +516,7 @@ document.getElementById("right").addEventListener("click", e => {
   if (go && !e.target.closest("button")) {
     const key = go.dataset.go, ck = key.split(":")[0], cid = ck.split(".")[0];
     delete S.off[cid]; delete S.segOff[ck];
-    S.sel = key;
+    S.sel = key; focusFresh = true;
     render();
     scrollToKey(key);
   }
@@ -529,7 +536,7 @@ document.getElementById("events").addEventListener("click", e => {
   const key = ev.dataset.ev, ck = key.split(":")[0];
   delete S.off[ck.split(".")[0]]; delete S.segOff[ck];
   const exists = effChains(S.decade).some(ch => ch.blocks.some(b => b.key === key));
-  S.sel = exists ? key : null;
+  S.sel = exists ? key : null; focusFresh = true;
   render();
   if (exists) scrollToKey(key);
 });
@@ -543,9 +550,43 @@ function scrollToKey(key) {
 svg.addEventListener("click", e => {
   const g = e.target.closest(".blk");
   S.sel = g ? (S.sel === g.dataset.key ? null : g.dataset.key) : null;
+  focusFresh = true;
   render();
 });
-document.addEventListener("keydown", e => { if (e.key === "Escape" && S.sel) { S.sel = null; render(); } });
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  if (S.focus) S.focus = false; else S.sel = null;   // 1 回目で絞り込みを解き、2 回目で選択を外す
+  render();
+});
+
+// ---------- 絞り込みボタン ----------
+// 選んだブロックの右上に出し、3 秒で薄くする（消さない：マウスを載せると戻る）。
+// 絞り込み中は描画面の上に帯を出し、いつでも「すべて表示」に戻せる。
+let focusFresh = false;
+function renderFocus(sel, pos, nRows) {
+  const btn = document.getElementById("focusBtn"), bar = document.getElementById("focusBar");
+  if (!sel || !pos[sel.key]) { btn.hidden = true; bar.hidden = true; return; }
+  const p = pos[sel.key];
+  btn.hidden = false;
+  btn.style.left = (p.x + p.w + 16) + "px";
+  btn.style.top = Math.max(2, p.y - 26) + "px";
+  btn.textContent = S.focus ? "すべて表示に戻す" : "ハイライトだけに絞る";
+  if (focusFresh) { btn.classList.remove("fade"); void btn.offsetWidth; btn.classList.add("fade"); focusFresh = false; }
+  bar.hidden = !S.focus;
+  if (S.focus) bar.innerHTML = `ハイライトだけを表示中（${nRows} 行）<button id="focusOff">すべて表示に戻す</button><span class="k">Esc</span>`;
+}
+document.getElementById("focusBtn").addEventListener("click", e => {
+  e.stopPropagation();
+  S.focus = !S.focus; focusFresh = true;
+  render();
+  if (S.sel) scrollToKey(S.sel);
+});
+document.getElementById("focusBar").addEventListener("click", e => {
+  if (!e.target.closest("#focusOff")) return;
+  S.focus = false; focusFresh = true;
+  render();
+  if (S.sel) scrollToKey(S.sel);
+});
 
 const tg = (id, k) => {
   const el = document.getElementById(id);

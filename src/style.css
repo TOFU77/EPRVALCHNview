@@ -57,7 +57,8 @@ button{font:inherit;color:inherit}
 .segs label.absent{opacity:.4}
 
 /* 中央：描画面 */
-.canvas-wrap{flex:1;overflow:auto;min-width:0;background:
+.canvas-area{flex:1;position:relative;min-width:0;display:flex}
+.canvas-wrap{flex:1;position:relative;overflow:auto;min-width:0;background:
   radial-gradient(circle at 1px 1px, #2c241c 1px, transparent 0) 0 0/18px 18px, var(--surface-1)}
 #cv{display:block}
 #cv text{font-family:inherit;fill:var(--text-primary)}
@@ -138,3 +139,13 @@ button{font:inherit;color:inherit}
 .ev .y{color:var(--text-secondary);margin-right:4px}
 
 @media (max-width:900px){.left{width:190px}.right{width:270px}}
+
+/* 絞り込みボタンと帯 */
+.focusbtn{position:absolute;z-index:3;border:1.5px solid var(--sign);background:#3a2f1c;color:var(--sign);border-radius:14px;padding:3px 12px;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.45);transition:opacity .4s}
+.focusbtn.fade{animation:focusfade 3.6s forwards}
+.focusbtn:hover{opacity:1 !important;animation:none}
+@keyframes focusfade{0%,83%{opacity:1}100%{opacity:.28}}
+.focusbar{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:4;background:#3a2f1c;border:1.5px solid var(--sign);border-radius:16px;padding:4px 6px 4px 14px;font-size:12px;color:var(--accent);display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.5)}
+.focusbar[hidden],.focusbtn[hidden]{display:none}
+.focusbar button{border:none;background:var(--sign);color:#1e1610;border-radius:12px;padding:3px 12px;font-weight:700;cursor:pointer;font-size:12px}
+.focusbar .k{font-size:10.5px;color:var(--text-muted);border:1px solid var(--line);border-radius:3px;padding:0 4px;margin-right:6px}
