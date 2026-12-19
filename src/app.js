@@ -176,12 +176,14 @@ const KIND_FOR = Object.fromEntries(DATA.kinds.filter(k => k.for).map(k => [k.id
 const meets = (a, b) => (a || []).some(k => (b || []).includes(k));
 const canSell = (seller, buyer, f) => {
   if (f === "semi" && (seller.kind || []).some(k => KIND_FOR[k])) return seller.kind.some(k => meets(KIND_FOR[k], buyer.kind));
+  if (f === "mat" && seller.layer === "MAT" && buyer.layer === "MAT") return meets(seller.kind, ["blank"]) && meets(buyer.kind, ["mask"]);   // 素材どうしは、マスクブランクス → フォトマスクだけ
   if (f === "prod" && seller.kind && buyer.buys_kind) return meets(seller.kind, buyer.buys_kind);
   if (f !== "svc" || seller.layer !== "SVC") return true;
   if (seller.role === "platform") return buyer.layer === "SYS" || buyer.layer === "SVC";
   if (seller.role === "aftermarket") return buyer.layer === "MFG";
   return buyer.layer === "SVC";
 };
+// 素材は、シリコンウェハ・SiC・レジストなどの種別で分ける（ウェハと SiC 基板は、同じ T01 でも競合・代替にならない）
 // 種別の無いブロック（チップなど）は、どちらかの主テーマ（先頭）を相手も持つときに同業とみなす。脇のテーマだけの重なりは同業としない
 const sameTrade = (a, b) => (a.themes || []).includes((b.themes || [])[0]) || (b.themes || []).includes((a.themes || [])[0]);
 // シリコンウェハは、一つの工程ではなく前工程の全体に渡る。serves の "fab" は、前工程（露光）を持つ工場すべてに合う（化合物半導体が主の工場 T16 は除く）
@@ -911,7 +913,7 @@ function forcesModel(sel) {
   Object.values(cus).flat().filter(c => !c.own).forEach(c => {
     const own = chains.find(ch => ch.ck === c.p.b.ck);
     const same = own && own.blocks.find(x => x.layer === c.at.layer && !x.ifRemoved &&
-      x.out[0] === c.at.out[0] && (x.themes || []).some(t => (c.at.themes || []).includes(t)));   // 同じ形の出力で、同じ大テーマのものを作っているときだけ
+      x.out[0] === c.at.out[0] && (x.themes || []).some(t => (c.at.themes || []).includes(t)) && (!x.kind || !c.at.kind || meets(x.kind, c.at.kind)));   // 同じ形の出力で、同じ大テーマのものを作っているときだけ
     if (same && !sseen.has(same.key)) { sseen.add(same.key); subs.push({b: same, cust: c.p.b, at: c.at}); }
   });
   // 力の強さ（目安）

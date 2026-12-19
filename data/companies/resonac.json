@@ -13,27 +13,27 @@
   "chains": {
     "1980s": {
       "semi": [
-        {"layer": "MAT", "label": "封止材・高純度ガス（日立化成・昭和電工）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T08"], "va": 3, "serves": "pkg etch depo"}
+        {"layer": "MAT", "label": "封止材・高純度ガス（日立化成・昭和電工）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T08"], "va": 3, "serves": "pkg etch depo", "kind": ["pkgmat", "chem"]}
       ]
     },
     "1990s": {
       "semi": [
-        {"layer": "MAT", "label": "封止材・ダイボンド材・CMP スラリ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T08"], "va": 3, "serves": "pkg bond cmp etch"}
+        {"layer": "MAT", "label": "封止材・ダイボンド材・CMP スラリ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T08"], "va": 3, "serves": "pkg bond cmp etch", "kind": ["pkgmat", "cmp"]}
       ]
     },
     "2000s": {
       "semi": [
-        {"layer": "MAT", "label": "後工程材料・高純度ガス・SiC エピ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T08", "T01", "T17"], "va": 3, "serves": "pkg bond cmp etch"}
+        {"layer": "MAT", "label": "後工程材料・高純度ガス・SiC エピ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T08", "T01", "T17"], "va": 3, "serves": "pkg bond cmp etch", "kind": ["pkgmat", "cmp", "chem", "sic"]}
       ]
     },
     "2010s": {
       "semi": [
-        {"layer": "MAT", "label": "後工程材料・SiC エピウェハ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T08", "T01", "T17"], "va": 3, "serves": "pkg bond cmp etch"}
+        {"layer": "MAT", "label": "後工程材料・SiC エピウェハ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T08", "T01", "T17"], "va": 3, "serves": "pkg bond cmp etch", "kind": ["pkgmat", "cmp", "chem", "sic"]}
       ]
     },
     "2020s": {
       "semi": [
-        {"layer": "MAT", "label": "先端パッケージ材料・SiC エピ（日立化成を統合）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T08", "T01", "T17"], "va": 4, "serves": "pkg bond cmp etch", "note": "AI サーバ向けの後工程材料で過去最高益（2025）"}
+        {"layer": "MAT", "label": "先端パッケージ材料・SiC エピ（日立化成を統合）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T08", "T01", "T17"], "va": 4, "serves": "pkg bond cmp etch", "note": "AI サーバ向けの後工程材料で過去最高益（2025）", "kind": ["pkgmat", "cmp", "chem", "sic"]}
       ]
     }
   },

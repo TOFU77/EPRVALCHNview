@@ -14,32 +14,32 @@
   "chains": {
     "1960s": {
       "mat": [
-        {"layer": "MAT", "label": "フォトレジストに参入", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 1, "serves": "litho"}
+        {"layer": "MAT", "label": "フォトレジストに参入", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 1, "serves": "litho", "kind": ["resist"]}
       ]
     },
     "1970s": {
       "mat": [
-        {"layer": "MAT", "label": "フォトレジスト・高純度薬品", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 2, "serves": "litho cmp"}
+        {"layer": "MAT", "label": "フォトレジスト・高純度薬品", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 2, "serves": "litho cmp", "kind": ["resist", "chem"]}
       ]
     },
     "1980s": {
       "mat": [
-        {"layer": "MAT", "label": "g線・i線レジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 4, "serves": "litho cmp"}
+        {"layer": "MAT", "label": "g線・i線レジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 4, "serves": "litho cmp", "kind": ["resist", "chem"]}
       ]
     },
     "1990s": {
       "mat": [
-        {"layer": "MAT", "label": "KrF レジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 4, "serves": "litho cmp"}
+        {"layer": "MAT", "label": "KrF レジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 4, "serves": "litho cmp", "kind": ["resist", "chem"]}
       ]
     },
     "2000s": {
       "mat": [
-        {"layer": "MAT", "label": "ArF・液浸レジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 4, "serves": "litho cmp"}
+        {"layer": "MAT", "label": "ArF・液浸レジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 4, "serves": "litho cmp", "kind": ["resist", "chem"]}
       ]
     },
     "2010s": {
       "mat": [
-        {"layer": "MAT", "label": "ArF 液浸・EUV レジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 4, "serves": "litho cmp"}
+        {"layer": "MAT", "label": "ArF 液浸・EUV レジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 4, "serves": "litho cmp", "kind": ["resist", "chem"]}
       ],
       "eqp": [
         {"layer": "MFG", "label": "塗布・剥離装置（実装向け）", "acts": "DPMC", "in": ["semi"], "out": ["tool"], "themes": ["T08", "T04"], "va": 2, "serves": "pkg"}
@@ -47,7 +47,7 @@
     },
     "2020s": {
       "mat": [
-        {"layer": "MAT", "label": "EUV レジスト・実装材料", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03", "T08"], "va": 5, "serves": "litho cmp pkg"}
+        {"layer": "MAT", "label": "EUV レジスト・実装材料", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03", "T08"], "va": 5, "serves": "litho cmp pkg", "kind": ["resist", "chem", "pkgmat"]}
       ],
       "eqp": [
         {"layer": "MFG", "label": "塗布・剥離装置（実装向け）", "acts": "DPMC", "in": ["semi"], "out": ["tool"], "themes": ["T08", "T04"], "va": 2, "serves": "pkg"}

@@ -13,27 +13,27 @@
   "chains": {
     "1980s": {
       "mat": [
-        {"layer": "MAT", "label": "フォトレジスト（富士ハント）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 2, "serves": "litho"}
+        {"layer": "MAT", "label": "フォトレジスト（富士ハント）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 2, "serves": "litho", "kind": ["resist"]}
       ]
     },
     "1990s": {
       "mat": [
-        {"layer": "MAT", "label": "フォトレジスト・現像液", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 2, "serves": "litho"}
+        {"layer": "MAT", "label": "フォトレジスト・現像液", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 2, "serves": "litho", "kind": ["resist", "chem"]}
       ]
     },
     "2000s": {
       "mat": [
-        {"layer": "MAT", "label": "レジスト・CMP スラリ・高純度薬品", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 3, "serves": "litho cmp"}
+        {"layer": "MAT", "label": "レジスト・CMP スラリ・高純度薬品", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03"], "va": 3, "serves": "litho cmp", "kind": ["resist", "cmp", "chem"]}
       ]
     },
     "2010s": {
       "mat": [
-        {"layer": "MAT", "label": "CMP スラリ・イメージセンサ用カラー材料", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T18"], "va": 3, "serves": "litho cmp"}
+        {"layer": "MAT", "label": "CMP スラリ・イメージセンサ用カラー材料", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T18"], "va": 3, "serves": "litho cmp", "kind": ["resist", "cmp", "chem", "color"]}
       ]
     },
     "2020s": {
       "mat": [
-        {"layer": "MAT", "label": "EUV レジスト・CMP スラリ・ポリイミド", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03", "T08", "T18"], "va": 4, "serves": "litho cmp pkg"}
+        {"layer": "MAT", "label": "EUV レジスト・CMP スラリ・ポリイミド", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03", "T08", "T18"], "va": 4, "serves": "litho cmp pkg", "kind": ["resist", "cmp", "chem", "color", "pkgmat"]}
       ]
     }
   },

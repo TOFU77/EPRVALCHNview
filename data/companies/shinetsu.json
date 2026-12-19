@@ -12,37 +12,37 @@
   "chains": {
     "1960s": {
       "mat": [
-        {"layer": "MAT", "label": "シリコンウェハ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 2, "serves": "fab", "note": "1967 信越半導体。結晶・ウェハ"}
+        {"layer": "MAT", "label": "シリコンウェハ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 2, "serves": "fab", "note": "1967 信越半導体。結晶・ウェハ", "kind": ["si"]}
       ]
     },
     "1970s": {
       "mat": [
-        {"layer": "MAT", "label": "シリコンウェハ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 2, "serves": "fab"}
+        {"layer": "MAT", "label": "シリコンウェハ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 2, "serves": "fab", "kind": ["si"]}
       ]
     },
     "1980s": {
       "mat": [
-        {"layer": "MAT", "label": "シリコンウェハ（大口径化）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 3, "serves": "fab"}
+        {"layer": "MAT", "label": "シリコンウェハ（大口径化）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 3, "serves": "fab", "kind": ["si"]}
       ]
     },
     "1990s": {
       "mat": [
-        {"layer": "MAT", "label": "ウェハ＋KrFレジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T02"], "va": 3, "serves": "fab litho"}
+        {"layer": "MAT", "label": "ウェハ＋KrFレジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T02"], "va": 3, "serves": "fab litho", "kind": ["si", "resist"]}
       ]
     },
     "2000s": {
       "mat": [
-        {"layer": "MAT", "label": "300mmウェハ＋ArFレジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T02"], "va": 4, "serves": "fab litho"}
+        {"layer": "MAT", "label": "300mmウェハ＋ArFレジスト", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T02"], "va": 4, "serves": "fab litho", "kind": ["si", "resist"]}
       ]
     },
     "2010s": {
       "mat": [
-        {"layer": "MAT", "label": "ウェハ・レジスト・マスクブランクス", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T02"], "va": 4, "serves": "fab litho"}
+        {"layer": "MAT", "label": "ウェハ・レジスト・マスクブランクス", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T02"], "va": 4, "serves": "fab litho", "kind": ["si", "resist", "blank"]}
       ]
     },
     "2020s": {
       "mat": [
-        {"layer": "MAT", "label": "ウェハ・EUVレジスト・マスクブランクス", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T02"], "va": 4, "serves": "fab litho"}
+        {"layer": "MAT", "label": "ウェハ・EUVレジスト・マスクブランクス", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T02"], "va": 4, "serves": "fab litho", "kind": ["si", "resist", "blank"]}
       ]
     }
   },

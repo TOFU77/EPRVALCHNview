@@ -13,32 +13,32 @@
   "chains": {
     "1970s": {
       "ele": [
-        {"layer": "MAT", "label": "フォトマスク", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T03"], "va": 3, "serves": "litho"}
+        {"layer": "MAT", "label": "フォトマスク", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T03"], "va": 3, "serves": "litho", "kind": ["mask"]}
       ]
     },
     "1980s": {
       "ele": [
-        {"layer": "MAT", "label": "フォトマスク・リードフレーム", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T03", "T08"], "va": 3, "serves": "litho pkg"}
+        {"layer": "MAT", "label": "フォトマスク・リードフレーム", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T03", "T08"], "va": 3, "serves": "litho pkg", "kind": ["mask", "pkgsub"]}
       ]
     },
     "1990s": {
       "ele": [
-        {"layer": "MAT", "label": "フォトマスク・リードフレーム", "acts": "RPMQC", "in": ["mat", "tool"], "out": ["mat"], "themes": ["T03", "T08"], "va": 3, "serves": "litho pkg"}
+        {"layer": "MAT", "label": "フォトマスク・リードフレーム", "acts": "RPMQC", "in": ["mat", "tool"], "out": ["mat"], "themes": ["T03", "T08"], "va": 3, "serves": "litho pkg", "kind": ["mask", "pkgsub"]}
       ]
     },
     "2000s": {
       "ele": [
-        {"layer": "MAT", "label": "先端フォトマスク", "acts": "RPMQC", "in": ["mat", "tool"], "out": ["mat"], "themes": ["T03"], "va": 3, "serves": "litho"}
+        {"layer": "MAT", "label": "先端フォトマスク", "acts": "RPMQC", "in": ["mat", "tool"], "out": ["mat"], "themes": ["T03"], "va": 3, "serves": "litho", "kind": ["mask"]}
       ]
     },
     "2010s": {
       "ele": [
-        {"layer": "MAT", "label": "フォトマスク・ナノインプリント用モールド", "acts": "RPMQC", "in": ["mat", "tool"], "out": ["mat"], "themes": ["T03"], "va": 3, "serves": "litho"}
+        {"layer": "MAT", "label": "フォトマスク・ナノインプリント用モールド", "acts": "RPMQC", "in": ["mat", "tool"], "out": ["mat"], "themes": ["T03"], "va": 3, "serves": "litho", "kind": ["mask"]}
       ]
     },
     "2020s": {
       "ele": [
-        {"layer": "MAT", "label": "EUV フォトマスク・ガラスコア基板", "acts": "RPMQC", "in": ["mat", "tool"], "out": ["mat"], "themes": ["T03", "T08"], "va": 4, "serves": "litho pkg"}
+        {"layer": "MAT", "label": "EUV フォトマスク・ガラスコア基板", "acts": "RPMQC", "in": ["mat", "tool"], "out": ["mat"], "themes": ["T03", "T08"], "va": 4, "serves": "litho pkg", "kind": ["mask", "pkgsub"]}
       ]
     }
   },

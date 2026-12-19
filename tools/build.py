@@ -78,6 +78,8 @@ def validate(d):
                     errs.append(f'{where}:{b["layer"]} {key} は vc_master.json の kinds から選ぶ')
             if b["layer"] == "SYS" and b["out"][0] in ("prod", "semi") and not b.get("kind"):
                 errs.append(f'{where}:SYS 製品の種別 kind が無い')
+            if b["layer"] == "MAT" and not b.get("kind"):
+                errs.append(f'{where}:MAT 素材の種別 kind が無い')
             if "prod" in b["in"] and not b.get("role") and not b.get("buys_kind"):
                 errs.append(f'{where}:{b["layer"]} 買う完成品の種別 buys_kind が無い')
             if b.get("own_use"):

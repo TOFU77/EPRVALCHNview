@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "1.8.3",
+  "version": "1.8.4",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -301,6 +301,50 @@
     "pc",
     "server"
    ]
+  },
+  {
+   "id": "si",
+   "name": "シリコンウェハ"
+  },
+  {
+   "id": "sic",
+   "name": "SiC 基板・エピ"
+  },
+  {
+   "id": "cs",
+   "name": "化合物基板（GaAs・InP・GaN）"
+  },
+  {
+   "id": "resist",
+   "name": "フォトレジスト"
+  },
+  {
+   "id": "mask",
+   "name": "フォトマスク"
+  },
+  {
+   "id": "blank",
+   "name": "マスクブランクス"
+  },
+  {
+   "id": "cmp",
+   "name": "CMP 材料"
+  },
+  {
+   "id": "chem",
+   "name": "高純度薬品・ガス"
+  },
+  {
+   "id": "color",
+   "name": "イメージセンサ用カラー材料"
+  },
+  {
+   "id": "pkgmat",
+   "name": "実装・封止材料"
+  },
+  {
+   "id": "pkgsub",
+   "name": "リードフレーム・パッケージ基板"
   }
  ],
  "companies": [
@@ -1252,7 +1296,10 @@
      ],
      "va": 2,
      "serves": "fab",
-     "note": "1967 信越半導体。結晶・ウェハ"
+     "note": "1967 信越半導体。結晶・ウェハ",
+     "kind": [
+      "si"
+     ]
     }
    ]
   },
@@ -1275,7 +1322,10 @@
       "T01"
      ],
      "va": 2,
-     "serves": "fab"
+     "serves": "fab",
+     "kind": [
+      "si"
+     ]
     }
    ]
   },
@@ -1298,7 +1348,10 @@
       "T01"
      ],
      "va": 3,
-     "serves": "fab"
+     "serves": "fab",
+     "kind": [
+      "si"
+     ]
     }
    ]
   },
@@ -1322,7 +1375,11 @@
       "T02"
      ],
      "va": 3,
-     "serves": "fab litho"
+     "serves": "fab litho",
+     "kind": [
+      "si",
+      "resist"
+     ]
     }
    ]
   },
@@ -1346,7 +1403,11 @@
       "T02"
      ],
      "va": 4,
-     "serves": "fab litho"
+     "serves": "fab litho",
+     "kind": [
+      "si",
+      "resist"
+     ]
     }
    ]
   },
@@ -1370,7 +1431,12 @@
       "T02"
      ],
      "va": 4,
-     "serves": "fab litho"
+     "serves": "fab litho",
+     "kind": [
+      "si",
+      "resist",
+      "blank"
+     ]
     }
    ]
   },
@@ -1394,7 +1460,12 @@
       "T02"
      ],
      "va": 4,
-     "serves": "fab litho"
+     "serves": "fab litho",
+     "kind": [
+      "si",
+      "resist",
+      "blank"
+     ]
     }
    ]
   },
@@ -9550,7 +9621,10 @@
       "T03"
      ],
      "va": 3,
-     "serves": "litho"
+     "serves": "litho",
+     "kind": [
+      "mask"
+     ]
     }
    ]
   },
@@ -9574,7 +9648,11 @@
       "T08"
      ],
      "va": 3,
-     "serves": "litho pkg"
+     "serves": "litho pkg",
+     "kind": [
+      "mask",
+      "pkgsub"
+     ]
     }
    ]
   },
@@ -9599,7 +9677,11 @@
       "T08"
      ],
      "va": 3,
-     "serves": "litho pkg"
+     "serves": "litho pkg",
+     "kind": [
+      "mask",
+      "pkgsub"
+     ]
     }
    ]
   },
@@ -9623,7 +9705,10 @@
       "T03"
      ],
      "va": 3,
-     "serves": "litho"
+     "serves": "litho",
+     "kind": [
+      "mask"
+     ]
     }
    ]
   },
@@ -9647,7 +9732,10 @@
       "T03"
      ],
      "va": 3,
-     "serves": "litho"
+     "serves": "litho",
+     "kind": [
+      "mask"
+     ]
     }
    ]
   },
@@ -9672,7 +9760,11 @@
       "T08"
      ],
      "va": 4,
-     "serves": "litho pkg"
+     "serves": "litho pkg",
+     "kind": [
+      "mask",
+      "pkgsub"
+     ]
     }
    ]
   },
@@ -9881,7 +9973,10 @@
       "T03"
      ],
      "va": 2,
-     "serves": "litho"
+     "serves": "litho",
+     "kind": [
+      "resist"
+     ]
     }
    ]
   },
@@ -9905,7 +10000,11 @@
       "T03"
      ],
      "va": 2,
-     "serves": "litho"
+     "serves": "litho",
+     "kind": [
+      "resist",
+      "chem"
+     ]
     }
    ]
   },
@@ -9929,7 +10028,12 @@
       "T03"
      ],
      "va": 3,
-     "serves": "litho cmp"
+     "serves": "litho cmp",
+     "kind": [
+      "resist",
+      "cmp",
+      "chem"
+     ]
     }
    ]
   },
@@ -9953,7 +10057,13 @@
       "T18"
      ],
      "va": 3,
-     "serves": "litho cmp"
+     "serves": "litho cmp",
+     "kind": [
+      "resist",
+      "cmp",
+      "chem",
+      "color"
+     ]
     }
    ]
   },
@@ -9979,7 +10089,14 @@
       "T18"
      ],
      "va": 4,
-     "serves": "litho cmp pkg"
+     "serves": "litho cmp pkg",
+     "kind": [
+      "resist",
+      "cmp",
+      "chem",
+      "color",
+      "pkgmat"
+     ]
     }
    ]
   },
@@ -10878,7 +10995,10 @@
       "T03"
      ],
      "va": 2,
-     "serves": "litho"
+     "serves": "litho",
+     "kind": [
+      "resist"
+     ]
     }
    ]
   },
@@ -10902,7 +11022,10 @@
       "T03"
      ],
      "va": 4,
-     "serves": "litho"
+     "serves": "litho",
+     "kind": [
+      "resist"
+     ]
     }
    ]
   },
@@ -10926,7 +11049,11 @@
       "T03"
      ],
      "va": 5,
-     "serves": "litho cmp"
+     "serves": "litho cmp",
+     "kind": [
+      "resist",
+      "cmp"
+     ]
     }
    ]
   },
@@ -10950,7 +11077,11 @@
       "T03"
      ],
      "va": 4,
-     "serves": "litho cmp"
+     "serves": "litho cmp",
+     "kind": [
+      "resist",
+      "cmp"
+     ]
     }
    ]
   },
@@ -10975,7 +11106,12 @@
       "T08"
      ],
      "va": 5,
-     "serves": "litho cmp pkg"
+     "serves": "litho cmp pkg",
+     "kind": [
+      "resist",
+      "cmp",
+      "pkgmat"
+     ]
     }
    ]
   },
@@ -12137,7 +12273,10 @@
       "T01",
       "T17"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "sic"
+     ]
     },
     {
      "layer": "MFG",
@@ -12610,7 +12749,11 @@
       "T08"
      ],
      "va": 3,
-     "serves": "pkg etch depo"
+     "serves": "pkg etch depo",
+     "kind": [
+      "pkgmat",
+      "chem"
+     ]
     }
    ]
   },
@@ -12634,7 +12777,11 @@
       "T08"
      ],
      "va": 3,
-     "serves": "pkg bond cmp etch"
+     "serves": "pkg bond cmp etch",
+     "kind": [
+      "pkgmat",
+      "cmp"
+     ]
     }
    ]
   },
@@ -12660,7 +12807,13 @@
       "T17"
      ],
      "va": 3,
-     "serves": "pkg bond cmp etch"
+     "serves": "pkg bond cmp etch",
+     "kind": [
+      "pkgmat",
+      "cmp",
+      "chem",
+      "sic"
+     ]
     }
    ]
   },
@@ -12686,7 +12839,13 @@
       "T17"
      ],
      "va": 3,
-     "serves": "pkg bond cmp etch"
+     "serves": "pkg bond cmp etch",
+     "kind": [
+      "pkgmat",
+      "cmp",
+      "chem",
+      "sic"
+     ]
     }
    ]
   },
@@ -12713,7 +12872,13 @@
      ],
      "va": 4,
      "serves": "pkg bond cmp etch",
-     "note": "AI サーバ向けの後工程材料で過去最高益（2025）"
+     "note": "AI サーバ向けの後工程材料で過去最高益（2025）",
+     "kind": [
+      "pkgmat",
+      "cmp",
+      "chem",
+      "sic"
+     ]
     }
    ]
   },
@@ -12854,7 +13019,10 @@
       "T01",
       "T17"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "sic"
+     ]
     },
     {
      "layer": "MFG",
@@ -12911,7 +13079,10 @@
       "T01",
       "T17"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "sic"
+     ]
     },
     {
      "layer": "MFG",
@@ -12969,7 +13140,10 @@
       "T01",
       "T17"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "sic"
+     ]
     },
     {
      "layer": "MFG",
@@ -13027,7 +13201,10 @@
       "T01",
       "T16"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "cs"
+     ]
     }
    ]
   },
@@ -13051,7 +13228,10 @@
       "T16",
       "T20"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "cs"
+     ]
     },
     {
      "layer": "MFG",
@@ -13107,7 +13287,10 @@
       "T01",
       "T16"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "cs"
+     ]
     },
     {
      "layer": "MFG",
@@ -13165,7 +13348,10 @@
       "T01",
       "T16"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "cs"
+     ]
     },
     {
      "layer": "MFG",
@@ -13224,7 +13410,10 @@
       "T01",
       "T16"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "cs"
+     ]
     },
     {
      "layer": "MFG",
@@ -13675,7 +13864,10 @@
       "T01",
       "T17"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "sic"
+     ]
     },
     {
      "layer": "MFG",
@@ -13757,7 +13949,10 @@
       "T01"
      ],
      "va": 3,
-     "serves": "fab"
+     "serves": "fab",
+     "kind": [
+      "si"
+     ]
     }
    ]
   },
@@ -13780,7 +13975,10 @@
       "T01"
      ],
      "va": 4,
-     "serves": "fab"
+     "serves": "fab",
+     "kind": [
+      "si"
+     ]
     }
    ]
   },
@@ -13803,7 +14001,10 @@
       "T01"
      ],
      "va": 4,
-     "serves": "fab"
+     "serves": "fab",
+     "kind": [
+      "si"
+     ]
     }
    ]
   },
@@ -13826,7 +14027,10 @@
       "T01"
      ],
      "va": 4,
-     "serves": "fab"
+     "serves": "fab",
+     "kind": [
+      "si"
+     ]
     }
    ]
   },
@@ -13977,7 +14181,10 @@
       "T03"
      ],
      "va": 1,
-     "serves": "litho"
+     "serves": "litho",
+     "kind": [
+      "resist"
+     ]
     }
    ]
   },
@@ -14001,7 +14208,11 @@
       "T03"
      ],
      "va": 2,
-     "serves": "litho cmp"
+     "serves": "litho cmp",
+     "kind": [
+      "resist",
+      "chem"
+     ]
     }
    ]
   },
@@ -14025,7 +14236,11 @@
       "T03"
      ],
      "va": 4,
-     "serves": "litho cmp"
+     "serves": "litho cmp",
+     "kind": [
+      "resist",
+      "chem"
+     ]
     }
    ]
   },
@@ -14049,7 +14264,11 @@
       "T03"
      ],
      "va": 4,
-     "serves": "litho cmp"
+     "serves": "litho cmp",
+     "kind": [
+      "resist",
+      "chem"
+     ]
     }
    ]
   },
@@ -14073,7 +14292,11 @@
       "T03"
      ],
      "va": 4,
-     "serves": "litho cmp"
+     "serves": "litho cmp",
+     "kind": [
+      "resist",
+      "chem"
+     ]
     }
    ]
   },
@@ -14097,7 +14320,11 @@
       "T03"
      ],
      "va": 4,
-     "serves": "litho cmp"
+     "serves": "litho cmp",
+     "kind": [
+      "resist",
+      "chem"
+     ]
     }
    ]
   },
@@ -14146,7 +14373,12 @@
       "T08"
      ],
      "va": 5,
-     "serves": "litho cmp pkg"
+     "serves": "litho cmp pkg",
+     "kind": [
+      "resist",
+      "chem",
+      "pkgmat"
+     ]
     }
    ]
   },
