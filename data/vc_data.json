@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "1.7",
+  "version": "1.7.1",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -571,19 +571,6 @@
     {
      "id": "mem",
      "name": "メモリ（DRAM・NAND・HBM）"
-    }
-   ],
-   "status": "done"
-  },
-  {
-   "id": "sandisk",
-   "name": "SanDisk",
-   "country": "US",
-   "type": "IDM",
-   "segments": [
-    {
-     "id": "flash",
-     "name": "フラッシュ製品（データセンター・エッジ・消費者向け）"
     }
    ],
    "status": "done"
@@ -6779,209 +6766,6 @@
      ],
      "va": 4,
      "note": "企業向け SSD の売上シェア約19%で3位（2026年3Q、TrendForce）"
-    }
-   ]
-  },
-  {
-   "decade": "1990s",
-   "company": "sandisk",
-   "segment": "flash",
-   "blocks": [
-    {
-     "layer": "DEV",
-     "label": "フラッシュメモリ",
-     "acts": "RDC",
-     "in": [
-      "cap"
-     ],
-     "out": [
-      "semi"
-     ],
-     "themes": [
-      "T13"
-     ],
-     "va": 2,
-     "note": "1988 SunDisk として創業。当時は自社工場を持たない"
-    },
-    {
-     "layer": "SYS",
-     "label": "メモリカード",
-     "acts": "DPQC",
-     "in": [
-      "semi"
-     ],
-     "out": [
-      "semi"
-     ],
-     "themes": [
-      "T13"
-     ],
-     "va": 2
-    }
-   ]
-  },
-  {
-   "decade": "2000s",
-   "company": "sandisk",
-   "segment": "flash",
-   "blocks": [
-    {
-     "layer": "MFG",
-     "label": "四日市（東芝と合弁）",
-     "acts": "PMQ",
-     "in": [
-      "mat",
-      "tool"
-     ],
-     "out": [
-      "cap"
-     ],
-     "themes": [
-      "T04"
-     ],
-     "va": 3,
-     "mfg": "litho depo etch cmp impl yield"
-    },
-    {
-     "layer": "DEV",
-     "label": "NAND フラッシュ",
-     "acts": "RDPC",
-     "in": [
-      "cap"
-     ],
-     "out": [
-      "semi"
-     ],
-     "themes": [
-      "T13"
-     ],
-     "va": 4
-    },
-    {
-     "layer": "SYS",
-     "label": "メモリカード",
-     "acts": "DPQC",
-     "in": [
-      "semi"
-     ],
-     "out": [
-      "semi"
-     ],
-     "themes": [
-      "T13"
-     ],
-     "va": 4
-    }
-   ]
-  },
-  {
-   "decade": "2010s",
-   "company": "sandisk",
-   "segment": "flash",
-   "blocks": [
-    {
-     "layer": "MFG",
-     "label": "四日市（東芝と合弁・3D NAND）",
-     "acts": "RPMQ",
-     "in": [
-      "mat",
-      "tool",
-      "svc"
-     ],
-     "out": [
-      "cap"
-     ],
-     "themes": [
-      "T04"
-     ],
-     "va": 4,
-     "mfg": "litho depo etch cmp impl yield"
-    },
-    {
-     "layer": "DEV",
-     "label": "BiCS NAND",
-     "acts": "RDPC",
-     "in": [
-      "cap"
-     ],
-     "out": [
-      "semi"
-     ],
-     "themes": [
-      "T13"
-     ],
-     "va": 4
-    },
-    {
-     "layer": "SYS",
-     "label": "SSD・メモリカード（WD 傘下）",
-     "acts": "DPMQC",
-     "in": [
-      "semi"
-     ],
-     "out": [
-      "semi"
-     ],
-     "themes": [
-      "T13"
-     ],
-     "va": 3
-    }
-   ]
-  },
-  {
-   "decade": "2020s",
-   "company": "sandisk",
-   "segment": "flash",
-   "blocks": [
-    {
-     "layer": "MFG",
-     "label": "四日市・北上（キオクシアと合弁）",
-     "acts": "RPMQ",
-     "in": [
-      "mat",
-      "tool",
-      "svc"
-     ],
-     "out": [
-      "cap"
-     ],
-     "themes": [
-      "T04"
-     ],
-     "va": 4,
-     "mfg": "litho depo etch cmp impl yield"
-    },
-    {
-     "layer": "DEV",
-     "label": "BiCS NAND",
-     "acts": "RDPC",
-     "in": [
-      "cap"
-     ],
-     "out": [
-      "semi"
-     ],
-     "themes": [
-      "T13"
-     ],
-     "va": 4
-    },
-    {
-     "layer": "SYS",
-     "label": "SSD（データセンター・PC）",
-     "acts": "DPMQC",
-     "in": [
-      "semi"
-     ],
-     "out": [
-      "semi"
-     ],
-     "themes": [
-      "T13"
-     ],
-     "va": 3,
-     "note": "企業向け SSD の売上シェア約8%で5位（2026年3Q、TrendForce）"
     }
    ]
   },
@@ -15940,16 +15724,6 @@
   },
   {
    "decade": "2000s",
-   "company": "sandisk",
-   "year": 2000,
-   "segment": "flash",
-   "layer": "MFG",
-   "move": "INSOURCE",
-   "dir": 1,
-   "title": "東芝と NAND の合弁会社をつくると発表"
-  },
-  {
-   "decade": "2000s",
    "company": "sony",
    "year": 2001,
    "segment": "gns",
@@ -16622,16 +16396,6 @@
   },
   {
    "decade": "2010s",
-   "company": "sandisk",
-   "year": 2016,
-   "segment": "flash",
-   "layer": "SYS",
-   "move": "IN",
-   "dir": 1,
-   "title": "Western Digital の傘下に入る"
-  },
-  {
-   "decade": "2010s",
    "company": "broadcom",
    "year": 2016,
    "segment": "semi",
@@ -17241,16 +17005,6 @@
    "move": "OUT",
    "dir": -1,
    "title": "消費者向け Crucial からの撤退を発表"
-  },
-  {
-   "decade": "2020s",
-   "company": "sandisk",
-   "year": 2025,
-   "segment": "flash",
-   "layer": "SYS",
-   "move": "OUTSOURCE",
-   "dir": 1,
-   "title": "Western Digital から分離して独立"
   },
   {
    "decade": "2020s",
