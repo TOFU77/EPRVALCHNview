@@ -601,18 +601,20 @@ function renderRight(sel, partners, chains, evs) {
   const li = (p, kind) => {
     const b = p.b, hidden = S.off[b.company] || S.segOff[b.ck];
     const why = [];
-    if (p.linked) why.push((p.linked.dir === "up" ? "← " : "→ ") + FLOW[p.linked.flow].name + (p.linked.note ? "：" + p.linked.note : ""));
-    else {
-      if (p.up.length) why.push("← " + p.up.map(f => FLOW[f].name).join("・"));
-      if (p.down.length) why.push("→ " + p.down.map(f => FLOW[f].name).join("・"));
-    }
+    // 選んだブロックから見て、相手がサプライヤかカスタマーかを一行で示す（両方向の取引があれば両方）
+    const ls = p.linked ? DATA.links.filter(l => l.decade === S.decade && (l.from === b.key && l.to === sel.key || l.from === sel.key && l.to === b.key)) : [];
+    const up = p.linked ? ls.filter(l => l.to === sel.key).map(l => l.flow) : p.up, down = p.linked ? ls.filter(l => l.from === sel.key).map(l => l.flow) : p.down;
+    const names = fs => [...new Set(fs)].map(f => FLOW[f].name).join("・"), own = b.company === sel.company ? "社内" : "";
+    const rel = kind === "rival" ? "" : up.length && down.length ? `<b>⇄ ${own ? "社内で相互に供給" : "サプライヤ兼カスタマー"}</b>` : up.length ? `<b>← ${own}サプライヤ</b><span class="rd">：${esc(names(up))}を受け取る</span>` : `<b>→ ${own}カスタマー</b><span class="rd">：${esc(names(down))}を渡す</span>`;
+    ls.forEach(l => { if (l.note) why.push(l.note); });
+    if (up.length && down.length) why.unshift(`← ${names(up)}　→ ${names(down)}`);
     if (p.shared.length) why.push("テーマ " + p.shared.join("・"));
     else if (p.sharedG.length) why.push("グループ " + p.sharedG.map(g => GROUP[g].name).join("・"));
     if (p.serves.length) why.push("工程 " + p.serves.map(stepName).join("・"));
     const canAdopt = !p.linked || true;
     const adopt = canAdopt && !occupied.has(b.layer) && !b.ifAdopt ? `<button data-adopt="${b.key}" title="このブロックを自社に取り込んだら（if）">取り込む</button>` : "";
     const color = kind === "linked" ? "var(--a)" : kind === "cand" ? "var(--sign)" : kind === "rival" ? "var(--gapc)" : "var(--teal)";
-    return `<li data-go="${b.key}"><span class="dot" style="background:${color}"></span><div><div class="who">${esc(COMP[b.company].name)}<span class="sub">｜${esc(b.label)}</span>${hidden ? ' <span class="hid">（非表示）</span>' : ""}</div><div class="why">${esc(why.join("　"))}</div></div>${adopt}</li>`;
+    return `<li data-go="${b.key}"><span class="dot" style="background:${color}"></span><div><div class="who">${esc(COMP[b.company].name)}<span class="sub">｜${esc(b.label)}</span>${hidden ? ' <span class="hid">（非表示）</span>' : ""}</div>${rel ? `<div class="rel" title="${esc(rel.replace(/<[^>]+>/g, ""))}">${rel}</div>` : ""}<div class="why">${rel && !(up.length && down.length) ? `<span class="rm">${esc(names([...up, ...down]))}　</span>` : ""}${esc(why.join("　"))}</div></div>${adopt}</li>`;
   };
   const L = partners.filter(p => p.linked), C = partners.filter(p => !p.linked && p.strong),
     Rv = partners.filter(p => p.rival), Wk = partners.filter(p => !p.linked && !p.strong && !p.rival);
