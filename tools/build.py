@@ -81,11 +81,12 @@ def validate(d):
             if "prod" in b["in"] and not b.get("role") and not b.get("buys_kind"):
                 errs.append(f'{where}:{b["layer"]} 買う完成品の種別 buys_kind が無い')
             if b.get("own_use"):
-                if b["layer"] != "DEV" or "semi" not in b["out"]:
-                    errs.append(f'{where}:{b["layer"]} own_use は部品・チップを出すデバイスのブロックだけ')
-                me = f'{cid[0]}.{cid[1]}:DEV'
+                of = {"DEV": "semi", "SYS": "prod"}.get(b["layer"])
+                if of not in b["out"]:
+                    errs.append(f'{where}:{b["layer"]} own_use は部品・チップを出すデバイスか、完成品を出す製品のブロックだけ')
+                me = f'{cid[0]}.{cid[1]}:{b["layer"]}'
                 for l in d["links"]:
-                    if l["decade"] == ch["decade"] and l["from"] == me and l["flow"] == "semi" and l["to"].split(".")[0] != cid[0]:
+                    if l["decade"] == ch["decade"] and l["from"] == me and l["flow"] == of and l["to"].split(".")[0] != cid[0]:
                         errs.append(f'{where}: own_use なのに {l["to"]} へ外販の接続がある')
             if b.get("role") not in (None, "platform", "captive", "aftermarket"):
                 errs.append(f'{where}:{b["layer"]} role は platform・captive・aftermarket のどれか')

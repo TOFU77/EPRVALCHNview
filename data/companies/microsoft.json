@@ -32,7 +32,7 @@
         {"layer": "SVC", "label": "Windows・Office 365", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "platform"}
       ],
       "cloud": [
-        {"layer": "SYS", "label": "自社設計サーバ（FPGA 併用）", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T14"], "va": 3, "buys": ["T12", "T13"], "kind": ["server"]},
+        {"layer": "SYS", "label": "自社設計サーバ（FPGA 併用）", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T14"], "va": 3, "buys": ["T12", "T13"], "kind": ["server"], "own_use": true},
         {"layer": "SVC", "label": "Azure", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23"], "va": 4, "buys_kind": ["server"]}
       ]
     },
@@ -43,7 +43,7 @@
       ],
       "cloud": [
         {"layer": "DEV", "label": "Maia・Cobalt（自社設計）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11", "T10"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "AI データセンター", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T23"], "va": 4, "buys": ["T12", "T13"], "kind": ["server"]},
+        {"layer": "SYS", "label": "AI データセンター", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T23"], "va": 4, "buys": ["T12", "T13"], "kind": ["server"], "own_use": true},
         {"layer": "SVC", "label": "Azure・Azure OpenAI", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5, "buys_kind": ["server"]}
       ]
     }

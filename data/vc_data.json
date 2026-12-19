@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "1.8.1",
+  "version": "1.8.2",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -5945,7 +5945,8 @@
      ],
      "kind": [
       "server"
-     ]
+     ],
+     "own_use": true
     },
     {
      "layer": "SVC",
@@ -6011,7 +6012,8 @@
      ],
      "kind": [
       "server"
-     ]
+     ],
+     "own_use": true
     },
     {
      "layer": "SVC",
@@ -6078,7 +6080,8 @@
      ],
      "kind": [
       "server"
-     ]
+     ],
+     "own_use": true
     },
     {
      "layer": "SVC",
@@ -7870,7 +7873,8 @@
      ],
      "kind": [
       "server"
-     ]
+     ],
+     "own_use": true
     },
     {
      "layer": "SVC",
@@ -7982,7 +7986,8 @@
      ],
      "kind": [
       "server"
-     ]
+     ],
+     "own_use": true
     },
     {
      "layer": "SVC",
@@ -8077,7 +8082,8 @@
      ],
      "kind": [
       "server"
-     ]
+     ],
+     "own_use": true
     },
     {
      "layer": "SVC",
@@ -8149,7 +8155,8 @@
      ],
      "kind": [
       "server"
-     ]
+     ],
+     "own_use": true
     },
     {
      "layer": "SVC",
@@ -12319,7 +12326,8 @@
      ],
      "kind": [
       "server"
-     ]
+     ],
+     "own_use": true
     },
     {
      "layer": "SVC",
@@ -13390,7 +13398,8 @@
      ],
      "buys_kind": [
       "server"
-     ]
+     ],
+     "own_use": true
     },
     {
      "layer": "SVC",
