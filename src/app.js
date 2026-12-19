@@ -183,6 +183,9 @@ const canSell = (seller, buyer, f) => {
 };
 // 種別の無いブロック（チップなど）は、どちらかの主テーマ（先頭）を相手も持つときに同業とみなす。脇のテーマだけの重なりは同業としない
 const sameTrade = (a, b) => (a.themes || []).includes((b.themes || [])[0]) || (b.themes || []).includes((a.themes || [])[0]);
+// シリコンウェハは、一つの工程ではなく前工程の全体に渡る。serves の "fab" は、前工程（露光）を持つ工場すべてに合う（化合物半導体が主の工場 T16 は除く）
+const feedsFab = (s, m) => (s.serves || "").split(/\s+/).includes("fab") && m.layer === "MFG" && (m.mfg || "").split(/\s+/).includes("litho") && (m.themes || [])[0] !== "T16";
+const stepName = id => id === "fab" ? "前工程の全体（ウェハ）" : DATA.mfgSteps.find(m => m.id === id).name;
 function partnersOf(sel, chains) {
   const all = chains.flatMap(ch => ch.blocks.filter(b => !b.ifRemoved));
   const links = DATA.links.filter(l => l.decade === S.decade);
@@ -212,7 +215,7 @@ function partnersOf(sel, chains) {
       ...(down.includes("semi") && takes(b, sel) ? (b.buys || []).filter(t => selThemes.has(t)) : [])];
     const shared = [...new Set([...(b.themes || []).filter(t => selThemes.has(t)), ...bought])];
     const sharedG = [...new Set((b.themes || []).map(t => THEME[t] && THEME[t].group).filter(g => selGroups.has(g)))];
-    const sv = [...steps(b.serves)].filter(s => steps(sel.mfg).has(s)).concat([...steps(sel.serves)].filter(s => steps(b.mfg).has(s)));
+    const sv = [...steps(b.serves)].filter(s => steps(sel.mfg).has(s)).concat([...steps(sel.serves)].filter(s => steps(b.mfg).has(s)), feedsFab(b, sel) || feedsFab(sel, b) ? ["fab"] : []);
     const strong = !rival && (!!lk || shared.length > 0 || sv.length > 0);   // グループだけの重なりは「形だけ」側に置く
     out.push({b, up, down, linked: lk, shared, sharedG, serves: sv, strong, rival,
       score: (lk ? 100 : 0) + shared.length * 10 + sharedG.length * 4 + sv.length * 3});
@@ -576,8 +579,8 @@ function renderRight(sel, partners, chains, evs) {
   h += `<div class="kv">${sel.kind ? `<b>製品の種別</b><span>${sel.kind.map(k => esc(KIND[k])).join("・")}</span>` : ""}<b>主活動</b><span>${(sel.acts || "").split("").map(a => esc(ACT[a].name)).join("・") || "—"}</span>` +
     `<b>入力</b><span>${flowTags(sel.in, sel.ifIn)}</span><b>出力</b><span>${flowTags(sel.out, sel.ifOut)}</span>` +
     `<b>付加価値</b><span>${"■".repeat(sel.va)}${"□".repeat(5 - sel.va)}${sel.ifVa ? "（if " + (sel.ifVa > 0 ? "+" : "") + sel.ifVa + "）" : ""}</span>`;
-  if (sel.mfg) h += `<b>自社工程</b><span>${sel.mfg.split(/\s+/).map(s => esc(DATA.mfgSteps.find(m => m.id === s).name)).join("・")}</span>`;
-  if (sel.serves) h += `<b>供給工程</b><span>${sel.serves.split(/\s+/).map(s => esc(DATA.mfgSteps.find(m => m.id === s).name)).join("・")}</span>`;
+  if (sel.mfg) h += `<b>自社工程</b><span>${sel.mfg.split(/\s+/).map(s => esc(stepName(s))).join("・")}</span>`;
+  if (sel.serves) h += `<b>供給工程</b><span>${sel.serves.split(/\s+/).map(s => esc(stepName(s))).join("・")}</span>`;
   h += `</div>`;
   if ((sel.themes || []).length) {
     h += `<h4>要素技術（semi-tech の大テーマ）</h4><div class="themes">` + sel.themes.map(t => {
@@ -602,7 +605,7 @@ function renderRight(sel, partners, chains, evs) {
     }
     if (p.shared.length) why.push("テーマ " + p.shared.join("・"));
     else if (p.sharedG.length) why.push("グループ " + p.sharedG.map(g => GROUP[g].name).join("・"));
-    if (p.serves.length) why.push("工程 " + p.serves.map(s => DATA.mfgSteps.find(m => m.id === s).name).join("・"));
+    if (p.serves.length) why.push("工程 " + p.serves.map(stepName).join("・"));
     const canAdopt = !p.linked || true;
     const adopt = canAdopt && !occupied.has(b.layer) && !b.ifAdopt ? `<button data-adopt="${b.key}" title="このブロックを自社に取り込んだら（if）">取り込む</button>` : "";
     const color = kind === "linked" ? "var(--a)" : kind === "cand" ? "var(--sign)" : kind === "rival" ? "var(--gapc)" : "var(--teal)";
@@ -990,7 +993,7 @@ function openForces() {
       const [f, th] = gkey.split("|");
       const arr = groups[gkey], n = new Set(arr.filter(x => !x.own).map(x => x.p.b.company)).size, internal = arr.some(x => x.internal);
       return `<div class="fgroup"><div class="fgh">${flowSwatch(f, 14)}${esc(FLOW[f].name)}${th ? `<span class="th">${esc(th)} ${esc(THEME[th].name)}</span>` : ""}<span class="cnt ${n === 1 && !internal ? "mono" : ""}">外部 ${n} 社${n === 1 && !internal ? "（独占）" : ""}</span>${internal ? '<span class="tag">社内でも賄う</span>' : ""}</div>` +
-        arr.slice(0, 8).map(x => x.own ? fcard(x.p.b, "社内の工程", "own " + dir, f) : fcard(x.p.b, x.p.linked ? (x.p.linked.note ? esc(x.p.linked.note) : "接続済み") : "候補（" + (x.p.shared.length ? "テーマ " + x.p.shared.join("・") : "工程 " + x.p.serves.map(s2 => DATA.mfgSteps.find(z => z.id === s2).name).join("・")) + "）",
+        arr.slice(0, 8).map(x => x.own ? fcard(x.p.b, "社内の工程", "own " + dir, f) : fcard(x.p.b, x.p.linked ? (x.p.linked.note ? esc(x.p.linked.note) : "接続済み") : "候補（" + (x.p.shared.length ? "テーマ " + x.p.shared.join("・") : "工程 " + x.p.serves.map(stepName).join("・")) + "）",
           (x.p.linked ? "linked" : "cand") + " " + dir, f) + `<i class="fanchor" data-to="${x.at.key}" data-from="${x.p.b.key}" data-flow="${f}" data-kind="${x.p.linked ? "real" : "cand"}" data-dir="${dir}"></i>`).join("") +
         (arr.length > 8 ? `<div class="hint">ほか ${arr.length - 8} 件</div>` : "") + `</div>`;
     }).join("");

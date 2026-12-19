@@ -59,5 +59,8 @@
     {"year": 1987, "segment": "apms", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "SGS と Thomson の半導体部門が合併"},
     {"year": 2009, "segment": "mdrf", "layer": "DEV", "move": "OUTSOURCE", "dir": 1, "title": "無線を ST-Ericsson（合弁）へ切り出す"},
     {"year": 2019, "segment": "apms", "layer": "MAT", "move": "INSOURCE", "dir": 1, "title": "Norstel 買収（SiC 基板を内製）"}
+  ],
+  "links": [
+    {"decade": "2020s", "from": "rohm.sc:MAT", "to": "st.apms:MFG", "flow": "mat", "note": "SiCrystal の SiC ウェハを長期契約で供給（2020、2024 に拡大）", "source": "https://newsroom.st.com/media-center/press-item.html/c3252.html"}
   ]
 }

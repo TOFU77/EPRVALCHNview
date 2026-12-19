@@ -64,6 +64,7 @@
     {"decade": "2020s", "from": "renesas.auto:DEV", "to": "denso.auto:SYS", "flow": "semi", "note": "車載マイコン"},
     {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "denso.auto:DEV", "flow": "cap", "note": "JASM"},
     {"decade": "2020s", "from": "infineon.atv:DEV", "to": "denso.auto:SYS", "flow": "semi"},
-    {"decade": "2010s", "from": "sony.is:DEV", "to": "denso.auto:SYS", "flow": "semi", "note": "車載カメラ（2016、夜間の歩行者検知）"}
+    {"decade": "2010s", "from": "sony.is:DEV", "to": "denso.auto:SYS", "flow": "semi", "note": "車載カメラ（2016、夜間の歩行者検知）"},
+    {"decade": "2020s", "from": "resonac.semi:MAT", "to": "denso.auto:MFG", "flow": "mat", "note": "燃料電池車の昇圧モジュールに SiC エピウェハを採用（2020年12月）", "source": "https://eetimes.itmedia.co.jp/ee/articles/2109/14/news069.html"}
   ]
 }

@@ -9,6 +9,7 @@
     {"id": "fdy", "name": "ファウンドリ"}
   ],
   "sources": ["系譜", "AI21"],
+  "memo": ["要確認: 2000s の shinetsu からの接続は、取引を示す公表資料が未確認", "要確認: 2020s の resonac からの接続は、取引を示す公表資料が未確認", "要確認: 2020s の fujifilm からの接続は、取引を示す公表資料が未確認"],
   "chains": {
     "1980s": {
       "fdy": [
@@ -46,17 +47,24 @@
     {"decade": "1990s", "from": "asml.sys:MFG", "to": "tsmc.fdy:MFG", "flow": "tool"},
     {"decade": "2000s", "from": "asml.sys:MFG", "to": "tsmc.fdy:MFG", "flow": "tool", "note": "液浸の共同立ち上げ"},
     {"decade": "2000s", "from": "tel.spe:MFG", "to": "tsmc.fdy:MFG", "flow": "tool"},
-    {"decade": "2000s", "from": "shinetsu.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat"},
+    {"decade": "2000s", "from": "shinetsu.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "（要確認：公表資料は未確認）"},
     {"decade": "2010s", "from": "asml.sys:MFG", "to": "tsmc.fdy:MFG", "flow": "tool", "note": "EUV 共同出資"},
     {"decade": "2020s", "from": "asml.sys:MFG", "to": "tsmc.fdy:MFG", "flow": "tool"},
     {"decade": "2020s", "from": "tel.spe:MFG", "to": "tsmc.fdy:MFG", "flow": "tool"},
-    {"decade": "2020s", "from": "shinetsu.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat"},
-    {"decade": "2020s", "from": "sumco.si:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "主要顧客（報道ベース）"},
-    {"decade": "2020s", "from": "tok.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "EUV レジスト（報道ベース）"},
-    {"decade": "2020s", "from": "resonac.semi:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "先端パッケージ材料（報道ベース）"},
-    {"decade": "2020s", "from": "fujifilm.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "CMP スラリ・レジスト（報道ベース）"},
+    {"decade": "2020s", "from": "shinetsu.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "ウェハとリソグラフィ材料で優秀サプライヤ表彰（2020・2022〜2025）", "source": "https://pr.tsmc.com/english/news/2995"},
+    {"decade": "2020s", "from": "sumco.si:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "ウェハで優秀サプライヤ表彰（2021・2023〜2026）", "source": "https://pr.tsmc.com/english/news/3086"},
+    {"decade": "2020s", "from": "tok.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "優秀サプライヤ表彰（2024・2026）", "source": "https://pr.tsmc.com/english/news/3355"},
+    {"decade": "2020s", "from": "resonac.semi:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "先端パッケージ材料（要確認：公表資料は未確認）"},
+    {"decade": "2020s", "from": "fujifilm.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "CMP スラリ・レジスト（要確認：公表資料は未確認）"},
     {"decade": "2020s", "from": "advantest.ats:MFG", "to": "tsmc.fdy:MFG", "flow": "tool", "note": "AI 半導体のテスト"},
     {"decade": "2020s", "from": "lasertec.insp:MFG", "to": "tsmc.fdy:MFG", "flow": "tool", "note": "EUV マスク検査"},
-    {"decade": "2020s", "from": "hitachihigh.nano:MFG", "to": "tsmc.fdy:MFG", "flow": "tool", "note": "測長 SEM"}
+    {"decade": "2020s", "from": "hitachihigh.nano:MFG", "to": "tsmc.fdy:MFG", "flow": "tool", "note": "測長 SEM"},
+    {"decade": "2000s", "from": "tok.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "リソグラフィ材料で優秀サプライヤ表彰（2009）", "source": "https://pr.tsmc.com/english/news/1590"},
+    {"decade": "2010s", "from": "shinetsu.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "ウェハとリソグラフィ材料で優秀サプライヤ表彰（2014・2015・2017）", "source": "https://pr.tsmc.com/english/news/1873"},
+    {"decade": "2010s", "from": "sumco.si:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "ウェハで優秀サプライヤ表彰（2015・2017）", "source": "https://pr.tsmc.com/english/news/1873"},
+    {"decade": "2010s", "from": "jsr.ds:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "リソグラフィ材料で優秀サプライヤ表彰（2015）", "source": "https://pr.tsmc.com/english/news/1873"},
+    {"decade": "2010s", "from": "tok.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "リソグラフィ材料で優秀サプライヤ表彰（2017）", "source": "https://pr.tsmc.com/english/news/1946"},
+    {"decade": "2010s", "from": "fujifilm.mat:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "CMP スラリで優秀サプライヤ表彰（2014）", "source": "https://pr.tsmc.com/english/news/1836"},
+    {"decade": "2020s", "from": "jsr.ds:MAT", "to": "tsmc.fdy:MFG", "flow": "mat", "note": "優秀サプライヤ表彰（2025）", "source": "https://pr.tsmc.com/english/news/3274"}
   ]
 }

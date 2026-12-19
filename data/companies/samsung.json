@@ -10,6 +10,7 @@
     {"id": "mx", "name": "DX：MX（スマートフォン）"}
   ],
   "sources": ["系譜", "AI21", "https://phys.org/news/2006-05-samsung-world-pcs-nand-flash-based.html", "https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep", "https://www.edge-ai-vision.com/2025/07/cmos-image-sensor-market-to-reach-more-than-30b-by-2030-driven-by-mobile-automotive-and-security-applications/"],
+  "memo": ["要確認: 1990s の shinetsu からの接続は、取引を示す公表資料が未確認"],
   "chains": {
     "1980s": {
       "mem": [
@@ -72,7 +73,7 @@
   ],
   "links": [
     {"decade": "1990s", "from": "tel.spe:MFG", "to": "samsung.mem:MFG", "flow": "tool"},
-    {"decade": "1990s", "from": "shinetsu.mat:MAT", "to": "samsung.mem:MFG", "flow": "mat"},
+    {"decade": "1990s", "from": "shinetsu.mat:MAT", "to": "samsung.mem:MFG", "flow": "mat", "note": "（要確認：公表資料は未確認）"},
     {"decade": "2000s", "from": "asml.sys:MFG", "to": "samsung.mem:MFG", "flow": "tool"},
     {"decade": "2000s", "from": "arm.lic:DEV", "to": "samsung.fdy:DEV", "flow": "ip"},
     {"decade": "2010s", "from": "asml.sys:MFG", "to": "samsung.fdy:MFG", "flow": "tool", "note": "EUV 共同出資"},
@@ -81,6 +82,9 @@
     {"decade": "2020s", "from": "asml.sys:MFG", "to": "samsung.fdy:MFG", "flow": "tool"},
     {"decade": "2020s", "from": "samsung.mem:DEV", "to": "samsung.mx:SYS", "flow": "semi", "note": "社内供給"},
     {"decade": "2020s", "from": "qualcomm.qct:DEV", "to": "samsung.mx:SYS", "flow": "semi"},
-    {"decade": "2020s", "from": "tok.mat:MAT", "to": "samsung.fdy:MFG", "flow": "mat", "note": "EUV レジスト（報道ベース）"}
+    {"decade": "2020s", "from": "jsr.ds:MAT", "to": "samsung.fdy:MFG", "flow": "mat", "note": "EUV レジスト（2021年の報道）", "source": "https://www.ddaily.co.kr/page/view/2021080114450640755"},
+    {"decade": "2020s", "from": "shinetsu.mat:MAT", "to": "samsung.fdy:MFG", "flow": "mat", "note": "EUV レジスト（2021年の報道）", "source": "https://www.ddaily.co.kr/page/view/2021080114450640755"},
+    {"decade": "2020s", "from": "tok.mat:MAT", "to": "samsung.mem:MFG", "flow": "mat", "note": "EUV レジスト（2021年の報道、メモリのライン）", "source": "https://www.ddaily.co.kr/page/view/2021080114450640755"},
+    {"decade": "2020s", "from": "fujifilm.mat:MAT", "to": "samsung.mem:MFG", "flow": "mat", "note": "半導体材料で最優秀サプライヤ賞（2025、事業の別は公表なし）", "source": "https://www.fujifilm.com/jp/ja/news/list/13138"}
   ]
 }

@@ -59,6 +59,7 @@
     {"year": 2024, "segment": "dram", "layer": "DEV", "move": "VA", "dir": 1, "title": "NVIDIA と設計段階から HBM を共創", "source": "AI21"}
   ],
   "links": [
-    {"decade": "2020s", "from": "advantest.ats:MFG", "to": "skhynix.dram:MFG", "flow": "tool", "note": "HBM のテスト"}
+    {"decade": "2020s", "from": "advantest.ats:MFG", "to": "skhynix.dram:MFG", "flow": "tool", "note": "HBM のテスト"},
+    {"decade": "2020s", "from": "jsr.ds:MAT", "to": "skhynix.dram:MFG", "flow": "mat", "note": "次世代 DRAM 向けの金属酸化物 EUV レジストを共同開発（2022）", "source": "https://www.businesswire.com/news/home/20220802005747/en"}
   ]
 }

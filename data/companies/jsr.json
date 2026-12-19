@@ -33,7 +33,7 @@
     },
     "2020s": {
       "ds": [
-        {"layer": "MAT", "label": "EUV（金属酸化物）レジスト・実装材料", "acts": "RPMQC", "in": ["mat"], "out": ["mat", "ip"], "themes": ["T02", "T03", "T08"], "va": 5, "serves": "litho cmp pkg"}
+        {"layer": "MAT", "label": "EUV（金属酸化物）レジスト・実装材料", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T02", "T03", "T08"], "va": 5, "serves": "litho cmp pkg"}
       ]
     }
   },

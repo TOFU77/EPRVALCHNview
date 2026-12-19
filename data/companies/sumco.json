@@ -12,22 +12,22 @@
   "chains": {
     "1990s": {
       "si": [
-        {"layer": "MAT", "label": "シリコンウェハ（住友・三菱の統合）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 3}
+        {"layer": "MAT", "label": "シリコンウェハ（住友・三菱の統合）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 3, "serves": "fab"}
       ]
     },
     "2000s": {
       "si": [
-        {"layer": "MAT", "label": "300mm シリコンウェハ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 4}
+        {"layer": "MAT", "label": "300mm シリコンウェハ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 4, "serves": "fab"}
       ]
     },
     "2010s": {
       "si": [
-        {"layer": "MAT", "label": "300mm シリコンウェハ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 4}
+        {"layer": "MAT", "label": "300mm シリコンウェハ", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 4, "serves": "fab"}
       ]
     },
     "2020s": {
       "si": [
-        {"layer": "MAT", "label": "300mm ウェハ（先端ロジック・メモリ向け）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 4}
+        {"layer": "MAT", "label": "300mm ウェハ（先端ロジック・メモリ向け）", "acts": "RPMQC", "in": ["mat"], "out": ["mat"], "themes": ["T01"], "va": 4, "serves": "fab"}
       ]
     }
   },

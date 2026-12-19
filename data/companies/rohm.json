@@ -54,5 +54,8 @@
   "events": [
     {"year": 2009, "segment": "sc", "layer": "MAT", "move": "INSOURCE", "dir": 1, "title": "SiCrystal を買収（SiC 基板を内製）"},
     {"year": 2023, "segment": "sc", "layer": "MFG", "move": "IN", "dir": 1, "title": "ソーラーフロンティアの国富工場を取得（SiC 増産）"}
+  ],
+  "links": [
+    {"decade": "2020s", "from": "resonac.semi:MAT", "to": "rohm.sc:MFG", "flow": "mat", "note": "SiC エピウェハの長期供給契約（2021）", "source": "https://eetimes.itmedia.co.jp/ee/articles/2109/14/news069.html"}
   ]
 }

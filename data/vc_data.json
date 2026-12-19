@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "1.8",
+  "version": "1.8.1",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -1251,7 +1251,7 @@
       "T01"
      ],
      "va": 2,
-     "serves": "",
+     "serves": "fab",
      "note": "1967 信越半導体。結晶・ウェハ"
     }
    ]
@@ -1274,7 +1274,8 @@
      "themes": [
       "T01"
      ],
-     "va": 2
+     "va": 2,
+     "serves": "fab"
     }
    ]
   },
@@ -1296,7 +1297,8 @@
      "themes": [
       "T01"
      ],
-     "va": 3
+     "va": 3,
+     "serves": "fab"
     }
    ]
   },
@@ -1319,7 +1321,8 @@
       "T01",
       "T02"
      ],
-     "va": 3
+     "va": 3,
+     "serves": "fab litho"
     }
    ]
   },
@@ -1342,7 +1345,8 @@
       "T01",
       "T02"
      ],
-     "va": 4
+     "va": 4,
+     "serves": "fab litho"
     }
    ]
   },
@@ -1365,7 +1369,8 @@
       "T01",
       "T02"
      ],
-     "va": 4
+     "va": 4,
+     "serves": "fab litho"
     }
    ]
   },
@@ -1388,7 +1393,8 @@
       "T01",
       "T02"
      ],
-     "va": 4
+     "va": 4,
+     "serves": "fab litho"
     }
    ]
   },
@@ -10954,8 +10960,7 @@
       "mat"
      ],
      "out": [
-      "mat",
-      "ip"
+      "mat"
      ],
      "themes": [
       "T02",
@@ -13742,7 +13747,8 @@
      "themes": [
       "T01"
      ],
-     "va": 3
+     "va": 3,
+     "serves": "fab"
     }
    ]
   },
@@ -13764,7 +13770,8 @@
      "themes": [
       "T01"
      ],
-     "va": 4
+     "va": 4,
+     "serves": "fab"
     }
    ]
   },
@@ -13786,7 +13793,8 @@
      "themes": [
       "T01"
      ],
-     "va": 4
+     "va": 4,
+     "serves": "fab"
     }
    ]
   },
@@ -13808,7 +13816,8 @@
      "themes": [
       "T01"
      ],
-     "va": 4
+     "va": 4,
+     "serves": "fab"
     }
    ]
   },
@@ -14649,7 +14658,8 @@
    "decade": "2000s",
    "from": "shinetsu.mat:MAT",
    "to": "tsmc.fdy:MFG",
-   "flow": "mat"
+   "flow": "mat",
+   "note": "（要確認：公表資料は未確認）"
   },
   {
    "decade": "2010s",
@@ -14674,35 +14684,39 @@
    "decade": "2020s",
    "from": "shinetsu.mat:MAT",
    "to": "tsmc.fdy:MFG",
-   "flow": "mat"
+   "flow": "mat",
+   "note": "ウェハとリソグラフィ材料で優秀サプライヤ表彰（2020・2022〜2025）",
+   "source": "https://pr.tsmc.com/english/news/2995"
   },
   {
    "decade": "2020s",
    "from": "sumco.si:MAT",
    "to": "tsmc.fdy:MFG",
    "flow": "mat",
-   "note": "主要顧客（報道ベース）"
+   "note": "ウェハで優秀サプライヤ表彰（2021・2023〜2026）",
+   "source": "https://pr.tsmc.com/english/news/3086"
   },
   {
    "decade": "2020s",
    "from": "tok.mat:MAT",
    "to": "tsmc.fdy:MFG",
    "flow": "mat",
-   "note": "EUV レジスト（報道ベース）"
+   "note": "優秀サプライヤ表彰（2024・2026）",
+   "source": "https://pr.tsmc.com/english/news/3355"
   },
   {
    "decade": "2020s",
    "from": "resonac.semi:MAT",
    "to": "tsmc.fdy:MFG",
    "flow": "mat",
-   "note": "先端パッケージ材料（報道ベース）"
+   "note": "先端パッケージ材料（要確認：公表資料は未確認）"
   },
   {
    "decade": "2020s",
    "from": "fujifilm.mat:MAT",
    "to": "tsmc.fdy:MFG",
    "flow": "mat",
-   "note": "CMP スラリ・レジスト（報道ベース）"
+   "note": "CMP スラリ・レジスト（要確認：公表資料は未確認）"
   },
   {
    "decade": "2020s",
@@ -14726,10 +14740,67 @@
    "note": "測長 SEM"
   },
   {
+   "decade": "2000s",
+   "from": "tok.mat:MAT",
+   "to": "tsmc.fdy:MFG",
+   "flow": "mat",
+   "note": "リソグラフィ材料で優秀サプライヤ表彰（2009）",
+   "source": "https://pr.tsmc.com/english/news/1590"
+  },
+  {
+   "decade": "2010s",
+   "from": "shinetsu.mat:MAT",
+   "to": "tsmc.fdy:MFG",
+   "flow": "mat",
+   "note": "ウェハとリソグラフィ材料で優秀サプライヤ表彰（2014・2015・2017）",
+   "source": "https://pr.tsmc.com/english/news/1873"
+  },
+  {
+   "decade": "2010s",
+   "from": "sumco.si:MAT",
+   "to": "tsmc.fdy:MFG",
+   "flow": "mat",
+   "note": "ウェハで優秀サプライヤ表彰（2015・2017）",
+   "source": "https://pr.tsmc.com/english/news/1873"
+  },
+  {
+   "decade": "2010s",
+   "from": "jsr.ds:MAT",
+   "to": "tsmc.fdy:MFG",
+   "flow": "mat",
+   "note": "リソグラフィ材料で優秀サプライヤ表彰（2015）",
+   "source": "https://pr.tsmc.com/english/news/1873"
+  },
+  {
+   "decade": "2010s",
+   "from": "tok.mat:MAT",
+   "to": "tsmc.fdy:MFG",
+   "flow": "mat",
+   "note": "リソグラフィ材料で優秀サプライヤ表彰（2017）",
+   "source": "https://pr.tsmc.com/english/news/1946"
+  },
+  {
+   "decade": "2010s",
+   "from": "fujifilm.mat:MAT",
+   "to": "tsmc.fdy:MFG",
+   "flow": "mat",
+   "note": "CMP スラリで優秀サプライヤ表彰（2014）",
+   "source": "https://pr.tsmc.com/english/news/1836"
+  },
+  {
+   "decade": "2020s",
+   "from": "jsr.ds:MAT",
+   "to": "tsmc.fdy:MFG",
+   "flow": "mat",
+   "note": "優秀サプライヤ表彰（2025）",
+   "source": "https://pr.tsmc.com/english/news/3274"
+  },
+  {
    "decade": "1990s",
    "from": "shinetsu.mat:MAT",
    "to": "intel.ccg:MFG",
-   "flow": "mat"
+   "flow": "mat",
+   "note": "（要確認：公表資料は未確認）"
   },
   {
    "decade": "2010s",
@@ -14757,13 +14828,110 @@
    "from": "jsr.ds:MAT",
    "to": "intel.fdy:MFG",
    "flow": "mat",
-   "note": "EUV レジスト（報道ベース）"
+   "note": "EUV レジスト（要確認：公表資料は未確認）"
+  },
+  {
+   "decade": "2000s",
+   "from": "shinetsu.mat:MAT",
+   "to": "intel.ccg:MFG",
+   "flow": "mat",
+   "note": "ウェハで優秀サプライヤ表彰（2003年度）",
+   "source": "https://www.intel.com/pressroom/archive/releases/2004/20040322corp_a.htm"
+  },
+  {
+   "decade": "2000s",
+   "from": "jsr.ds:MAT",
+   "to": "intel.ccg:MFG",
+   "flow": "mat",
+   "note": "レジストと CMP 材料で優秀サプライヤ表彰（2003・2007年度）",
+   "source": "https://www.intel.com/pressroom/archive/releases/2008/20080317corp_b.htm"
+  },
+  {
+   "decade": "2000s",
+   "from": "dnp.ele:MAT",
+   "to": "intel.ccg:MFG",
+   "flow": "mat",
+   "note": "0.13µm 世代からフォトマスクを共同開発（2000〜）",
+   "source": "https://www.intel.com/pressroom/archive/releases/2000/aw011700.htm"
+  },
+  {
+   "decade": "2010s",
+   "from": "shinetsu.mat:MAT",
+   "to": "intel.ccg:MFG",
+   "flow": "mat",
+   "note": "ウェハ・レジスト・マスクブランクスで優秀サプライヤ表彰（2014・2015・2019年度ほか）",
+   "source": "https://www.intc.com/news-events/press-releases/detail/287"
+  },
+  {
+   "decade": "2010s",
+   "from": "sumco.si:MAT",
+   "to": "intel.ccg:MFG",
+   "flow": "mat",
+   "note": "エピ・研磨ウェハでサプライヤ表彰（2011〜2015・2019年度）",
+   "source": "https://www.intc.com/news-events/press-releases/detail/358"
+  },
+  {
+   "decade": "2010s",
+   "from": "jsr.ds:MAT",
+   "to": "intel.ccg:MFG",
+   "flow": "mat",
+   "note": "レジスト・実装材料・CMP 材料で最高位のサプライヤ表彰（2011〜2015年度）",
+   "source": "https://www.intc.com/news-events/press-releases/detail/358"
+  },
+  {
+   "decade": "2010s",
+   "from": "tok.mat:MAT",
+   "to": "intel.ccg:MFG",
+   "flow": "mat",
+   "note": "レジストと現像液で優秀サプライヤ表彰（2014・2015・2019年度）",
+   "source": "https://www.intc.com/news-events/press-releases/detail/357"
+  },
+  {
+   "decade": "2010s",
+   "from": "fujifilm.mat:MAT",
+   "to": "intel.ccg:MFG",
+   "flow": "mat",
+   "note": "薬品・スラリ・レジストでサプライヤ表彰（2013〜2015年度）",
+   "source": "https://www.intc.com/news-events/press-releases/detail/357"
+  },
+  {
+   "decade": "2020s",
+   "from": "shinetsu.mat:MAT",
+   "to": "intel.fdy:MFG",
+   "flow": "mat",
+   "note": "ウェハ・レジスト・マスクブランクスでサプライヤ表彰（2020・2024）",
+   "source": "https://www.intel.com/content/www/us/en/newsroom/news/intel-announces-2024-epic-supplier-program-award-recipients.html"
+  },
+  {
+   "decade": "2020s",
+   "from": "sumco.si:MAT",
+   "to": "intel.fdy:MFG",
+   "flow": "mat",
+   "note": "エピ・研磨ウェハでサプライヤ表彰（2020年度）",
+   "source": "https://www.intc.com/news-events/press-releases/detail/1455"
+  },
+  {
+   "decade": "2020s",
+   "from": "tok.mat:MAT",
+   "to": "intel.fdy:MFG",
+   "flow": "mat",
+   "note": "レジストと現像液でサプライヤ表彰（2020年度）",
+   "source": "https://www.intc.com/news-events/press-releases/detail/1455"
+  },
+  {
+   "decade": "2020s",
+   "from": "fujifilm.mat:MAT",
+   "to": "intel.fdy:MFG",
+   "flow": "mat",
+   "note": "半導体材料で最高位のサプライヤ表彰（2025）",
+   "source": "https://www.fujifilm.com/my/en/news/hq/12337"
   },
   {
    "decade": "1970s",
    "from": "shinetsu.mat:MAT",
    "to": "nec.dram:MFG",
-   "flow": "mat"
+   "flow": "mat",
+   "note": "（要確認：公表資料は未確認）"
   },
   {
    "decade": "1970s",
@@ -14789,7 +14957,8 @@
    "decade": "1980s",
    "from": "shinetsu.mat:MAT",
    "to": "nec.dram:MFG",
-   "flow": "mat"
+   "flow": "mat",
+   "note": "（要確認：公表資料は未確認）"
   },
   {
    "decade": "1980s",
@@ -14820,7 +14989,8 @@
    "decade": "1990s",
    "from": "shinetsu.mat:MAT",
    "to": "samsung.mem:MFG",
-   "flow": "mat"
+   "flow": "mat",
+   "note": "（要確認：公表資料は未確認）"
   },
   {
    "decade": "2000s",
@@ -14875,10 +15045,35 @@
   },
   {
    "decade": "2020s",
-   "from": "tok.mat:MAT",
+   "from": "jsr.ds:MAT",
    "to": "samsung.fdy:MFG",
    "flow": "mat",
-   "note": "EUV レジスト（報道ベース）"
+   "note": "EUV レジスト（2021年の報道）",
+   "source": "https://www.ddaily.co.kr/page/view/2021080114450640755"
+  },
+  {
+   "decade": "2020s",
+   "from": "shinetsu.mat:MAT",
+   "to": "samsung.fdy:MFG",
+   "flow": "mat",
+   "note": "EUV レジスト（2021年の報道）",
+   "source": "https://www.ddaily.co.kr/page/view/2021080114450640755"
+  },
+  {
+   "decade": "2020s",
+   "from": "tok.mat:MAT",
+   "to": "samsung.mem:MFG",
+   "flow": "mat",
+   "note": "EUV レジスト（2021年の報道、メモリのライン）",
+   "source": "https://www.ddaily.co.kr/page/view/2021080114450640755"
+  },
+  {
+   "decade": "2020s",
+   "from": "fujifilm.mat:MAT",
+   "to": "samsung.mem:MFG",
+   "flow": "mat",
+   "note": "半導体材料で最優秀サプライヤ賞（2025、事業の別は公表なし）",
+   "source": "https://www.fujifilm.com/jp/ja/news/list/13138"
   },
   {
    "decade": "2020s",
@@ -14886,6 +15081,14 @@
    "to": "skhynix.dram:MFG",
    "flow": "tool",
    "note": "HBM のテスト"
+  },
+  {
+   "decade": "2020s",
+   "from": "jsr.ds:MAT",
+   "to": "skhynix.dram:MFG",
+   "flow": "mat",
+   "note": "次世代 DRAM 向けの金属酸化物 EUV レジストを共同開発（2022）",
+   "source": "https://www.businesswire.com/news/home/20220802005747/en"
   },
   {
    "decade": "1980s",
@@ -15261,7 +15464,8 @@
    "decade": "1960s",
    "from": "shinetsu.mat:MAT",
    "to": "ibm.infra:MFG",
-   "flow": "mat"
+   "flow": "mat",
+   "note": "（要確認：公表資料は未確認）"
   },
   {
    "decade": "1980s",
@@ -15355,6 +15559,46 @@
    "to": "ti.semi:DEV",
    "flow": "cap",
    "note": "先端デジタルを委託"
+  },
+  {
+   "decade": "2010s",
+   "from": "sumco.si:MAT",
+   "to": "ti.semi:MFG",
+   "flow": "mat",
+   "note": "ウェハで優秀サプライヤ表彰（2013発表）",
+   "source": "https://www.ti.com/about-ti/newsroom/news-releases/2013/2013-04-04-ti-recognizes-12-suppliers-with-annual-excellence-award.html"
+  },
+  {
+   "decade": "2010s",
+   "from": "tok.mat:MAT",
+   "to": "ti.semi:MFG",
+   "flow": "mat",
+   "note": "レジストと現像液で優秀サプライヤ表彰（2015・2019発表）",
+   "source": "https://www.ti.com/about-ti/newsroom/news-releases/2015/2015-04-02-ti-recognizes-16-suppliers-with-annual-excellence-awards.html"
+  },
+  {
+   "decade": "2020s",
+   "from": "shinetsu.mat:MAT",
+   "to": "micron.mem:MFG",
+   "flow": "mat",
+   "note": "前工程材料の優秀サプライヤ表彰（2023）",
+   "source": "https://www.micron.com/about/company/suppliers/supplier-day"
+  },
+  {
+   "decade": "2020s",
+   "from": "tok.mat:MAT",
+   "to": "micron.mem:MFG",
+   "flow": "mat",
+   "note": "前工程材料の品質で優秀サプライヤ表彰（2023）",
+   "source": "https://www.micron.com/about/company/suppliers/supplier-day"
+  },
+  {
+   "decade": "2020s",
+   "from": "jsr.ds:MAT",
+   "to": "micron.mem:MFG",
+   "flow": "mat",
+   "note": "前工程の品質で優秀サプライヤ表彰（2024）",
+   "source": "https://news.jsrmicro.com/244639-jsr-receives-micron-global-supplier-award-for-outstanding-performance-in-front-end-quality"
   },
   {
    "decade": "2010s",
@@ -15902,6 +16146,14 @@
   },
   {
    "decade": "2020s",
+   "from": "resonac.semi:MAT",
+   "to": "denso.auto:MFG",
+   "flow": "mat",
+   "note": "燃料電池車の昇圧モジュールに SiC エピウェハを採用（2020年12月）",
+   "source": "https://eetimes.itmedia.co.jp/ee/articles/2109/14/news069.html"
+  },
+  {
+   "decade": "2020s",
    "from": "lasertec.insp:MFG",
    "to": "dnp.ele:MAT",
    "flow": "tool",
@@ -15954,6 +16206,22 @@
    "to": "infineon.atv:DEV",
    "flow": "cap",
    "note": "AURIX マイコン"
+  },
+  {
+   "decade": "2020s",
+   "from": "resonac.semi:MAT",
+   "to": "infineon.atv:MFG",
+   "flow": "mat",
+   "note": "SiC 材料の長期供給契約（2021、2023 に拡大）",
+   "source": "https://infineon.com/cms/en/about-infineon/press/press-releases/2023/INFXX202301-050.html"
+  },
+  {
+   "decade": "2020s",
+   "from": "onsemi.psg:MAT",
+   "to": "infineon.atv:MFG",
+   "flow": "mat",
+   "note": "買収した GTAT の SiC 結晶の5年契約（2020〜）",
+   "source": "https://www.eenewseurope.com/news/sapphire-sic-gtat-deal-highlights-wafer-consolidation"
   },
   {
    "decade": "1980s",
@@ -16040,6 +16308,14 @@
   },
   {
    "decade": "2020s",
+   "from": "resonac.semi:MAT",
+   "to": "rohm.sc:MFG",
+   "flow": "mat",
+   "note": "SiC エピウェハの長期供給契約（2021）",
+   "source": "https://eetimes.itmedia.co.jp/ee/articles/2109/14/news069.html"
+  },
+  {
+   "decade": "2020s",
    "from": "tsmc.fdy:MFG",
    "to": "socionext.soc:DEV",
    "flow": "cap"
@@ -16075,6 +16351,14 @@
    "to": "softbank.tel:SYS",
    "flow": "prod",
    "note": "DGX SuperPOD"
+  },
+  {
+   "decade": "2020s",
+   "from": "rohm.sc:MAT",
+   "to": "st.apms:MFG",
+   "flow": "mat",
+   "note": "SiCrystal の SiC ウェハを長期契約で供給（2020、2024 に拡大）",
+   "source": "https://newsroom.st.com/media-center/press-item.html/c3252.html"
   },
   {
    "decade": "1970s",

@@ -9,7 +9,7 @@
     {"id": "pc", "name": "パーソナルコンピュータ"}
   ],
   "sources": ["系譜", "AI21"],
-  "memo": ["自社向けの区分：2010年代は OpenPOWER で Tyan・Raptor などのサーバに POWER8/9 が載ったため外販ありとした。2020年代（Power10）の外販は要確認"],
+  "memo": ["自社向けの区分：2010年代は OpenPOWER で Tyan・Raptor などのサーバに POWER8/9 が載ったため外販ありとした。2020年代（Power10）の外販は要確認", "要確認: 1960s の shinetsu からの接続は、取引を示す公表資料が未確認"],
   "chains": {
     "1960s": {
       "infra": [
@@ -83,7 +83,7 @@
     {"year": 2014, "segment": "infra", "layer": "MFG", "move": "OUTSOURCE", "dir": 1, "title": "半導体製造を GlobalFoundries へ譲渡"}
   ],
   "links": [
-    {"decade": "1960s", "from": "shinetsu.mat:MAT", "to": "ibm.infra:MFG", "flow": "mat"},
+    {"decade": "1960s", "from": "shinetsu.mat:MAT", "to": "ibm.infra:MFG", "flow": "mat", "note": "（要確認：公表資料は未確認）"},
     {"decade": "1980s", "from": "intel.ccg:DEV", "to": "ibm.pc:SYS", "flow": "semi", "note": "IBM PC が x86 を採用"},
     {"decade": "1980s", "from": "microsoft.pc:SVC", "to": "ibm.pc:SYS", "flow": "svc", "note": "MS-DOS"},
     {"decade": "1990s", "from": "intel.ccg:DEV", "to": "ibm.pc:SYS", "flow": "semi"},

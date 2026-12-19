@@ -72,6 +72,8 @@
   ],
   "links": [
     {"decade": "1970s", "from": "ti.semi:DEV", "to": "ti.calc:SYS", "flow": "semi", "note": "社内供給"},
-    {"decade": "2000s", "from": "tsmc.fdy:MFG", "to": "ti.semi:DEV", "flow": "cap", "note": "先端デジタルを委託"}
+    {"decade": "2000s", "from": "tsmc.fdy:MFG", "to": "ti.semi:DEV", "flow": "cap", "note": "先端デジタルを委託"},
+    {"decade": "2010s", "from": "sumco.si:MAT", "to": "ti.semi:MFG", "flow": "mat", "note": "ウェハで優秀サプライヤ表彰（2013発表）", "source": "https://www.ti.com/about-ti/newsroom/news-releases/2013/2013-04-04-ti-recognizes-12-suppliers-with-annual-excellence-award.html"},
+    {"decade": "2010s", "from": "tok.mat:MAT", "to": "ti.semi:MFG", "flow": "mat", "note": "レジストと現像液で優秀サプライヤ表彰（2015・2019発表）", "source": "https://www.ti.com/about-ti/newsroom/news-releases/2015/2015-04-02-ti-recognizes-16-suppliers-with-annual-excellence-awards.html"}
   ]
 }

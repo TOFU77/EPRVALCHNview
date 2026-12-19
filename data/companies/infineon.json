@@ -53,6 +53,8 @@
     {"year": 2023, "segment": "power", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "GaN Systems 買収"}
   ],
   "links": [
-    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "infineon.atv:DEV", "flow": "cap", "note": "AURIX マイコン"}
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "infineon.atv:DEV", "flow": "cap", "note": "AURIX マイコン"},
+    {"decade": "2020s", "from": "resonac.semi:MAT", "to": "infineon.atv:MFG", "flow": "mat", "note": "SiC 材料の長期供給契約（2021、2023 に拡大）", "source": "https://infineon.com/cms/en/about-infineon/press/press-releases/2023/INFXX202301-050.html"},
+    {"decade": "2020s", "from": "onsemi.psg:MAT", "to": "infineon.atv:MFG", "flow": "mat", "note": "買収した GTAT の SiC 結晶の5年契約（2020〜）", "source": "https://www.eenewseurope.com/news/sapphire-sic-gtat-deal-highlights-wafer-consolidation"}
   ]
 }

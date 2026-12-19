@@ -60,7 +60,7 @@ def validate(d):
             for a in b.get("acts", ""):
                 if a not in acts:
                     errs.append(f"{where}: 不明な主活動 {a}")
-            for s in (b.get("mfg", "") + " " + b.get("serves", "")).split():
+            for s in b.get("mfg", "").split() + [x for x in b.get("serves", "").split() if x != "fab"]:
                 if s not in steps:
                     errs.append(f"{where}: 不明な工程 {s}")
             for t in b.get("themes", []) + b.get("buys", []):

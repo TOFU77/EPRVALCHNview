@@ -12,7 +12,7 @@
     {"id": "fdy", "name": "Intel Foundry"}
   ],
   "sources": ["系譜", "AI21", "https://en.wikipedia.org/wiki/X25-M"],
-  "memo": ["SSD は NAND とともに 2021年から SK hynix（Solidigm）へ移ったため、2020年代には置いていない"],
+  "memo": ["SSD は NAND とともに 2021年から SK hynix（Solidigm）へ移ったため、2020年代には置いていない", "要確認: 1990s の shinetsu からの接続は、取引を示す公表資料が未確認", "要確認: 2020s の jsr からの接続は、取引を示す公表資料が未確認"],
   "chains": {
     "1970s": {
       "mem": [
@@ -98,10 +98,22 @@
     {"year": 2025, "segment": "dc", "layer": "DEV", "move": "OUT", "dir": -1, "title": "Falcon Shores を社内評価用に格下げ", "source": "AI21"}
   ],
   "links": [
-    {"decade": "1990s", "from": "shinetsu.mat:MAT", "to": "intel.ccg:MFG", "flow": "mat"},
+    {"decade": "1990s", "from": "shinetsu.mat:MAT", "to": "intel.ccg:MFG", "flow": "mat", "note": "（要確認：公表資料は未確認）"},
     {"decade": "2010s", "from": "asml.sys:MFG", "to": "intel.ccg:MFG", "flow": "tool", "note": "EUV 共同出資"},
     {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "intel.ccg:DEV", "flow": "cap", "note": "一部タイルを委託"},
     {"decade": "2020s", "from": "asml.sys:MFG", "to": "intel.fdy:MFG", "flow": "tool", "note": "High-NA 初号機"},
-    {"decade": "2020s", "from": "jsr.ds:MAT", "to": "intel.fdy:MFG", "flow": "mat", "note": "EUV レジスト（報道ベース）"}
+    {"decade": "2020s", "from": "jsr.ds:MAT", "to": "intel.fdy:MFG", "flow": "mat", "note": "EUV レジスト（要確認：公表資料は未確認）"},
+    {"decade": "2000s", "from": "shinetsu.mat:MAT", "to": "intel.ccg:MFG", "flow": "mat", "note": "ウェハで優秀サプライヤ表彰（2003年度）", "source": "https://www.intel.com/pressroom/archive/releases/2004/20040322corp_a.htm"},
+    {"decade": "2000s", "from": "jsr.ds:MAT", "to": "intel.ccg:MFG", "flow": "mat", "note": "レジストと CMP 材料で優秀サプライヤ表彰（2003・2007年度）", "source": "https://www.intel.com/pressroom/archive/releases/2008/20080317corp_b.htm"},
+    {"decade": "2000s", "from": "dnp.ele:MAT", "to": "intel.ccg:MFG", "flow": "mat", "note": "0.13µm 世代からフォトマスクを共同開発（2000〜）", "source": "https://www.intel.com/pressroom/archive/releases/2000/aw011700.htm"},
+    {"decade": "2010s", "from": "shinetsu.mat:MAT", "to": "intel.ccg:MFG", "flow": "mat", "note": "ウェハ・レジスト・マスクブランクスで優秀サプライヤ表彰（2014・2015・2019年度ほか）", "source": "https://www.intc.com/news-events/press-releases/detail/287"},
+    {"decade": "2010s", "from": "sumco.si:MAT", "to": "intel.ccg:MFG", "flow": "mat", "note": "エピ・研磨ウェハでサプライヤ表彰（2011〜2015・2019年度）", "source": "https://www.intc.com/news-events/press-releases/detail/358"},
+    {"decade": "2010s", "from": "jsr.ds:MAT", "to": "intel.ccg:MFG", "flow": "mat", "note": "レジスト・実装材料・CMP 材料で最高位のサプライヤ表彰（2011〜2015年度）", "source": "https://www.intc.com/news-events/press-releases/detail/358"},
+    {"decade": "2010s", "from": "tok.mat:MAT", "to": "intel.ccg:MFG", "flow": "mat", "note": "レジストと現像液で優秀サプライヤ表彰（2014・2015・2019年度）", "source": "https://www.intc.com/news-events/press-releases/detail/357"},
+    {"decade": "2010s", "from": "fujifilm.mat:MAT", "to": "intel.ccg:MFG", "flow": "mat", "note": "薬品・スラリ・レジストでサプライヤ表彰（2013〜2015年度）", "source": "https://www.intc.com/news-events/press-releases/detail/357"},
+    {"decade": "2020s", "from": "shinetsu.mat:MAT", "to": "intel.fdy:MFG", "flow": "mat", "note": "ウェハ・レジスト・マスクブランクスでサプライヤ表彰（2020・2024）", "source": "https://www.intel.com/content/www/us/en/newsroom/news/intel-announces-2024-epic-supplier-program-award-recipients.html"},
+    {"decade": "2020s", "from": "sumco.si:MAT", "to": "intel.fdy:MFG", "flow": "mat", "note": "エピ・研磨ウェハでサプライヤ表彰（2020年度）", "source": "https://www.intc.com/news-events/press-releases/detail/1455"},
+    {"decade": "2020s", "from": "tok.mat:MAT", "to": "intel.fdy:MFG", "flow": "mat", "note": "レジストと現像液でサプライヤ表彰（2020年度）", "source": "https://www.intc.com/news-events/press-releases/detail/1455"},
+    {"decade": "2020s", "from": "fujifilm.mat:MAT", "to": "intel.fdy:MFG", "flow": "mat", "note": "半導体材料で最高位のサプライヤ表彰（2025）", "source": "https://www.fujifilm.com/my/en/news/hq/12337"}
   ]
 }

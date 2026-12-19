@@ -49,5 +49,10 @@
     {"year": 2013, "segment": "mem", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "エルピーダを取得（広島工場）"},
     {"year": 2024, "segment": "mem", "layer": "DEV", "move": "VA", "dir": 1, "title": "HBM3E を NVIDIA に供給"},
     {"year": 2025, "segment": "mem", "layer": "SYS", "move": "OUT", "dir": -1, "title": "消費者向け Crucial からの撤退を発表"}
+  ],
+  "links": [
+    {"decade": "2020s", "from": "shinetsu.mat:MAT", "to": "micron.mem:MFG", "flow": "mat", "note": "前工程材料の優秀サプライヤ表彰（2023）", "source": "https://www.micron.com/about/company/suppliers/supplier-day"},
+    {"decade": "2020s", "from": "tok.mat:MAT", "to": "micron.mem:MFG", "flow": "mat", "note": "前工程材料の品質で優秀サプライヤ表彰（2023）", "source": "https://www.micron.com/about/company/suppliers/supplier-day"},
+    {"decade": "2020s", "from": "jsr.ds:MAT", "to": "micron.mem:MFG", "flow": "mat", "note": "前工程の品質で優秀サプライヤ表彰（2024）", "source": "https://news.jsrmicro.com/244639-jsr-receives-micron-global-supplier-award-for-outstanding-performance-in-front-end-quality"}
   ]
 }

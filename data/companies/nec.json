@@ -9,6 +9,7 @@
     {"id": "it", "name": "コンピュータ・通信機器"}
   ],
   "sources": ["系譜", "AI21"],
+  "memo": ["要確認: 1970s の shinetsu からの接続は、取引を示す公表資料が未確認", "要確認: 1980s の shinetsu からの接続は、取引を示す公表資料が未確認"],
   "chains": {
     "1970s": {
       "dram": [
@@ -63,11 +64,11 @@
     {"year": 2012, "segment": "dram", "layer": "DEV", "move": "OUT", "dir": -1, "title": "エルピーダ破綻（翌年 Micron へ）"}
   ],
   "links": [
-    {"decade": "1970s", "from": "shinetsu.mat:MAT", "to": "nec.dram:MFG", "flow": "mat"},
+    {"decade": "1970s", "from": "shinetsu.mat:MAT", "to": "nec.dram:MFG", "flow": "mat", "note": "（要確認：公表資料は未確認）"},
     {"decade": "1970s", "from": "nec.dram:DEV", "to": "nec.it:SYS", "flow": "semi", "note": "社内供給"},
     {"decade": "1970s", "from": "tel.spe:MFG", "to": "nec.dram:MFG", "flow": "tool"},
     {"decade": "1980s", "from": "nec.dram:DEV", "to": "nec.it:SYS", "flow": "semi", "note": "社内供給"},
-    {"decade": "1980s", "from": "shinetsu.mat:MAT", "to": "nec.dram:MFG", "flow": "mat"},
+    {"decade": "1980s", "from": "shinetsu.mat:MAT", "to": "nec.dram:MFG", "flow": "mat", "note": "（要確認：公表資料は未確認）"},
     {"decade": "1980s", "from": "tel.spe:MFG", "to": "nec.dram:MFG", "flow": "tool"},
     {"decade": "1990s", "from": "nec.dram:DEV", "to": "nec.it:SYS", "flow": "semi", "note": "社内供給"},
     {"decade": "1980s", "from": "advantest.ats:MFG", "to": "nec.dram:MFG", "flow": "tool"}
