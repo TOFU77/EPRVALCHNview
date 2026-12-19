@@ -695,6 +695,7 @@ document.getElementById("right").addEventListener("click", e => {
     S.sel = key; focusFresh = true;
     render(true);
     scrollToKey(key);
+    if (!document.getElementById("forces").hidden) { openForces(); document.getElementById("forces").scrollTop = 0; }
   }
 });
 
@@ -713,10 +714,11 @@ document.getElementById("events").addEventListener("click", e => {
 });
 
 // 転換点へ移る：年代を切り替え、企業を表示に戻し、ブロックを選ぶ。
+// 5つの力を見ている間は、背後の描画面を移したうえで、移った先のブロックの5つの力へ切り替える（閉じるとそのブロックの位置にいる）。
 // 切り出し・撤退でその年代にブロックが残っていないときは、同じ事業の近い階層のブロックを選ぶ
 function jumpTo(decade, key) {
   const [ck, layer] = key.split(":");
-  if (!document.getElementById("forces").hidden) closeForces();
+  const inForces = !document.getElementById("forces").hidden;
   closeSheets();
   S.decade = decade;
   delete S.off[ck.split(".")[0]]; delete S.segOff[ck];
@@ -727,6 +729,8 @@ function jumpTo(decade, key) {
   render(true);
   showDecade();
   if (hit) scrollToKey(hit.key);
+  if (!inForces) return;
+  if (hit) { openForces(); document.getElementById("forces").scrollTop = 0; } else closeForces();
 }
 
 // ---------- 転換点ランチャー（全年代を縦に並べた独立のポップアップ） ----------
@@ -793,6 +797,13 @@ document.getElementById("launcherList").addEventListener("click", e => {
   window.addEventListener("resize", clampLauncher);
 })();
 
+// ブロックが描画面の見えている範囲（列見出しと行ラベルを除く）に収まっているか
+function inView(key) {
+  const g = svg.querySelector(`[data-key="${CSS.escape(key)}"]`);
+  if (!g) return true;
+  const wrap = document.getElementById("wrap"), r = (g.querySelector(".body") || g).getBoundingClientRect(), w = wrap.getBoundingClientRect();
+  return r.top >= w.top + HEADH && r.bottom <= w.bottom && r.left >= w.left + GUT - 1 && r.left < w.left + wrap.clientWidth;
+}
 function scrollToKey(key) {
   const g = svg.querySelector(`[data-key="${CSS.escape(key)}"]`);
   if (!g) return;
@@ -1068,7 +1079,9 @@ document.getElementById("forces").addEventListener("click", e => {
     const key = card.dataset.fkey, ck = key.split(":")[0];
     delete S.off[ck.split(".")[0]]; delete S.segOff[ck];
     S.sel = key; focusFresh = true;
-    render(); openForces();
+    render();
+    if (!inView(key)) scrollToKey(key);   // 閉じたときに、移った先のブロックが見えているようにする
+    openForces();
   }
 });
 window.addEventListener("resize", () => requestAnimationFrame(drawForceLines));

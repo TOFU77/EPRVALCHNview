@@ -285,9 +285,9 @@ button{font:inherit;color:inherit}
 .gauge.g1 i.on{background:var(--teal)}.gauge.g2 i.on{background:var(--sign)}.gauge.g3 i.on{background:var(--gapc)}
 .gauge b{font-size:11px;margin-left:3px;color:var(--text-secondary)}
 @media (max-width:760px){
-  .fbots{grid-template-columns:1fr}
+  .fbots{grid-template-columns:minmax(0,1fr)}
   .forces{padding:0 8px 10px}
-  .fgrid{grid-template-columns:1fr;grid-template-areas:"center" "left" "right" "top" "bot";gap:12px}
+  .fgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"center" "left" "right" "top" "bot";gap:12px}
   .flines{display:none}
   .frow .fcard{width:calc(50% - 3px)}
   .fhead{font-size:12px}
