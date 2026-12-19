@@ -16,7 +16,7 @@
         {"layer": "DEV", "label": "DRAM・マイコン", "acts": "RDP", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T10"], "va": 3}
       ],
       "it": [
-        {"layer": "SYS", "label": "電話交換機・コンピュータ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T22", "T10"], "va": 4, "buys": ["T12"]},
+        {"layer": "SYS", "label": "電話交換機・コンピュータ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T22", "T10"], "va": 4, "buys": ["T12"], "kind": ["server", "telecom"]},
         {"layer": "SVC", "label": "電電公社向け保守", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T22"], "va": 3, "role": "aftermarket"}
       ]
     },
@@ -26,7 +26,7 @@
         {"layer": "DEV", "label": "DRAM（世界首位）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12"], "va": 4, "note": "日本DRAMの垂直統合（系譜 ケース⑦）"}
       ],
       "it": [
-        {"layer": "SYS", "label": "PC-9800・メインフレーム・交換機", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T22"], "va": 4, "buys": ["T12"]},
+        {"layer": "SYS", "label": "PC-9800・メインフレーム・交換機", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T22"], "va": 4, "buys": ["T12"], "kind": ["pc", "server", "telecom"]},
         {"layer": "SVC", "label": "保守・SI", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "role": "aftermarket"}
       ]
     },
@@ -36,7 +36,7 @@
         {"layer": "DEV", "label": "DRAM", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12"], "va": 2}
       ],
       "it": [
-        {"layer": "SYS", "label": "PC-9800・サーバ・通信", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T22"], "va": 3, "buys": ["T12"]},
+        {"layer": "SYS", "label": "PC-9800・サーバ・通信", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T22"], "va": 3, "buys": ["T12"], "kind": ["pc", "server", "telecom"]},
         {"layer": "SVC", "label": "SI・保守", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "role": "aftermarket"}
       ]
     },
@@ -46,8 +46,8 @@
         {"layer": "DEV", "label": "エルピーダ DRAM", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T12"], "va": 2, "note": "NEC・日立（のち三菱）の DRAM を統合した別会社"}
       ],
       "it": [
-        {"layer": "SYS", "label": "サーバ・通信・携帯電話", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T22", "T10"], "va": 3, "buys": ["T12", "T13"]},
-        {"layer": "SVC", "label": "SI", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3}
+        {"layer": "SYS", "label": "サーバ・通信・携帯電話", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T22", "T10"], "va": 3, "buys": ["T12", "T13"], "kind": ["pc", "server", "telecom", "phone"]},
+        {"layer": "SVC", "label": "SI", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "buys_kind": ["server"]}
       ]
     },
     "2010s": {

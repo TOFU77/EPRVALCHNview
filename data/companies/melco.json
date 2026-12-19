@@ -17,7 +17,7 @@
         {"layer": "DEV", "label": "DRAM・マイコン・パワー", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T10", "T17"], "va": 3}
       ],
       "fa": [
-        {"layer": "SYS", "label": "FA 機器・シーケンサ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 4}
+        {"layer": "SYS", "label": "FA 機器・シーケンサ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 4, "kind": ["fa"]}
       ]
     },
     "1990s": {
@@ -26,7 +26,7 @@
         {"layer": "DEV", "label": "DRAM・マイコン・IGBT モジュール", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T10", "T17"], "va": 3}
       ],
       "fa": [
-        {"layer": "SYS", "label": "FA 機器・サーボ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 4}
+        {"layer": "SYS", "label": "FA 機器・サーボ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 4, "kind": ["fa"]}
       ]
     },
     "2000s": {
@@ -35,7 +35,7 @@
         {"layer": "DEV", "label": "IGBT モジュール・光デバイス", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T20"], "va": 4}
       ],
       "fa": [
-        {"layer": "SYS", "label": "FA 機器・自動車機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 4}
+        {"layer": "SYS", "label": "FA 機器・自動車機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 4, "kind": ["fa"]}
       ]
     },
     "2010s": {
@@ -44,7 +44,7 @@
         {"layer": "DEV", "label": "IGBT・SiC パワーモジュール", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T20"], "va": 4}
       ],
       "fa": [
-        {"layer": "SYS", "label": "FA・e-F@ctory", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T28"], "va": 4}
+        {"layer": "SYS", "label": "FA・e-F@ctory", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T28"], "va": 4, "kind": ["fa"]}
       ]
     },
     "2020s": {
@@ -53,7 +53,7 @@
         {"layer": "DEV", "label": "SiC・IGBT モジュール・光デバイス", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T20"], "va": 4}
       ],
       "fa": [
-        {"layer": "SYS", "label": "FA・自動車機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T28"], "va": 4}
+        {"layer": "SYS", "label": "FA・自動車機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T28"], "va": 4, "kind": ["fa"]}
       ]
     }
   },

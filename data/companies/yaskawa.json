@@ -12,32 +12,32 @@
   "chains": {
     "1970s": {
       "mc": [
-        {"layer": "SYS", "label": "サーボ・MOTOMAN", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 3}
+        {"layer": "SYS", "label": "サーボ・MOTOMAN", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 3, "kind": ["fa"]}
       ]
     },
     "1980s": {
       "mc": [
-        {"layer": "SYS", "label": "サーボ・インバータ・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T17"], "va": 4}
+        {"layer": "SYS", "label": "サーボ・インバータ・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T17"], "va": 4, "kind": ["fa"]}
       ]
     },
     "1990s": {
       "mc": [
-        {"layer": "SYS", "label": "サーボ・インバータ・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T17"], "va": 4}
+        {"layer": "SYS", "label": "サーボ・インバータ・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T17"], "va": 4, "kind": ["fa"]}
       ]
     },
     "2000s": {
       "mc": [
-        {"layer": "SYS", "label": "サーボ・インバータ・ロボット（半導体搬送も）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T17"], "va": 4}
+        {"layer": "SYS", "label": "サーボ・インバータ・ロボット（半導体搬送も）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T17"], "va": 4, "kind": ["fa"]}
       ]
     },
     "2010s": {
       "mc": [
-        {"layer": "SYS", "label": "サーボ・インバータ・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T17"], "va": 4}
+        {"layer": "SYS", "label": "サーボ・インバータ・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T17"], "va": 4, "kind": ["fa"]}
       ]
     },
     "2020s": {
       "mc": [
-        {"layer": "SYS", "label": "ロボット・サーボ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T17", "T25"], "va": 4},
+        {"layer": "SYS", "label": "ロボット・サーボ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T17", "T25"], "va": 4, "kind": ["fa"]},
         {"layer": "SVC", "label": "i³-Mechatronics（データ活用）", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T28"], "va": 2, "role": "captive"}
       ]
     }

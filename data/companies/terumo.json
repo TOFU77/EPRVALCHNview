@@ -13,27 +13,27 @@
   "chains": {
     "1980s": {
       "med": [
-        {"layer": "SYS", "label": "電子体温計・輸液機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T19"], "va": 3}
+        {"layer": "SYS", "label": "電子体温計・輸液機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T19"], "va": 3, "kind": ["med"]}
       ]
     },
     "1990s": {
       "med": [
-        {"layer": "SYS", "label": "カテーテル・医療機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27"], "va": 3}
+        {"layer": "SYS", "label": "カテーテル・医療機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27"], "va": 3, "kind": ["med"]}
       ]
     },
     "2000s": {
       "med": [
-        {"layer": "SYS", "label": "カテーテル・医療機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27"], "va": 4}
+        {"layer": "SYS", "label": "カテーテル・医療機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27"], "va": 4, "kind": ["med"]}
       ]
     },
     "2010s": {
       "med": [
-        {"layer": "SYS", "label": "カテーテル・血液システム", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27"], "va": 4}
+        {"layer": "SYS", "label": "カテーテル・血液システム", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27"], "va": 4, "kind": ["med"]}
       ]
     },
     "2020s": {
       "med": [
-        {"layer": "SYS", "label": "カテーテル・医療機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T19"], "va": 4}
+        {"layer": "SYS", "label": "カテーテル・医療機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T19"], "va": 4, "kind": ["med"]}
       ]
     }
   },

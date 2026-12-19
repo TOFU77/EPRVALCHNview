@@ -12,22 +12,22 @@
   "chains": {
     "2000s": {
       "cloud": [
-        {"layer": "SYS", "label": "自社設計サーバ", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 2, "buys": ["T12"]},
-        {"layer": "SVC", "label": "検索・広告", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
+        {"layer": "SYS", "label": "自社設計サーバ", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 2, "buys": ["T12"], "kind": ["server"]},
+        {"layer": "SVC", "label": "検索・広告", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "buys_kind": ["server"]}
       ]
     },
     "2010s": {
       "cloud": [
         {"layer": "DEV", "label": "TPU（自社設計）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11"], "va": 4, "note": "2015 社内投入", "own_use": true},
-        {"layer": "SYS", "label": "自社設計サーバ・TPU Pod", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T23"], "va": 3, "buys": ["T12", "T13"]},
-        {"layer": "SVC", "label": "検索・広告・Google Cloud", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5}
+        {"layer": "SYS", "label": "自社設計サーバ・TPU Pod", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T23"], "va": 3, "buys": ["T12", "T13"], "kind": ["server"]},
+        {"layer": "SVC", "label": "検索・広告・Google Cloud", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5, "buys_kind": ["server"]}
       ]
     },
     "2020s": {
       "cloud": [
         {"layer": "DEV", "label": "TPU v5・Ironwood", "acts": "RDC", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T11"], "va": 5},
-        {"layer": "SYS", "label": "TPU Pod・自社設計サーバ", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T23"], "va": 4, "buys": ["T12", "T13"]},
-        {"layer": "SVC", "label": "Gemini・Google Cloud・検索", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5, "note": "Gemini×TPU×クラウドの垂直統合（AI21）"}
+        {"layer": "SYS", "label": "TPU Pod・自社設計サーバ", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T23"], "va": 4, "buys": ["T12", "T13"], "kind": ["server"]},
+        {"layer": "SVC", "label": "Gemini・Google Cloud・検索", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5, "note": "Gemini×TPU×クラウドの垂直統合（AI21）", "buys_kind": ["server"]}
       ]
     }
   },

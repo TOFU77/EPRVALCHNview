@@ -31,7 +31,7 @@
       ],
       "cn": [
         {"layer": "DEV", "label": "Tesla V100（Tensor Core）", "acts": "RDC", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T11"], "va": 5},
-        {"layer": "SYS", "label": "DGX-1", "acts": "DPC", "in": ["semi"], "out": ["prod"], "themes": ["T11"], "va": 4, "buys": ["T12", "T13"]},
+        {"layer": "SYS", "label": "DGX-1", "acts": "DPC", "in": ["semi"], "out": ["prod"], "themes": ["T11"], "va": 4, "buys": ["T12", "T13"], "kind": ["server"]},
         {"layer": "SVC", "label": "CUDA・cuDNN", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 5, "role": "platform"}
       ]
     },
@@ -41,7 +41,7 @@
       ],
       "cn": [
         {"layer": "DEV", "label": "H100・Blackwell・Grace", "acts": "RDC", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T11", "T08"], "va": 5},
-        {"layer": "SYS", "label": "DGX・NVL72・InfiniBand/Spectrum-X", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T11", "T22"], "va": 5, "buys": ["T12", "T13"]},
+        {"layer": "SYS", "label": "DGX・NVL72・InfiniBand/Spectrum-X", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T11", "T22"], "va": 5, "buys": ["T12", "T13"], "kind": ["server"]},
         {"layer": "SVC", "label": "CUDA・DGX Cloud・NIM", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 5, "role": "platform"}
       ]
     }

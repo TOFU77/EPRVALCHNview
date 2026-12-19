@@ -12,32 +12,32 @@
   "chains": {
     "1970s": {
       "med": [
-        {"layer": "SYS", "label": "ファイバー内視鏡", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27"], "va": 4}
+        {"layer": "SYS", "label": "ファイバー内視鏡", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27"], "va": 4, "kind": ["med"]}
       ]
     },
     "1980s": {
       "med": [
-        {"layer": "SYS", "label": "ビデオ内視鏡", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T18"], "va": 5}
+        {"layer": "SYS", "label": "ビデオ内視鏡", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T18"], "va": 5, "kind": ["med"]}
       ]
     },
     "1990s": {
       "med": [
-        {"layer": "SYS", "label": "内視鏡", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T18"], "va": 5}
+        {"layer": "SYS", "label": "内視鏡", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T18"], "va": 5, "kind": ["med"]}
       ]
     },
     "2000s": {
       "med": [
-        {"layer": "SYS", "label": "内視鏡（NBI）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T18"], "va": 5}
+        {"layer": "SYS", "label": "内視鏡（NBI）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T18"], "va": 5, "kind": ["med"]}
       ]
     },
     "2010s": {
       "med": [
-        {"layer": "SYS", "label": "内視鏡（4K・3D）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T18"], "va": 5}
+        {"layer": "SYS", "label": "内視鏡（4K・3D）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T18"], "va": 5, "kind": ["med"]}
       ]
     },
     "2020s": {
       "med": [
-        {"layer": "SYS", "label": "内視鏡・AI 診断支援", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T18", "T25"], "va": 5},
+        {"layer": "SYS", "label": "内視鏡・AI 診断支援", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T27", "T18", "T25"], "va": 5, "kind": ["med"]},
         {"layer": "SVC", "label": "保守・AI 支援", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T27"], "va": 3, "role": "aftermarket"}
       ]
     }

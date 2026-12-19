@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "1.7.1",
+  "version": "1.8",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -245,6 +245,63 @@
   "microsoft",
   "amazon",
   "toyota"
+ ],
+ "kinds": [
+  {
+   "id": "pc",
+   "name": "PC"
+  },
+  {
+   "id": "server",
+   "name": "サーバ・計算機"
+  },
+  {
+   "id": "phone",
+   "name": "携帯端末"
+  },
+  {
+   "id": "telecom",
+   "name": "通信機器"
+  },
+  {
+   "id": "game",
+   "name": "ゲーム機"
+  },
+  {
+   "id": "camera",
+   "name": "カメラ・映像機器"
+  },
+  {
+   "id": "calc",
+   "name": "電卓"
+  },
+  {
+   "id": "car",
+   "name": "自動車"
+  },
+  {
+   "id": "autoparts",
+   "name": "車載部品",
+   "for": [
+    "car"
+   ]
+  },
+  {
+   "id": "med",
+   "name": "医療機器"
+  },
+  {
+   "id": "fa",
+   "name": "FA・ロボット"
+  },
+  {
+   "id": "ssd",
+   "name": "SSD",
+   "for": [
+    "pc",
+    "server"
+   ]
+  }
  ],
  "companies": [
   {
@@ -932,6 +989,36 @@
     {
      "id": "med",
      "name": "医療（内視鏡・治療機器）"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "omnivision",
+   "name": "OmniVision（豪威集団）",
+   "country": "CN",
+   "type": "ファブレス",
+   "segments": [
+    {
+     "id": "cis",
+     "name": "イメージセンサ"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "onsemi",
+   "name": "onsemi",
+   "country": "US",
+   "type": "IDM",
+   "segments": [
+    {
+     "id": "psg",
+     "name": "Power Solutions（パワー半導体）"
+    },
+    {
+     "id": "isg",
+     "name": "Intelligent Sensing（イメージセンサ）"
     }
    ],
    "status": "done"
@@ -2204,7 +2291,10 @@
      "themes": [
       "T13"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "ssd"
+     ]
     }
    ]
   },
@@ -2342,7 +2432,10 @@
      "themes": [
       "T13"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "ssd"
+     ]
     }
    ]
   },
@@ -2546,6 +2639,10 @@
      "va": 4,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "server",
+      "telecom"
      ]
     },
     {
@@ -2630,6 +2727,11 @@
      "va": 4,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "pc",
+      "server",
+      "telecom"
      ]
     },
     {
@@ -2712,6 +2814,11 @@
      "va": 3,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "pc",
+      "server",
+      "telecom"
      ]
     },
     {
@@ -2795,6 +2902,12 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "pc",
+      "server",
+      "telecom",
+      "phone"
      ]
     },
     {
@@ -2810,7 +2923,10 @@
      "themes": [
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -2984,7 +3100,10 @@
       "T13"
      ],
      "va": 2,
-     "note": "2006 SSD を載せた PC を韓国で発売"
+     "note": "2006 SSD を載せた PC を韓国で発売",
+     "kind": [
+      "ssd"
+     ]
     }
    ]
   },
@@ -3082,7 +3201,10 @@
      "themes": [
       "T13"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "ssd"
+     ]
     }
    ]
   },
@@ -3113,7 +3235,7 @@
     },
     {
      "layer": "DEV",
-     "label": "Exynos",
+     "label": "Exynos・イメージセンサ（ISOCELL）",
      "acts": "DPC",
      "in": [
       "cap",
@@ -3123,7 +3245,8 @@
       "semi"
      ],
      "themes": [
-      "T10"
+      "T10",
+      "T18"
      ],
      "va": 3
     }
@@ -3153,7 +3276,10 @@
       "T12",
       "T13"
      ],
-     "buys_from": "DEV"
+     "buys_from": "DEV",
+     "kind": [
+      "phone"
+     ]
     }
    ]
   },
@@ -3212,7 +3338,10 @@
       "T13"
      ],
      "va": 4,
-     "note": "企業向け SSD の売上シェア約32%（2026年3Q、TrendForce）"
+     "note": "企業向け SSD の売上シェア約32%（2026年3Q、TrendForce）",
+     "kind": [
+      "ssd"
+     ]
     }
    ]
   },
@@ -3243,7 +3372,7 @@
     },
     {
      "layer": "DEV",
-     "label": "Exynos",
+     "label": "Exynos・イメージセンサ（ISOCELL）",
      "acts": "DPC",
      "in": [
       "cap",
@@ -3253,7 +3382,8 @@
       "semi"
      ],
      "themes": [
-      "T10"
+      "T10",
+      "T18"
      ],
      "va": 2
     }
@@ -3283,7 +3413,10 @@
       "T12",
       "T13"
      ],
-     "buys_from": "DEV"
+     "buys_from": "DEV",
+     "kind": [
+      "phone"
+     ]
     }
    ]
   },
@@ -3498,7 +3631,10 @@
      "themes": [
       "T13"
      ],
-     "va": 2
+     "va": 2,
+     "kind": [
+      "ssd"
+     ]
     }
    ]
   },
@@ -3597,7 +3733,10 @@
       "T13"
      ],
      "va": 4,
-     "note": "企業向け SSD の売上シェア約22%で2位（2026年3Q、TrendForce）"
+     "note": "企業向け SSD の売上シェア約22%で2位（2026年3Q、TrendForce）",
+     "kind": [
+      "ssd"
+     ]
     }
    ]
   },
@@ -3659,7 +3798,10 @@
      "themes": [
       "T18"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "camera"
+     ]
     }
    ]
   },
@@ -3721,7 +3863,10 @@
      "themes": [
       "T18"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "camera"
+     ]
     }
    ]
   },
@@ -3763,7 +3908,10 @@
       "T10",
       "T11"
      ],
-     "va": 5
+     "va": 5,
+     "kind": [
+      "game"
+     ]
     },
     {
      "layer": "SVC",
@@ -3841,7 +3989,10 @@
      "themes": [
       "T18"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "camera"
+     ]
     }
    ]
   },
@@ -3900,7 +4051,10 @@
       "T10",
       "T11"
      ],
-     "va": 5
+     "va": 5,
+     "kind": [
+      "game"
+     ]
     },
     {
      "layer": "SVC",
@@ -3981,7 +4135,10 @@
      "themes": [
       "T18"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "camera"
+     ]
     }
    ]
   },
@@ -4005,7 +4162,10 @@
       "T10",
       "T11"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "game"
+     ]
     },
     {
      "layer": "SVC",
@@ -4087,7 +4247,10 @@
      "themes": [
       "T18"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "camera"
+     ]
     }
    ]
   },
@@ -4111,7 +4274,10 @@
       "T10",
       "T11"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "game"
+     ]
     },
     {
      "layer": "SVC",
@@ -4562,6 +4728,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -4649,6 +4818,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -4769,6 +4941,9 @@
      "va": 4,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -4795,6 +4970,9 @@
      "va": 3,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -4818,7 +4996,10 @@
      "themes": [
       "T10"
      ],
-     "va": 1
+     "va": 1,
+     "kind": [
+      "phone"
+     ]
     }
    ]
   },
@@ -4847,7 +5028,10 @@
       "T12",
       "T13"
      ],
-     "buys_from": "DEV"
+     "buys_from": "DEV",
+     "kind": [
+      "phone"
+     ]
     },
     {
      "layer": "SVC",
@@ -4889,6 +5073,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -4938,7 +5125,10 @@
       "T12",
       "T13"
      ],
-     "buys_from": "DEV"
+     "buys_from": "DEV",
+     "kind": [
+      "phone"
+     ]
     },
     {
      "layer": "SVC",
@@ -4980,6 +5170,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -5029,7 +5222,10 @@
       "T12",
       "T13"
      ],
-     "buys_from": "DEV"
+     "buys_from": "DEV",
+     "kind": [
+      "phone"
+     ]
     },
     {
      "layer": "SVC",
@@ -5089,6 +5285,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -5148,7 +5347,10 @@
       "T23"
      ],
      "va": 5,
-     "note": "互換性のある一族を全層内製で作る（系譜 ケース②）"
+     "note": "互換性のある一族を全層内製で作る（系譜 ケース②）",
+     "kind": [
+      "server"
+     ]
     },
     {
      "layer": "SVC",
@@ -5225,6 +5427,9 @@
      "va": 5,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -5302,6 +5507,9 @@
      "va": 5,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -5346,6 +5554,9 @@
      "note": "CPU を Intel、OS を Microsoft から調達",
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -5405,6 +5616,9 @@
      "va": 4,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -5420,7 +5634,10 @@
      "themes": [
       "T23"
      ],
-     "va": 5
+     "va": 5,
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -5446,6 +5663,9 @@
      "va": 2,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -5505,6 +5725,9 @@
      "va": 4,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -5520,7 +5743,10 @@
      "themes": [
       "T23"
      ],
-     "va": 5
+     "va": 5,
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -5547,6 +5773,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -5590,6 +5819,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -5607,7 +5839,10 @@
       "T23",
       "T11"
      ],
-     "va": 4
+     "va": 4,
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -5653,6 +5888,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -5670,7 +5908,10 @@
       "T23",
       "T11"
      ],
-     "va": 4
+     "va": 4,
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -5695,6 +5936,9 @@
      "va": 2,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -5710,7 +5954,10 @@
      "themes": [
       "T23"
      ],
-     "va": 5
+     "va": 5,
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -5755,6 +6002,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -5772,7 +6022,10 @@
       "T23",
       "T11"
      ],
-     "va": 5
+     "va": 5,
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -5816,6 +6069,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -5834,7 +6090,10 @@
       "T11"
      ],
      "va": 5,
-     "note": "Gemini×TPU×クラウドの垂直統合（AI21）"
+     "note": "Gemini×TPU×クラウドの垂直統合（AI21）",
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -5940,7 +6199,10 @@
       "T10"
      ],
      "va": 3,
-     "note": "電卓戦争：利益は川上へ（系譜 ケース⑤）"
+     "note": "電卓戦争：利益は川上へ（系譜 ケース⑤）",
+     "kind": [
+      "calc"
+     ]
     }
    ]
   },
@@ -6004,7 +6266,10 @@
      "themes": [
       "T10"
      ],
-     "va": 2
+     "va": 2,
+     "kind": [
+      "calc"
+     ]
     }
    ]
   },
@@ -6067,7 +6332,10 @@
      "themes": [
       "T10"
      ],
-     "va": 2
+     "va": 2,
+     "kind": [
+      "calc"
+     ]
     }
    ]
   },
@@ -6453,7 +6721,10 @@
      "themes": [
       "T13"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "ssd"
+     ]
     }
    ]
   },
@@ -6532,7 +6803,10 @@
       "T13"
      ],
      "va": 3,
-     "note": "企業向け SSD の売上シェア約11%で4位（2026年3Q、TrendForce）"
+     "note": "企業向け SSD の売上シェア約11%で4位（2026年3Q、TrendForce）",
+     "kind": [
+      "ssd"
+     ]
     }
    ]
   },
@@ -6706,7 +6980,10 @@
      "themes": [
       "T13"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "ssd"
+     ]
     }
    ]
   },
@@ -6765,7 +7042,10 @@
       "T13"
      ],
      "va": 4,
-     "note": "企業向け SSD の売上シェア約19%で3位（2026年3Q、TrendForce）"
+     "note": "企業向け SSD の売上シェア約19%で3位（2026年3Q、TrendForce）",
+     "kind": [
+      "ssd"
+     ]
     }
    ]
   },
@@ -7041,6 +7321,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     }
    ]
@@ -7488,7 +7771,10 @@
       "T11",
       "T10"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "game"
+     ]
     },
     {
      "layer": "SVC",
@@ -7528,7 +7814,11 @@
       "T11",
       "T10"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "game",
+      "pc"
+     ]
     },
     {
      "layer": "SVC",
@@ -7571,6 +7861,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -7587,7 +7880,10 @@
      "themes": [
       "T23"
      ],
-     "va": 4
+     "va": 4,
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -7611,7 +7907,11 @@
       "T11",
       "T10"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "game",
+      "pc"
+     ]
     },
     {
      "layer": "SVC",
@@ -7673,6 +7973,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -7690,7 +7993,10 @@
       "T23",
       "T11"
      ],
-     "va": 5
+     "va": 5,
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -7712,7 +8018,10 @@
      "themes": [
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -7759,6 +8068,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -7776,7 +8088,10 @@
       "T23",
       "T11"
      ],
-     "va": 5
+     "va": 5,
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -7825,6 +8140,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -7843,7 +8161,10 @@
       "T11"
      ],
      "va": 5,
-     "note": "チップ・クラウド・モデル提供の各層に並行して投資（AI21）"
+     "note": "チップ・クラウド・モデル提供の各層に並行して投資（AI21）",
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -7867,7 +8188,10 @@
       "T10"
      ],
      "va": 4,
-     "note": "系譜 第四章"
+     "note": "系譜 第四章",
+     "kind": [
+      "game"
+     ]
     },
     {
      "layer": "SVC",
@@ -7907,7 +8231,10 @@
       "T10",
       "T11"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "game"
+     ]
     },
     {
      "layer": "SVC",
@@ -7947,7 +8274,10 @@
       "T10",
       "T11"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "game"
+     ]
     },
     {
      "layer": "SVC",
@@ -7987,7 +8317,10 @@
       "T10",
       "T11"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "game"
+     ]
     },
     {
      "layer": "SVC",
@@ -8027,7 +8360,10 @@
       "T10",
       "T11"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "game"
+     ]
     },
     {
      "layer": "SVC",
@@ -8071,6 +8407,9 @@
      "note": "利益は CPU と OS に落ち、組立は薄利（系譜 第五章）",
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -8098,6 +8437,10 @@
      "va": 3,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "pc",
+      "server"
      ]
     }
    ]
@@ -8127,6 +8470,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -8156,6 +8502,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -8186,6 +8535,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -8213,6 +8565,9 @@
      "va": 2,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -8241,6 +8596,9 @@
      "note": "部品在庫を持たず、注文を受けてから組む",
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -8270,6 +8628,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -8297,6 +8658,9 @@
      "va": 3,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "server"
      ]
     }
    ]
@@ -8326,6 +8690,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -8354,6 +8721,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -8400,6 +8770,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -8429,6 +8802,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     }
    ]
@@ -8456,6 +8832,9 @@
      "va": 2,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -8484,6 +8863,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "pc"
      ]
     }
    ]
@@ -8513,6 +8895,10 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "pc",
+      "phone"
      ]
     }
    ]
@@ -8541,6 +8927,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     }
    ]
@@ -8571,6 +8960,10 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "pc",
+      "phone"
      ]
     }
    ]
@@ -8599,6 +8992,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     }
    ]
@@ -8793,7 +9189,10 @@
      "themes": [
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "autoparts"
+     ]
     }
    ]
   },
@@ -8849,7 +9248,10 @@
      "themes": [
       "T23"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "autoparts"
+     ]
     }
    ]
   },
@@ -8905,7 +9307,10 @@
      "themes": [
       "T23"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "autoparts"
+     ]
     }
    ]
   },
@@ -8966,7 +9371,10 @@
      "buys": [
       "T17"
      ],
-     "buys_from": "DEV"
+     "buys_from": "DEV",
+     "kind": [
+      "autoparts"
+     ]
     }
    ]
   },
@@ -9032,7 +9440,10 @@
       "T12",
       "T13"
      ],
-     "buys_from": "DEV"
+     "buys_from": "DEV",
+     "kind": [
+      "autoparts"
+     ]
     }
    ]
   },
@@ -9100,7 +9511,10 @@
       "T12",
       "T13"
      ],
-     "buys_from": "DEV"
+     "buys_from": "DEV",
+     "kind": [
+      "autoparts"
+     ]
     }
    ]
   },
@@ -9267,7 +9681,10 @@
      "themes": [
       "T24"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "fa"
+     ]
     }
    ]
   },
@@ -9289,7 +9706,10 @@
      "themes": [
       "T24"
      ],
-     "va": 5
+     "va": 5,
+     "kind": [
+      "fa"
+     ]
     }
    ]
   },
@@ -9311,7 +9731,10 @@
      "themes": [
       "T24"
      ],
-     "va": 5
+     "va": 5,
+     "kind": [
+      "fa"
+     ]
     }
    ]
   },
@@ -9333,7 +9756,10 @@
      "themes": [
       "T24"
      ],
-     "va": 5
+     "va": 5,
+     "kind": [
+      "fa"
+     ]
     }
    ]
   },
@@ -9355,7 +9781,10 @@
      "themes": [
       "T24"
      ],
-     "va": 5
+     "va": 5,
+     "kind": [
+      "fa"
+     ]
     },
     {
      "layer": "SVC",
@@ -9395,7 +9824,10 @@
       "T24",
       "T25"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "fa"
+     ]
     },
     {
      "layer": "SVC",
@@ -9600,6 +10032,9 @@
      "va": 4,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -9682,6 +10117,9 @@
      "va": 4,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -9764,6 +10202,10 @@
      "va": 3,
      "buys": [
       "T12"
+     ],
+     "kind": [
+      "server",
+      "pc"
      ]
     },
     {
@@ -9779,7 +10221,10 @@
      "themes": [
       "T23"
      ],
-     "va": 4
+     "va": 4,
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -9846,6 +10291,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -9861,7 +10309,10 @@
      "themes": [
       "T23"
      ],
-     "va": 4
+     "va": 4,
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -9946,6 +10397,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -9962,7 +10416,10 @@
      "themes": [
       "T23"
      ],
-     "va": 4
+     "va": 4,
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -10006,6 +10463,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -10024,7 +10484,10 @@
       "T28",
       "T21"
      ],
-     "va": 4
+     "va": 4,
+     "buys_kind": [
+      "server"
+     ]
     }
    ]
   },
@@ -10803,7 +11266,10 @@
      "themes": [
       "T24"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "fa"
+     ]
     }
    ]
   },
@@ -10866,7 +11332,10 @@
      "themes": [
       "T24"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "fa"
+     ]
     }
    ]
   },
@@ -10929,7 +11398,10 @@
      "themes": [
       "T24"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "fa"
+     ]
     }
    ]
   },
@@ -10994,7 +11466,10 @@
       "T24",
       "T28"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "fa"
+     ]
     }
    ]
   },
@@ -11059,7 +11534,10 @@
       "T24",
       "T28"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "fa"
+     ]
     }
    ]
   },
@@ -11082,7 +11560,10 @@
       "T24",
       "T25"
      ],
-     "va": 1
+     "va": 1,
+     "kind": [
+      "fa"
+     ]
     },
     {
      "layer": "SVC",
@@ -11121,7 +11602,11 @@
      "themes": [
       "T22"
      ],
-     "va": 3
+     "va": 3,
+     "buys_kind": [
+      "server",
+      "telecom"
+     ]
     }
    ]
   },
@@ -11144,7 +11629,11 @@
       "T22",
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys_kind": [
+      "server",
+      "telecom"
+     ]
     }
    ]
   },
@@ -11168,7 +11657,11 @@
       "T22",
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys_kind": [
+      "server",
+      "telecom"
+     ]
     }
    ]
   },
@@ -11193,7 +11686,11 @@
       "T20",
       "T29"
      ],
-     "va": 3
+     "va": 3,
+     "buys_kind": [
+      "server",
+      "telecom"
+     ]
     }
    ]
   },
@@ -11215,7 +11712,10 @@
      "themes": [
       "T27"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "med"
+     ]
     }
    ]
   },
@@ -11238,7 +11738,10 @@
       "T27",
       "T18"
      ],
-     "va": 5
+     "va": 5,
+     "kind": [
+      "med"
+     ]
     }
    ]
   },
@@ -11261,7 +11764,10 @@
       "T27",
       "T18"
      ],
-     "va": 5
+     "va": 5,
+     "kind": [
+      "med"
+     ]
     }
    ]
   },
@@ -11284,7 +11790,10 @@
       "T27",
       "T18"
      ],
-     "va": 5
+     "va": 5,
+     "kind": [
+      "med"
+     ]
     }
    ]
   },
@@ -11307,7 +11816,10 @@
       "T27",
       "T18"
      ],
-     "va": 5
+     "va": 5,
+     "kind": [
+      "med"
+     ]
     }
    ]
   },
@@ -11331,7 +11843,10 @@
       "T18",
       "T25"
      ],
-     "va": 5
+     "va": 5,
+     "kind": [
+      "med"
+     ]
     },
     {
      "layer": "SVC",
@@ -11348,6 +11863,328 @@
      ],
      "va": 3,
      "role": "aftermarket"
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "omnivision",
+   "segment": "cis",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "CMOS イメージセンサ",
+     "acts": "RDC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T18"
+     ],
+     "va": 1,
+     "note": "1995 創業"
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "omnivision",
+   "segment": "cis",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "携帯電話向け CMOS イメージセンサ",
+     "acts": "RDC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T18"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "omnivision",
+   "segment": "cis",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "スマホ・車載イメージセンサ（裏面照射）",
+     "acts": "RDC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T18"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "omnivision",
+   "segment": "cis",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "車載・スマホ向けイメージセンサ",
+     "acts": "RDC",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T18"
+     ],
+     "va": 4,
+     "note": "車載で onsemi に次ぐ2位（2023年、TechInsights）。その後に首位とする集計もある（Yole、2025年）"
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "onsemi",
+   "segment": "psg",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ（Motorola から独立）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 2,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "個別半導体・電源 IC",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T15"
+     ],
+     "va": 2
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "onsemi",
+   "segment": "psg",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 2,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "個別半導体・電源 IC",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T15"
+     ],
+     "va": 2
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "onsemi",
+   "segment": "psg",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "自社ファブ（Fairchild を統合）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool",
+      "svc"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "IGBT・MOSFET・電源 IC",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T15"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "onsemi",
+   "segment": "isg",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "車載イメージセンサ（Aptina）",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T18"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "onsemi",
+   "segment": "psg",
+   "blocks": [
+    {
+     "layer": "MAT",
+     "label": "SiC 結晶・基板（GTAT）",
+     "acts": "RPMQ",
+     "in": [
+      "mat"
+     ],
+     "out": [
+      "mat"
+     ],
+     "themes": [
+      "T01",
+      "T17"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "MFG",
+     "label": "SiC・300mm ファブ",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool",
+      "svc"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04",
+      "T17"
+     ],
+     "va": 4,
+     "mfg": "litho depo etch cmp impl dice bond pkg test yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "SiC・IGBT パワー半導体",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T17",
+      "T15"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "onsemi",
+   "segment": "isg",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "車載・産業向けイメージセンサ",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T18",
+      "T25"
+     ],
+     "va": 4,
+     "note": "車載イメージセンサで2023年に4割超の首位（TechInsights）"
     }
    ]
   },
@@ -11370,7 +12207,11 @@
       "T24",
       "T08"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "fa",
+      "pc"
+     ]
     },
     {
      "layer": "SVC",
@@ -11470,6 +12311,9 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
      ]
     },
     {
@@ -12476,7 +13320,11 @@
      "themes": [
       "T22"
      ],
-     "va": 3
+     "va": 3,
+     "buys_kind": [
+      "phone",
+      "telecom"
+     ]
     }
    ]
   },
@@ -12499,7 +13347,11 @@
      "themes": [
       "T22"
      ],
-     "va": 4
+     "va": 4,
+     "buys_kind": [
+      "phone",
+      "telecom"
+     ]
     }
    ]
   },
@@ -12527,6 +13379,12 @@
      "buys": [
       "T12",
       "T13"
+     ],
+     "kind": [
+      "server"
+     ],
+     "buys_kind": [
+      "server"
      ]
     },
     {
@@ -12544,7 +13402,12 @@
       "T22",
       "T11"
      ],
-     "va": 4
+     "va": 4,
+     "buys_kind": [
+      "phone",
+      "telecom",
+      "server"
+     ]
     }
    ]
   },
@@ -12968,7 +13831,10 @@
       "T27",
       "T19"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "med"
+     ]
     }
    ]
   },
@@ -12990,7 +13856,10 @@
      "themes": [
       "T27"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "med"
+     ]
     }
    ]
   },
@@ -13012,7 +13881,10 @@
      "themes": [
       "T27"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "med"
+     ]
     }
    ]
   },
@@ -13034,7 +13906,10 @@
      "themes": [
       "T27"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "med"
+     ]
     }
    ]
   },
@@ -13057,7 +13932,10 @@
       "T27",
       "T19"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "med"
+     ]
     }
    ]
   },
@@ -13296,7 +14174,10 @@
      "themes": [
       "T23"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "car"
+     ]
     }
    ]
   },
@@ -13318,7 +14199,10 @@
      "themes": [
       "T23"
      ],
-     "va": 5
+     "va": 5,
+     "kind": [
+      "car"
+     ]
     }
    ]
   },
@@ -13379,7 +14263,10 @@
      "buys": [
       "T17"
      ],
-     "buys_from": "DEV"
+     "buys_from": "DEV",
+     "kind": [
+      "car"
+     ]
     }
    ]
   },
@@ -13440,7 +14327,10 @@
      "buys": [
       "T17"
      ],
-     "buys_from": "DEV"
+     "buys_from": "DEV",
+     "kind": [
+      "car"
+     ]
     }
    ]
   },
@@ -13506,7 +14396,10 @@
       "T12",
       "T13"
      ],
-     "buys_from": "DEV"
+     "buys_from": "DEV",
+     "kind": [
+      "car"
+     ]
     }
    ]
   },
@@ -13536,7 +14429,10 @@
       "T12",
       "T13"
      ],
-     "buys_from": "DEV"
+     "buys_from": "DEV",
+     "kind": [
+      "car"
+     ]
     },
     {
      "layer": "SVC",
@@ -13574,7 +14470,10 @@
      "themes": [
       "T24"
      ],
-     "va": 3
+     "va": 3,
+     "kind": [
+      "fa"
+     ]
     }
    ]
   },
@@ -13597,7 +14496,10 @@
       "T24",
       "T17"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "fa"
+     ]
     }
    ]
   },
@@ -13620,7 +14522,10 @@
       "T24",
       "T17"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "fa"
+     ]
     }
    ]
   },
@@ -13643,7 +14548,10 @@
       "T24",
       "T17"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "fa"
+     ]
     }
    ]
   },
@@ -13666,7 +14574,10 @@
       "T24",
       "T17"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "fa"
+     ]
     }
    ]
   },
@@ -13690,7 +14601,10 @@
       "T17",
       "T25"
      ],
-     "va": 4
+     "va": 4,
+     "kind": [
+      "fa"
+     ]
     },
     {
      "layer": "SVC",
@@ -15070,6 +15984,13 @@
    "note": "ソニー・オリンパスメディカル"
   },
   {
+   "decade": "2010s",
+   "from": "tsmc.fdy:MFG",
+   "to": "omnivision.cis:DEV",
+   "flow": "cap",
+   "note": "裏面照射センサを共同開発"
+  },
+  {
    "decade": "2020s",
    "from": "tsmc.fdy:MFG",
    "to": "pfn.ai:DEV",
@@ -15714,6 +16635,16 @@
   },
   {
    "decade": "1990s",
+   "company": "onsemi",
+   "year": 1999,
+   "segment": "psg",
+   "layer": "DEV",
+   "move": "OUTSOURCE",
+   "dir": 1,
+   "title": "Motorola の標準品部門から独立"
+  },
+  {
+   "decade": "1990s",
    "company": "sumco",
    "year": 1999,
    "segment": "si",
@@ -16294,6 +17225,16 @@
   },
   {
    "decade": "2010s",
+   "company": "onsemi",
+   "year": 2014,
+   "segment": "isg",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Aptina を買収（イメージセンサ）"
+  },
+  {
+   "decade": "2010s",
    "company": "intel",
    "year": 2015,
    "segment": "dc",
@@ -16416,6 +17357,16 @@
   },
   {
    "decade": "2010s",
+   "company": "onsemi",
+   "year": 2016,
+   "segment": "psg",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Fairchild を買収（パワー半導体）"
+  },
+  {
+   "decade": "2010s",
    "company": "samsung",
    "year": 2017,
    "segment": "fdy",
@@ -16494,6 +17445,16 @@
    "move": "INSOURCE",
    "dir": 1,
    "title": "MN-Core を自社設計"
+  },
+  {
+   "decade": "2010s",
+   "company": "omnivision",
+   "year": 2019,
+   "segment": "cis",
+   "layer": "DEV",
+   "move": "IN",
+   "dir": 1,
+   "title": "Will Semiconductor（中国）の傘下に入る"
   },
   {
    "decade": "2010s",
@@ -16679,6 +17640,16 @@
   },
   {
    "decade": "2020s",
+   "company": "onsemi",
+   "year": 2021,
+   "segment": "psg",
+   "layer": "MAT",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "GT Advanced Technologies を買収（SiC 結晶）"
+  },
+  {
+   "decade": "2020s",
    "company": "pconnect",
    "year": 2021,
    "segment": "gemba",
@@ -16850,6 +17821,16 @@
    "move": "OUT",
    "dir": -1,
    "title": "科学事業（エビデント）を売却し医療に絞る"
+  },
+  {
+   "decade": "2020s",
+   "company": "onsemi",
+   "year": 2023,
+   "segment": "psg",
+   "layer": "MFG",
+   "move": "IN",
+   "dir": 1,
+   "title": "GlobalFoundries の300mm 工場を取得"
   },
   {
    "decade": "2020s",

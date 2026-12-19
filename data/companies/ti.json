@@ -22,7 +22,7 @@
         {"layer": "DEV", "label": "電卓チップ・TMS1000 マイコン", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T15"], "va": 4}
       ],
       "calc": [
-        {"layer": "SYS", "label": "電卓（TI-30）", "acts": "DPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 3, "note": "電卓戦争：利益は川上へ（系譜 ケース⑤）"}
+        {"layer": "SYS", "label": "電卓（TI-30）", "acts": "DPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 3, "note": "電卓戦争：利益は川上へ（系譜 ケース⑤）", "kind": ["calc"]}
       ]
     },
     "1980s": {
@@ -31,7 +31,7 @@
         {"layer": "DEV", "label": "DSP（TMS320）・DRAM", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T10", "T12"], "va": 4}
       ],
       "calc": [
-        {"layer": "SYS", "label": "電卓・教育機器", "acts": "DPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 2}
+        {"layer": "SYS", "label": "電卓・教育機器", "acts": "DPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 2, "kind": ["calc"]}
       ]
     },
     "1990s": {
@@ -40,7 +40,7 @@
         {"layer": "DEV", "label": "DSP・携帯ベースバンド", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T22"], "va": 5}
       ],
       "calc": [
-        {"layer": "SYS", "label": "関数電卓・グラフ電卓", "acts": "DPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 2}
+        {"layer": "SYS", "label": "関数電卓・グラフ電卓", "acts": "DPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 2, "kind": ["calc"]}
       ]
     },
     "2000s": {

@@ -15,42 +15,42 @@
       "auto": [
         {"layer": "MFG", "label": "自社 IC ラインを持つ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "車載 IC", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15"], "va": 2, "own_use": true},
-        {"layer": "SYS", "label": "エンジン制御 ECU", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23"], "va": 3}
+        {"layer": "SYS", "label": "エンジン制御 ECU", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23"], "va": 3, "kind": ["autoparts"]}
       ]
     },
     "1980s": {
       "auto": [
         {"layer": "MFG", "label": "自社 IC ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "車載 IC・センサ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T19"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "ECU・車載部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23"], "va": 4}
+        {"layer": "SYS", "label": "ECU・車載部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23"], "va": 4, "kind": ["autoparts"]}
       ]
     },
     "1990s": {
       "auto": [
         {"layer": "MFG", "label": "自社 IC ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "車載 IC・センサ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T19"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "ECU・車載部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23"], "va": 4}
+        {"layer": "SYS", "label": "ECU・車載部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23"], "va": 4, "kind": ["autoparts"]}
       ]
     },
     "2000s": {
       "auto": [
         {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "車載 IC・センサ・パワー", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T19", "T17"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "ECU・HV 部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23"], "va": 4, "buys": ["T17"], "buys_from": "DEV"}
+        {"layer": "SYS", "label": "ECU・HV 部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23"], "va": 4, "buys": ["T17"], "buys_from": "DEV", "kind": ["autoparts"]}
       ]
     },
     "2010s": {
       "auto": [
         {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "車載 IC・センサ・パワー", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T19", "T17"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "ECU・ADAS 部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23", "T25"], "va": 4, "buys": ["T18", "T17", "T12", "T13"], "buys_from": "DEV"}
+        {"layer": "SYS", "label": "ECU・ADAS 部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23", "T25"], "va": 4, "buys": ["T18", "T17", "T12", "T13"], "buys_from": "DEV", "kind": ["autoparts"]}
       ]
     },
     "2020s": {
       "auto": [
         {"layer": "MFG", "label": "自社ファブ（旧トヨタ広瀬を統合）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "パワー半導体・車載 SoC・センサ", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T17", "T15", "T19"], "va": 4, "own_use": true},
-        {"layer": "SYS", "label": "電動化・ADAS 部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23", "T25"], "va": 4, "buys": ["T18", "T17", "T12", "T13"], "buys_from": "DEV"}
+        {"layer": "SYS", "label": "電動化・ADAS 部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23", "T25"], "va": 4, "buys": ["T18", "T17", "T12", "T13"], "buys_from": "DEV", "kind": ["autoparts"]}
       ]
     }
   },

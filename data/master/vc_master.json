@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "1.7.1",
+  "version": "1.8",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -277,5 +277,62 @@
   "microsoft",
   "amazon",
   "toyota"
+ ],
+ "kinds": [
+  {
+   "id": "pc",
+   "name": "PC"
+  },
+  {
+   "id": "server",
+   "name": "サーバ・計算機"
+  },
+  {
+   "id": "phone",
+   "name": "携帯端末"
+  },
+  {
+   "id": "telecom",
+   "name": "通信機器"
+  },
+  {
+   "id": "game",
+   "name": "ゲーム機"
+  },
+  {
+   "id": "camera",
+   "name": "カメラ・映像機器"
+  },
+  {
+   "id": "calc",
+   "name": "電卓"
+  },
+  {
+   "id": "car",
+   "name": "自動車"
+  },
+  {
+   "id": "autoparts",
+   "name": "車載部品",
+   "for": [
+    "car"
+   ]
+  },
+  {
+   "id": "med",
+   "name": "医療機器"
+  },
+  {
+   "id": "fa",
+   "name": "FA・ロボット"
+  },
+  {
+   "id": "ssd",
+   "name": "SSD",
+   "for": [
+    "pc",
+    "server"
+   ]
+  }
  ]
 }

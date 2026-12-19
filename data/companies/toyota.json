@@ -13,38 +13,38 @@
   "chains": {
     "1970s": {
       "auto": [
-        {"layer": "SYS", "label": "自動車", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4}
+        {"layer": "SYS", "label": "自動車", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4, "kind": ["car"]}
       ]
     },
     "1980s": {
       "auto": [
-        {"layer": "SYS", "label": "自動車（車載半導体の内製に着手）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 5}
+        {"layer": "SYS", "label": "自動車（車載半導体の内製に着手）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 5, "kind": ["car"]}
       ]
     },
     "1990s": {
       "auto": [
         {"layer": "MFG", "label": "広瀬工場（車載半導体）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "パワー半導体（IGBT）・制御 IC", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "自動車・プリウス", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 5, "buys": ["T17"], "buys_from": "DEV"}
+        {"layer": "SYS", "label": "自動車・プリウス", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 5, "buys": ["T17"], "buys_from": "DEV", "kind": ["car"]}
       ]
     },
     "2000s": {
       "auto": [
         {"layer": "MFG", "label": "広瀬工場（車載半導体）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "HV 用パワー半導体・PCU", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "自動車（HV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 5, "buys": ["T17"], "buys_from": "DEV"}
+        {"layer": "SYS", "label": "自動車（HV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 5, "buys": ["T17"], "buys_from": "DEV", "kind": ["car"]}
       ]
     },
     "2010s": {
       "auto": [
         {"layer": "MFG", "label": "広瀬工場（SiC 試作）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "HV 用パワー半導体・PCU", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "自動車（HV・FCV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T26"], "va": 5, "buys": ["T18", "T17", "T12", "T13"], "buys_from": "DEV"}
+        {"layer": "SYS", "label": "自動車（HV・FCV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T26"], "va": 5, "buys": ["T18", "T17", "T12", "T13"], "buys_from": "DEV", "kind": ["car"]}
       ]
     },
     "2020s": {
       "auto": [
-        {"layer": "SYS", "label": "自動車（電動化・SDV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T25"], "va": 5, "buys": ["T18", "T17", "T12", "T13"], "buys_from": "DEV"},
+        {"layer": "SYS", "label": "自動車（電動化・SDV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T25"], "va": 5, "buys": ["T18", "T17", "T12", "T13"], "buys_from": "DEV", "kind": ["car"]},
         {"layer": "SVC", "label": "コネクティッド・Arene（車載ソフト）", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "role": "captive"}
       ]
     }

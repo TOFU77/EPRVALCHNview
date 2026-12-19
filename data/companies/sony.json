@@ -18,7 +18,7 @@
         {"layer": "DEV", "label": "CCDイメージセンサ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T18"], "va": 3}
       ],
       "et": [
-        {"layer": "SYS", "label": "ハンディカム", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T18"], "va": 4}
+        {"layer": "SYS", "label": "ハンディカム", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T18"], "va": 4, "kind": ["camera"]}
       ]
     },
     "1990s": {
@@ -27,11 +27,11 @@
         {"layer": "DEV", "label": "CCD（デジカメ向け）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T18"], "va": 4}
       ],
       "et": [
-        {"layer": "SYS", "label": "デジタルカメラ・ビデオ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T18"], "va": 4}
+        {"layer": "SYS", "label": "デジタルカメラ・ビデオ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T18"], "va": 4, "kind": ["camera"]}
       ],
       "gns": [
         {"layer": "DEV", "label": "PlayStation 用 LSI（共同設計）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "PlayStation", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 5},
+        {"layer": "SYS", "label": "PlayStation", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 5, "kind": ["game"]},
         {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "role": "captive"}
       ]
     },
@@ -41,12 +41,12 @@
         {"layer": "DEV", "label": "CMOSイメージセンサ（裏面照射）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T18"], "va": 4}
       ],
       "et": [
-        {"layer": "SYS", "label": "デジタルカメラ・テレビ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T18"], "va": 3}
+        {"layer": "SYS", "label": "デジタルカメラ・テレビ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T18"], "va": 3, "kind": ["camera"]}
       ],
       "gns": [
         {"layer": "MFG", "label": "長崎で Emotion Engine・Cell を製造", "acts": "PMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "Emotion Engine・Cell（東芝・IBM と共同）", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 4, "own_use": true},
-        {"layer": "SYS", "label": "PlayStation 2・PlayStation 3", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 5},
+        {"layer": "SYS", "label": "PlayStation 2・PlayStation 3", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 5, "kind": ["game"]},
         {"layer": "SVC", "label": "PlayStation Network", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "role": "captive"}
       ]
     },
@@ -56,10 +56,10 @@
         {"layer": "DEV", "label": "積層型CMOSセンサ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T18"], "va": 5, "note": "周縁の必要が本流の方法になる（系譜 別⑩）"}
       ],
       "et": [
-        {"layer": "SYS", "label": "αカメラ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T18"], "va": 3}
+        {"layer": "SYS", "label": "αカメラ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T18"], "va": 3, "kind": ["camera"]}
       ],
       "gns": [
-        {"layer": "SYS", "label": "PlayStation 4（AMD APU）", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
+        {"layer": "SYS", "label": "PlayStation 4（AMD APU）", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4, "kind": ["game"]},
         {"layer": "SVC", "label": "PlayStation Network・PS Plus", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "captive"}
       ]
     },
@@ -69,10 +69,10 @@
         {"layer": "DEV", "label": "積層CMOS・車載センサ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T18", "T25"], "va": 5}
       ],
       "et": [
-        {"layer": "SYS", "label": "αカメラ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T18"], "va": 3}
+        {"layer": "SYS", "label": "αカメラ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T18"], "va": 3, "kind": ["camera"]}
       ],
       "gns": [
-        {"layer": "SYS", "label": "PlayStation 5", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4},
+        {"layer": "SYS", "label": "PlayStation 5", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 4, "kind": ["game"]},
         {"layer": "SVC", "label": "PlayStation Network・PS Plus", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "captive"}
       ]
     }

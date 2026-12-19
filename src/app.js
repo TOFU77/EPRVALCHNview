@@ -169,12 +169,20 @@ const ownUseNote = x => !x.own_use ? "" : `<div class="hint ownuse">${withheld(x
   : "自社向けのチップを外販した場合（if）の顧客候補を含みます。"}</div>`;
 // サービス列の「データ・サービス」の行き先：platform（ソフト）は機器とサービスへ、aftermarket（保守）は工場へ、
 // 運営型のサービス（クラウド・通信・SI）は他のサービスへだけ渡る（PC やサーバに「差さる」のはソフトだけ）
+// 製品の種別（kind：自動車・PC・サーバ・携帯端末など）。完成品は、その種別を買う相手（buys_kind）にだけ渡る
+const KIND = Object.fromEntries(DATA.kinds.map(k => [k.id, k.name]));
+const KIND_FOR = Object.fromEntries(DATA.kinds.filter(k => k.for).map(k => [k.id, k.for]));   // 売り先の製品が決まっている部品（車載部品 → 自動車、SSD → PC・サーバ）
+const meets = (a, b) => (a || []).some(k => (b || []).includes(k));
 const canSell = (seller, buyer, f) => {
+  if (f === "semi" && (seller.kind || []).some(k => KIND_FOR[k])) return seller.kind.some(k => meets(KIND_FOR[k], buyer.kind));
+  if (f === "prod" && seller.kind && buyer.buys_kind) return meets(seller.kind, buyer.buys_kind);
   if (f !== "svc" || seller.layer !== "SVC") return true;
   if (seller.role === "platform") return buyer.layer === "SYS" || buyer.layer === "SVC";
   if (seller.role === "aftermarket") return buyer.layer === "MFG";
   return buyer.layer === "SVC";
 };
+// 種別の無いブロック（チップなど）は、どちらかの主テーマ（先頭）を相手も持つときに同業とみなす。脇のテーマだけの重なりは同業としない
+const sameTrade = (a, b) => (a.themes || []).includes((b.themes || [])[0]) || (b.themes || []).includes((a.themes || [])[0]);
 function partnersOf(sel, chains) {
   const all = chains.flatMap(ch => ch.blocks.filter(b => !b.ifRemoved));
   const links = DATA.links.filter(l => l.decade === S.decade);
@@ -193,8 +201,9 @@ function partnersOf(sel, chains) {
     const down = [...new Set(sellOut(sel).filter(f => buyIn(b).includes(f) && canSell(sel, b, f)))];   // sel が b に供給できる
     const lk = linked.get(b.key);
     // 同じ階層で主入力・主出力が同じ相手は、取引先ではなく競合として分ける（形が「かみ合わない」相手なので、先に判定する）
-    // 競合は、さらに大テーマが 1 つ以上重なる相手に限る（同じ形でも別の技術なら競合とみなさない）
-    const rival = !lk && b.layer === sel.layer && b.in[0] === sel.in[0] && b.out[0] === sel.out[0] && (b.role || "") === (sel.role || "") && (b.themes || []).some(t => selThemes.has(t));
+    // 競合は、さらに製品の種別（種別の無いブロックは主な大テーマ）が重なる相手に限る（車とサーバ、メモリと GPU は競合とみなさない）
+    const rival = !lk && b.layer === sel.layer && b.in[0] === sel.in[0] && b.out[0] === sel.out[0] && (b.role || "") === (sel.role || "") &&
+      (b.kind && sel.kind ? meets(b.kind, sel.kind) : sameTrade(b, sel));
     if (!up.length && !down.length && !lk && !rival) return;
     // buys（部材として買うテーマ：PC・サーバのメモリなど）は、その部材を売る相手とだけ突き合わせる。競合の判定には使わない
     // buys_from: "DEV" の買い手（スマートフォン）は、チップだけを買い、SSD などの完成した部品は買わない
@@ -564,7 +573,7 @@ function renderRight(sel, partners, chains, evs) {
   let h = `<button class="pclose" data-desel="1" aria-label="選択を外す">×</button><h2>${esc(sel.label)}</h2><button class="forceslink" data-forces="1">5つの力で見る ›</button><div class="sub">${esc(c.name)}｜${esc(sg.name)}｜${S.decade}｜${esc(LAYER[sel.layer].name)}</div>`;
   if (sel.ifAdopt) h += `<div class="note">if：${esc(blockName(Object.assign({company: sel.ifAdopt.split(".")[0]}, findRawBlock(S.decade, sel.ifAdopt))))} を取り込んだ仮説のブロック</div>`;
   if (sel.note) h += `<div class="note">${esc(sel.note)}</div>`;
-  h += `<div class="kv"><b>主活動</b><span>${(sel.acts || "").split("").map(a => esc(ACT[a].name)).join("・") || "—"}</span>` +
+  h += `<div class="kv">${sel.kind ? `<b>製品の種別</b><span>${sel.kind.map(k => esc(KIND[k])).join("・")}</span>` : ""}<b>主活動</b><span>${(sel.acts || "").split("").map(a => esc(ACT[a].name)).join("・") || "—"}</span>` +
     `<b>入力</b><span>${flowTags(sel.in, sel.ifIn)}</span><b>出力</b><span>${flowTags(sel.out, sel.ifOut)}</span>` +
     `<b>付加価値</b><span>${"■".repeat(sel.va)}${"□".repeat(5 - sel.va)}${sel.ifVa ? "（if " + (sel.ifVa > 0 ? "+" : "") + sel.ifVa + "）" : ""}</span>`;
   if (sel.mfg) h += `<b>自社工程</b><span>${sel.mfg.split(/\s+/).map(s => esc(DATA.mfgSteps.find(m => m.id === s).name)).join("・")}</span>`;
@@ -604,7 +613,7 @@ function renderRight(sel, partners, chains, evs) {
   h += `<h4>接続済み（${L.length}）</h4>` + (L.length ? `<ul class="plist">${L.map(p => li(p, "linked")).join("")}</ul>` : `<div class="hint">この年代の接続データはありません。</div>`);
   h += ownUseNote(sel);
   h += `<h4>未接続の有力候補（${C.length}）</h4><div class="hint">形が合い、大テーマか工程も重なる相手（線は上位10件）。</div>` + (C.length ? `<ul class="plist">${C.slice(0, 14).map(p => li(p, "cand")).join("")}</ul>` : "");
-  if (Rv.length) h += `<h4>同じ形の競合（${Rv.length}）</h4><div class="hint">同じ階層で、入れるもの・出すものが同じ相手。</div><ul class="plist">${Rv.slice(0, 10).map(p => li(p, "rival")).join("")}</ul>`;
+  if (Rv.length) h += `<h4>同じ形の競合（${Rv.length}）</h4><div class="hint">同じ階層で、入れるもの・出すものと、製品の種別（または大テーマ）が同じ相手。</div><ul class="plist">${Rv.slice(0, 10).map(p => li(p, "rival")).join("")}</ul>`;
   if (!S.onlyTheme && Wk.length) h += `<h4>形だけ合う相手（${Wk.length}）</h4><ul class="plist">${Wk.slice(0, 8).map(p => li(p, "weak")).join("")}</ul>`;
   // if レバー
   const f = ifOf(S.decade, sel.ck) || {};

@@ -1,0 +1,53 @@
+{
+  "id": "onsemi",
+  "name": "onsemi",
+  "country": "US",
+  "type": "IDM",
+  "status": "done",
+  "segments": [
+    {"id": "psg", "name": "Power Solutions（パワー半導体）"},
+    {"id": "isg", "name": "Intelligent Sensing（イメージセンサ）"}
+  ],
+  "sources": ["https://onsemi.com/company/about-onsemi/company-history", "https://en.wikipedia.org/wiki/Onsemi", "https://www.techinsights.com/blog/automotive-image-sensor-market-share-2023-onsemi-leads-over-40-share"],
+  "memo": ["要確認：現在の報告セグメントの名前。アナログのセグメントは載せていない", "要確認：イメージセンサの製造（自社・委託の分担）。デバイスだけを置いた"],
+  "chains": {
+    "1990s": {
+      "psg": [
+        {"layer": "MFG", "label": "自社ファブ（Motorola から独立）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "個別半導体・電源 IC", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 2}
+      ]
+    },
+    "2000s": {
+      "psg": [
+        {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "個別半導体・電源 IC", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 2}
+      ]
+    },
+    "2010s": {
+      "psg": [
+        {"layer": "MFG", "label": "自社ファブ（Fairchild を統合）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "IGBT・MOSFET・電源 IC", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 3}
+      ],
+      "isg": [
+        {"layer": "DEV", "label": "車載イメージセンサ（Aptina）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T18"], "va": 4}
+      ]
+    },
+    "2020s": {
+      "psg": [
+        {"layer": "MAT", "label": "SiC 結晶・基板（GTAT）", "acts": "RPMQ", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T17"], "va": 3},
+        {"layer": "MFG", "label": "SiC・300mm ファブ", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
+        {"layer": "DEV", "label": "SiC・IGBT パワー半導体", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 4}
+      ],
+      "isg": [
+        {"layer": "DEV", "label": "車載・産業向けイメージセンサ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T18", "T25"], "va": 4, "note": "車載イメージセンサで2023年に4割超の首位（TechInsights）"}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1999, "segment": "psg", "layer": "DEV", "move": "OUTSOURCE", "dir": 1, "title": "Motorola の標準品部門から独立"},
+    {"year": 2014, "segment": "isg", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Aptina を買収（イメージセンサ）"},
+    {"year": 2016, "segment": "psg", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Fairchild を買収（パワー半導体）"},
+    {"year": 2021, "segment": "psg", "layer": "MAT", "move": "INSOURCE", "dir": 1, "title": "GT Advanced Technologies を買収（SiC 結晶）"},
+    {"year": 2023, "segment": "psg", "layer": "MFG", "move": "IN", "dir": 1, "title": "GlobalFoundries の300mm 工場を取得"}
+  ]
+}

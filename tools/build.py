@@ -72,6 +72,14 @@ def validate(d):
                 errs.append(f'{where}:{b["layer"]} buys は themes と重ねず、部品・チップを買うブロックだけに付ける')
             if "buys_from" in b and (b["buys_from"] not in layers or not b.get("buys")):
                 errs.append(f'{where}:{b["layer"]} buys_from は buys と一緒に、階層の id で書く')
+            kinds = {k["id"] for k in d["kinds"]}
+            for key in ("kind", "buys_kind"):
+                if key in b and (not b[key] or set(b[key]) - kinds):
+                    errs.append(f'{where}:{b["layer"]} {key} は vc_master.json の kinds から選ぶ')
+            if b["layer"] == "SYS" and b["out"][0] in ("prod", "semi") and not b.get("kind"):
+                errs.append(f'{where}:SYS 製品の種別 kind が無い')
+            if "prod" in b["in"] and not b.get("role") and not b.get("buys_kind"):
+                errs.append(f'{where}:{b["layer"]} 買う完成品の種別 buys_kind が無い')
             if b.get("own_use"):
                 if b["layer"] != "DEV" or "semi" not in b["out"]:
                     errs.append(f'{where}:{b["layer"]} own_use は部品・チップを出すデバイスのブロックだけ')

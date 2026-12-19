@@ -13,22 +13,22 @@
   "chains": {
     "1990s": {
       "ict": [
-        {"layer": "SVC", "label": "長距離・国際通信", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T22"], "va": 3}
+        {"layer": "SVC", "label": "長距離・国際通信", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T22"], "va": 3, "buys_kind": ["server", "telecom"]}
       ]
     },
     "2000s": {
       "ict": [
-        {"layer": "SVC", "label": "法人ネットワーク・データセンター", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T22", "T23"], "va": 3}
+        {"layer": "SVC", "label": "法人ネットワーク・データセンター", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T22", "T23"], "va": 3, "buys_kind": ["server", "telecom"]}
       ]
     },
     "2010s": {
       "ict": [
-        {"layer": "SVC", "label": "クラウド・データセンター", "acts": "DCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T22", "T23"], "va": 3}
+        {"layer": "SVC", "label": "クラウド・データセンター", "acts": "DCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T22", "T23"], "va": 3, "buys_kind": ["server", "telecom"]}
       ]
     },
     "2020s": {
       "ict": [
-        {"layer": "SVC", "label": "法人 ICT・IOWN（光電融合）", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T22", "T20", "T29"], "va": 3}
+        {"layer": "SVC", "label": "法人 ICT・IOWN（光電融合）", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T22", "T20", "T29"], "va": 3, "buys_kind": ["server", "telecom"]}
       ]
     }
   },

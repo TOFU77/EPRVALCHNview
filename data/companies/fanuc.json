@@ -12,33 +12,33 @@
   "chains": {
     "1970s": {
       "fa": [
-        {"layer": "SYS", "label": "NC 装置", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 4}
+        {"layer": "SYS", "label": "NC 装置", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 4, "kind": ["fa"]}
       ]
     },
     "1980s": {
       "fa": [
-        {"layer": "SYS", "label": "NC 装置・産業用ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 5}
+        {"layer": "SYS", "label": "NC 装置・産業用ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 5, "kind": ["fa"]}
       ]
     },
     "1990s": {
       "fa": [
-        {"layer": "SYS", "label": "CNC・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 5}
+        {"layer": "SYS", "label": "CNC・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 5, "kind": ["fa"]}
       ]
     },
     "2000s": {
       "fa": [
-        {"layer": "SYS", "label": "CNC・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 5}
+        {"layer": "SYS", "label": "CNC・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 5, "kind": ["fa"]}
       ]
     },
     "2010s": {
       "fa": [
-        {"layer": "SYS", "label": "CNC・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 5},
+        {"layer": "SYS", "label": "CNC・ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 5, "kind": ["fa"]},
         {"layer": "SVC", "label": "FIELD system（工場 IoT）", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T28", "T24"], "va": 2, "role": "captive"}
       ]
     },
     "2020s": {
       "fa": [
-        {"layer": "SYS", "label": "ロボット・協働ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T25"], "va": 4},
+        {"layer": "SYS", "label": "ロボット・協働ロボット", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T25"], "va": 4, "kind": ["fa"]},
         {"layer": "SVC", "label": "工場 IoT・AI", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T28", "T24"], "va": 2, "role": "captive"}
       ]
     }

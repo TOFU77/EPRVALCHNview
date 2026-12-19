@@ -1,0 +1,40 @@
+{
+  "id": "omnivision",
+  "name": "OmniVision（豪威集団）",
+  "country": "CN",
+  "type": "ファブレス",
+  "status": "done",
+  "segments": [
+    {"id": "cis", "name": "イメージセンサ"}
+  ],
+  "sources": ["https://en.wikipedia.org/wiki/OmniVision_Technologies", "https://en.wikipedia.org/wiki/OmniVision_Group", "https://www.techinsights.com/blog/automotive-image-sensor-market-share-2023-onsemi-leads-over-40-share", "https://www.edge-ai-vision.com/2025/07/cmos-image-sensor-market-to-reach-more-than-30b-by-2030-driven-by-mobile-automotive-and-security-applications/"],
+  "memo": ["米国で創業し、のちに中国資本となった。国は現在の親会社で CN とした", "要確認：Will Semiconductor による買収の年（資料により 2018 年と 2019 年がある）", "アナログなど、イメージセンサ以外の事業は載せていない"],
+  "chains": {
+    "1990s": {
+      "cis": [
+        {"layer": "DEV", "label": "CMOS イメージセンサ", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T18"], "va": 1, "note": "1995 創業"}
+      ]
+    },
+    "2000s": {
+      "cis": [
+        {"layer": "DEV", "label": "携帯電話向け CMOS イメージセンサ", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T18"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "cis": [
+        {"layer": "DEV", "label": "スマホ・車載イメージセンサ（裏面照射）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T18"], "va": 3}
+      ]
+    },
+    "2020s": {
+      "cis": [
+        {"layer": "DEV", "label": "車載・スマホ向けイメージセンサ", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T18"], "va": 4, "note": "車載で onsemi に次ぐ2位（2023年、TechInsights）。その後に首位とする集計もある（Yole、2025年）"}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2019, "segment": "cis", "layer": "DEV", "move": "IN", "dir": 1, "title": "Will Semiconductor（中国）の傘下に入る"}
+  ],
+  "links": [
+    {"decade": "2010s", "from": "tsmc.fdy:MFG", "to": "omnivision.cis:DEV", "flow": "cap", "note": "裏面照射センサを共同開発"}
+  ]
+}

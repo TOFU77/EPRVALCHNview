@@ -42,7 +42,7 @@
       "mem": [
         {"layer": "MFG", "label": "四日市・北上（3D NAND）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "BiCS FLASH", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 4},
-        {"layer": "SYS", "label": "SSD", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3}
+        {"layer": "SYS", "label": "SSD", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3, "kind": ["ssd"]}
       ],
       "lsi": [
         {"layer": "DEV", "label": "車載・産業向け LSI（縮小）", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T15"], "va": 2}
@@ -52,7 +52,7 @@
       "mem": [
         {"layer": "MFG", "label": "キオクシア 四日市・北上", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "キオクシア BiCS FLASH", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 4},
-        {"layer": "SYS", "label": "キオクシア SSD", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3, "note": "企業向け SSD の売上シェア約11%で4位（2026年3Q、TrendForce）"}
+        {"layer": "SYS", "label": "キオクシア SSD", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3, "note": "企業向け SSD の売上シェア約11%で4位（2026年3Q、TrendForce）", "kind": ["ssd"]}
       ]
     }
   },

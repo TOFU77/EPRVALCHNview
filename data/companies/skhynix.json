@@ -37,7 +37,7 @@
       "nand": [
         {"layer": "MFG", "label": "NANDファブ", "acts": "PMQ", "mfg": "litho depo etch cmp impl dice bond pkg test", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 2},
         {"layer": "DEV", "label": "NAND", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 2},
-        {"layer": "SYS", "label": "SSD", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 2}
+        {"layer": "SYS", "label": "SSD", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 2, "kind": ["ssd"]}
       ]
     },
     "2020s": {
@@ -48,7 +48,7 @@
       "nand": [
         {"layer": "MFG", "label": "NANDファブ（大連を含む）", "acts": "PMQ", "mfg": "litho depo etch cmp impl dice bond pkg test", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 2},
         {"layer": "DEV", "label": "NAND", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 3},
-        {"layer": "SYS", "label": "SSD（Solidigm を含む）", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 4, "note": "企業向け SSD の売上シェア約22%で2位（2026年3Q、TrendForce）"}
+        {"layer": "SYS", "label": "SSD（Solidigm を含む）", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 4, "note": "企業向け SSD の売上シェア約22%で2位（2026年3Q、TrendForce）", "kind": ["ssd"]}
       ]
     }
   },

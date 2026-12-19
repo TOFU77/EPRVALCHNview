@@ -33,14 +33,14 @@
       "mem": [
         {"layer": "MFG", "label": "DRAM（広島を含む）・NAND", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "DRAM・NAND", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 4},
-        {"layer": "SYS", "label": "SSD（Crucial・企業向け）", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3}
+        {"layer": "SYS", "label": "SSD（Crucial・企業向け）", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3, "kind": ["ssd"]}
       ]
     },
     "2020s": {
       "mem": [
         {"layer": "MFG", "label": "DRAM・HBM 積層・NAND", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T08"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "HBM3E・DRAM・NAND", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13", "T11"], "va": 4},
-        {"layer": "SYS", "label": "SSD（企業向けに集中）", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 4, "note": "企業向け SSD の売上シェア約19%で3位（2026年3Q、TrendForce）"}
+        {"layer": "SYS", "label": "SSD（企業向けに集中）", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 4, "note": "企業向け SSD の売上シェア約19%で3位（2026年3Q、TrendForce）", "kind": ["ssd"]}
       ]
     }
   },

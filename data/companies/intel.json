@@ -48,7 +48,7 @@
       "mem": [
         {"layer": "MFG", "label": "IMFT（Micron と合弁）", "acts": "PMQ", "mfg": "litho depo etch cmp impl", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2},
         {"layer": "DEV", "label": "NAND", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 2},
-        {"layer": "SYS", "label": "SSD（X25-M）", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3}
+        {"layer": "SYS", "label": "SSD（X25-M）", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3, "kind": ["ssd"]}
       ]
     },
     "2010s": {
@@ -63,7 +63,7 @@
       "mem": [
         {"layer": "MFG", "label": "NANDファブ（大連）", "acts": "PMQ", "mfg": "litho depo etch cmp impl", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 2},
         {"layer": "DEV", "label": "NAND・Optane", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 2},
-        {"layer": "SYS", "label": "SSD・Optane", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3}
+        {"layer": "SYS", "label": "SSD・Optane", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3, "kind": ["ssd"]}
       ]
     },
     "2020s": {

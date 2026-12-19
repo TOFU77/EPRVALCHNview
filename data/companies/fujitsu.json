@@ -18,7 +18,7 @@
         {"layer": "DEV", "label": "ロジック・メモリ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T12"], "va": 3}
       ],
       "sys": [
-        {"layer": "SYS", "label": "メインフレーム（IBM 互換）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4, "buys": ["T12"]},
+        {"layer": "SYS", "label": "メインフレーム（IBM 互換）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4, "buys": ["T12"], "kind": ["server"]},
         {"layer": "SVC", "label": "SI・保守", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "role": "aftermarket"}
       ]
     },
@@ -28,7 +28,7 @@
         {"layer": "DEV", "label": "DRAM・ロジック", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T10"], "va": 4}
       ],
       "sys": [
-        {"layer": "SYS", "label": "メインフレーム・スパコン", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4, "buys": ["T12"]},
+        {"layer": "SYS", "label": "メインフレーム・スパコン", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4, "buys": ["T12"], "kind": ["server"]},
         {"layer": "SVC", "label": "SI・保守", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "role": "aftermarket"}
       ]
     },
@@ -38,8 +38,8 @@
         {"layer": "DEV", "label": "ロジック・DRAM", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T12"], "va": 3}
       ],
       "sys": [
-        {"layer": "SYS", "label": "サーバ・PC・スパコン", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12"]},
-        {"layer": "SVC", "label": "SI・アウトソーシング", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+        {"layer": "SYS", "label": "サーバ・PC・スパコン", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12"], "kind": ["server", "pc"]},
+        {"layer": "SVC", "label": "SI・アウトソーシング", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "buys_kind": ["server"]}
       ]
     },
     "2000s": {
@@ -48,8 +48,8 @@
         {"layer": "DEV", "label": "ロジック・FRAM", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T13"], "va": 2}
       ],
       "sys": [
-        {"layer": "SYS", "label": "サーバ・スパコン", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12", "T13"]},
-        {"layer": "SVC", "label": "SI・サービス", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4}
+        {"layer": "SYS", "label": "サーバ・スパコン", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12", "T13"], "kind": ["server"]},
+        {"layer": "SVC", "label": "SI・サービス", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "buys_kind": ["server"]}
       ]
     },
     "2010s": {
@@ -59,15 +59,15 @@
       ],
       "sys": [
         {"layer": "DEV", "label": "SPARC64・A64FX（富岳）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "スパコン京・富岳・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12", "T13"]},
-        {"layer": "SVC", "label": "SI・クラウド", "acts": "CA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23"], "va": 4}
+        {"layer": "SYS", "label": "スパコン京・富岳・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12", "T13"], "kind": ["server"]},
+        {"layer": "SVC", "label": "SI・クラウド", "acts": "CA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23"], "va": 4, "buys_kind": ["server"]}
       ]
     },
     "2020s": {
       "sys": [
         {"layer": "DEV", "label": "A64FX・MONAKA（Arm）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3},
-        {"layer": "SYS", "label": "富岳・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12", "T13"]},
-        {"layer": "SVC", "label": "Uvance・SI", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T28", "T21"], "va": 4}
+        {"layer": "SYS", "label": "富岳・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12", "T13"], "kind": ["server"]},
+        {"layer": "SVC", "label": "Uvance・SI", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T28", "T21"], "va": 4, "buys_kind": ["server"]}
       ]
     }
   },
