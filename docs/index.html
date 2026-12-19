@@ -338,7 +338,7 @@ button{font:inherit;color:inherit}
   <header class="top">
     <div class="brand">
       <div class="t1">バリューチェーン・ブロックビューワー</div>
-      <div class="t2">半導体 企業×事業 ／ v1.3</div>
+      <div class="t2">半導体 企業×事業 ／ v1.3.1</div>
     </div>
     <nav class="decades" id="decades" aria-label="年代"></nav>
     <div class="mbar"><button id="btnFilter">絞り込み</button><button id="btnHelp">見方</button></div>
@@ -577,26 +577,35 @@ function partnersOf(sel, chains) {
 // ---------- 描画 ----------
 const svg = document.getElementById("cv");
 // 描き直しても、ハイライト中のブロックを画面の同じ位置に保つための記録
-const view = {pos: {}, sel: null, padT: 0};
+// hold：年代変更でハイライトのブロックが無くなったあと、位置を保ち続ける企業の行 {key, y}
+const view = {pos: {}, sel: null, padT: 0, hold: null};
+// ブロックが無いときに代わりに合わせる行：同じ事業、無ければ同じ企業
+function rowKey(pos, key) {
+  const ck = key.split(":")[0], keys = Object.keys(pos);
+  return pos[key] ? key : keys.find(k => k.startsWith(ck + ":")) || keys.find(k => k.startsWith(ck.split(".")[0] + ".")) || null;
+}
 // 描き直す前に、動かしたくないブロック（錨）と画面上の位置を決める。画面の外にあるときは錨にしない
 function findAnchor(wrap) {
   const at = key => {
     const p = key && view.pos[key];
     if (!p) return null;
     const x = p.x - wrap.scrollLeft, y = p.y + view.padT - wrap.scrollTop;
-    return x + p.w > GUT && x < wrap.clientWidth && y + p.h > HEADH && y < wrap.clientHeight ? {key, x, y} : null;
+    if (y + p.h <= HEADH || y >= wrap.clientHeight) return null;
+    // 行ラベルは常に見えているので、ブロックが横にはみ出していても行の高さは保つ（横はそのまま）
+    return x + p.w > GUT && x < wrap.clientWidth ? {key, x, y} : {key, y};
   };
-  return at(S.sel) || at(view.sel);
+  const a = at(S.sel) || at(view.sel);
+  if (a || S.sel || !view.hold) return a;
+  const k = rowKey(view.pos, view.hold.key);
+  if (!k) return view.hold;   // いまの年代に企業の行が無い：最後の高さを覚えておく
+  const y = view.pos[k].y + view.padT - wrap.scrollTop;
+  return y + view.pos[k].h > HEADH && y < wrap.clientHeight ? {key: view.hold.key, y} : null;   // 利用者が画面の外へ動かしたら放す
 }
 // 錨が元の位置に来るスクロール量と、上下・右に足りない余白を求める
 function settle(wrap, anchor, pos, W, H) {
-  let key = null;
-  if (anchor) {   // 新しい年代にブロックが無ければ、同じ事業、同じ企業の行で合わせる
-    const ck = anchor.key.split(":")[0], keys = Object.keys(pos);
-    key = pos[anchor.key] ? anchor.key : keys.find(k => k.startsWith(ck + ":")) || keys.find(k => k.startsWith(ck.split(".")[0] + "."));
-  }
+  const key = anchor ? rowKey(pos, anchor.key) : null;
   const top = key ? pos[key].y - anchor.y : Math.max(0, wrap.scrollTop - view.padT);
-  const left = key === (anchor && anchor.key) && key ? pos[key].x - anchor.x : wrap.scrollLeft;
+  const left = key && key === anchor.key && anchor.x != null ? pos[key].x - anchor.x : wrap.scrollLeft;
   return {top, left,
     padT: Math.max(0, Math.ceil(-top)),
     padB: key ? Math.max(0, Math.ceil(top + wrap.clientHeight - H)) : 0,
@@ -606,7 +615,7 @@ function settle(wrap, anchor, pos, W, H) {
 // jump：ハイライトを別の場所へ移す操作（転換点・右の一覧）。位置は保たず、このあと scrollToKey で移る
 function render(jump) {
   const wrap = document.getElementById("wrap");
-  const anchor = jump === true ? null : findAnchor(wrap);
+  const anchor = jump === true ? null : findAnchor(wrap), want = S.sel;
   GUT = MQ.matches ? 112 : 172;
   PIN_Y = S.compact ? 14 : 20;
   persist();
@@ -800,6 +809,8 @@ function render(jump) {
   hs.innerHTML = `<rect x="0" y="0" width="${fullW}" height="${HEADH}" fill="#1e1610"/>` + bandParts.join("").replace(/__H__/g, HEADH) + head +
     `<line x1="0" y1="${HEADH - .5}" x2="${fullW}" y2="${HEADH - .5}" stroke="#4a3d31"/>`;
 
+  // 選んでいたブロックが消えた、または消えたまま年代を動かしている間だけ、企業の行を保つ。選択を自分で外したら終わり
+  view.hold = !sel && anchor && (want || !view.sel) ? {key: anchor.key, y: anchor.y} : null;
   view.pos = pos; view.sel = sel ? sel.key : null; view.padT = fit.padT;
   renderFocus(sel, pos, vis.length);
   renderRight(sel, partners, chains, evs);
