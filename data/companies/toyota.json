@@ -44,7 +44,7 @@
     },
     "2020s": {
       "auto": [
-        {"layer": "SYS", "label": "自動車（電動化・SDV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T25"], "va": 5, "buys": ["T18", "T17", "T12", "T13"], "buys_from": "DEV", "kind": ["car"]},
+        {"layer": "SYS", "label": "自動車（電動化・SDV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T25"], "va": 5, "buys": ["T18", "T17", "T12", "T13"], "buys_from": "DEV", "kind": ["car"], "power": {"note": "電力の損失が航続距離と充電時間を左右する（bZ4X に SiC を採用）", "source": "https://eetimes.itmedia.co.jp/ee/spv/2602/09/news116.html"}},
         {"layer": "SVC", "label": "コネクティッド・Arene（車載ソフト）", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "role": "captive"}
       ]
     }
@@ -62,6 +62,6 @@
     {"decade": "2010s", "from": "denso.auto:SYS", "to": "toyota.auto:SYS", "flow": "semi", "note": "ECU・車載部品"},
     {"decade": "2020s", "from": "denso.auto:SYS", "to": "toyota.auto:SYS", "flow": "semi", "note": "ECU・車載部品"},
     {"decade": "2020s", "from": "rohm.sc:DEV", "to": "toyota.auto:SYS", "flow": "semi", "note": "SiC（bZ5、中国向け、2025）"},
-    {"decade": "2020s", "from": "infineon.atv:DEV", "to": "toyota.auto:SYS", "flow": "semi", "note": "SiC（bZ4X の車載充電器など）"}
+    {"decade": "2020s", "from": "infineon.atv:DEV", "to": "toyota.auto:SYS", "flow": "semi", "note": "bZ4X の車載充電器と DC-DC に SiC（2026）", "source": "https://eetimes.itmedia.co.jp/ee/spv/2602/09/news116.html"}
   ]
 }

@@ -41,7 +41,7 @@
       ],
       "cn": [
         {"layer": "DEV", "label": "H100・Blackwell・Grace", "acts": "RDC", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T11", "T08"], "va": 5},
-        {"layer": "SYS", "label": "DGX・NVL72・InfiniBand/Spectrum-X", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T11", "T22"], "va": 5, "buys": ["T12", "T13"], "kind": ["server"]},
+        {"layer": "SYS", "label": "DGX・NVL72・InfiniBand/Spectrum-X", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T11", "T22"], "va": 5, "buys": ["T12", "T13", "PW"], "kind": ["server"], "power": {"note": "54V 配電では 1MW 級のラックを支えきれず、2027年から 800V 直流へ移る", "source": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-Generation-of-ai-factories"}},
         {"layer": "SVC", "label": "CUDA・DGX Cloud・NIM", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 5, "role": "platform"}
       ]
     }
@@ -65,6 +65,12 @@
     {"decade": "2020s", "from": "arm.lic:DEV", "to": "nvidia.cn:DEV", "flow": "ip", "note": "Grace CPU"},
     {"decade": "2020s", "from": "synopsys.eda:SVC", "to": "nvidia.cn:DEV", "flow": "ip"},
     {"decade": "2020s", "from": "micron.mem:DEV", "to": "nvidia.cn:DEV", "flow": "semi", "note": "HBM3E（H200）"},
-    {"decade": "2020s", "from": "foxconn.ems:SYS", "to": "nvidia.cn:SYS", "flow": "cap", "note": "GB200 ラックの組立"}
+    {"decade": "2020s", "from": "foxconn.ems:SYS", "to": "nvidia.cn:SYS", "flow": "cap", "note": "GB200 ラックの組立"},
+    {"decade": "2020s", "from": "infineon.power:DEV", "to": "nvidia.cn:SYS", "flow": "semi", "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）", "source": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-Generation-of-ai-factories"},
+    {"decade": "2020s", "from": "rohm.sc:DEV", "to": "nvidia.cn:SYS", "flow": "semi", "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）", "source": "https://www.nasdaq.com/press-release/rohm-builds-future-ai-optimized-solutions-nvidia-800v-architecture-2025-06-12"},
+    {"decade": "2020s", "from": "st.apms:DEV", "to": "nvidia.cn:SYS", "flow": "semi", "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）", "source": "https://blog.st.com/800-v-hvdc-data-center/"},
+    {"decade": "2020s", "from": "ti.semi:DEV", "to": "nvidia.cn:SYS", "flow": "semi", "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）", "source": "https://www.ti.com/about-ti/newsroom/news-releases/2025/ti-teams-with-nvidia-to-bring-efficient-power-distribution-to-ai-infrastructure.html"},
+    {"decade": "2020s", "from": "renesas.iiot:DEV", "to": "nvidia.cn:SYS", "flow": "semi", "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）", "source": "https://www.renesas.com/en/about/newsroom/renesas-powers-800-volt-direct-current-ai-data-center-architecture-next-generation-power"},
+    {"decade": "2020s", "from": "onsemi.psg:DEV", "to": "nvidia.cn:SYS", "flow": "semi", "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）", "source": "https://www.onsemi.com/company/news-media/press-announcements/en/onsemi-collaborates-with-nvidia-to-accelerate-transition-to-800-vdc-power-solutions-for-next-generation-ai-data-centers"}
   ]
 }

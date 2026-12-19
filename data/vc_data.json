@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "1.9.3",
+  "version": "1.10.0",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -245,6 +245,14 @@
   "microsoft",
   "amazon",
   "toyota"
+ ],
+ "parts": [
+  {
+   "id": "PW",
+   "name": "電源系部品",
+   "group": "G06",
+   "part": true
+  }
  ],
  "kinds": [
   {
@@ -4894,11 +4902,16 @@
      "va": 5,
      "buys": [
       "T12",
-      "T13"
+      "T13",
+      "PW"
      ],
      "kind": [
       "server"
-     ]
+     ],
+     "power": {
+      "note": "54V 配電では 1MW 級のラックを支えきれず、2027年から 800V 直流へ移る",
+      "source": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-Generation-of-ai-factories"
+     }
     },
     {
      "layer": "SVC",
@@ -6147,12 +6160,17 @@
      "va": 4,
      "buys": [
       "T12",
-      "T13"
+      "T13",
+      "PW"
      ],
      "kind": [
       "server"
      ],
-     "own_use": true
+     "own_use": true,
+     "power": {
+      "note": "1ラック 100kW から 1MW へ備え、48V から ±400V 直流へ移る",
+      "source": "https://cloud.google.com/blog/topics/systems/enabling-1-mw-it-racks-and-liquid-cooling-at-ocp-emea-summit"
+     }
     },
     {
      "layer": "SVC",
@@ -6544,7 +6562,10 @@
       "T17",
       "T10"
      ],
-     "va": 5
+     "va": 5,
+     "sells": [
+      "PW"
+     ]
     }
    ]
   },
@@ -7400,11 +7421,16 @@
      "va": 3,
      "buys": [
       "T12",
-      "T13"
+      "T13",
+      "PW"
      ],
      "kind": [
       "server"
-     ]
+     ],
+     "power": {
+      "note": "Helios 向けの参照設計は 1ラック 246kW",
+      "source": "https://www.datacenterfrontier.com/machine-learning/news/55399746/amd-helios-takes-ai-infrastructure-fight-to-rack-scale"
+     }
     }
    ]
   },
@@ -8053,12 +8079,17 @@
      "va": 4,
      "buys": [
       "T12",
-      "T13"
+      "T13",
+      "PW"
      ],
      "kind": [
       "server"
      ],
-     "own_use": true
+     "own_use": true,
+     "power": {
+      "note": "GPU はあっても、つなぐ電力と設備が足りない（CEO、2025年）",
+      "source": "https://www.tomshardware.com/tech-industry/artificial-intelligence/microsoft-ceo-says-the-company-doesnt-have-enough-electricity-to-install-all-the-ai-gpus-in-its-inventory-you-may-actually-have-a-bunch-of-chips-sitting-in-inventory-that-i-cant-plug-in"
+     }
     },
     {
      "layer": "SVC",
@@ -8222,12 +8253,17 @@
      "va": 4,
      "buys": [
       "T12",
-      "T13"
+      "T13",
+      "PW"
      ],
      "kind": [
       "server"
      ],
-     "own_use": true
+     "own_use": true,
+     "power": {
+      "note": "ボトルネックは電力かもしれない、と CEO が説明（2025年7月）",
+      "source": "https://fortune.com/2025/07/31/amazon-aws-ai-andy-jassy-earnings-defense/"
+     }
     },
     {
      "layer": "SVC",
@@ -8885,11 +8921,16 @@
      "note": "導入基盤の提供に徹する（AI21）",
      "buys": [
       "T12",
-      "T13"
+      "T13",
+      "PW"
      ],
      "kind": [
       "server"
-     ]
+     ],
+     "power": {
+      "note": "出荷する NVL72 ラックは、NVIDIA の公称で 1台 120kW",
+      "source": "https://blogs.nvidia.com/blog/blackwell-platform-water-efficiency-liquid-cooling-data-centers-ai-factories"
+     }
     }
    ]
   },
@@ -9075,11 +9116,16 @@
      "va": 3,
      "buys": [
       "T12",
-      "T13"
+      "T13",
+      "PW"
      ],
      "kind": [
       "server"
-     ]
+     ],
+     "power": {
+      "note": "GB300 NVL72 は 1ラック 135kW（最大 155kW）",
+      "source": "https://lenovopress.lenovo.com/lp2357-lenovo-nvidia-gb300-nvl72-rack-scale-ai"
+     }
     }
    ]
   },
@@ -10971,7 +11017,10 @@
      "themes": [
       "T17"
      ],
-     "va": 4
+     "va": 4,
+     "sells": [
+      "PW"
+     ]
     }
    ]
   },
@@ -12311,7 +12360,10 @@
       "T17",
       "T15"
      ],
-     "va": 4
+     "va": 4,
+     "sells": [
+      "PW"
+     ]
     }
    ]
   },
@@ -12461,12 +12513,17 @@
      "va": 2,
      "buys": [
       "T12",
-      "T13"
+      "T13",
+      "PW"
      ],
      "kind": [
       "server"
      ],
-     "own_use": true
+     "own_use": true,
+     "power": {
+      "note": "電力当たりの性能を競う計算機（Green500 で 3回首位）",
+      "source": "https://www.preferred.jp/en/news/pr20211116"
+     }
     },
     {
      "layer": "SVC",
@@ -12710,7 +12767,10 @@
       "T15",
       "T22"
      ],
-     "va": 4
+     "va": 4,
+     "sells": [
+      "PW"
+     ]
     },
     {
      "layer": "SVC",
@@ -13178,7 +13238,10 @@
       "T17",
       "T15"
      ],
-     "va": 4
+     "va": 4,
+     "sells": [
+      "PW"
+     ]
     }
    ]
   },
@@ -13903,7 +13966,10 @@
       "T19",
       "T15"
      ],
-     "va": 4
+     "va": 4,
+     "sells": [
+      "PW"
+     ]
     }
    ]
   },
@@ -14682,7 +14748,11 @@
      "buys_from": "DEV",
      "kind": [
       "car"
-     ]
+     ],
+     "power": {
+      "note": "電力の損失が航続距離と充電時間を左右する（bZ4X に SiC を採用）",
+      "source": "https://eetimes.itmedia.co.jp/ee/spv/2602/09/news116.html"
+     }
     },
     {
      "layer": "SVC",
@@ -15513,6 +15583,54 @@
    "to": "nvidia.cn:SYS",
    "flow": "cap",
    "note": "GB200 ラックの組立"
+  },
+  {
+   "decade": "2020s",
+   "from": "infineon.power:DEV",
+   "to": "nvidia.cn:SYS",
+   "flow": "semi",
+   "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）",
+   "source": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-Generation-of-ai-factories"
+  },
+  {
+   "decade": "2020s",
+   "from": "rohm.sc:DEV",
+   "to": "nvidia.cn:SYS",
+   "flow": "semi",
+   "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）",
+   "source": "https://www.nasdaq.com/press-release/rohm-builds-future-ai-optimized-solutions-nvidia-800v-architecture-2025-06-12"
+  },
+  {
+   "decade": "2020s",
+   "from": "st.apms:DEV",
+   "to": "nvidia.cn:SYS",
+   "flow": "semi",
+   "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）",
+   "source": "https://blog.st.com/800-v-hvdc-data-center/"
+  },
+  {
+   "decade": "2020s",
+   "from": "ti.semi:DEV",
+   "to": "nvidia.cn:SYS",
+   "flow": "semi",
+   "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）",
+   "source": "https://www.ti.com/about-ti/newsroom/news-releases/2025/ti-teams-with-nvidia-to-bring-efficient-power-distribution-to-ai-infrastructure.html"
+  },
+  {
+   "decade": "2020s",
+   "from": "renesas.iiot:DEV",
+   "to": "nvidia.cn:SYS",
+   "flow": "semi",
+   "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）",
+   "source": "https://www.renesas.com/en/about/newsroom/renesas-powers-800-volt-direct-current-ai-data-center-architecture-next-generation-power"
+  },
+  {
+   "decade": "2020s",
+   "from": "onsemi.psg:DEV",
+   "to": "nvidia.cn:SYS",
+   "flow": "semi",
+   "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）",
+   "source": "https://www.onsemi.com/company/news-media/press-announcements/en/onsemi-collaborates-with-nvidia-to-accelerate-transition-to-800-vdc-power-solutions-for-next-generation-ai-data-centers"
   },
   {
    "decade": "2000s",
@@ -16655,7 +16773,8 @@
    "from": "infineon.atv:DEV",
    "to": "toyota.auto:SYS",
    "flow": "semi",
-   "note": "SiC（bZ4X の車載充電器など）"
+   "note": "bZ4X の車載充電器と DC-DC に SiC（2026）",
+   "source": "https://eetimes.itmedia.co.jp/ee/spv/2602/09/news116.html"
   }
  ],
  "events": [

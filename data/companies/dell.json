@@ -42,7 +42,7 @@
         {"layer": "SYS", "label": "AI PC", "acts": "DSQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23", "T11"], "va": 2, "buys": ["T12", "T13"], "kind": ["pc"]}
       ],
       "isg": [
-        {"layer": "SYS", "label": "AI サーバ（Dell AI Factory）", "acts": "DSMQCA", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T11", "T23"], "va": 4, "note": "導入基盤の提供に徹する（AI21）", "buys": ["T12", "T13"], "kind": ["server"]}
+        {"layer": "SYS", "label": "AI サーバ（Dell AI Factory）", "acts": "DSMQCA", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T11", "T23"], "va": 4, "note": "導入基盤の提供に徹する（AI21）", "buys": ["T12", "T13", "PW"], "kind": ["server"], "power": {"note": "出荷する NVL72 ラックは、NVIDIA の公称で 1台 120kW", "source": "https://blogs.nvidia.com/blog/blackwell-platform-water-efficiency-liquid-cooling-data-centers-ai-factories"}}
       ]
     }
   },

@@ -41,7 +41,7 @@
         {"layer": "DEV", "label": "車載半導体（首位）・SiC・マイコン", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T17", "T10", "T15"], "va": 5}
       ],
       "power": [
-        {"layer": "DEV", "label": "SiC・GaN パワー（GaN Systems）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17"], "va": 4}
+        {"layer": "DEV", "label": "SiC・GaN パワー（GaN Systems）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17"], "va": 4, "sells": ["PW"]}
       ]
     }
   },

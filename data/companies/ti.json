@@ -58,7 +58,7 @@
     "2020s": {
       "semi": [
         {"layer": "MFG", "label": "300mm アナログファブ（米国で増強）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T15"], "va": 5, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
-        {"layer": "DEV", "label": "アナログ・組込み", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T17", "T10"], "va": 5}
+        {"layer": "DEV", "label": "アナログ・組込み", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T17", "T10"], "va": 5, "sells": ["PW"]}
       ]
     }
   },

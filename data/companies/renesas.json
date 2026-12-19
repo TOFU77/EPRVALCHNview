@@ -36,7 +36,7 @@
         {"layer": "DEV", "label": "車載 SoC・マイコン", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T15", "T25"], "va": 4}
       ],
       "iiot": [
-        {"layer": "DEV", "label": "マイコン・アナログ・接続（Dialog）", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T15", "T22"], "va": 4},
+        {"layer": "DEV", "label": "マイコン・アナログ・接続（Dialog）", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T15", "T22"], "va": 4, "sells": ["PW"]},
         {"layer": "SVC", "label": "電子設計環境（Altium）", "acts": "RDCA", "in": ["ip"], "out": ["ip"], "themes": ["T09"], "va": 3}
       ]
     }

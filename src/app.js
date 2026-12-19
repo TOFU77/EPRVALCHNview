@@ -9,7 +9,8 @@ const LAYER = Object.fromEntries(DATA.layers.map(l => [l.id, l]));
 const FLOW = Object.fromEntries(DATA.flows.map(f => [f.id, f]));
 const ACT = Object.fromEntries(DATA.activities.map(a => [a.id, a]));
 const MOVE = Object.fromEntries(DATA.moves.map(m => [m.id, m]));
-const THEME = Object.fromEntries(DATA.themes.map(t => [t.id, t]));
+const THEME = Object.fromEntries(DATA.themes.concat(DATA.parts).map(t => [t.id, t]));   // parts：大テーマに無い部材の束（電源系部品）
+const BOLT = "#f2bb4e";   // 電力が制約のシステムと、電源系部品の印
 const GROUP = Object.fromEntries(DATA.themeGroups.map(g => [g.id, g]));
 const COMP = Object.fromEntries(DATA.companies.map(c => [c.id, c]));
 const TYPE_ORDER = DATA.types;
@@ -103,14 +104,22 @@ const PROF = {
 function portPts(cx, cy, t, n, flow, hh, dd) {
   return PROF[flow].map(([u, v]) => [cx + t[0] * u * hh + n[0] * v * dd, cy + t[1] * u * hh + n[1] * v * dd]);
 }
+// 稲妻形：電力が制約のシステムでは上辺の切り込み、電源系部品を売るブロックでは下辺の出っ張り。右寄りに置き、副入力・副出力と重ねない
+const BOLT_PTS = [[-.35, 0], [-1, .58], [-.12, .5], [-.55, 1], [1, .32], [.12, .38], [.5, 0]];
+const boltPts = (x, y) => BOLT_PTS.map(([u, v]) => [x + u * 7, y + v * 10]);
+const boltIcon = `<svg class="bolti" width="10" height="13" viewBox="-8 -1 16 12" aria-hidden="true"><path d="M${BOLT_PTS.map(([u, v]) => (u * 7) + "," + (v * 10)).join("L")}Z" fill="${BOLT}"/></svg>`;
+const boltX = (x, w) => x + w - 52;
+const sellsPower = b => (b.sells || []).includes("PW");
 let PIN_Y = 20;   // 主入力・主出力の凹凸の高さ位置（コンパクト時は 14）
 const HH = 9, DD = 9, SH = 6, SD = 6, SP0 = 30, SPD = 22;
 function blockPath(x, y, w, h, b) {
   const pts = [[x, y]];
   b.in.slice(1).forEach((f, i) => pts.push(...portPts(x + SP0 + i * SPD, y, [1, 0], [0, 1], f, SH, SD)));
+  if (b.power) pts.push(...boltPts(boltX(x, w), y));
   pts.push([x + w, y]);
   pts.push(...portPts(x + w, y + PIN_Y, [0, 1], [1, 0], b.out[0], HH, DD));
   pts.push([x + w, y + h]);
+  if (sellsPower(b)) pts.push(...boltPts(boltX(x, w), y + h).reverse());
   const sec = b.out.slice(1).map((f, i) => [x + SP0 + i * SPD, f]).reverse();
   sec.forEach(([px, f]) => pts.push(...portPts(px, y + h, [-1, 0], [0, 1], f, SH, SD)));
   pts.push([x, y + h]);
@@ -165,6 +174,7 @@ const buyIn = x => x.role === "captive" ? [] : (x.role === "platform" || x.role 
 const ownFlow = x => x.layer === "SYS" ? "prod" : "semi";
 const withheld = x => !!x.own_use && !(x.ifOut || []).includes(ownFlow(x));
 const sellOut = x => x.role === "captive" ? [] : withheld(x) ? x.out.filter(f => f !== ownFlow(x)) : x.out;
+const powerNote = x => !x.power ? "" : `<div class="pwr"><b>${boltIcon}電力が制約</b>　${esc(x.power.note)}${x.power.source ? ` <a href="${esc(x.power.source)}" target="_blank" rel="noopener">出典</a>` : ""}</div>`;
 const ownUseNote = x => !x.own_use ? "" : `<div class="hint ownuse">${withheld(x)
   ? `自社向けの${x.layer === "SYS" ? "サーバ・設備" : "チップ"}です（${S.decade}）。外部の顧客候補は出していません。${MQ.matches ? "" : `if の「出力を増やす」で${FLOW[ownFlow(x)].name}を足すと、外販した場合の候補が出ます。`}`
   : `自社向けの${x.layer === "SYS" ? "サーバ・設備" : "チップ"}を外販した場合（if）の顧客候補を含みます。`}</div>`;
@@ -188,7 +198,11 @@ const canSell = (seller, buyer, f) => {
 const sameTrade = (a, b) => (a.themes || []).includes((b.themes || [])[0]) || (b.themes || []).includes((a.themes || [])[0]);
 // シリコンウェハは、一つの工程ではなく前工程の全体に渡る。serves の "fab" は、前工程（露光）を持つ工場すべてに合う（化合物半導体が主の工場 T16 は除く）
 const feedsFab = (s, m) => (s.serves || "").split(/\s+/).includes("fab") && m.layer === "MFG" && (m.mfg || "").split(/\s+/).includes("litho") && (m.themes || [])[0] !== "T16";
+// 共有するテーマの書き方：電源系部品は記号でなく名前で出す
+const themeText = ts => { const T = ts.filter(t => !THEME[t].part); return [T.length ? "テーマ " + T.join("・") : "", ...ts.filter(t => THEME[t].part).map(t => THEME[t].name)].filter(Boolean).join("　"); };
 const stepName = id => id === "fab" ? "前工程の全体（ウェハ）" : DATA.mfgSteps.find(m => m.id === id).name;
+// 売る部材：大テーマと、電源系部品などの束（sells）
+const sold = b => (b.themes || []).concat(b.sells || []);
 function partnersOf(sel, chains) {
   const all = chains.flatMap(ch => ch.blocks.filter(b => !b.ifRemoved));
   const links = DATA.links.filter(l => l.decade === S.decade);
@@ -214,8 +228,8 @@ function partnersOf(sel, chains) {
     // buys（部材として買うテーマ：PC・サーバのメモリなど）は、その部材を売る相手とだけ突き合わせる。競合の判定には使わない
     // buys_from: "DEV" の買い手（スマートフォン）は、チップだけを買い、SSD などの完成した部品は買わない
     const takes = (buyer, seller) => !buyer.buys_from || buyer.buys_from === seller.layer;
-    const bought = [...(up.includes("semi") && takes(sel, b) ? (b.themes || []).filter(t => (sel.buys || []).includes(t)) : []),
-      ...(down.includes("semi") && takes(b, sel) ? (b.buys || []).filter(t => selThemes.has(t)) : [])];
+    const bought = [...(up.includes("semi") && takes(sel, b) ? sold(b).filter(t => (sel.buys || []).includes(t)) : []),
+      ...(down.includes("semi") && takes(b, sel) ? (b.buys || []).filter(t => sold(sel).includes(t)) : [])];
     const shared = [...new Set([...(b.themes || []).filter(t => selThemes.has(t)), ...bought])];
     const sharedG = [...new Set((b.themes || []).map(t => THEME[t] && THEME[t].group).filter(g => selGroups.has(g)))];
     const sv = [...steps(b.serves)].filter(s => steps(sel.mfg).has(s)).concat([...steps(sel.serves)].filter(s => steps(b.mfg).has(s)), feedsFab(b, sel) || feedsFab(sel, b) ? ["fab"] : []);
@@ -378,6 +392,7 @@ function render(jump) {
         const fillC = b.ifAdopt ? COLOR[b.ifAdopt.split(".")[0]].fill : col.fill;
         let g = `<g class="${cls}" data-key="${b.key}"><title>${esc(c.name)}｜${esc(b.label)}</title>` +
           `<path class="body" d="${blockPath(x, rowTop, w, h, b)}" fill="${fillC}" stroke="${col.stroke}"/>`;
+        if (b.power || sellsPower(b)) g += `<path class="bolt" d="M${boltPts(boltX(x, w), b.power ? rowTop : rowTop + h).map(q => q.map(v => v.toFixed(1)).join(",")).join("L")}Z" fill="${BOLT}"><title>${b.power ? "電力が制約：" + esc(b.power.note) : "電源系部品を売る"}</title></path>`;
         g += `<g class="inner">`;
         const isNew = S.diff && prev && (!pch || !pch.blocks.some(pb => pb.layer === b.layer));
         const maxC = Math.floor((w - 30 - (isNew ? 30 : 0)) / 11.2);
@@ -585,11 +600,12 @@ function renderRight(sel, partners, chains, evs) {
   if (sel.mfg) h += `<b>自社工程</b><span>${sel.mfg.split(/\s+/).map(s => esc(stepName(s))).join("・")}</span>`;
   if (sel.serves) h += `<b>供給工程</b><span>${sel.serves.split(/\s+/).map(s => esc(stepName(s))).join("・")}</span>`;
   h += `</div>`;
+  h += powerNote(sel);
   if ((sel.themes || []).length) {
     h += `<h4>要素技術（semi-tech の大テーマ）</h4><div class="themes">` + sel.themes.map(t => {
       const th = THEME[t];
       return `<div class="theme"><img src="${ICON(th.group)}" alt="">${esc(t)} ${esc(th.name)}</div>`;
-    }).join("") + (sel.buys || []).map(t => `<div class="theme"><img src="${ICON(THEME[t].group)}" alt="">${esc(t)} ${esc(THEME[t].name)}<span class="sub">（買って使う）</span></div>`).join("") + `</div>`;
+    }).join("") + (sel.buys || []).map(t => `<div class="theme"><img src="${ICON(THEME[t].group)}" alt="">${THEME[t].part ? "" : esc(t) + " "}${esc(THEME[t].name)}<span class="sub">（買って使う）</span></div>`).join("") + `</div>`;
   }
   const mine = evs.filter(e => e.company === sel.company && e.segment === sel.segment);
   if (mine.length) {
@@ -606,7 +622,7 @@ function renderRight(sel, partners, chains, evs) {
     const why = [];
     if (dir) why.push([...new Set(flowsOf(p, dir))].map(f => FLOW[f].name).join("・"));
     linksOf(p, dir).forEach(l => { if (l.note) why.push(l.note); });
-    if (p.shared.length) why.push("テーマ " + p.shared.join("・"));
+    if (p.shared.length) why.push(themeText(p.shared));
     else if (p.sharedG.length) why.push("グループ " + p.sharedG.map(g => GROUP[g].name).join("・"));
     if (p.serves.length) why.push("工程 " + p.serves.map(stepName).join("・"));
     const canAdopt = !p.linked || true;
@@ -648,7 +664,7 @@ function legendHTML() {
     DATA.activities.map(a => `<b>${a.id}</b> ${esc(a.name)}`).join("、") + `。右下のアイコンは要素技術のグループ。</div>`;
   h += `<h4>凸凹の形 = やりとりされるもの</h4><div class="legend">` +
     DATA.flows.map(f => `<div class="lg">${flowSwatch(f.id, 20)}<span><b>${esc(f.name)}</b>　<span class="sub">${esc(f.desc)}</span></span></div>`).join("") +
-    `<div class="hint">左端の凹 = 主な入力、右端の凸 = 主な出力。上辺の凹・下辺の凸は副次の入力・出力。同じ事業の隣り合うブロックは凸凹がかみ合います（社内の接続）。</div></div>`;
+    `<div class="hint">左端の凹 = 主な入力、右端の凸 = 主な出力。上辺の凹・下辺の凸は副次の入力・出力。黄色い稲妻は、上辺の切り込み = 電力が制約のシステム、下辺の出っ張り = そこへ電源系部品を売る企業。同じ事業の隣り合うブロックは凸凹がかみ合います（社内の接続）。</div></div>`;
   h += `<h4>六つの動き</h4><div class="legend">` +
     DATA.moves.map(m => `<div class="lg"><span class="mv" style="color:${MOVE_COLOR[m.id]}">${m.glyph}</span>${esc(m.name)}</div>`).join("") +
     `<div class="hint">「−」付きは逆向き（撤退・低下）。下の帯は、この年代の転換点です。見出しの「産業の転換点」を押すと、全年代を縦に並べたランチャーが開きます。</div></div>`;
@@ -902,7 +918,7 @@ function forcesModel(sel) {
       // 物質・装置は「何の」物質・装置かで分ける（相手ブロックの主テーマ）。EUV 露光のような独占が見えるように
       const gk = f => (f === "tool" || f === "mat") && p.b.themes && p.b.themes[0] ? f + "|" + p.b.themes[0] : f;
       // 部材として買うテーマ（メモリ・イメージセンサ・パワー半導体）は、テーマごとに別の束にする。複数を売る相手はそれぞれに載せる
-      const mem = (b.buys || []).filter(t => (p.b.themes || []).includes(t));
+      const mem = (b.buys || []).filter(t => sold(p.b).includes(t));
       const gks = f => f === "semi" && mem.length ? mem.map(t => f + "|" + t) : [gk(f)];
       ups.forEach(f => { const k = "u" + p.b.key + f + b.key; if (seen.has(k)) return; seen.add(k);
         gks(f).forEach(g => (sup[g] = sup[g] || []).push({p, at: b, flow: f,
@@ -1019,14 +1035,16 @@ function openForces() {
   const sel = effChains(S.decade).flatMap(c => c.blocks).find(b => b.key === S.sel);
   if (!sel) return;
   const m = forcesModel(sel), c = COMP[sel.company], sg = c.segments.find(x => x.id === sel.segment);
+  // 電力が制約のブロックでは、電源の束をいちばん上に置く（電源系部品。自動車はパワー半導体）
+  const pwKey = !sel.power ? "" : (sel.buys || []).includes("PW") ? "PW" : "T17", isPower = t => t === pwKey;
   const side = (groups, dir) => {
     const fl = Object.keys(groups);
     if (!fl.length) return `<div class="hint">データにある相手はいません。</div>`;
-    return fl.sort((a, b) => new Set(groups[a].map(x => x.p.b.company)).size - new Set(groups[b].map(x => x.p.b.company)).size).map(gkey => {
+    return fl.sort((a, b) => (dir === "up" ? isPower(b.split("|")[1]) - isPower(a.split("|")[1]) : 0) || new Set(groups[a].map(x => x.p.b.company)).size - new Set(groups[b].map(x => x.p.b.company)).size).map(gkey => {
       const [f, th] = gkey.split("|");
       const arr = groups[gkey], n = new Set(arr.filter(x => !x.own).map(x => x.p.b.company)).size, internal = arr.some(x => x.internal);
-      return `<div class="fgroup"><div class="fgh">${flowSwatch(f, 14)}${esc(FLOW[f].name)}${th ? `<span class="th">${esc(th)} ${esc(THEME[th].name)}</span>` : ""}<span class="cnt ${n === 1 && !internal ? "mono" : ""}">外部 ${n} 社${n === 1 && !internal ? "（独占）" : ""}</span>${internal ? '<span class="tag">社内でも賄う</span>' : ""}</div>` +
-        foldList(arr.map(x => x.own ? fcard(x.p.b, "社内の工程", "own " + dir, f) : fcard(x.p.b, x.p.linked ? (x.p.linked.note ? esc(x.p.linked.note) : "接続済み") : "候補（" + (x.p.shared.length ? "テーマ " + x.p.shared.join("・") : "工程 " + x.p.serves.map(stepName).join("・")) + "）",
+      return `<div class="fgroup"><div class="fgh">${flowSwatch(f, 14)}${esc(FLOW[f].name)}${th ? `<span class="th ${isPower(th) ? "pw" : ""}">${THEME[th].part ? boltIcon : esc(th)} ${esc(THEME[th].name)}</span>` : ""}<span class="cnt ${n === 1 && !internal ? "mono" : ""}">外部 ${n} 社${n === 1 && !internal ? "（独占）" : ""}</span>${internal ? '<span class="tag">社内でも賄う</span>' : ""}</div>` +
+        foldList(arr.map(x => x.own ? fcard(x.p.b, "社内の工程", "own " + dir, f) : fcard(x.p.b, x.p.linked ? (x.p.linked.note ? esc(x.p.linked.note) : "接続済み") : "候補（" + (x.p.shared.length ? themeText(x.p.shared) : "工程 " + x.p.serves.map(stepName).join("・")) + "）",
           (x.p.linked ? "linked" : "cand") + " " + dir, f) + `<i class="fanchor" data-to="${x.at.key}" data-from="${x.p.b.key}" data-flow="${f}" data-kind="${x.p.linked ? "real" : "cand"}" data-dir="${dir}"></i>`), 8) + `</div>`;
     }).join("");
   };
@@ -1036,7 +1054,7 @@ function openForces() {
     const mv = DATA.events.filter(e => e.decade === S.decade && `${e.company}.${e.segment}:${e.layer}` === b.key);
     return `<div class="fblock ${b.key === sel.key ? "on" : ""} ${ctx ? "ctx" : ""}" data-ckey="${b.key}" ${ctx ? `data-fkey="${b.key}" title="この工程を中心に見る"` : ""} style="--fill:${COLOR[b.company].fill};--st:${COLOR[b.company].stroke}">` +
       `<div class="fbl"><span class="lay">${esc(LAYER[b.layer].name)}</span>${segName ? `<span class="sub">${esc(segName)}：</span>` : ""}${esc(b.label)}</div>` +
-      (ctx ? "" : `<div class="fio"><span>${b.in.map(f => flowSwatch(f, 12)).join("")}</span><span>→</span><span>${b.out.map(f => flowSwatch(f, 12)).join("")}</span></div>` +
+      (ctx ? "" : (b.power ? `<div class="fpw">${boltIcon}電力が制約：${esc(b.power.note)}</div>` : "") + `<div class="fio"><span>${b.in.map(f => flowSwatch(f, 12)).join("")}</span><span>→</span><span>${b.out.map(f => flowSwatch(f, 12)).join("")}</span></div>` +
       (mv.length ? `<div class="fmv">${mv.map(e => `<span style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span> ${e.year} ${esc(e.title)}`).join("<br>")}</div>` : "")) + `</div>`;
   };
   const ownAll = effChains(S.decade).flatMap(ch => ch.blocks.filter(b => !b.ifRemoved && b.company === sel.company));

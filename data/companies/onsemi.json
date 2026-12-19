@@ -36,7 +36,7 @@
       "psg": [
         {"layer": "MAT", "label": "SiC 結晶・基板（GTAT）", "acts": "RPMQ", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T17"], "va": 3, "kind": ["sic"]},
         {"layer": "MFG", "label": "SiC・300mm ファブ", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
-        {"layer": "DEV", "label": "SiC・IGBT パワー半導体", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 4}
+        {"layer": "DEV", "label": "SiC・IGBT パワー半導体", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 4, "sells": ["PW"]}
       ],
       "isg": [
         {"layer": "DEV", "label": "車載・産業向けイメージセンサ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T18", "T25"], "va": 4, "note": "車載イメージセンサで2023年に4割超の首位（TechInsights）"}

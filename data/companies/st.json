@@ -48,7 +48,7 @@
       "apms": [
         {"layer": "MAT", "label": "SiC 基板（Norstel）", "acts": "RPMQ", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T17"], "va": 3, "kind": ["sic"]},
         {"layer": "MFG", "label": "SiC・アナログファブ（カターニア）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
-        {"layer": "DEV", "label": "SiC MOSFET・MEMS・アナログ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T19", "T15"], "va": 4}
+        {"layer": "DEV", "label": "SiC MOSFET・MEMS・アナログ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T19", "T15"], "va": 4, "sells": ["PW"]}
       ],
       "mdrf": [
         {"layer": "DEV", "label": "STM32 マイコン・RF", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T22"], "va": 4}

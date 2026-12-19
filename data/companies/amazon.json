@@ -25,7 +25,7 @@
     "2020s": {
       "aws": [
         {"layer": "DEV", "label": "Trainium・Graviton", "acts": "RD", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T11", "T10", "T08"], "va": 4, "note": "Trainium の社外販売は 2027 年後半の予定。それまでは AWS の中で使う", "own_use": true},
-        {"layer": "SYS", "label": "Trainium UltraServer・自社設計サーバ", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T10", "T23"], "va": 4, "buys": ["T12", "T13"], "kind": ["server"], "own_use": true},
+        {"layer": "SYS", "label": "Trainium UltraServer・自社設計サーバ", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T10", "T23"], "va": 4, "buys": ["T12", "T13", "PW"], "kind": ["server"], "own_use": true, "power": {"note": "ボトルネックは電力かもしれない、と CEO が説明（2025年7月）", "source": "https://fortune.com/2025/07/31/amazon-aws-ai-andy-jassy-earnings-defense/"}},
         {"layer": "SVC", "label": "AWS・Bedrock", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5, "note": "チップ・クラウド・モデル提供の各層に並行して投資（AI21）", "buys_kind": ["server"]}
       ]
     }

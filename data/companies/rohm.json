@@ -47,7 +47,7 @@
       "sc": [
         {"layer": "MAT", "label": "SiC 基板（8 インチ化）", "acts": "RPMQ", "in": ["mat"], "out": ["mat"], "themes": ["T01", "T17"], "va": 4, "kind": ["sic"]},
         {"layer": "MFG", "label": "SiC ファブ（国富工場を取得）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
-        {"layer": "DEV", "label": "車載 SiC MOSFET・電源 IC", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 4}
+        {"layer": "DEV", "label": "車載 SiC MOSFET・電源 IC", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 4, "sells": ["PW"]}
       ]
     }
   },

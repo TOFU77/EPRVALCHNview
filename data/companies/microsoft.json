@@ -43,7 +43,7 @@
       ],
       "cloud": [
         {"layer": "DEV", "label": "Maia・Cobalt（自社設計）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11", "T10"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "AI データセンター", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T23"], "va": 4, "buys": ["T12", "T13"], "kind": ["server"], "own_use": true},
+        {"layer": "SYS", "label": "AI データセンター", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T23"], "va": 4, "buys": ["T12", "T13", "PW"], "kind": ["server"], "own_use": true, "power": {"note": "GPU はあっても、つなぐ電力と設備が足りない（CEO、2025年）", "source": "https://www.tomshardware.com/tech-industry/artificial-intelligence/microsoft-ceo-says-the-company-doesnt-have-enough-electricity-to-install-all-the-ai-gpus-in-its-inventory-you-may-actually-have-a-bunch-of-chips-sitting-in-inventory-that-i-cant-plug-in"}},
         {"layer": "SVC", "label": "Azure・Azure OpenAI", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5, "buys_kind": ["server"]}
       ]
     }

@@ -49,7 +49,7 @@
     "2020s": {
       "cpu": [
         {"layer": "DEV", "label": "EPYC・Instinct MI300・FPGA", "acts": "RDPC", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T10", "T11", "T08", "T14"], "va": 5},
-        {"layer": "SYS", "label": "ラックスケール（ZT Systems）", "acts": "DPC", "in": ["semi"], "out": ["prod"], "themes": ["T11"], "va": 3, "buys": ["T12", "T13"], "kind": ["server"]}
+        {"layer": "SYS", "label": "ラックスケール（ZT Systems）", "acts": "DPC", "in": ["semi"], "out": ["prod"], "themes": ["T11"], "va": 3, "buys": ["T12", "T13", "PW"], "kind": ["server"], "power": {"note": "Helios 向けの参照設計は 1ラック 246kW", "source": "https://www.datacenterfrontier.com/machine-learning/news/55399746/amd-helios-takes-ai-infrastructure-fight-to-rack-scale"}}
       ],
       "semi": [
         {"layer": "DEV", "label": "セミカスタム APU（PS5・Xbox Series）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3}
