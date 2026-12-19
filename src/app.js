@@ -166,7 +166,7 @@ const ownFlow = x => x.layer === "SYS" ? "prod" : "semi";
 const withheld = x => !!x.own_use && !(x.ifOut || []).includes(ownFlow(x));
 const sellOut = x => x.role === "captive" ? [] : withheld(x) ? x.out.filter(f => f !== ownFlow(x)) : x.out;
 const ownUseNote = x => !x.own_use ? "" : `<div class="hint ownuse">${withheld(x)
-  ? `自社向けの${x.layer === "SYS" ? "サーバ・設備" : "チップ"}です（${S.decade}）。外部の顧客候補は出していません。${MQ.matches ? "" : "if の「出力を増やす」で${FLOW[ownFlow(x)].name}を足すと、外販した場合の候補が出ます。"}`
+  ? `自社向けの${x.layer === "SYS" ? "サーバ・設備" : "チップ"}です（${S.decade}）。外部の顧客候補は出していません。${MQ.matches ? "" : `if の「出力を増やす」で${FLOW[ownFlow(x)].name}を足すと、外販した場合の候補が出ます。`}`
   : `自社向けの${x.layer === "SYS" ? "サーバ・設備" : "チップ"}を外販した場合（if）の顧客候補を含みます。`}</div>`;
 // サービス列の「データ・サービス」の行き先：platform（ソフト）は機器とサービスへ、aftermarket（保守）は工場へ、
 // 運営型のサービス（クラウド・通信・SI）は他のサービスへだけ渡る（PC やサーバに「差さる」のはソフトだけ）
