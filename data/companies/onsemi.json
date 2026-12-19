@@ -5,8 +5,8 @@
   "type": "IDM",
   "status": "done",
   "segments": [
-    {"id": "psg", "name": "Power Solutions（パワー半導体）"},
-    {"id": "isg", "name": "Intelligent Sensing（イメージセンサ）"}
+    {"id": "psg", "name": "Power Solutions（パワー半導体）", "domains": ["energy", "car"]},
+    {"id": "isg", "name": "Intelligent Sensing（イメージセンサ）", "domains": ["car", "physical"]}
   ],
   "sources": ["https://onsemi.com/company/about-onsemi/company-history", "https://en.wikipedia.org/wiki/Onsemi", "https://www.techinsights.com/blog/automotive-image-sensor-market-share-2023-onsemi-leads-over-40-share"],
   "memo": ["要確認：現在の報告セグメントの名前。アナログのセグメントは載せていない", "要確認：イメージセンサの製造（自社・委託の分担）。デバイスだけを置いた"],

@@ -6,10 +6,10 @@
   "status": "done",
   "semi_tech_player": "Intel",
   "segments": [
-    {"id": "mem", "name": "メモリ（DRAM → NAND）"},
-    {"id": "ccg", "name": "クライアント（PC向けCPU）"},
-    {"id": "dc", "name": "データセンター・AI"},
-    {"id": "fdy", "name": "Intel Foundry"}
+    {"id": "mem", "name": "メモリ（DRAM → NAND）", "domains": ["memory"]},
+    {"id": "ccg", "name": "クライアント（PC向けCPU）", "domains": ["compute"]},
+    {"id": "dc", "name": "データセンター・AI", "domains": ["compute"]},
+    {"id": "fdy", "name": "Intel Foundry", "domains": ["base"]}
   ],
   "sources": ["系譜", "AI21", "https://en.wikipedia.org/wiki/X25-M"],
   "memo": ["SSD は NAND とともに 2021年から SK hynix（Solidigm）へ移ったため、2020年代には置いていない", "要確認: 1990s の shinetsu からの接続は、取引を示す公表資料が未確認", "要確認: 2020s の jsr からの接続は、取引を示す公表資料が未確認"],

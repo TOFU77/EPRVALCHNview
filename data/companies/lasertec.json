@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "レーザーテック",
   "segments": [
-    {"id": "insp", "name": "半導体関連装置（マスク・ウェハ検査）"}
+    {"id": "insp", "name": "半導体関連装置（マスク・ウェハ検査）", "domains": ["base"]}
   ],
   "sources": ["https://www.lasertec.co.jp/news/", "https://www.lasertec.co.jp/ir/"],
   "memo": ["参入年代・製品名の年は要確認"],

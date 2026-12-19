@@ -5,8 +5,8 @@
   "type": "IP・EDA",
   "status": "done",
   "segments": [
-    {"id": "eda", "name": "設計自動化（EDA）"},
-    {"id": "ip", "name": "設計IP"}
+    {"id": "eda", "name": "設計自動化（EDA）", "domains": ["base"]},
+    {"id": "ip", "name": "設計IP", "domains": ["base"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {

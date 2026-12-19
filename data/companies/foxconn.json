@@ -5,7 +5,7 @@
   "type": "受託製造",
   "status": "done",
   "segments": [
-    {"id": "ems", "name": "電子機器受託製造（EMS）"}
+    {"id": "ems", "name": "電子機器受託製造（EMS）", "domains": ["consumer", "compute"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {

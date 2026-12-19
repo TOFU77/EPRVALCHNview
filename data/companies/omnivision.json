@@ -5,7 +5,7 @@
   "type": "ファブレス",
   "status": "done",
   "segments": [
-    {"id": "cis", "name": "イメージセンサ"}
+    {"id": "cis", "name": "イメージセンサ", "domains": ["consumer", "car"]}
   ],
   "sources": ["https://en.wikipedia.org/wiki/OmniVision_Technologies", "https://en.wikipedia.org/wiki/OmniVision_Group", "https://www.techinsights.com/blog/automotive-image-sensor-market-share-2023-onsemi-leads-over-40-share", "https://www.edge-ai-vision.com/2025/07/cmos-image-sensor-market-to-reach-more-than-30b-by-2030-driven-by-mobile-automotive-and-security-applications/"],
   "memo": ["米国で創業し、のちに中国資本となった。国は現在の親会社で CN とした", "要確認：Will Semiconductor による買収の年（資料により 2018 年と 2019 年がある）", "アナログなど、イメージセンサ以外の事業は載せていない"],

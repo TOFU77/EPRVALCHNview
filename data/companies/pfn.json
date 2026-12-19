@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "Preferred Networks",
   "segments": [
-    {"id": "ai", "name": "AI ソリューション・MN-Core"}
+    {"id": "ai", "name": "AI ソリューション・MN-Core", "domains": ["compute"]}
   ],
   "sources": ["https://www.preferred.jp/ja/news/"],
   "memo": ["MN-Core 2 はサーバと開発キットを価格つきで販売しているため、外販ありとした（自社向けにしない）"],

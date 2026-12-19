@@ -5,8 +5,8 @@
   "type": "IDM",
   "status": "done",
   "segments": [
-    {"id": "semi", "name": "アナログ・組込み半導体"},
-    {"id": "calc", "name": "電卓・教育機器"}
+    {"id": "semi", "name": "アナログ・組込み半導体", "domains": ["car", "energy"]},
+    {"id": "calc", "name": "電卓・教育機器", "domains": ["consumer"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {

@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "デンソー",
   "segments": [
-    {"id": "auto", "name": "車載製品（エレクトロニクス・パワートレイン）"}
+    {"id": "auto", "name": "車載製品（エレクトロニクス・パワートレイン）", "domains": ["car"]}
   ],
   "sources": ["https://www.denso.com/jp/ja/news/newsroom/", "https://www.denso.com/jp/ja/about-us/investors/", "https://monoist.itmedia.co.jp/mn/articles/1904/09/news012.html", "https://monoist.itmedia.co.jp/mn/articles/1610/25/news078.html"],
   "memo": ["ECU は完成車メーカーに入る部品として出力を「部品・チップ」にしている", "自社向けの区分：車載 IC は自社の ECU 向けとみなした。外販の有無は要確認"],

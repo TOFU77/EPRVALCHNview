@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "富士フイルム",
   "segments": [
-    {"id": "mat", "name": "マテリアルズ（エレクトロニクス）"}
+    {"id": "mat", "name": "マテリアルズ（エレクトロニクス）", "domains": ["base"]}
   ],
   "sources": ["https://www.fujifilm.com/jp/ja/news"],
   "memo": ["前身の富士ハントの年代は要確認"],

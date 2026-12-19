@@ -5,7 +5,7 @@
   "type": "システム・クラウド",
   "status": "done",
   "segments": [
-    {"id": "game", "name": "ゲーム専用機・ソフト"}
+    {"id": "game", "name": "ゲーム専用機・ソフト", "domains": ["consumer"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {

@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "ファナック",
   "segments": [
-    {"id": "fa", "name": "FA・ロボット"}
+    {"id": "fa", "name": "FA・ロボット", "domains": ["physical"]}
   ],
   "sources": ["https://www.fanuc.co.jp/ja/profile/pr/newsrelease/index.html", "https://www.fanuc.co.jp/ja/ir/"],
   "chains": {

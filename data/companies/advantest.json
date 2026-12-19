@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "アドバンテスト",
   "segments": [
-    {"id": "ats", "name": "半導体・部品テストシステム"}
+    {"id": "ats", "name": "半導体・部品テストシステム", "domains": ["base"]}
   ],
   "sources": ["https://www.advantest.com/ja/", "https://www.advantest.com/ja/investors/"],
   "chains": {

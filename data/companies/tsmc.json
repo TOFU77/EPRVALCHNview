@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "TSMC",
   "segments": [
-    {"id": "fdy", "name": "ファウンドリ"}
+    {"id": "fdy", "name": "ファウンドリ", "domains": ["base"]}
   ],
   "sources": ["系譜", "AI21"],
   "memo": ["要確認: 2000s の shinetsu からの接続は、取引を示す公表資料が未確認", "要確認: 2020s の resonac からの接続は、取引を示す公表資料が未確認", "要確認: 2020s の fujifilm からの接続は、取引を示す公表資料が未確認"],

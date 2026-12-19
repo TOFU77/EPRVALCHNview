@@ -5,8 +5,8 @@
   "type": "システム・クラウド",
   "status": "done",
   "segments": [
-    {"id": "idg", "name": "IDG（PC・スマートフォン）"},
-    {"id": "isg", "name": "ISG（サーバ）"}
+    {"id": "idg", "name": "IDG（PC・スマートフォン）", "domains": ["compute", "consumer"]},
+    {"id": "isg", "name": "ISG（サーバ）", "domains": ["compute"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {
@@ -45,14 +45,14 @@
   ],
   "links": [
     {"decade": "1990s", "from": "intel.ccg:DEV", "to": "lenovo.idg:SYS", "flow": "semi"},
-    {"decade": "1990s", "from": "microsoft.pc:SVC", "to": "lenovo.idg:SYS", "flow": "svc"},
+    {"decade": "1990s", "from": "microsoft.win:SVC", "to": "lenovo.idg:SYS", "flow": "svc"},
     {"decade": "2000s", "from": "intel.ccg:DEV", "to": "lenovo.idg:SYS", "flow": "semi"},
-    {"decade": "2000s", "from": "microsoft.pc:SVC", "to": "lenovo.idg:SYS", "flow": "svc"},
+    {"decade": "2000s", "from": "microsoft.win:SVC", "to": "lenovo.idg:SYS", "flow": "svc"},
     {"decade": "2010s", "from": "intel.ccg:DEV", "to": "lenovo.idg:SYS", "flow": "semi"},
-    {"decade": "2010s", "from": "microsoft.pc:SVC", "to": "lenovo.idg:SYS", "flow": "svc"},
+    {"decade": "2010s", "from": "microsoft.win:SVC", "to": "lenovo.idg:SYS", "flow": "svc"},
     {"decade": "2010s", "from": "qualcomm.qct:DEV", "to": "lenovo.idg:SYS", "flow": "semi", "note": "Motorola スマホ"},
     {"decade": "2020s", "from": "intel.ccg:DEV", "to": "lenovo.idg:SYS", "flow": "semi"},
-    {"decade": "2020s", "from": "microsoft.pc:SVC", "to": "lenovo.idg:SYS", "flow": "svc"},
+    {"decade": "2020s", "from": "microsoft.win:SVC", "to": "lenovo.idg:SYS", "flow": "svc"},
     {"decade": "2020s", "from": "nvidia.cn:DEV", "to": "lenovo.isg:SYS", "flow": "semi"},
     {"decade": "2020s", "from": "amd.cpu:DEV", "to": "lenovo.idg:SYS", "flow": "semi"}
   ]

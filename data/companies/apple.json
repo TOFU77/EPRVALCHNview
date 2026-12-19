@@ -5,9 +5,9 @@
   "type": "システム・クラウド",
   "status": "done",
   "segments": [
-    {"id": "iphone", "name": "iPhone（＋サービス）"},
-    {"id": "mac", "name": "Mac"},
-    {"id": "newton", "name": "Newton（携帯情報端末）"}
+    {"id": "iphone", "name": "iPhone（＋サービス）", "domains": ["consumer"]},
+    {"id": "mac", "name": "Mac", "domains": ["compute"]},
+    {"id": "newton", "name": "Newton（携帯情報端末）", "domains": ["consumer"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {

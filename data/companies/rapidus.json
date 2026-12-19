@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "Rapidus",
   "segments": [
-    {"id": "fdy", "name": "2nm ファウンドリ（立ち上げ中）"}
+    {"id": "fdy", "name": "2nm ファウンドリ（立ち上げ中）", "domains": ["base"]}
   ],
   "sources": ["https://www.rapidus.inc/"],
   "memo": ["量産開始年は計画値"],

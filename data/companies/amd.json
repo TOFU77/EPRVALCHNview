@@ -6,8 +6,8 @@
   "status": "done",
   "semi_tech_player": "AMD",
   "segments": [
-    {"id": "cpu", "name": "クライアント・データセンター"},
-    {"id": "semi", "name": "ゲーム（セミカスタム）"}
+    {"id": "cpu", "name": "クライアント・データセンター", "domains": ["compute"]},
+    {"id": "semi", "name": "ゲーム（セミカスタム）", "domains": ["consumer"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {

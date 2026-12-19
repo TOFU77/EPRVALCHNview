@@ -5,8 +5,8 @@
   "type": "ファブレス",
   "status": "done",
   "segments": [
-    {"id": "semi", "name": "半導体ソリューション（カスタムASIC・通信）"},
-    {"id": "sw", "name": "インフラソフト（VMware）"}
+    {"id": "semi", "name": "半導体ソリューション（カスタムASIC・通信）", "domains": ["telecom", "compute"]},
+    {"id": "sw", "name": "インフラソフト（VMware）", "domains": ["compute"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {

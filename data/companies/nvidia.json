@@ -6,8 +6,8 @@
   "status": "done",
   "semi_tech_player": "NVIDIA",
   "segments": [
-    {"id": "gfx", "name": "グラフィックス"},
-    {"id": "cn", "name": "コンピュート&ネットワーキング"}
+    {"id": "gfx", "name": "グラフィックス", "domains": ["compute", "consumer"]},
+    {"id": "cn", "name": "コンピュート&ネットワーキング", "domains": ["compute"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {

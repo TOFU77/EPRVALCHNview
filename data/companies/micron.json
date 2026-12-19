@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "マイクロン",
   "segments": [
-    {"id": "mem", "name": "メモリ（DRAM・NAND・HBM）"}
+    {"id": "mem", "name": "メモリ（DRAM・NAND・HBM）", "domains": ["memory"]}
   ],
   "sources": ["系譜", "AI21", "https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep", "https://www.theregister.com/2025/12/03/micron_cuts_crucial/"],
   "memo": ["要確認：Micron が SSD を始めた時期（2010年代とした）"],

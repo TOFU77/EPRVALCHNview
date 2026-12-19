@@ -5,7 +5,7 @@
   "type": "システム・クラウド",
   "status": "done",
   "segments": [
-    {"id": "aws", "name": "Amazon Web Services（AWS）"}
+    {"id": "aws", "name": "Amazon Web Services（AWS）", "domains": ["compute"]}
   ],
   "sources": ["AI21", "https://www.aboutamazon.com/news/aws/amazon-ai-chips-business-history", "https://en.wikipedia.org/wiki/Annapurna_Labs", "https://www.aboutamazon.com/news/aws/trainium-3-ultraserver-faster-ai-training-lower-cost", "https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential", "https://semiconductorx.com/chip-supplier-ring.php?C=AWS-TRN3", "https://hidekazu-konishi.com/entry/amazon_ec2_instance_types_history_and_timeline.html", "https://www.networkworld.com/article/4254485/amazon-starts-testing-trainium-outside-aws-as-it-targets-customer-data-centers-in-2027.html", "https://en.wikichip.org/wiki/graviton1"],
   "memo": ["要確認：自社設計サーバを始めた時期（2000年代はサービスだけを置いた）", "要確認：Inferentia（2010年代）の製造委託先", "Trainium3 の供給網（TSMC・SK hynix・Micron・Alchip）は第三者の分析による。Amazon は公表していない", "小売・広告・デバイス（Alexa など）のセグメントは載せていない"],

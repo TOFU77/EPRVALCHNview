@@ -5,8 +5,8 @@
   "type": "ファブレス",
   "status": "done",
   "segments": [
-    {"id": "qct", "name": "QCT（チップ）"},
-    {"id": "qtl", "name": "QTL（特許ライセンス）"}
+    {"id": "qct", "name": "QCT（チップ）", "domains": ["consumer", "telecom"]},
+    {"id": "qtl", "name": "QTL（特許ライセンス）", "domains": ["telecom"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {

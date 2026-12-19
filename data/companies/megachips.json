@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "メガチップス",
   "segments": [
-    {"id": "asic", "name": "ASIC・LSI"}
+    {"id": "asic", "name": "ASIC・LSI", "domains": ["consumer", "physical"]}
   ],
   "sources": ["https://www.megachips.co.jp/product/product_news/", "https://www.megachips.co.jp/ir/"],
   "chains": {

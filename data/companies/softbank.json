@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "ソフトバンク",
   "segments": [
-    {"id": "tel", "name": "コンシューマ・エンタープライズ（通信）"}
+    {"id": "tel", "name": "コンシューマ・エンタープライズ（通信）", "domains": ["telecom", "compute"]}
   ],
   "sources": ["https://www.softbank.jp/", "https://www.softbank.jp/corp/ir/"],
   "memo": ["親会社ソフトバンクグループが 2016 年に Arm を買収（別会社のためここには載せない）"],

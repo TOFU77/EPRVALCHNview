@@ -5,7 +5,7 @@
   "type": "システム・クラウド",
   "status": "done",
   "segments": [
-    {"id": "ps", "name": "PC（Compaq → HP Personal Systems）"}
+    {"id": "ps", "name": "PC（Compaq → HP Personal Systems）", "domains": ["compute"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {
@@ -43,17 +43,17 @@
   ],
   "links": [
     {"decade": "1980s", "from": "intel.ccg:DEV", "to": "hp.ps:SYS", "flow": "semi"},
-    {"decade": "1980s", "from": "microsoft.pc:SVC", "to": "hp.ps:SYS", "flow": "svc"},
+    {"decade": "1980s", "from": "microsoft.win:SVC", "to": "hp.ps:SYS", "flow": "svc"},
     {"decade": "1990s", "from": "intel.ccg:DEV", "to": "hp.ps:SYS", "flow": "semi"},
-    {"decade": "1990s", "from": "microsoft.pc:SVC", "to": "hp.ps:SYS", "flow": "svc"},
+    {"decade": "1990s", "from": "microsoft.win:SVC", "to": "hp.ps:SYS", "flow": "svc"},
     {"decade": "2000s", "from": "intel.ccg:DEV", "to": "hp.ps:SYS", "flow": "semi"},
-    {"decade": "2000s", "from": "microsoft.pc:SVC", "to": "hp.ps:SYS", "flow": "svc"},
+    {"decade": "2000s", "from": "microsoft.win:SVC", "to": "hp.ps:SYS", "flow": "svc"},
     {"decade": "2000s", "from": "amd.cpu:DEV", "to": "hp.ps:SYS", "flow": "semi"},
     {"decade": "2010s", "from": "intel.ccg:DEV", "to": "hp.ps:SYS", "flow": "semi"},
-    {"decade": "2010s", "from": "microsoft.pc:SVC", "to": "hp.ps:SYS", "flow": "svc"},
+    {"decade": "2010s", "from": "microsoft.win:SVC", "to": "hp.ps:SYS", "flow": "svc"},
     {"decade": "2010s", "from": "foxconn.ems:SYS", "to": "hp.ps:SYS", "flow": "cap", "note": "ODM 組立"},
     {"decade": "2020s", "from": "intel.ccg:DEV", "to": "hp.ps:SYS", "flow": "semi"},
-    {"decade": "2020s", "from": "microsoft.pc:SVC", "to": "hp.ps:SYS", "flow": "svc"},
+    {"decade": "2020s", "from": "microsoft.win:SVC", "to": "hp.ps:SYS", "flow": "svc"},
     {"decade": "2020s", "from": "qualcomm.qct:DEV", "to": "hp.ps:SYS", "flow": "semi", "note": "Snapdragon X の AI PC"}
   ]
 }

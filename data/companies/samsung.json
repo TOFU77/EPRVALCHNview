@@ -5,9 +5,9 @@
   "type": "IDM",
   "status": "done",
   "segments": [
-    {"id": "mem", "name": "DS：メモリ"},
-    {"id": "fdy", "name": "DS：ファウンドリ・System LSI"},
-    {"id": "mx", "name": "DX：MX（スマートフォン）"}
+    {"id": "mem", "name": "DS：メモリ", "domains": ["memory"]},
+    {"id": "fdy", "name": "DS：ファウンドリ・System LSI", "domains": ["base", "consumer"]},
+    {"id": "mx", "name": "DX：MX（スマートフォン）", "domains": ["consumer"]}
   ],
   "sources": ["系譜", "AI21", "https://phys.org/news/2006-05-samsung-world-pcs-nand-flash-based.html", "https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep", "https://www.edge-ai-vision.com/2025/07/cmos-image-sensor-market-to-reach-more-than-30b-by-2030-driven-by-mobile-automotive-and-security-applications/"],
   "memo": ["要確認: 1990s の shinetsu からの接続は、取引を示す公表資料が未確認"],

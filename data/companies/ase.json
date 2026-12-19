@@ -5,7 +5,7 @@
   "type": "受託製造",
   "status": "done",
   "segments": [
-    {"id": "atm", "name": "パッケージ・テスト（ATM）"}
+    {"id": "atm", "name": "パッケージ・テスト（ATM）", "domains": ["base"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "2.0.1",
+  "version": "2.0.2",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -285,6 +285,17 @@
    "group": "G06",
    "part": true
   }
+ ],
+ "domains": [
+  {"id": "compute", "name": "計算・クラウド", "icon": "grp_G04", "desc": "PC・サーバ・クラウド・AI と、そのチップ・ソフト"},
+  {"id": "consumer", "name": "民生・携帯", "icon": "app_consumer", "desc": "スマートフォン・ゲーム機・カメラと、そのチップ"},
+  {"id": "telecom", "name": "情報通信", "icon": "grp_G08", "desc": "通信事業・通信機器と、そのチップ"},
+  {"id": "memory", "name": "記憶産業", "icon": "dom_memory", "desc": "DRAM・NAND・SSD"},
+  {"id": "car", "name": "自動車", "icon": "dom_car", "desc": "自動車・車載部品と、車載半導体"},
+  {"id": "physical", "name": "フィジカルAI", "icon": "dom_physical", "desc": "ロボット・FA・産業機器と、そのチップ"},
+  {"id": "energy", "name": "エネルギー", "icon": "dom_energy", "desc": "パワー半導体・電源"},
+  {"id": "med", "name": "医療", "icon": "dom_med", "desc": "医療機器"},
+  {"id": "base", "name": "半導体基盤", "icon": "grp_G03", "desc": "材料・装置・受託製造・設計（どの応用にも使われる）"}
  ],
  "kinds": [
   {

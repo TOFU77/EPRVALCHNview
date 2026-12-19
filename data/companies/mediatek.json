@@ -5,7 +5,7 @@
   "type": "ファブレス",
   "status": "done",
   "segments": [
-    {"id": "soc", "name": "モバイル・スマートデバイスSoC"}
+    {"id": "soc", "name": "モバイル・スマートデバイスSoC", "domains": ["consumer", "telecom"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {

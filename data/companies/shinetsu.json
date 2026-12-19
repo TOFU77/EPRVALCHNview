@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "信越化学",
   "segments": [
-    {"id": "mat", "name": "電子材料（シリコンウェハ・レジスト）"}
+    {"id": "mat", "name": "電子材料（シリコンウェハ・レジスト）", "domains": ["base"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {

@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "テルモ",
   "segments": [
-    {"id": "med", "name": "医療機器（心臓血管・ホスピタルケア）"}
+    {"id": "med", "name": "医療機器（心臓血管・ホスピタルケア）", "domains": ["med"]}
   ],
   "sources": ["https://www.terumo.co.jp/newsrelease", "https://www.terumo.co.jp/investors"],
   "memo": ["半導体との関わりは機器に入るセンサが中心。発売年は要確認"],

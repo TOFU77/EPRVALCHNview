@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "オリンパス",
   "segments": [
-    {"id": "med", "name": "医療（内視鏡・治療機器）"}
+    {"id": "med", "name": "医療（内視鏡・治療機器）", "domains": ["med"]}
   ],
   "sources": ["https://www.olympus.co.jp/news/company/", "https://www.olympus.co.jp/ir/"],
   "chains": {

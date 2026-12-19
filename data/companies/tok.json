@@ -6,8 +6,8 @@
   "status": "done",
   "semi_tech_player": "東京応化",
   "segments": [
-    {"id": "mat", "name": "材料事業"},
-    {"id": "eqp", "name": "装置事業"}
+    {"id": "mat", "name": "材料事業", "domains": ["base"]},
+    {"id": "eqp", "name": "装置事業", "domains": ["base"]}
   ],
   "sources": ["https://www.tok.co.jp/news/", "https://www.tok.co.jp/ir/"],
   "memo": ["1960s の参入年は要確認"],

@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "ソシオネクスト",
   "segments": [
-    {"id": "soc", "name": "カスタム SoC（ソリューション SoC）"}
+    {"id": "soc", "name": "カスタム SoC（ソリューション SoC）", "domains": ["car", "compute"]}
   ],
   "sources": ["https://www.socionext.com/jp/topics/", "https://www.socionext.com/jp/ir/"],
   "chains": {

@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "レゾナック",
   "segments": [
-    {"id": "semi", "name": "半導体・電子材料"}
+    {"id": "semi", "name": "半導体・電子材料", "domains": ["base"]}
   ],
   "sources": ["https://www.resonac.com/jp/news/", "https://eetimes.itmedia.co.jp/ee/spv/2602/16/news076_2.html", "https://monoist.itmedia.co.jp/mn/spv/2602/25/news014_2.html"],
   "memo": ["1980s〜2010s は前身 2 社（昭和電工・日立化成）を合わせて表す"],

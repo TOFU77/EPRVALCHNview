@@ -6,8 +6,8 @@
   "status": "done",
   "semi_tech_player": "Menlo",
   "segments": [
-    {"id": "jan", "name": "ローカル AI（Jan）", "standalone": true},
-    {"id": "robot", "name": "ヒューマノイド（Asimov）", "standalone": true}
+    {"id": "jan", "name": "ローカル AI（Jan）", "standalone": true, "domains": ["compute"]},
+    {"id": "robot", "name": "ヒューマノイド（Asimov）", "standalone": true, "domains": ["physical"]}
   ],
   "sources": ["https://www.menlo.ai/products", "https://menlo.ai/blog", "AI21"],
   "memo": ["公開年は要確認"],

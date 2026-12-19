@@ -32,7 +32,11 @@ def validate(d):
     for cid in d.get("featured", []):
         if cid not in {c["id"] for c in d["companies"]}:
             errs.append(f"featured の {cid} が名簿に無い")
+    domains = {x["id"] for x in d["domains"]}
     for c in d["companies"]:
+        for s in c["segments"]:
+            if c["status"] == "done" and (not s.get("domains") or set(s["domains"]) - domains):
+                errs.append(f'{c["id"]}.{s["id"]}: domains（事業の種類）を vc_master.json の domains から 1 つ以上書く')
         if c["type"] not in types:
             errs.append(f'{c["id"]}: 種類「{c["type"]}」が vc_master.json の types に無い')
         if c["status"] not in ("done", "draft"):

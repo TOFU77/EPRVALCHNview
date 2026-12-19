@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "安川電機",
   "segments": [
-    {"id": "mc", "name": "モーションコントロール・ロボット"}
+    {"id": "mc", "name": "モーションコントロール・ロボット", "domains": ["physical"]}
   ],
   "sources": ["https://www.yaskawa.co.jp/newsrelease", "https://www.yaskawa.co.jp/ir"],
   "chains": {

@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "ローム",
   "segments": [
-    {"id": "sc", "name": "半導体素子・LSI"}
+    {"id": "sc", "name": "半導体素子・LSI", "domains": ["car", "energy"]}
   ],
   "sources": ["https://www.rohm.co.jp/", "https://www.rohm.co.jp/ir"],
   "memo": ["セグメントは LSI・半導体素子・モジュールをまとめて表す"],

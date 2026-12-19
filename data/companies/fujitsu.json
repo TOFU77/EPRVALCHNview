@@ -6,8 +6,8 @@
   "status": "done",
   "semi_tech_player": "富士通",
   "segments": [
-    {"id": "dev", "name": "デバイスソリューション（半導体）"},
-    {"id": "sys", "name": "ハードウェア・サービスソリューション"}
+    {"id": "dev", "name": "デバイスソリューション（半導体）", "domains": ["compute"]},
+    {"id": "sys", "name": "ハードウェア・サービスソリューション", "domains": ["compute"]}
   ],
   "sources": ["https://global.fujitsu/ja-jp/", "https://pr.fujitsu.com/jp/ir/"],
   "memo": ["2010s の三重工場・会津の扱いは要確認", "自社向けの区分：A64FX は HPE Apollo 80 にも載ったため、2020年代は外販ありとした"],

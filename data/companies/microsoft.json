@@ -5,31 +5,38 @@
   "type": "システム・クラウド",
   "status": "done",
   "segments": [
-    {"id": "pc", "name": "More Personal Computing（Windows・Xbox）"},
-    {"id": "cloud", "name": "Intelligent Cloud（Azure）"}
+    {"id": "win", "name": "Windows・Microsoft 365", "standalone": true, "domains": ["compute"]},
+    {"id": "pc", "name": "Xbox・Surface", "standalone": true, "domains": ["consumer", "compute"]},
+    {"id": "cloud", "name": "Intelligent Cloud（Azure）", "domains": ["compute"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {
     "1980s": {
-      "pc": [
+      "win": [
         {"layer": "SVC", "label": "MS-DOS・Windows", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "role": "platform"}
       ]
     },
     "1990s": {
-      "pc": [
+      "win": [
         {"layer": "SVC", "label": "Windows・Office", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "note": "ウィンテル構造（系譜 ケース⑧）", "role": "platform"}
       ]
     },
     "2000s": {
+      "win": [
+        {"layer": "SVC", "label": "Windows・Office", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "platform"}
+      ],
       "pc": [
         {"layer": "SYS", "label": "Xbox・Xbox 360", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T11", "T10"], "va": 3, "kind": ["game"]},
-        {"layer": "SVC", "label": "Windows・Office・Xbox Live", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "platform"}
+        {"layer": "SVC", "label": "Xbox Live", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "role": "captive"}
       ]
     },
     "2010s": {
+      "win": [
+        {"layer": "SVC", "label": "Windows・Office 365", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "platform"}
+      ],
       "pc": [
         {"layer": "SYS", "label": "Xbox One・Surface", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T11", "T10"], "va": 3, "kind": ["game", "pc"]},
-        {"layer": "SVC", "label": "Windows・Office 365", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "platform"}
+        {"layer": "SVC", "label": "Xbox Live・Game Pass", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "role": "captive"}
       ],
       "cloud": [
         {"layer": "SYS", "label": "自社設計サーバ（FPGA 併用）", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T14"], "va": 3, "buys": ["T12", "T13"], "kind": ["server"], "own_use": true},
@@ -37,9 +44,12 @@
       ]
     },
     "2020s": {
+      "win": [
+        {"layer": "SVC", "label": "Windows・Microsoft 365・Copilot", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5, "role": "platform"}
+      ],
       "pc": [
         {"layer": "SYS", "label": "Xbox Series・Surface", "acts": "DPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T11", "T10"], "va": 3, "kind": ["game", "pc"]},
-        {"layer": "SVC", "label": "Windows・Microsoft 365・Copilot", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5, "role": "platform"}
+        {"layer": "SVC", "label": "Xbox Game Pass", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "role": "captive"}
       ],
       "cloud": [
         {"layer": "DEV", "label": "Maia・Cobalt（自社設計）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11", "T10"], "va": 3, "own_use": true},
@@ -49,8 +59,8 @@
     }
   },
   "events": [
-    {"year": 1981, "segment": "pc", "layer": "SVC", "move": "OUT", "dir": 1, "title": "IBM PC に MS-DOS を供給（権利は手元に残す）", "source": "系譜 ケース⑧"},
-    {"year": 1995, "segment": "pc", "layer": "SVC", "move": "VA", "dir": 1, "title": "Windows 95"},
+    {"year": 1981, "segment": "win", "layer": "SVC", "move": "OUT", "dir": 1, "title": "IBM PC に MS-DOS を供給（権利は手元に残す）", "source": "系譜 ケース⑧"},
+    {"year": 1995, "segment": "win", "layer": "SVC", "move": "VA", "dir": 1, "title": "Windows 95"},
     {"year": 2001, "segment": "pc", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "Xbox でハードを自社に"},
     {"year": 2010, "segment": "cloud", "layer": "SVC", "move": "OUT", "dir": 1, "title": "Azure を開始"},
     {"year": 2023, "segment": "cloud", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Maia・Cobalt を自社設計"}

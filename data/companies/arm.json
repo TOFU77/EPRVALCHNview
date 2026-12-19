@@ -5,7 +5,7 @@
   "type": "IP・EDA",
   "status": "done",
   "segments": [
-    {"id": "lic", "name": "ライセンス・ロイヤルティ"}
+    {"id": "lic", "name": "ライセンス・ロイヤルティ", "domains": ["base"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {

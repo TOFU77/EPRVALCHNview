@@ -5,8 +5,8 @@
   "type": "システム・クラウド",
   "status": "done",
   "segments": [
-    {"id": "csg", "name": "CSG（PC）"},
-    {"id": "isg", "name": "ISG（サーバ・ストレージ）"}
+    {"id": "csg", "name": "CSG（PC）", "domains": ["compute"]},
+    {"id": "isg", "name": "ISG（サーバ・ストレージ）", "domains": ["compute"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {
@@ -56,18 +56,18 @@
   ],
   "links": [
     {"decade": "1980s", "from": "intel.ccg:DEV", "to": "dell.csg:SYS", "flow": "semi"},
-    {"decade": "1980s", "from": "microsoft.pc:SVC", "to": "dell.csg:SYS", "flow": "svc"},
+    {"decade": "1980s", "from": "microsoft.win:SVC", "to": "dell.csg:SYS", "flow": "svc"},
     {"decade": "1990s", "from": "intel.ccg:DEV", "to": "dell.csg:SYS", "flow": "semi"},
-    {"decade": "1990s", "from": "microsoft.pc:SVC", "to": "dell.csg:SYS", "flow": "svc"},
+    {"decade": "1990s", "from": "microsoft.win:SVC", "to": "dell.csg:SYS", "flow": "svc"},
     {"decade": "2000s", "from": "intel.ccg:DEV", "to": "dell.csg:SYS", "flow": "semi"},
-    {"decade": "2000s", "from": "microsoft.pc:SVC", "to": "dell.csg:SYS", "flow": "svc"},
+    {"decade": "2000s", "from": "microsoft.win:SVC", "to": "dell.csg:SYS", "flow": "svc"},
     {"decade": "2000s", "from": "intel.ccg:DEV", "to": "dell.isg:SYS", "flow": "semi", "note": "Xeon"},
     {"decade": "2010s", "from": "intel.ccg:DEV", "to": "dell.csg:SYS", "flow": "semi"},
-    {"decade": "2010s", "from": "microsoft.pc:SVC", "to": "dell.csg:SYS", "flow": "svc"},
+    {"decade": "2010s", "from": "microsoft.win:SVC", "to": "dell.csg:SYS", "flow": "svc"},
     {"decade": "2010s", "from": "foxconn.ems:SYS", "to": "dell.csg:SYS", "flow": "cap", "note": "ODM 組立"},
     {"decade": "2010s", "from": "intel.dc:DEV", "to": "dell.isg:SYS", "flow": "semi"},
     {"decade": "2020s", "from": "intel.ccg:DEV", "to": "dell.csg:SYS", "flow": "semi"},
-    {"decade": "2020s", "from": "microsoft.pc:SVC", "to": "dell.csg:SYS", "flow": "svc"},
+    {"decade": "2020s", "from": "microsoft.win:SVC", "to": "dell.csg:SYS", "flow": "svc"},
     {"decade": "2020s", "from": "nvidia.cn:DEV", "to": "dell.isg:SYS", "flow": "semi", "note": "AI Factory（AI21）"},
     {"decade": "2020s", "from": "amd.cpu:DEV", "to": "dell.isg:SYS", "flow": "semi", "note": "Instinct（AI21）"}
   ]

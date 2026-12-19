@@ -169,6 +169,14 @@ button{font:inherit;color:inherit}
 .focusbar .k{font-size:10.5px;color:var(--text-muted);border:1px solid var(--line);border-radius:3px;padding:0 4px;margin-right:6px}
 
 /* 左パネル：検索・束の折りたたみ・下書き */
+.doms{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-bottom:6px}
+.dom{display:flex;align-items:center;gap:5px;min-width:0;padding:3px 5px;border:1px solid var(--line);border-radius:5px;background:var(--surface-2);color:var(--text-secondary);font-size:11px;line-height:1.2;text-align:left;cursor:pointer}
+.dom img{flex:none;width:22px;height:22px;border-radius:3px;image-rendering:pixelated;filter:grayscale(1);opacity:.45}
+.dom:hover{border-color:var(--teal)}
+.dom.on{border-color:var(--accent);color:var(--text-primary)}
+.dom.part{border-style:dashed;border-color:var(--sand);color:var(--text-primary)}
+.dom.on img,.dom.part img{filter:none;opacity:1}
+.dom.part img{opacity:.7}
 .left .search{width:100%;border:1px solid var(--line);background:var(--surface-2);color:var(--text-primary);border-radius:6px;padding:5px 8px;font:inherit;font-size:12px;margin-bottom:4px}
 .left .search:focus{outline:none;border-color:var(--teal)}
 .left h3.grp{cursor:pointer;user-select:none}

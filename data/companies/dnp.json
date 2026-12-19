@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "DNP",
   "segments": [
-    {"id": "ele", "name": "エレクトロニクス"}
+    {"id": "ele", "name": "エレクトロニクス", "domains": ["base"]}
   ],
   "sources": ["https://www.dnp.co.jp/", "https://www.dnp.co.jp/ir/"],
   "memo": ["フォトマスク参入の年代は要確認"],

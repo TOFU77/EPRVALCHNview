@@ -6,8 +6,8 @@
   "status": "done",
   "semi_tech_player": "Infineon",
   "segments": [
-    {"id": "atv", "name": "Automotive"},
-    {"id": "power", "name": "Green Industrial Power・Power & Sensor Systems"}
+    {"id": "atv", "name": "Automotive", "domains": ["car"]},
+    {"id": "power", "name": "Green Industrial Power・Power & Sensor Systems", "domains": ["energy"]}
   ],
   "sources": ["https://www.infineon.com/about/press/press-releases", "https://www.infineon.com/cms/en/about-infineon/investor/"],
   "chains": {

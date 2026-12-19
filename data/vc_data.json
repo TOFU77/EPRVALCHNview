@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "2.0.1",
+  "version": "2.0.2",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -254,6 +254,62 @@
    "part": true
   }
  ],
+ "domains": [
+  {
+   "id": "compute",
+   "name": "計算・クラウド",
+   "icon": "grp_G04",
+   "desc": "PC・サーバ・クラウド・AI と、そのチップ・ソフト"
+  },
+  {
+   "id": "consumer",
+   "name": "民生・携帯",
+   "icon": "app_consumer",
+   "desc": "スマートフォン・ゲーム機・カメラと、そのチップ"
+  },
+  {
+   "id": "telecom",
+   "name": "情報通信",
+   "icon": "grp_G08",
+   "desc": "通信事業・通信機器と、そのチップ"
+  },
+  {
+   "id": "memory",
+   "name": "記憶産業",
+   "icon": "dom_memory",
+   "desc": "DRAM・NAND・SSD"
+  },
+  {
+   "id": "car",
+   "name": "自動車",
+   "icon": "dom_car",
+   "desc": "自動車・車載部品と、車載半導体"
+  },
+  {
+   "id": "physical",
+   "name": "フィジカルAI",
+   "icon": "dom_physical",
+   "desc": "ロボット・FA・産業機器と、そのチップ"
+  },
+  {
+   "id": "energy",
+   "name": "エネルギー",
+   "icon": "dom_energy",
+   "desc": "パワー半導体・電源"
+  },
+  {
+   "id": "med",
+   "name": "医療",
+   "icon": "dom_med",
+   "desc": "医療機器"
+  },
+  {
+   "id": "base",
+   "name": "半導体基盤",
+   "icon": "grp_G03",
+   "desc": "材料・装置・受託製造・設計（どの応用にも使われる）"
+  }
+ ],
  "kinds": [
   {
    "id": "pc",
@@ -364,7 +420,10 @@
    "segments": [
     {
      "id": "mat",
-     "name": "電子材料（シリコンウェハ・レジスト）"
+     "name": "電子材料（シリコンウェハ・レジスト）",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -377,11 +436,17 @@
    "segments": [
     {
      "id": "sys",
-     "name": "システム販売（露光装置）"
+     "name": "システム販売（露光装置）",
+     "domains": [
+      "base"
+     ]
     },
     {
      "id": "ibm",
-     "name": "保守・アップグレード（Installed Base）"
+     "name": "保守・アップグレード（Installed Base）",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -394,7 +459,10 @@
    "segments": [
     {
      "id": "spe",
-     "name": "半導体製造装置"
+     "name": "半導体製造装置",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -407,7 +475,10 @@
    "segments": [
     {
      "id": "fdy",
-     "name": "ファウンドリ"
+     "name": "ファウンドリ",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -420,7 +491,10 @@
    "segments": [
     {
      "id": "atm",
-     "name": "パッケージ・テスト（ATM）"
+     "name": "パッケージ・テスト（ATM）",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -433,19 +507,31 @@
    "segments": [
     {
      "id": "mem",
-     "name": "メモリ（DRAM → NAND）"
+     "name": "メモリ（DRAM → NAND）",
+     "domains": [
+      "memory"
+     ]
     },
     {
      "id": "ccg",
-     "name": "クライアント（PC向けCPU）"
+     "name": "クライアント（PC向けCPU）",
+     "domains": [
+      "compute"
+     ]
     },
     {
      "id": "dc",
-     "name": "データセンター・AI"
+     "name": "データセンター・AI",
+     "domains": [
+      "compute"
+     ]
     },
     {
      "id": "fdy",
-     "name": "Intel Foundry"
+     "name": "Intel Foundry",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -458,11 +544,18 @@
    "segments": [
     {
      "id": "dram",
-     "name": "半導体（DRAM）"
+     "name": "半導体（DRAM）",
+     "domains": [
+      "memory"
+     ]
     },
     {
      "id": "it",
-     "name": "コンピュータ・通信機器"
+     "name": "コンピュータ・通信機器",
+     "domains": [
+      "compute",
+      "telecom"
+     ]
     }
    ],
    "status": "done"
@@ -475,15 +568,25 @@
    "segments": [
     {
      "id": "mem",
-     "name": "DS：メモリ"
+     "name": "DS：メモリ",
+     "domains": [
+      "memory"
+     ]
     },
     {
      "id": "fdy",
-     "name": "DS：ファウンドリ・System LSI"
+     "name": "DS：ファウンドリ・System LSI",
+     "domains": [
+      "base",
+      "consumer"
+     ]
     },
     {
      "id": "mx",
-     "name": "DX：MX（スマートフォン）"
+     "name": "DX：MX（スマートフォン）",
+     "domains": [
+      "consumer"
+     ]
     }
    ],
    "status": "done"
@@ -496,11 +599,17 @@
    "segments": [
     {
      "id": "dram",
-     "name": "DRAM（HBM含む）"
+     "name": "DRAM（HBM含む）",
+     "domains": [
+      "memory"
+     ]
     },
     {
      "id": "nand",
-     "name": "NAND（Solidigm含む）"
+     "name": "NAND（Solidigm含む）",
+     "domains": [
+      "memory"
+     ]
     }
    ],
    "status": "done"
@@ -513,15 +622,25 @@
    "segments": [
     {
      "id": "is",
-     "name": "I&SS（イメージセンサ）"
+     "name": "I&SS（イメージセンサ）",
+     "domains": [
+      "consumer",
+      "car"
+     ]
     },
     {
      "id": "et",
-     "name": "ET&S（カメラ・映像機器）"
+     "name": "ET&S（カメラ・映像機器）",
+     "domains": [
+      "consumer"
+     ]
     },
     {
      "id": "gns",
-     "name": "G&NS（PlayStation）"
+     "name": "G&NS（PlayStation）",
+     "domains": [
+      "consumer"
+     ]
     }
    ],
    "status": "done"
@@ -534,7 +653,10 @@
    "segments": [
     {
      "id": "lic",
-     "name": "ライセンス・ロイヤルティ"
+     "name": "ライセンス・ロイヤルティ",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -547,11 +669,17 @@
    "segments": [
     {
      "id": "eda",
-     "name": "設計自動化（EDA）"
+     "name": "設計自動化（EDA）",
+     "domains": [
+      "base"
+     ]
     },
     {
      "id": "ip",
-     "name": "設計IP"
+     "name": "設計IP",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -564,11 +692,18 @@
    "segments": [
     {
      "id": "gfx",
-     "name": "グラフィックス"
+     "name": "グラフィックス",
+     "domains": [
+      "compute",
+      "consumer"
+     ]
     },
     {
      "id": "cn",
-     "name": "コンピュート&ネットワーキング"
+     "name": "コンピュート&ネットワーキング",
+     "domains": [
+      "compute"
+     ]
     }
    ],
    "status": "done"
@@ -581,7 +716,11 @@
    "segments": [
     {
      "id": "soc",
-     "name": "モバイル・スマートデバイスSoC"
+     "name": "モバイル・スマートデバイスSoC",
+     "domains": [
+      "consumer",
+      "telecom"
+     ]
     }
    ],
    "status": "done"
@@ -594,15 +733,24 @@
    "segments": [
     {
      "id": "iphone",
-     "name": "iPhone（＋サービス）"
+     "name": "iPhone（＋サービス）",
+     "domains": [
+      "consumer"
+     ]
     },
     {
      "id": "mac",
-     "name": "Mac"
+     "name": "Mac",
+     "domains": [
+      "compute"
+     ]
     },
     {
      "id": "newton",
-     "name": "Newton（携帯情報端末）"
+     "name": "Newton（携帯情報端末）",
+     "domains": [
+      "consumer"
+     ]
     }
    ],
    "status": "done"
@@ -615,11 +763,17 @@
    "segments": [
     {
      "id": "infra",
-     "name": "インフラ（メインフレーム・サーバ）"
+     "name": "インフラ（メインフレーム・サーバ）",
+     "domains": [
+      "compute"
+     ]
     },
     {
      "id": "pc",
-     "name": "パーソナルコンピュータ"
+     "name": "パーソナルコンピュータ",
+     "domains": [
+      "compute"
+     ]
     }
    ],
    "status": "done"
@@ -632,7 +786,10 @@
    "segments": [
     {
      "id": "cloud",
-     "name": "Google Cloud・検索"
+     "name": "Google Cloud・検索",
+     "domains": [
+      "compute"
+     ]
     }
    ],
    "status": "done"
@@ -645,11 +802,18 @@
    "segments": [
     {
      "id": "semi",
-     "name": "アナログ・組込み半導体"
+     "name": "アナログ・組込み半導体",
+     "domains": [
+      "car",
+      "energy"
+     ]
     },
     {
      "id": "calc",
-     "name": "電卓・教育機器"
+     "name": "電卓・教育機器",
+     "domains": [
+      "consumer"
+     ]
     }
    ],
    "status": "done"
@@ -662,11 +826,17 @@
    "segments": [
     {
      "id": "mem",
-     "name": "メモリ（→キオクシア）"
+     "name": "メモリ（→キオクシア）",
+     "domains": [
+      "memory"
+     ]
     },
     {
      "id": "lsi",
-     "name": "システムLSI"
+     "name": "システムLSI",
+     "domains": [
+      "consumer"
+     ]
     }
    ],
    "status": "done"
@@ -679,7 +849,10 @@
    "segments": [
     {
      "id": "mem",
-     "name": "メモリ（DRAM・NAND・HBM）"
+     "name": "メモリ（DRAM・NAND・HBM）",
+     "domains": [
+      "memory"
+     ]
     }
    ],
    "status": "done"
@@ -692,11 +865,17 @@
    "segments": [
     {
      "id": "cpu",
-     "name": "クライアント・データセンター"
+     "name": "クライアント・データセンター",
+     "domains": [
+      "compute"
+     ]
     },
     {
      "id": "semi",
-     "name": "ゲーム（セミカスタム）"
+     "name": "ゲーム（セミカスタム）",
+     "domains": [
+      "consumer"
+     ]
     }
    ],
    "status": "done"
@@ -709,11 +888,18 @@
    "segments": [
     {
      "id": "qct",
-     "name": "QCT（チップ）"
+     "name": "QCT（チップ）",
+     "domains": [
+      "consumer",
+      "telecom"
+     ]
     },
     {
      "id": "qtl",
-     "name": "QTL（特許ライセンス）"
+     "name": "QTL（特許ライセンス）",
+     "domains": [
+      "telecom"
+     ]
     }
    ],
    "status": "done"
@@ -726,11 +912,18 @@
    "segments": [
     {
      "id": "semi",
-     "name": "半導体ソリューション（カスタムASIC・通信）"
+     "name": "半導体ソリューション（カスタムASIC・通信）",
+     "domains": [
+      "telecom",
+      "compute"
+     ]
     },
     {
      "id": "sw",
-     "name": "インフラソフト（VMware）"
+     "name": "インフラソフト（VMware）",
+     "domains": [
+      "compute"
+     ]
     }
    ],
    "status": "done"
@@ -743,7 +936,11 @@
    "segments": [
     {
      "id": "ems",
-     "name": "電子機器受託製造（EMS）"
+     "name": "電子機器受託製造（EMS）",
+     "domains": [
+      "consumer",
+      "compute"
+     ]
     }
    ],
    "status": "done"
@@ -755,12 +952,28 @@
    "type": "システム・クラウド",
    "segments": [
     {
+     "id": "win",
+     "name": "Windows・Microsoft 365",
+     "standalone": true,
+     "domains": [
+      "compute"
+     ]
+    },
+    {
      "id": "pc",
-     "name": "More Personal Computing（Windows・Xbox）"
+     "name": "Xbox・Surface",
+     "standalone": true,
+     "domains": [
+      "consumer",
+      "compute"
+     ]
     },
     {
      "id": "cloud",
-     "name": "Intelligent Cloud（Azure）"
+     "name": "Intelligent Cloud（Azure）",
+     "domains": [
+      "compute"
+     ]
     }
    ],
    "status": "done"
@@ -773,7 +986,10 @@
    "segments": [
     {
      "id": "aws",
-     "name": "Amazon Web Services（AWS）"
+     "name": "Amazon Web Services（AWS）",
+     "domains": [
+      "compute"
+     ]
     }
    ],
    "status": "done"
@@ -786,7 +1002,10 @@
    "segments": [
     {
      "id": "game",
-     "name": "ゲーム専用機・ソフト"
+     "name": "ゲーム専用機・ソフト",
+     "domains": [
+      "consumer"
+     ]
     }
    ],
    "status": "done"
@@ -799,7 +1018,10 @@
    "segments": [
     {
      "id": "ps",
-     "name": "PC（Compaq → HP Personal Systems）"
+     "name": "PC（Compaq → HP Personal Systems）",
+     "domains": [
+      "compute"
+     ]
     }
    ],
    "status": "done"
@@ -812,11 +1034,17 @@
    "segments": [
     {
      "id": "csg",
-     "name": "CSG（PC）"
+     "name": "CSG（PC）",
+     "domains": [
+      "compute"
+     ]
     },
     {
      "id": "isg",
-     "name": "ISG（サーバ・ストレージ）"
+     "name": "ISG（サーバ・ストレージ）",
+     "domains": [
+      "compute"
+     ]
     }
    ],
    "status": "done"
@@ -829,11 +1057,18 @@
    "segments": [
     {
      "id": "idg",
-     "name": "IDG（PC・スマートフォン）"
+     "name": "IDG（PC・スマートフォン）",
+     "domains": [
+      "compute",
+      "consumer"
+     ]
     },
     {
      "id": "isg",
-     "name": "ISG（サーバ）"
+     "name": "ISG（サーバ）",
+     "domains": [
+      "compute"
+     ]
     }
    ],
    "status": "done"
@@ -846,7 +1081,10 @@
    "segments": [
     {
      "id": "ats",
-     "name": "半導体・部品テストシステム"
+     "name": "半導体・部品テストシステム",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -859,7 +1097,10 @@
    "segments": [
     {
      "id": "auto",
-     "name": "車載製品（エレクトロニクス・パワートレイン）"
+     "name": "車載製品（エレクトロニクス・パワートレイン）",
+     "domains": [
+      "car"
+     ]
     }
    ],
    "status": "done"
@@ -872,7 +1113,10 @@
    "segments": [
     {
      "id": "ele",
-     "name": "エレクトロニクス"
+     "name": "エレクトロニクス",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -885,7 +1129,10 @@
    "segments": [
     {
      "id": "fa",
-     "name": "FA・ロボット"
+     "name": "FA・ロボット",
+     "domains": [
+      "physical"
+     ]
     }
    ],
    "status": "done"
@@ -898,7 +1145,10 @@
    "segments": [
     {
      "id": "mat",
-     "name": "マテリアルズ（エレクトロニクス）"
+     "name": "マテリアルズ（エレクトロニクス）",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -911,11 +1161,17 @@
    "segments": [
     {
      "id": "dev",
-     "name": "デバイスソリューション（半導体）"
+     "name": "デバイスソリューション（半導体）",
+     "domains": [
+      "compute"
+     ]
     },
     {
      "id": "sys",
-     "name": "ハードウェア・サービスソリューション"
+     "name": "ハードウェア・サービスソリューション",
+     "domains": [
+      "compute"
+     ]
     }
    ],
    "status": "done"
@@ -928,7 +1184,10 @@
    "segments": [
     {
      "id": "nano",
-     "name": "ナノテクノロジー・ソリューション（半導体製造装置・計測）"
+     "name": "ナノテクノロジー・ソリューション（半導体製造装置・計測）",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -941,11 +1200,17 @@
    "segments": [
     {
      "id": "atv",
-     "name": "Automotive"
+     "name": "Automotive",
+     "domains": [
+      "car"
+     ]
     },
     {
      "id": "power",
-     "name": "Green Industrial Power・Power & Sensor Systems"
+     "name": "Green Industrial Power・Power & Sensor Systems",
+     "domains": [
+      "energy"
+     ]
     }
    ],
    "status": "done"
@@ -958,7 +1223,10 @@
    "segments": [
     {
      "id": "ds",
-     "name": "デジタルソリューション（半導体材料）"
+     "name": "デジタルソリューション（半導体材料）",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -971,7 +1239,10 @@
    "segments": [
     {
      "id": "insp",
-     "name": "半導体関連装置（マスク・ウェハ検査）"
+     "name": "半導体関連装置（マスク・ウェハ検査）",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -984,7 +1255,11 @@
    "segments": [
     {
      "id": "asic",
-     "name": "ASIC・LSI"
+     "name": "ASIC・LSI",
+     "domains": [
+      "consumer",
+      "physical"
+     ]
     }
    ],
    "status": "done"
@@ -997,11 +1272,18 @@
    "segments": [
     {
      "id": "dev",
-     "name": "電子デバイス（パワー半導体・光デバイス）"
+     "name": "電子デバイス（パワー半導体・光デバイス）",
+     "domains": [
+      "energy",
+      "car"
+     ]
     },
     {
      "id": "fa",
-     "name": "インダストリー・モビリティ（FA・自動車機器）"
+     "name": "インダストリー・モビリティ（FA・自動車機器）",
+     "domains": [
+      "physical"
+     ]
     }
    ],
    "status": "done"
@@ -1015,12 +1297,18 @@
     {
      "id": "jan",
      "name": "ローカル AI（Jan）",
-     "standalone": true
+     "standalone": true,
+     "domains": [
+      "compute"
+     ]
     },
     {
      "id": "robot",
      "name": "ヒューマノイド（Asimov）",
-     "standalone": true
+     "standalone": true,
+     "domains": [
+      "physical"
+     ]
     }
    ],
    "status": "done"
@@ -1033,7 +1321,10 @@
    "segments": [
     {
      "id": "ict",
-     "name": "法人向け通信・ICT"
+     "name": "法人向け通信・ICT",
+     "domains": [
+      "telecom"
+     ]
     }
    ],
    "status": "done"
@@ -1046,7 +1337,10 @@
    "segments": [
     {
      "id": "med",
-     "name": "医療（内視鏡・治療機器）"
+     "name": "医療（内視鏡・治療機器）",
+     "domains": [
+      "med"
+     ]
     }
    ],
    "status": "done"
@@ -1059,7 +1353,11 @@
    "segments": [
     {
      "id": "cis",
-     "name": "イメージセンサ"
+     "name": "イメージセンサ",
+     "domains": [
+      "consumer",
+      "car"
+     ]
     }
    ],
    "status": "done"
@@ -1072,11 +1370,19 @@
    "segments": [
     {
      "id": "psg",
-     "name": "Power Solutions（パワー半導体）"
+     "name": "Power Solutions（パワー半導体）",
+     "domains": [
+      "energy",
+      "car"
+     ]
     },
     {
      "id": "isg",
-     "name": "Intelligent Sensing（イメージセンサ）"
+     "name": "Intelligent Sensing（イメージセンサ）",
+     "domains": [
+      "car",
+      "physical"
+     ]
     }
    ],
    "status": "done"
@@ -1089,7 +1395,10 @@
    "segments": [
     {
      "id": "gemba",
-     "name": "現場ソリューション・Blue Yonder"
+     "name": "現場ソリューション・Blue Yonder",
+     "domains": [
+      "physical"
+     ]
     }
    ],
    "status": "done"
@@ -1102,7 +1411,10 @@
    "segments": [
     {
      "id": "ai",
-     "name": "AI ソリューション・MN-Core"
+     "name": "AI ソリューション・MN-Core",
+     "domains": [
+      "compute"
+     ]
     }
    ],
    "status": "done"
@@ -1115,7 +1427,10 @@
    "segments": [
     {
      "id": "fdy",
-     "name": "2nm ファウンドリ（立ち上げ中）"
+     "name": "2nm ファウンドリ（立ち上げ中）",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -1128,11 +1443,18 @@
    "segments": [
     {
      "id": "auto",
-     "name": "自動車向け事業"
+     "name": "自動車向け事業",
+     "domains": [
+      "car"
+     ]
     },
     {
      "id": "iiot",
-     "name": "産業・インフラ・IoT 向け事業"
+     "name": "産業・インフラ・IoT 向け事業",
+     "domains": [
+      "physical",
+      "energy"
+     ]
     }
    ],
    "status": "done"
@@ -1145,7 +1467,10 @@
    "segments": [
     {
      "id": "semi",
-     "name": "半導体・電子材料"
+     "name": "半導体・電子材料",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -1158,7 +1483,11 @@
    "segments": [
     {
      "id": "sc",
-     "name": "半導体素子・LSI"
+     "name": "半導体素子・LSI",
+     "domains": [
+      "car",
+      "energy"
+     ]
     }
    ],
    "status": "done"
@@ -1171,7 +1500,11 @@
    "segments": [
     {
      "id": "cs",
-     "name": "化合物半導体（基板・GaN HEMT・光デバイス）"
+     "name": "化合物半導体（基板・GaN HEMT・光デバイス）",
+     "domains": [
+      "base",
+      "telecom"
+     ]
     }
    ],
    "status": "done"
@@ -1184,7 +1517,11 @@
    "segments": [
     {
      "id": "soc",
-     "name": "カスタム SoC（ソリューション SoC）"
+     "name": "カスタム SoC（ソリューション SoC）",
+     "domains": [
+      "car",
+      "compute"
+     ]
     }
    ],
    "status": "done"
@@ -1197,7 +1534,11 @@
    "segments": [
     {
      "id": "tel",
-     "name": "コンシューマ・エンタープライズ（通信）"
+     "name": "コンシューマ・エンタープライズ（通信）",
+     "domains": [
+      "telecom",
+      "compute"
+     ]
     }
    ],
    "status": "done"
@@ -1210,11 +1551,18 @@
    "segments": [
     {
      "id": "apms",
-     "name": "Analog, Power & Discrete, MEMS and Sensors"
+     "name": "Analog, Power & Discrete, MEMS and Sensors",
+     "domains": [
+      "car",
+      "energy"
+     ]
     },
     {
      "id": "mdrf",
-     "name": "Microcontrollers, Digital ICs and RF"
+     "name": "Microcontrollers, Digital ICs and RF",
+     "domains": [
+      "physical"
+     ]
     }
    ],
    "status": "done"
@@ -1227,7 +1575,10 @@
    "segments": [
     {
      "id": "si",
-     "name": "高純度シリコン"
+     "name": "高純度シリコン",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -1240,7 +1591,10 @@
    "segments": [
     {
      "id": "med",
-     "name": "医療機器（心臓血管・ホスピタルケア）"
+     "name": "医療機器（心臓血管・ホスピタルケア）",
+     "domains": [
+      "med"
+     ]
     }
    ],
    "status": "done"
@@ -1253,11 +1607,17 @@
    "segments": [
     {
      "id": "mat",
-     "name": "材料事業"
+     "name": "材料事業",
+     "domains": [
+      "base"
+     ]
     },
     {
      "id": "eqp",
-     "name": "装置事業"
+     "name": "装置事業",
+     "domains": [
+      "base"
+     ]
     }
    ],
    "status": "done"
@@ -1270,7 +1630,10 @@
    "segments": [
     {
      "id": "auto",
-     "name": "自動車"
+     "name": "自動車",
+     "domains": [
+      "car"
+     ]
     }
    ],
    "status": "done"
@@ -1283,7 +1646,10 @@
    "segments": [
     {
      "id": "mc",
-     "name": "モーションコントロール・ロボット"
+     "name": "モーションコントロール・ロボット",
+     "domains": [
+      "physical"
+     ]
     }
    ],
    "status": "done"
@@ -7819,7 +8185,7 @@
   {
    "decade": "1980s",
    "company": "microsoft",
-   "segment": "pc",
+   "segment": "win",
    "blocks": [
     {
      "layer": "SVC",
@@ -7842,7 +8208,7 @@
   {
    "decade": "1990s",
    "company": "microsoft",
-   "segment": "pc",
+   "segment": "win",
    "blocks": [
     {
      "layer": "SVC",
@@ -7859,6 +8225,29 @@
      ],
      "va": 5,
      "note": "ウィンテル構造（系譜 ケース⑧）",
+     "role": "platform"
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "microsoft",
+   "segment": "win",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "Windows・Office",
+     "acts": "RDCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 5,
      "role": "platform"
     }
    ]
@@ -7890,7 +8279,30 @@
     },
     {
      "layer": "SVC",
-     "label": "Windows・Office・Xbox Live",
+     "label": "Xbox Live",
+     "acts": "DCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 3,
+     "role": "captive"
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "microsoft",
+   "segment": "win",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "Windows・Office 365",
      "acts": "RDCA",
      "in": [
       "prod"
@@ -7934,8 +8346,8 @@
     },
     {
      "layer": "SVC",
-     "label": "Windows・Office 365",
-     "acts": "RDCA",
+     "label": "Xbox Live・Game Pass",
+     "acts": "DCA",
      "in": [
       "prod"
      ],
@@ -7945,8 +8357,8 @@
      "themes": [
       "T23"
      ],
-     "va": 5,
-     "role": "platform"
+     "va": 3,
+     "role": "captive"
     }
    ]
   },
@@ -8003,6 +8415,30 @@
   {
    "decade": "2020s",
    "company": "microsoft",
+   "segment": "win",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "Windows・Microsoft 365・Copilot",
+     "acts": "RDCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T23",
+      "T11"
+     ],
+     "va": 5,
+     "role": "platform"
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "microsoft",
    "segment": "pc",
    "blocks": [
     {
@@ -8028,8 +8464,8 @@
     },
     {
      "layer": "SVC",
-     "label": "Windows・Microsoft 365・Copilot",
-     "acts": "RDCA",
+     "label": "Xbox Game Pass",
+     "acts": "DCA",
      "in": [
       "prod"
      ],
@@ -8037,11 +8473,10 @@
       "svc"
      ],
      "themes": [
-      "T23",
-      "T11"
+      "T23"
      ],
-     "va": 5,
-     "role": "platform"
+     "va": 3,
+     "role": "captive"
     }
    ]
   },
@@ -15854,7 +16289,7 @@
   },
   {
    "decade": "1980s",
-   "from": "microsoft.pc:SVC",
+   "from": "microsoft.win:SVC",
    "to": "ibm.pc:SYS",
    "flow": "svc",
    "note": "MS-DOS"
@@ -15867,7 +16302,7 @@
   },
   {
    "decade": "1990s",
-   "from": "microsoft.pc:SVC",
+   "from": "microsoft.win:SVC",
    "to": "ibm.pc:SYS",
    "flow": "svc",
    "note": "Windows"
@@ -16255,7 +16690,7 @@
   },
   {
    "decade": "1980s",
-   "from": "microsoft.pc:SVC",
+   "from": "microsoft.win:SVC",
    "to": "hp.ps:SYS",
    "flow": "svc"
   },
@@ -16267,7 +16702,7 @@
   },
   {
    "decade": "1990s",
-   "from": "microsoft.pc:SVC",
+   "from": "microsoft.win:SVC",
    "to": "hp.ps:SYS",
    "flow": "svc"
   },
@@ -16279,7 +16714,7 @@
   },
   {
    "decade": "2000s",
-   "from": "microsoft.pc:SVC",
+   "from": "microsoft.win:SVC",
    "to": "hp.ps:SYS",
    "flow": "svc"
   },
@@ -16297,7 +16732,7 @@
   },
   {
    "decade": "2010s",
-   "from": "microsoft.pc:SVC",
+   "from": "microsoft.win:SVC",
    "to": "hp.ps:SYS",
    "flow": "svc"
   },
@@ -16316,7 +16751,7 @@
   },
   {
    "decade": "2020s",
-   "from": "microsoft.pc:SVC",
+   "from": "microsoft.win:SVC",
    "to": "hp.ps:SYS",
    "flow": "svc"
   },
@@ -16335,7 +16770,7 @@
   },
   {
    "decade": "1980s",
-   "from": "microsoft.pc:SVC",
+   "from": "microsoft.win:SVC",
    "to": "dell.csg:SYS",
    "flow": "svc"
   },
@@ -16347,7 +16782,7 @@
   },
   {
    "decade": "1990s",
-   "from": "microsoft.pc:SVC",
+   "from": "microsoft.win:SVC",
    "to": "dell.csg:SYS",
    "flow": "svc"
   },
@@ -16359,7 +16794,7 @@
   },
   {
    "decade": "2000s",
-   "from": "microsoft.pc:SVC",
+   "from": "microsoft.win:SVC",
    "to": "dell.csg:SYS",
    "flow": "svc"
   },
@@ -16378,7 +16813,7 @@
   },
   {
    "decade": "2010s",
-   "from": "microsoft.pc:SVC",
+   "from": "microsoft.win:SVC",
    "to": "dell.csg:SYS",
    "flow": "svc"
   },
@@ -16403,7 +16838,7 @@
   },
   {
    "decade": "2020s",
-   "from": "microsoft.pc:SVC",
+   "from": "microsoft.win:SVC",
    "to": "dell.csg:SYS",
    "flow": "svc"
   },
@@ -16429,7 +16864,7 @@
   },
   {
    "decade": "1990s",
-   "from": "microsoft.pc:SVC",
+   "from": "microsoft.win:SVC",
    "to": "lenovo.idg:SYS",
    "flow": "svc"
   },
@@ -16441,7 +16876,7 @@
   },
   {
    "decade": "2000s",
-   "from": "microsoft.pc:SVC",
+   "from": "microsoft.win:SVC",
    "to": "lenovo.idg:SYS",
    "flow": "svc"
   },
@@ -16453,7 +16888,7 @@
   },
   {
    "decade": "2010s",
-   "from": "microsoft.pc:SVC",
+   "from": "microsoft.win:SVC",
    "to": "lenovo.idg:SYS",
    "flow": "svc"
   },
@@ -16472,7 +16907,7 @@
   },
   {
    "decade": "2020s",
-   "from": "microsoft.pc:SVC",
+   "from": "microsoft.win:SVC",
    "to": "lenovo.idg:SYS",
    "flow": "svc"
   },
@@ -16907,7 +17342,7 @@
    "decade": "1980s",
    "company": "microsoft",
    "year": 1981,
-   "segment": "pc",
+   "segment": "win",
    "layer": "SVC",
    "move": "OUT",
    "dir": 1,
@@ -17190,7 +17625,7 @@
    "decade": "1990s",
    "company": "microsoft",
    "year": 1995,
-   "segment": "pc",
+   "segment": "win",
    "layer": "SVC",
    "move": "VA",
    "dir": 1,

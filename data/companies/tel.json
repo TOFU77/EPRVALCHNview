@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "東京エレクトロン",
   "segments": [
-    {"id": "spe", "name": "半導体製造装置"}
+    {"id": "spe", "name": "半導体製造装置", "domains": ["base"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {

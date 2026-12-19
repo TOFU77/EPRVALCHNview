@@ -6,8 +6,8 @@
   "status": "done",
   "semi_tech_player": "キオクシア",
   "segments": [
-    {"id": "mem", "name": "メモリ（→キオクシア）"},
-    {"id": "lsi", "name": "システムLSI"}
+    {"id": "mem", "name": "メモリ（→キオクシア）", "domains": ["memory"]},
+    {"id": "lsi", "name": "システムLSI", "domains": ["consumer"]}
   ],
   "sources": ["系譜", "AI21", "https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep"],
   "memo": ["要確認：東芝が SSD を始めた時期（2010年代とした）"],

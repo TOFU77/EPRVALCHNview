@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "NTTドコモビジネス",
   "segments": [
-    {"id": "ict", "name": "法人向け通信・ICT"}
+    {"id": "ict", "name": "法人向け通信・ICT", "domains": ["telecom"]}
   ],
   "sources": ["https://www.ntt.com/"],
   "memo": ["2025 年の改称・統合の扱いは要確認"],

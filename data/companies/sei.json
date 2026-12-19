@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "住友電気工業",
   "segments": [
-    {"id": "cs", "name": "化合物半導体（基板・GaN HEMT・光デバイス）"}
+    {"id": "cs", "name": "化合物半導体（基板・GaN HEMT・光デバイス）", "domains": ["base", "telecom"]}
   ],
   "sources": ["https://sumitomoelectric.com/jp/pr-news-articles", "https://www.nedo.go.jp/news/press/AA5_101987.html", "https://eetimes.itmedia.co.jp/ee/spv/2612/14/news020.html"],
   "memo": ["セグメントの帰属（情報通信・エレクトロニクス・産業素材のどれか）は要確認", "GaN 基板量産開始年・ユーディナ完全子会社化の年は要確認"],

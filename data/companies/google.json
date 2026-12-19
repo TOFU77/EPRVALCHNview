@@ -5,7 +5,7 @@
   "type": "システム・クラウド",
   "status": "done",
   "segments": [
-    {"id": "cloud", "name": "Google Cloud・検索"}
+    {"id": "cloud", "name": "Google Cloud・検索", "domains": ["compute"]}
   ],
   "sources": ["系譜", "AI21"],
   "memo": ["自社向けの区分：2020年代は顧客のデータセンターへの TPU 販売が始まったため外販ありとした"],

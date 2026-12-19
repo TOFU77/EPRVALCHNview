@@ -6,8 +6,8 @@
   "status": "done",
   "semi_tech_player": "三菱電機",
   "segments": [
-    {"id": "dev", "name": "電子デバイス（パワー半導体・光デバイス）"},
-    {"id": "fa", "name": "インダストリー・モビリティ（FA・自動車機器）"}
+    {"id": "dev", "name": "電子デバイス（パワー半導体・光デバイス）", "domains": ["energy", "car"]},
+    {"id": "fa", "name": "インダストリー・モビリティ（FA・自動車機器）", "domains": ["physical"]}
   ],
   "sources": ["https://www.mitsubishielectric.co.jp/ja/pr/", "https://www.mitsubishielectric.co.jp/ir/"],
   "chains": {

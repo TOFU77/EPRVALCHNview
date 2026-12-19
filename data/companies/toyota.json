@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "トヨタ",
   "segments": [
-    {"id": "auto", "name": "自動車"}
+    {"id": "auto", "name": "自動車", "domains": ["car"]}
   ],
   "sources": ["https://global.toyota/jp/newsroom/", "https://global.toyota/jp/ir/", "https://monoist.itmedia.co.jp/mn/spv/1806/04/news035.html", "https://monoist.itmedia.co.jp/mn/articles/2507/14/news068.html", "https://eetimes.itmedia.co.jp/ee/spv/2602/09/news116.html"],
   "memo": ["広瀬工場の稼働年（1989）は要確認", "要確認：車が画像センサ・メモリを本格的に使い始めた年代（2010年代とした）"],

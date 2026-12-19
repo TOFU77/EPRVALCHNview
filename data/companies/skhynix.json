@@ -5,8 +5,8 @@
   "type": "IDM",
   "status": "done",
   "segments": [
-    {"id": "dram", "name": "DRAM（HBM含む）"},
-    {"id": "nand", "name": "NAND（Solidigm含む）"}
+    {"id": "dram", "name": "DRAM（HBM含む）", "domains": ["memory"]},
+    {"id": "nand", "name": "NAND（Solidigm含む）", "domains": ["memory"]}
   ],
   "sources": ["系譜", "AI21", "https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep"],
   "memo": ["要確認：SK hynix が SSD を始めた時期（2010年代とした）"],

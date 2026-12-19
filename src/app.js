@@ -525,6 +525,10 @@ function renderLeft() {
   const hit = c => !q || (c.name + " " + c.id + " " + c.segments.map(s => s.name).join(" ") + (labels[c.id] || "")).toLowerCase().includes(q);
   S.grpClosed = S.grpClosed || {draft: true};
   let h = `<h3>企業（${S.decade}）</h3><div class="bulk"><button data-bulk="all">すべて</button><button data-bulk="none">なし</button><button data-bulk="present">この年代の企業</button><button data-bulk="featured" title="${esc((DATA.featured || []).map(id => COMP[id] && COMP[id].name).join("・"))}">代表的な企業</button></div>`;
+  h += `<h3>事業の種類</h3><div class="doms">` + DATA.domains.map(d => {
+    const st = domState(d.id);
+    return st === null ? "" : `<button class="dom ${st}" data-dom="${d.id}" aria-pressed="${st === "on" ? "true" : st === "off" ? "false" : "mixed"}" title="${esc(d.desc)}"><img src="assets/icons/${d.icon}.png" alt="">${esc(d.name)}</button>`;
+  }).join("") + `</div>`;
   TYPE_ORDER.forEach(type => {
     const cs = DATA.companies.filter(c => c.type === type && c.status !== "draft" && hit(c));
     if (!cs.length) return;
@@ -555,14 +559,38 @@ function renderLeft() {
   if (q && !h.includes('class="co')) h += `<div class="hint">「${esc(q)}」に当たる企業はありません。</div>`;
   document.getElementById("left").innerHTML = h;
 }
+// ---------- 事業の種類：当てはまる事業のチェックをまとめて ON/OFF する。状態は企業・事業のチェックボックスだけが持ち、ボタンの見た目はそこから決める ----------
+const SEGS = DATA.companies.filter(c => c.status !== "draft").flatMap(c => c.segments.map(s => ({cid: c.id, key: `${c.id}.${s.id}`, domains: s.domains || []})));
+const segOn = s => !S.off[s.cid] && !S.segOff[s.key];
+function domState(id) {
+  const m = SEGS.filter(s => s.domains.includes(id)), n = m.filter(segOn).length;
+  return !m.length ? null : n === m.length ? "on" : n ? "part" : "off";
+}
+function toggleDomain(id) {
+  const turnOn = domState(id) !== "on";
+  const keep = turnOn ? [] : DATA.domains.map(d => d.id).filter(d => d !== id && domState(d) === "on");   // 消すとき、ほかの ON の種類にも入る事業は残す
+  const want = {};
+  SEGS.forEach(s => { want[s.key] = !s.domains.includes(id) ? segOn(s) : turnOn || s.domains.some(d => keep.includes(d)); });
+  DATA.companies.forEach(c => {
+    const ss = SEGS.filter(s => s.cid === c.id);
+    if (!ss.length) return;
+    const any = ss.some(s => want[s.key]);
+    if (any) delete S.off[c.id]; else S.off[c.id] = true;
+    // 企業ごと OFF にするときは、事業のチェックは全部戻しておく（あとで企業を ON にしたとき、空の行にならない）
+    ss.forEach(s => { if (!any || want[s.key]) delete S.segOff[s.key]; else S.segOff[s.key] = true; });
+  });
+}
 document.getElementById("coSearch").addEventListener("input", () => renderLeft());
 document.getElementById("left").addEventListener("click", e => {
   const o = e.target.closest("[data-open]");
   if (o) { S.open[o.dataset.open] = !S.open[o.dataset.open]; render(); return; }
   const gp = e.target.closest("[data-grp]");
   if (gp) { S.grpClosed[gp.dataset.grp] = !S.grpClosed[gp.dataset.grp]; persist(); renderLeft(); return; }
+  const dm = e.target.closest("[data-dom]");
+  if (dm) { toggleDomain(dm.dataset.dom); render(); return; }
   const bk = e.target.closest("[data-bulk]");
   if (bk) {
+    S.segOff = {};   // 事業の種類で外したチェックも戻す
     const present = new Set(byDecade[S.decade].map(ch => ch.company));
     DATA.companies.forEach(c => {
       if (bk.dataset.bulk === "all") delete S.off[c.id];

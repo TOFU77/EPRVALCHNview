@@ -6,8 +6,8 @@
   "status": "done",
   "semi_tech_player": "ルネサス",
   "segments": [
-    {"id": "auto", "name": "自動車向け事業"},
-    {"id": "iiot", "name": "産業・インフラ・IoT 向け事業"}
+    {"id": "auto", "name": "自動車向け事業", "domains": ["car"]},
+    {"id": "iiot", "name": "産業・インフラ・IoT 向け事業", "domains": ["physical", "energy"]}
   ],
   "sources": ["https://www.renesas.com/ja", "https://www.renesas.com/ja/about/investor-relations"],
   "memo": ["2012 年の TSMC 委託の年は要確認"],

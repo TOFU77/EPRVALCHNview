@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "JSR",
   "segments": [
-    {"id": "ds", "name": "デジタルソリューション（半導体材料）"}
+    {"id": "ds", "name": "デジタルソリューション（半導体材料）", "domains": ["base"]}
   ],
   "sources": ["https://www.jsr.co.jp/news/", "https://www.jsr.co.jp/jsr_e/ir/individual/ataglance", "https://www.jsr.co.jp/jsr_e/company/assets/pdf/251211_JSR_corporate2025_EN.pdf"],
   "memo": ["1980s の参入時期は要確認"],

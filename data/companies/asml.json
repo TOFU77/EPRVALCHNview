@@ -6,8 +6,8 @@
   "status": "done",
   "semi_tech_player": "ASML",
   "segments": [
-    {"id": "sys", "name": "システム販売（露光装置）"},
-    {"id": "ibm", "name": "保守・アップグレード（Installed Base）"}
+    {"id": "sys", "name": "システム販売（露光装置）", "domains": ["base"]},
+    {"id": "ibm", "name": "保守・アップグレード（Installed Base）", "domains": ["base"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {

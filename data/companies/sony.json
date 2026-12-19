@@ -6,9 +6,9 @@
   "status": "done",
   "semi_tech_player": "ソニーセミコン",
   "segments": [
-    {"id": "is", "name": "I&SS（イメージセンサ）"},
-    {"id": "et", "name": "ET&S（カメラ・映像機器）"},
-    {"id": "gns", "name": "G&NS（PlayStation）"}
+    {"id": "is", "name": "I&SS（イメージセンサ）", "domains": ["consumer", "car"]},
+    {"id": "et", "name": "ET&S（カメラ・映像機器）", "domains": ["consumer"]},
+    {"id": "gns", "name": "G&NS（PlayStation）", "domains": ["consumer"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {

@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "SUMCO",
   "segments": [
-    {"id": "si", "name": "高純度シリコン"}
+    {"id": "si", "name": "高純度シリコン", "domains": ["base"]}
   ],
   "sources": ["https://www.sumcosi.com/press/", "https://www.sumcosi.com/ir/"],
   "chains": {

@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "パナソニック コネクト",
   "segments": [
-    {"id": "gemba", "name": "現場ソリューション・Blue Yonder"}
+    {"id": "gemba", "name": "現場ソリューション・Blue Yonder", "domains": ["physical"]}
   ],
   "sources": ["https://connect.panasonic.com/jp-ja/news", "https://connect.panasonic.com/jp-ja/"],
   "memo": ["前身（パナソニックの法人向け事業）の年代はまだ起こしていない"],

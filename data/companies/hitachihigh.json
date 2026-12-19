@@ -6,7 +6,7 @@
   "status": "done",
   "semi_tech_player": "日立ハイテク",
   "segments": [
-    {"id": "nano", "name": "ナノテクノロジー・ソリューション（半導体製造装置・計測）"}
+    {"id": "nano", "name": "ナノテクノロジー・ソリューション（半導体製造装置・計測）", "domains": ["base"]}
   ],
   "sources": ["https://www.hitachi-hightech.com/jp/ja/news/", "https://www.hitachi-hightech.com/jp/ja/"],
   "memo": ["2020 年に日立製作所の完全子会社（非上場）。セグメント名は要確認"],
