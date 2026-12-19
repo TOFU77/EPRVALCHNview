@@ -50,7 +50,7 @@
     "2020s": {
       "dev": [
         {"layer": "MFG", "label": "8 インチ SiC 新工場", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
-        {"layer": "DEV", "label": "SiC・IGBT モジュール・光デバイス", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T20"], "va": 4}
+        {"layer": "DEV", "label": "SiC・IGBT モジュール・光デバイス", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T20"], "va": 4, "sells": ["T17"]}
       ],
       "fa": [
         {"layer": "SYS", "label": "FA・自動車機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T28"], "va": 4, "kind": ["fa"]}

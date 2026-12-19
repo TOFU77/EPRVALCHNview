@@ -38,7 +38,7 @@
     "2020s": {
       "atv": [
         {"layer": "MFG", "label": "300mm パワー・SiC ファブ（クリム）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 5, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
-        {"layer": "DEV", "label": "車載半導体（首位）・SiC・マイコン", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T17", "T10", "T15"], "va": 5}
+        {"layer": "DEV", "label": "車載半導体（首位）・SiC・マイコン", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T17", "T10", "T15"], "va": 5, "sells": ["T17"]}
       ],
       "power": [
         {"layer": "DEV", "label": "SiC・GaN パワー（GaN Systems）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17"], "va": 4, "sells": ["PW"]}

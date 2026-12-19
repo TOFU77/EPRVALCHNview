@@ -329,10 +329,4 @@ button{font:inherit;color:inherit}
 .lev .tx b{display:block}
 @media (max-width:760px){.launcher{left:4vw;width:92vw;bottom:44px;height:38vh}}
 
-.pwr{border-left:3px solid #f2bb4e;padding:3px 8px;margin:8px 0;font-size:12px;line-height:1.5}
-.pwr b{color:#f2bb4e}.pwr a{color:var(--text-secondary);font-size:11px}
-.fpw{font-size:11px;line-height:1.5;color:#f2bb4e;margin:3px 0}
-.fgh .th.pw{color:#f2bb4e;font-weight:600}
-.bolt{pointer-events:none}.bolti{vertical-align:-2px;margin-right:4px}
-
 .ownuse{border-left:3px solid var(--sand);padding:3px 8px;margin:8px 0}

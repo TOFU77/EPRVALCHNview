@@ -72,8 +72,8 @@ def validate(d):
                 errs.append(f'{where}:{b["layer"]} buys は themes と重ねず、部品・チップを買うブロックだけに付ける')
             if "buys_from" in b and (b["buys_from"] not in layers or not b.get("buys")):
                 errs.append(f'{where}:{b["layer"]} buys_from は buys と一緒に、階層の id で書く')
-            if b.get("sells") and (b["layer"] != "DEV" or "semi" not in b["out"] or set(b["sells"]) - {p["id"] for p in d["parts"]}):
-                errs.append(f'{where}:{b["layer"]} sells は部品・チップを売るデバイスのブロックに、vc_master.json の parts から書く')
+            if b.get("sells") and (b["layer"] != "DEV" or "semi" not in b["out"] or set(b["sells"]) - {p["id"] for p in d["parts"]} - {"T17"}):
+                errs.append(f'{where}:{b["layer"]} sells は部品・チップを売るデバイスのブロックに、vc_master.json の parts か T17 から書く')
             if "power" in b and (b["layer"] != "SYS" or not b["power"].get("note") or not b["power"].get("source") or not {"PW", "T17"} & set(b.get("buys", []))):
                 errs.append(f'{where}:{b["layer"]} power は製品のブロックに note と source を付け、buys に PW か T17 を入れる')
             kinds = {k["id"] for k in d["kinds"]}
