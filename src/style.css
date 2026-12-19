@@ -299,6 +299,11 @@ button{font:inherit;color:inherit}
 .fcallout .mk{position:absolute;left:9px;top:5px;font-weight:700;font-size:13px}
 .fcallout::before{content:"";position:absolute;top:-6px;left:22px;width:10px;height:10px;background:#2a221b;border-left:1px solid var(--mc);border-top:1px solid var(--mc);transform:rotate(45deg)}
 
+.frest:not([hidden]){display:contents}
+.fmore{border:1px solid var(--line);background:none;border-radius:5px;padding:3px 10px;font-size:11.5px;color:var(--accent);cursor:pointer}
+.fmore:hover{border-color:var(--accent)}
+.fgroup .fmore{display:block;width:100%}
+
 /* 転換点ランチャー */
 .events button.lab{border:1px solid var(--line);background:none;border-radius:6px;padding:4px 9px;cursor:pointer;color:var(--accent);font-weight:600;white-space:nowrap}
 .events button.lab:hover{border-color:var(--accent)}

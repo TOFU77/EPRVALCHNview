@@ -995,6 +995,9 @@ function fcard(b, extra, cls, flow) {
   return `<div class="fcard ${cls || ""}" data-fkey="${b.key}" data-fflow="${flow || ""}" style="--sw:${COLOR[b.company].sw}" title="${esc(tip)}">` +
     `<div class="fn">${esc(c.name)}</div><div class="fl">${esc(b.label)}</div>${extra ? `<div class="fx">${extra}</div>` : ""}</div>`;
 }
+// 多いときは先頭の n 件だけを出し、残りは「ほか ◯ 件」を押すと開く
+const foldList = (cards, n) => cards.slice(0, n).join("") + (cards.length > n
+  ? `<div class="frest" hidden>${cards.slice(n).join("")}</div><button class="fmore" data-fmore="${cards.length - n}" aria-expanded="false">ほか ${cards.length - n} 件を表示 ▾</button>` : "");
 function openForces() {
   if (!S.sel) return;
   const sel = effChains(S.decade).flatMap(c => c.blocks).find(b => b.key === S.sel);
@@ -1007,9 +1010,8 @@ function openForces() {
       const [f, th] = gkey.split("|");
       const arr = groups[gkey], n = new Set(arr.filter(x => !x.own).map(x => x.p.b.company)).size, internal = arr.some(x => x.internal);
       return `<div class="fgroup"><div class="fgh">${flowSwatch(f, 14)}${esc(FLOW[f].name)}${th ? `<span class="th">${esc(th)} ${esc(THEME[th].name)}</span>` : ""}<span class="cnt ${n === 1 && !internal ? "mono" : ""}">外部 ${n} 社${n === 1 && !internal ? "（独占）" : ""}</span>${internal ? '<span class="tag">社内でも賄う</span>' : ""}</div>` +
-        arr.slice(0, 8).map(x => x.own ? fcard(x.p.b, "社内の工程", "own " + dir, f) : fcard(x.p.b, x.p.linked ? (x.p.linked.note ? esc(x.p.linked.note) : "接続済み") : "候補（" + (x.p.shared.length ? "テーマ " + x.p.shared.join("・") : "工程 " + x.p.serves.map(stepName).join("・")) + "）",
-          (x.p.linked ? "linked" : "cand") + " " + dir, f) + `<i class="fanchor" data-to="${x.at.key}" data-from="${x.p.b.key}" data-flow="${f}" data-kind="${x.p.linked ? "real" : "cand"}" data-dir="${dir}"></i>`).join("") +
-        (arr.length > 8 ? `<div class="hint">ほか ${arr.length - 8} 件</div>` : "") + `</div>`;
+        foldList(arr.map(x => x.own ? fcard(x.p.b, "社内の工程", "own " + dir, f) : fcard(x.p.b, x.p.linked ? (x.p.linked.note ? esc(x.p.linked.note) : "接続済み") : "候補（" + (x.p.shared.length ? "テーマ " + x.p.shared.join("・") : "工程 " + x.p.serves.map(stepName).join("・")) + "）",
+          (x.p.linked ? "linked" : "cand") + " " + dir, f) + `<i class="fanchor" data-to="${x.at.key}" data-from="${x.p.b.key}" data-flow="${f}" data-kind="${x.p.linked ? "real" : "cand"}" data-dir="${dir}"></i>`), 8) + `</div>`;
     }).join("");
   };
   // 中央：選んだブロックを主役に、自社の前後の工程（同じ事業の他ブロック、無ければ自社の別事業）を文脈として並べる。
@@ -1031,7 +1033,7 @@ function openForces() {
   const el = document.getElementById("forces");
   el.innerHTML = `<div class="fhead"><div><b>5つの力で見る</b>　${esc(c.name)}｜${esc(sg.name)}｜${S.decade}</div><button class="pclose fclose" aria-label="閉じる">×</button></div>
     <div class="fgrid">
-      <section class="fz ftop"><h5>競合（同じ形）${gauge(m.power.riv)}<span class="cnt">${new Set(m.rv.map(r => r.p.b.company)).size} 社</span></h5><div class="frow">${m.rv.slice(0, 12).map(r => fcard(r.p.b, "", "rival")).join("") || '<div class="hint">データにある競合はいません。</div>'}</div></section>
+      <section class="fz ftop"><h5>競合（同じ形）${gauge(m.power.riv)}<span class="cnt">${new Set(m.rv.map(r => r.p.b.company)).size} 社</span></h5><div class="frow">${foldList(m.rv.map(r => fcard(r.p.b, "", "rival")), 12) || '<div class="hint">データにある競合はいません。</div>'}</div></section>
       <section class="fz fleft"><h5>サプライヤ（供給者の力）${gauge(m.power.sup)}</h5>${side(m.sup, "up")}</section>
       <section class="fz fcenter"><h5>選んだブロック<span class="cnt">（薄い枠は自社の前後の工程。押すとその工程で見る）</span></h5>${center}${(() => {
         // 選んだブロックに戦略のマークがあるときだけ、その解説を小さな角丸の吹き出しで添える
@@ -1056,7 +1058,7 @@ function drawForceLines() {
   const out = [];
   el.querySelectorAll(".fanchor").forEach(a => {
     const card = a.previousElementSibling, blk = el.querySelector(`.fblock[data-ckey="${CSS.escape(a.dataset.to)}"]`);
-    if (!card || !blk) return;
+    if (!card || !blk || !card.offsetParent) return;   // 畳んでいるカードには線を引かない
     const rc = card.getBoundingClientRect(), rb = blk.getBoundingClientRect();
     const up = a.dataset.dir === "up";
     const x1 = (up ? rc.right : rc.left) - R.left + el.scrollLeft, y1 = rc.top + rc.height / 2 - R.top + el.scrollTop;
@@ -1074,6 +1076,16 @@ function closeForces() {
 document.getElementById("forcesBtn").addEventListener("click", e => { e.stopPropagation(); openForces(); });
 document.getElementById("forces").addEventListener("click", e => {
   if (e.target.closest(".fclose")) { closeForces(); return; }
+  const more = e.target.closest("[data-fmore]");
+  if (more) {
+    const rest = more.previousElementSibling, open = rest.hidden;
+    rest.hidden = !open;
+    more.setAttribute("aria-expanded", open);
+    more.textContent = open ? "閉じる ▴" : `ほか ${more.dataset.fmore} 件を表示 ▾`;
+    if (!open) more.scrollIntoView({block: "nearest"});
+    drawForceLines();
+    return;
+  }
   const card = e.target.closest("[data-fkey]");
   if (card) {
     const key = card.dataset.fkey, ck = key.split(":")[0];
