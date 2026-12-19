@@ -98,6 +98,8 @@ def validate(d):
                 for l in d["links"]:
                     if l["decade"] == ch["decade"] and l["from"] == me and l["flow"] == of and l["to"].split(".")[0] != cid[0]:
                         errs.append(f'{where}: own_use なのに {l["to"]} へ外販の接続がある')
+            if b.get("hosts") and (b.get("role") != "platform" or not any(l["decade"] == ch["decade"] and l["to"] == f'{cid[0]}.{cid[1]}:SVC' and l["flow"] == "prod" for l in d["links"])):
+                errs.append(f'{where}:{b["layer"]} hosts は platform のブロックに付け、載る機器からの接続（prod）を書く')
             if b.get("role") not in (None, "platform", "captive", "aftermarket"):
                 errs.append(f'{where}:{b["layer"]} role は platform・captive・aftermarket のどれか')
             if not 1 <= b.get("va", 0) <= 5:

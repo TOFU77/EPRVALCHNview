@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "2.0.2",
+  "version": "2.0.3",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -701,6 +701,14 @@
     {
      "id": "cn",
      "name": "コンピュート&ネットワーキング",
+     "domains": [
+      "compute"
+     ]
+    },
+    {
+     "id": "cuda",
+     "name": "CUDA（GPU 計算の開発基盤）",
+     "standalone": true,
      "domains": [
       "compute"
      ]
@@ -5101,7 +5109,14 @@
       "T11"
      ],
      "va": 3
-    },
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "nvidia",
+   "segment": "cuda",
+   "blocks": [
     {
      "layer": "SVC",
      "label": "CUDA",
@@ -5118,7 +5133,8 @@
      ],
      "va": 3,
      "note": "2006 発表。補完財が築く堀（系譜 ケース⑯）",
-     "role": "platform"
+     "role": "platform",
+     "hosts": true
     }
    ]
   },
@@ -5189,7 +5205,14 @@
      "kind": [
       "server"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "nvidia",
+   "segment": "cuda",
+   "blocks": [
     {
      "layer": "SVC",
      "label": "CUDA・cuDNN",
@@ -5205,7 +5228,8 @@
       "T23"
      ],
      "va": 5,
-     "role": "platform"
+     "role": "platform",
+     "hosts": true
     }
    ]
   },
@@ -5287,7 +5311,34 @@
     },
     {
      "layer": "SVC",
-     "label": "CUDA・DGX Cloud・NIM",
+     "label": "DGX Cloud・NIM",
+     "acts": "RDCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T11",
+      "T23"
+     ],
+     "va": 4,
+     "buys_kind": [
+      "server"
+     ],
+     "self_supplied": true
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "nvidia",
+   "segment": "cuda",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "CUDA",
      "acts": "RDCA",
      "in": [
       "prod"
@@ -5300,7 +5351,8 @@
       "T23"
      ],
      "va": 5,
-     "role": "platform"
+     "role": "platform",
+     "hosts": true
     }
    ]
   },
@@ -16088,6 +16140,110 @@
   },
   {
    "decade": "2000s",
+   "from": "dell.csg:SYS",
+   "to": "nvidia.cuda:SVC",
+   "flow": "prod",
+   "note": "GeForce 搭載 PC",
+   "source": "https://developer.nvidia.com/cuda-legacy-gpus"
+  },
+  {
+   "decade": "2000s",
+   "from": "hp.ps:SYS",
+   "to": "nvidia.cuda:SVC",
+   "flow": "prod",
+   "note": "GeForce 搭載 PC",
+   "source": "https://developer.nvidia.com/cuda-legacy-gpus"
+  },
+  {
+   "decade": "2000s",
+   "from": "lenovo.idg:SYS",
+   "to": "nvidia.cuda:SVC",
+   "flow": "prod",
+   "note": "GeForce 搭載 PC",
+   "source": "https://developer.nvidia.com/cuda-legacy-gpus"
+  },
+  {
+   "decade": "2000s",
+   "from": "apple.mac:SYS",
+   "to": "nvidia.cuda:SVC",
+   "flow": "prod",
+   "note": "GeForce 搭載機（2007〜）",
+   "source": "https://developer.nvidia.com/cuda-legacy-gpus"
+  },
+  {
+   "decade": "2010s",
+   "from": "dell.csg:SYS",
+   "to": "nvidia.cuda:SVC",
+   "flow": "prod",
+   "note": "GeForce 搭載 PC",
+   "source": "https://developer.nvidia.com/cuda-legacy-gpus"
+  },
+  {
+   "decade": "2010s",
+   "from": "hp.ps:SYS",
+   "to": "nvidia.cuda:SVC",
+   "flow": "prod",
+   "note": "GeForce 搭載 PC",
+   "source": "https://developer.nvidia.com/cuda-legacy-gpus"
+  },
+  {
+   "decade": "2010s",
+   "from": "lenovo.idg:SYS",
+   "to": "nvidia.cuda:SVC",
+   "flow": "prod",
+   "note": "GeForce 搭載 PC",
+   "source": "https://developer.nvidia.com/cuda-legacy-gpus"
+  },
+  {
+   "decade": "2010s",
+   "from": "microsoft.pc:SYS",
+   "to": "nvidia.cuda:SVC",
+   "flow": "prod",
+   "note": "Surface の GeForce 搭載機",
+   "source": "https://developer.nvidia.com/cuda-legacy-gpus"
+  },
+  {
+   "decade": "2010s",
+   "from": "apple.mac:SYS",
+   "to": "nvidia.cuda:SVC",
+   "flow": "prod",
+   "note": "GeForce 搭載機（2014年頃まで）",
+   "source": "https://developer.nvidia.com/cuda-legacy-gpus"
+  },
+  {
+   "decade": "2020s",
+   "from": "dell.csg:SYS",
+   "to": "nvidia.cuda:SVC",
+   "flow": "prod",
+   "note": "GeForce RTX 搭載 PC",
+   "source": "https://developer.nvidia.com/cuda-legacy-gpus"
+  },
+  {
+   "decade": "2020s",
+   "from": "hp.ps:SYS",
+   "to": "nvidia.cuda:SVC",
+   "flow": "prod",
+   "note": "GeForce RTX 搭載 PC",
+   "source": "https://developer.nvidia.com/cuda-legacy-gpus"
+  },
+  {
+   "decade": "2020s",
+   "from": "lenovo.idg:SYS",
+   "to": "nvidia.cuda:SVC",
+   "flow": "prod",
+   "note": "GeForce RTX 搭載 PC",
+   "source": "https://developer.nvidia.com/cuda-legacy-gpus"
+  },
+  {
+   "decade": "2020s",
+   "from": "microsoft.pc:SYS",
+   "to": "nvidia.cuda:SVC",
+   "flow": "prod",
+   "note": "Surface の GeForce 搭載機",
+   "source": "https://developer.nvidia.com/cuda-legacy-gpus"
+  },
+  {
+   "decade": "2000s",
    "from": "tsmc.fdy:MFG",
    "to": "mediatek.soc:DEV",
    "flow": "cap"
@@ -17918,7 +18074,7 @@
    "decade": "2000s",
    "company": "nvidia",
    "year": 2006,
-   "segment": "cn",
+   "segment": "cuda",
    "layer": "SVC",
    "move": "INSOURCE",
    "dir": 1,

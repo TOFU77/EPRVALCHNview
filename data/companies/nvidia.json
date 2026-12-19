@@ -7,7 +7,8 @@
   "semi_tech_player": "NVIDIA",
   "segments": [
     {"id": "gfx", "name": "グラフィックス", "domains": ["compute", "consumer"]},
-    {"id": "cn", "name": "コンピュート&ネットワーキング", "domains": ["compute"]}
+    {"id": "cn", "name": "コンピュート&ネットワーキング", "domains": ["compute"]},
+    {"id": "cuda", "name": "CUDA（GPU 計算の開発基盤）", "standalone": true, "domains": ["compute"]}
   ],
   "sources": ["系譜", "AI21"],
   "chains": {
@@ -21,8 +22,10 @@
         {"layer": "DEV", "label": "GeForce", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11", "T10"], "va": 3}
       ],
       "cn": [
-        {"layer": "DEV", "label": "Tesla（GPGPU）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11"], "va": 3},
-        {"layer": "SVC", "label": "CUDA", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 3, "note": "2006 発表。補完財が築く堀（系譜 ケース⑯）", "role": "platform"}
+        {"layer": "DEV", "label": "Tesla（GPGPU）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11"], "va": 3}
+      ],
+      "cuda": [
+        {"layer": "SVC", "label": "CUDA", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 3, "note": "2006 発表。補完財が築く堀（系譜 ケース⑯）", "role": "platform", "hosts": true}
       ]
     },
     "2010s": {
@@ -31,8 +34,10 @@
       ],
       "cn": [
         {"layer": "DEV", "label": "Tesla V100（Tensor Core）", "acts": "RDC", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T11"], "va": 5},
-        {"layer": "SYS", "label": "DGX-1", "acts": "DPC", "in": ["semi"], "out": ["prod"], "themes": ["T11"], "va": 4, "buys": ["T12", "T13"], "kind": ["server"]},
-        {"layer": "SVC", "label": "CUDA・cuDNN", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 5, "role": "platform"}
+        {"layer": "SYS", "label": "DGX-1", "acts": "DPC", "in": ["semi"], "out": ["prod"], "themes": ["T11"], "va": 4, "buys": ["T12", "T13"], "kind": ["server"]}
+      ],
+      "cuda": [
+        {"layer": "SVC", "label": "CUDA・cuDNN", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 5, "role": "platform", "hosts": true}
       ]
     },
     "2020s": {
@@ -42,12 +47,15 @@
       "cn": [
         {"layer": "DEV", "label": "H100・Blackwell・Grace", "acts": "RDC", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T11", "T08"], "va": 5},
         {"layer": "SYS", "label": "DGX・NVL72・InfiniBand/Spectrum-X", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T11", "T22"], "va": 5, "buys": ["T12", "T13", "PW"], "kind": ["server"], "power": {"note": "54V 配電では 1MW 級のラックを支えきれず、2027年から 800V 直流へ移る", "source": "https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-Generation-of-ai-factories"}},
-        {"layer": "SVC", "label": "CUDA・DGX Cloud・NIM", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 5, "role": "platform"}
+        {"layer": "SVC", "label": "DGX Cloud・NIM", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 4, "buys_kind": ["server"], "self_supplied": true}
+      ],
+      "cuda": [
+        {"layer": "SVC", "label": "CUDA", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 5, "role": "platform", "hosts": true}
       ]
     }
   },
   "events": [
-    {"year": 2006, "segment": "cn", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "CUDA：ソフトの層を自社で持つ", "source": "系譜 ケース⑯／AI21"},
+    {"year": 2006, "segment": "cuda", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "CUDA：ソフトの層を自社で持つ", "source": "系譜 ケース⑯／AI21"},
     {"year": 2016, "segment": "cn", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "DGX-1：システムを自社で組む"},
     {"year": 2020, "segment": "cn", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "Mellanox 買収（ネットワーク）", "source": "系譜 別⑧"},
     {"year": 2023, "segment": "cn", "layer": "SVC", "move": "OUT", "dir": 1, "title": "DGX Cloud・NIM でサービスを出力に加える", "source": "AI21"}
@@ -71,6 +79,19 @@
     {"decade": "2020s", "from": "st.apms:DEV", "to": "nvidia.cn:SYS", "flow": "semi", "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）", "source": "https://blog.st.com/800-v-hvdc-data-center/"},
     {"decade": "2020s", "from": "ti.semi:DEV", "to": "nvidia.cn:SYS", "flow": "semi", "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）", "source": "https://www.ti.com/about-ti/newsroom/news-releases/2025/ti-teams-with-nvidia-to-bring-efficient-power-distribution-to-ai-infrastructure.html"},
     {"decade": "2020s", "from": "renesas.iiot:DEV", "to": "nvidia.cn:SYS", "flow": "semi", "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）", "source": "https://www.renesas.com/en/about/newsroom/renesas-powers-800-volt-direct-current-ai-data-center-architecture-next-generation-power"},
-    {"decade": "2020s", "from": "onsemi.psg:DEV", "to": "nvidia.cn:SYS", "flow": "semi", "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）", "source": "https://www.onsemi.com/company/news-media/press-announcements/en/onsemi-collaborates-with-nvidia-to-accelerate-transition-to-800-vdc-power-solutions-for-next-generation-ai-data-centers"}
+    {"decade": "2020s", "from": "onsemi.psg:DEV", "to": "nvidia.cn:SYS", "flow": "semi", "note": "800V 直流の電源方式で協業（2025〜、量産は 2027 年から）", "source": "https://www.onsemi.com/company/news-media/press-announcements/en/onsemi-collaborates-with-nvidia-to-accelerate-transition-to-800-vdc-power-solutions-for-next-generation-ai-data-centers"},
+    {"decade": "2000s", "from": "dell.csg:SYS", "to": "nvidia.cuda:SVC", "flow": "prod", "note": "GeForce 搭載 PC", "source": "https://developer.nvidia.com/cuda-legacy-gpus"},
+    {"decade": "2000s", "from": "hp.ps:SYS", "to": "nvidia.cuda:SVC", "flow": "prod", "note": "GeForce 搭載 PC", "source": "https://developer.nvidia.com/cuda-legacy-gpus"},
+    {"decade": "2000s", "from": "lenovo.idg:SYS", "to": "nvidia.cuda:SVC", "flow": "prod", "note": "GeForce 搭載 PC", "source": "https://developer.nvidia.com/cuda-legacy-gpus"},
+    {"decade": "2000s", "from": "apple.mac:SYS", "to": "nvidia.cuda:SVC", "flow": "prod", "note": "GeForce 搭載機（2007〜）", "source": "https://developer.nvidia.com/cuda-legacy-gpus"},
+    {"decade": "2010s", "from": "dell.csg:SYS", "to": "nvidia.cuda:SVC", "flow": "prod", "note": "GeForce 搭載 PC", "source": "https://developer.nvidia.com/cuda-legacy-gpus"},
+    {"decade": "2010s", "from": "hp.ps:SYS", "to": "nvidia.cuda:SVC", "flow": "prod", "note": "GeForce 搭載 PC", "source": "https://developer.nvidia.com/cuda-legacy-gpus"},
+    {"decade": "2010s", "from": "lenovo.idg:SYS", "to": "nvidia.cuda:SVC", "flow": "prod", "note": "GeForce 搭載 PC", "source": "https://developer.nvidia.com/cuda-legacy-gpus"},
+    {"decade": "2010s", "from": "microsoft.pc:SYS", "to": "nvidia.cuda:SVC", "flow": "prod", "note": "Surface の GeForce 搭載機", "source": "https://developer.nvidia.com/cuda-legacy-gpus"},
+    {"decade": "2010s", "from": "apple.mac:SYS", "to": "nvidia.cuda:SVC", "flow": "prod", "note": "GeForce 搭載機（2014年頃まで）", "source": "https://developer.nvidia.com/cuda-legacy-gpus"},
+    {"decade": "2020s", "from": "dell.csg:SYS", "to": "nvidia.cuda:SVC", "flow": "prod", "note": "GeForce RTX 搭載 PC", "source": "https://developer.nvidia.com/cuda-legacy-gpus"},
+    {"decade": "2020s", "from": "hp.ps:SYS", "to": "nvidia.cuda:SVC", "flow": "prod", "note": "GeForce RTX 搭載 PC", "source": "https://developer.nvidia.com/cuda-legacy-gpus"},
+    {"decade": "2020s", "from": "lenovo.idg:SYS", "to": "nvidia.cuda:SVC", "flow": "prod", "note": "GeForce RTX 搭載 PC", "source": "https://developer.nvidia.com/cuda-legacy-gpus"},
+    {"decade": "2020s", "from": "microsoft.pc:SYS", "to": "nvidia.cuda:SVC", "flow": "prod", "note": "Surface の GeForce 搭載機", "source": "https://developer.nvidia.com/cuda-legacy-gpus"}
   ]
 }

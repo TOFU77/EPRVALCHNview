@@ -171,7 +171,7 @@ function orderCompanies(chains) {
 // platform（OS・CUDA・アプリストアなど機器に載るソフト）の完成品は「載る先」、aftermarket（保守）の完成品・装置は「面倒を見る対象」で、
 // どちらも買う相手ではないので、供給者探しから外す（外さないと、PC メーカーが Windows のサプライヤに見えるなど向きが逆に見える）
 // captive（アプリストア・ゲームソフト・車載ソフトなど自社機器の上のサービス）は、自社の利用者に向けたもので、他社と売り買いする口を持たない
-const buyIn = x => x.role === "captive" ? [] : (x.role === "platform" || x.role === "aftermarket") ? x.in.filter(f => f !== "prod" && f !== "tool") : x.in;
+const buyIn = x => x.role === "captive" || x.self_supplied ? []   /* self_supplied：自社の前の工程だけで動くサービス（DGX Cloud） */ : (x.role === "platform" || x.role === "aftermarket") ? x.in.filter(f => f !== "prod" && f !== "tool") : x.in;
 // own_use（自社向けのチップ：A シリーズ・Trainium・Maia など、自社用のサーバ：クラウド各社の自社設計サーバなど）は、チップ・完成品を他社に売らない。
 // if の「出力を増やす」で部品・チップを足したときだけ、外販した場合の相手を出す
 const ownFlow = x => x.layer === "SYS" ? "prod" : "semi";
@@ -191,7 +191,8 @@ const canSell = (seller, buyer, f) => {
   if (f === "mat" && seller.layer === "MAT" && buyer.layer === "MAT") return meets(seller.kind, ["blank"]) && meets(buyer.kind, ["mask"]);   // 素材どうしは、マスクブランクス → フォトマスクだけ
   if (f === "prod" && seller.kind && buyer.buys_kind) return meets(seller.kind, buyer.buys_kind);
   if (f !== "svc" || seller.layer !== "SVC") return true;
-  if (seller.role === "platform") return buyer.layer === "SYS" || buyer.layer === "SVC";
+  // hosts：動かす機器をサプライヤ側に置くソフト（CUDA ← GeForce を積んだ PC）。機器は顧客にせず、載る機器は接続データで示す
+  if (seller.role === "platform") return (buyer.layer === "SYS" && !seller.hosts) || buyer.layer === "SVC";
   if (seller.role === "aftermarket") return buyer.layer === "MFG";
   return buyer.layer === "SVC";
 };
