@@ -17,14 +17,14 @@
     },
     "2010s": {
       "aws": [
-        {"layer": "DEV", "label": "Nitro・Graviton・Inferentia（自社設計）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3, "note": "2015 Annapurna Labs 買収から。自社のクラウドだけで使う"},
+        {"layer": "DEV", "label": "Nitro・Graviton・Inferentia（自社設計）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3, "note": "2015 Annapurna Labs 買収から。自社のクラウドだけで使う", "own_use": true},
         {"layer": "SYS", "label": "自社設計サーバ", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T10", "T11"], "va": 3},
         {"layer": "SVC", "label": "AWS（EC2・S3・Lambda）", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5}
       ]
     },
     "2020s": {
       "aws": [
-        {"layer": "DEV", "label": "Trainium・Graviton", "acts": "RD", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T11", "T10", "T08"], "va": 4, "note": "Trainium の社外販売は 2027 年後半の予定。それまでは AWS の中で使う"},
+        {"layer": "DEV", "label": "Trainium・Graviton", "acts": "RD", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T11", "T10", "T08"], "va": 4, "note": "Trainium の社外販売は 2027 年後半の予定。それまでは AWS の中で使う", "own_use": true},
         {"layer": "SYS", "label": "Trainium UltraServer・自社設計サーバ", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T10", "T23"], "va": 4},
         {"layer": "SVC", "label": "AWS・Bedrock", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5, "note": "チップ・クラウド・モデル提供の各層に並行して投資（AI21）"}
       ]

@@ -8,6 +8,7 @@
     {"id": "cloud", "name": "Google Cloud・検索"}
   ],
   "sources": ["系譜", "AI21"],
+  "memo": ["自社向けの区分：2020年代は顧客のデータセンターへの TPU 販売が始まったため外販ありとした"],
   "chains": {
     "2000s": {
       "cloud": [
@@ -17,7 +18,7 @@
     },
     "2010s": {
       "cloud": [
-        {"layer": "DEV", "label": "TPU（自社設計）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11"], "va": 4, "note": "2015 社内投入"},
+        {"layer": "DEV", "label": "TPU（自社設計）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11"], "va": 4, "note": "2015 社内投入", "own_use": true},
         {"layer": "SYS", "label": "自社設計サーバ・TPU Pod", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T23"], "va": 3},
         {"layer": "SVC", "label": "検索・広告・Google Cloud", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5}
       ]

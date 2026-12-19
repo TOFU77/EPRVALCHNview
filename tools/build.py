@@ -68,6 +68,13 @@ def validate(d):
                     errs.append(f"{where}: 不明なテーマ {t}")
             if not b.get("themes"):
                 warns.append(f'{where}:{b["layer"]} テーマが空')
+            if b.get("own_use"):
+                if b["layer"] != "DEV" or "semi" not in b["out"]:
+                    errs.append(f'{where}:{b["layer"]} own_use は部品・チップを出すデバイスのブロックだけ')
+                me = f'{cid[0]}.{cid[1]}:DEV'
+                for l in d["links"]:
+                    if l["decade"] == ch["decade"] and l["from"] == me and l["flow"] == "semi" and l["to"].split(".")[0] != cid[0]:
+                        errs.append(f'{where}: own_use なのに {l["to"]} へ外販の接続がある')
             if b.get("role") not in (None, "platform", "captive", "aftermarket"):
                 errs.append(f'{where}:{b["layer"]} role は platform・captive・aftermarket のどれか')
             if not 1 <= b.get("va", 0) <= 5:

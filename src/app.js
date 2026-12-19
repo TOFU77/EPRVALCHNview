@@ -158,7 +158,13 @@ function orderCompanies(chains) {
 // どちらも買う相手ではないので、供給者探しから外す（外さないと、PC メーカーが Windows のサプライヤに見えるなど向きが逆に見える）
 // captive（アプリストア・ゲームソフト・車載ソフトなど自社機器の上のサービス）は、自社の利用者に向けたもので、他社と売り買いする口を持たない
 const buyIn = x => x.role === "captive" ? [] : (x.role === "platform" || x.role === "aftermarket") ? x.in.filter(f => f !== "prod" && f !== "tool") : x.in;
-const sellOut = x => x.role === "captive" ? [] : x.out;
+// own_use（自社向けのチップ：A シリーズ・Trainium・Maia など）は、部品・チップを他社に売らない。
+// if の「出力を増やす」で部品・チップを足したときだけ、外販した場合の相手を出す
+const withheld = x => !!x.own_use && !(x.ifOut || []).includes("semi");
+const sellOut = x => x.role === "captive" ? [] : withheld(x) ? x.out.filter(f => f !== "semi") : x.out;
+const ownUseNote = x => !x.own_use ? "" : `<div class="hint ownuse">${withheld(x)
+  ? `自社向けのチップです（${S.decade}）。外部の顧客候補は出していません。${MQ.matches ? "" : "if の「出力を増やす」で部品・チップを足すと、外販した場合の候補が出ます。"}`
+  : "自社向けのチップを外販した場合（if）の顧客候補を含みます。"}</div>`;
 // サービス列の「データ・サービス」の行き先：platform（ソフト）は機器とサービスへ、aftermarket（保守）は工場へ、
 // 運営型のサービス（クラウド・通信・SI）は他のサービスへだけ渡る（PC やサーバに「差さる」のはソフトだけ）
 const canSell = (seller, buyer, f) => {
@@ -589,6 +595,7 @@ function renderRight(sel, partners, chains, evs) {
   const L = partners.filter(p => p.linked), C = partners.filter(p => !p.linked && p.strong),
     Rv = partners.filter(p => p.rival), Wk = partners.filter(p => !p.linked && !p.strong && !p.rival);
   h += `<h4>接続済み（${L.length}）</h4>` + (L.length ? `<ul class="plist">${L.map(p => li(p, "linked")).join("")}</ul>` : `<div class="hint">この年代の接続データはありません。</div>`);
+  h += ownUseNote(sel);
   h += `<h4>未接続の有力候補（${C.length}）</h4><div class="hint">形が合い、大テーマか工程も重なる相手（線は上位10件）。</div>` + (C.length ? `<ul class="plist">${C.slice(0, 14).map(p => li(p, "cand")).join("")}</ul>` : "");
   if (Rv.length) h += `<h4>同じ形の競合（${Rv.length}）</h4><div class="hint">同じ階層で、入れるもの・出すものが同じ相手。</div><ul class="plist">${Rv.slice(0, 10).map(p => li(p, "rival")).join("")}</ul>`;
   if (!S.onlyTheme && Wk.length) h += `<h4>形だけ合う相手（${Wk.length}）</h4><ul class="plist">${Wk.slice(0, 8).map(p => li(p, "weak")).join("")}</ul>`;
@@ -602,7 +609,7 @@ function renderRight(sel, partners, chains, evs) {
     `<button data-if="va+">▲ 付加価値を上げる</button>` +
     `<button data-if="va-">△ 付加価値を下げる</button>` +
     `<div class="row2"><select id="ifInSel">${opts}</select><button data-if="in">← 入力を増やす</button></div>` +
-    `<div class="row2"><select id="ifOutSel">${opts}</select><button data-if="out">→ 出力を増やす</button></div>` +
+    `<div class="row2"><select id="ifOutSel">${sel.own_use ? opts.replace('value="semi"', 'value="semi" selected') : opts}</select><button data-if="out">→ 出力を増やす</button></div>` +
     `<div class="row2"><button data-if="clear" style="flex:1">この事業の if を消す</button></div></div>` +
     `<div class="hint" style="margin-top:6px">内に取り込む（↙）は、上の候補の「取り込む」から。if は破線で重ねて描き、このブラウザにだけ年代ごとに保存します。</div></div>`;
   el.innerHTML = h;
@@ -988,7 +995,7 @@ function openForces() {
         const evs2 = DATA.events.filter(e => e.decade === S.decade && `${e.company}.${e.segment}:${e.layer}` === sel.key);
         return evs2.length ? `<div class="fcallouts">${evs2.map(e => `<div class="fcallout" style="--mc:${MOVE_COLOR[e.move]}">${moveExplain(e, m, sel)}</div>`).join("")}</div>` : "";
       })()}</section>
-      <section class="fz fright"><h5>カスタマー（買い手の力）${gauge(m.power.cus)}</h5>${side(m.cus, "down")}</section>
+      <section class="fz fright"><h5>カスタマー（買い手の力）${gauge(m.power.cus)}</h5>${ownUseNote(sel)}${side(m.cus, "down")}</section>
       <div class="fbots"><section class="fz fbot1"><h5>新規参入の脅威 ${gauge(m.power.ent)}<span class="cnt">前の年代に無かった競合</span></h5><div class="frow">${m.entrants.map(r => fcard(r.p.b, "", "rival")).join("") || '<div class="hint">この年代に新しく入った競合はいません。</div>'}</div></section>
       <section class="fz fbot2"><h5>代替の脅威（顧客の内製）${gauge(m.power.sub)}</h5><div class="frow">${m.subs.map(s2 => fcard(s2.b, "同じ階層を自社でも持つ", "sub")).join("") || '<div class="hint">顧客が同じ階層を内製している例はありません。</div>'}</div></section></div>
     </div>

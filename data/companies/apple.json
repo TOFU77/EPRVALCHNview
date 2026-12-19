@@ -35,7 +35,7 @@
     },
     "2010s": {
       "iphone": [
-        {"layer": "DEV", "label": "Aシリーズ SoC", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 5, "note": "2010 A4。まだ十分でない次元では統合が勝つ（系譜 ケース⑬）"},
+        {"layer": "DEV", "label": "Aシリーズ SoC", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 5, "note": "2010 A4。まだ十分でない次元では統合が勝つ（系譜 ケース⑬）", "own_use": true},
         {"layer": "SYS", "label": "iPhone", "acts": "DPQC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T22", "T18"], "va": 5},
         {"layer": "SVC", "label": "App Store・iCloud", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "captive"}
       ],
@@ -45,12 +45,12 @@
     },
     "2020s": {
       "iphone": [
-        {"layer": "DEV", "label": "Aシリーズ・C1モデム", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11", "T22"], "va": 5},
+        {"layer": "DEV", "label": "Aシリーズ・C1モデム", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11", "T22"], "va": 5, "own_use": true},
         {"layer": "SYS", "label": "iPhone", "acts": "DPQC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T22", "T18"], "va": 5},
         {"layer": "SVC", "label": "サービス", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "captive"}
       ],
       "mac": [
-        {"layer": "DEV", "label": "Mシリーズ", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 5},
+        {"layer": "DEV", "label": "Mシリーズ", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 5, "own_use": true},
         {"layer": "SYS", "label": "Mac", "acts": "DPQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 4}
       ]
     }

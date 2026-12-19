@@ -9,6 +9,7 @@
     {"id": "ai", "name": "AI ソリューション・MN-Core"}
   ],
   "sources": ["https://www.preferred.jp/ja/news/"],
+  "memo": ["MN-Core 2 はサーバと開発キットを価格つきで販売しているため、外販ありとした（自社向けにしない）"],
   "chains": {
     "2010s": {
       "ai": [

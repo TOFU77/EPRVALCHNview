@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "1.4",
+  "version": "1.5",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -3614,7 +3614,8 @@
       "T10",
       "T11"
      ],
-     "va": 3
+     "va": 3,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -3750,7 +3751,8 @@
       "T10",
       "T11"
      ],
-     "va": 4
+     "va": 4,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -4758,7 +4760,8 @@
       "T11"
      ],
      "va": 5,
-     "note": "2010 A4。まだ十分でない次元では統合が勝つ（系譜 ケース⑬）"
+     "note": "2010 A4。まだ十分でない次元では統合が勝つ（系譜 ケース⑬）",
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -4839,7 +4842,8 @@
       "T11",
       "T22"
      ],
-     "va": 5
+     "va": 5,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -4897,7 +4901,8 @@
       "T10",
       "T11"
      ],
-     "va": 5
+     "va": 5,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -4953,7 +4958,8 @@
      "themes": [
       "T10"
      ],
-     "va": 3
+     "va": 3,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -5027,7 +5033,8 @@
       "T10",
       "T12"
      ],
-     "va": 3
+     "va": 3,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -5100,7 +5107,8 @@
       "T10",
       "T12"
      ],
-     "va": 3
+     "va": 3,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -5426,7 +5434,8 @@
       "T10",
       "T11"
      ],
-     "va": 3
+     "va": 3,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -5520,7 +5529,8 @@
       "T11"
      ],
      "va": 4,
-     "note": "2015 社内投入"
+     "note": "2015 社内投入",
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -7359,7 +7369,8 @@
       "T11",
       "T10"
      ],
-     "va": 3
+     "va": 3,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -7439,7 +7450,8 @@
       "T11"
      ],
      "va": 3,
-     "note": "2015 Annapurna Labs 買収から。自社のクラウドだけで使う"
+     "note": "2015 Annapurna Labs 買収から。自社のクラウドだけで使う",
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -7500,7 +7512,8 @@
       "T08"
      ],
      "va": 4,
-     "note": "Trainium の社外販売は 2027 年後半の予定。それまでは AWS の中で使う"
+     "note": "Trainium の社外販売は 2027 年後半の予定。それまでは AWS の中で使う",
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -8400,7 +8413,8 @@
      "themes": [
       "T15"
      ],
-     "va": 2
+     "va": 2,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -8455,7 +8469,8 @@
       "T15",
       "T19"
      ],
-     "va": 3
+     "va": 3,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -8510,7 +8525,8 @@
       "T15",
       "T19"
      ],
-     "va": 3
+     "va": 3,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -8566,7 +8582,8 @@
       "T19",
       "T17"
      ],
-     "va": 3
+     "va": 3,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -8624,7 +8641,8 @@
       "T19",
       "T17"
      ],
-     "va": 3
+     "va": 3,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -8684,7 +8702,8 @@
       "T15",
       "T19"
      ],
-     "va": 4
+     "va": 4,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -9513,7 +9532,8 @@
       "T10",
       "T11"
      ],
-     "va": 3
+     "va": 3,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -12930,7 +12950,8 @@
       "T17",
       "T15"
      ],
-     "va": 3
+     "va": 3,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -12987,7 +13008,8 @@
       "T17",
       "T15"
      ],
-     "va": 3
+     "va": 3,
+     "own_use": true
     },
     {
      "layer": "SYS",
@@ -13045,7 +13067,8 @@
       "T17",
       "T15"
      ],
-     "va": 3
+     "va": 3,
+     "own_use": true
     },
     {
      "layer": "SYS",

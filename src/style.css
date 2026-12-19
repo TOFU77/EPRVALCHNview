@@ -319,3 +319,5 @@ button{font:inherit;color:inherit}
 .lev .y{flex:none;color:var(--text-secondary)}
 .lev .tx b{display:block}
 @media (max-width:760px){.launcher{left:4vw;width:92vw;bottom:44px;height:38vh}}
+
+.ownuse{border-left:3px solid var(--sand);padding:3px 8px;margin:8px 0}

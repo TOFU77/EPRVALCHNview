@@ -30,7 +30,7 @@
         {"layer": "SYS", "label": "デジタルカメラ・ビデオ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T18"], "va": 4}
       ],
       "gns": [
-        {"layer": "DEV", "label": "PlayStation 用 LSI（共同設計）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3},
+        {"layer": "DEV", "label": "PlayStation 用 LSI（共同設計）", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3, "own_use": true},
         {"layer": "SYS", "label": "PlayStation", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 5},
         {"layer": "SVC", "label": "ソフト・ライセンス", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "role": "captive"}
       ]
@@ -45,7 +45,7 @@
       ],
       "gns": [
         {"layer": "MFG", "label": "長崎で Emotion Engine・Cell を製造", "acts": "PMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
-        {"layer": "DEV", "label": "Emotion Engine・Cell（東芝・IBM と共同）", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 4},
+        {"layer": "DEV", "label": "Emotion Engine・Cell（東芝・IBM と共同）", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 4, "own_use": true},
         {"layer": "SYS", "label": "PlayStation 2・PlayStation 3", "acts": "RDPC", "in": ["semi", "cap"], "out": ["prod"], "themes": ["T10", "T11"], "va": 5},
         {"layer": "SVC", "label": "PlayStation Network", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "role": "captive"}
       ]

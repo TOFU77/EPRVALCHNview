@@ -10,7 +10,7 @@
     {"id": "sys", "name": "ハードウェア・サービスソリューション"}
   ],
   "sources": ["https://global.fujitsu/ja-jp/", "https://pr.fujitsu.com/jp/ir/"],
-  "memo": ["2010s の三重工場・会津の扱いは要確認"],
+  "memo": ["2010s の三重工場・会津の扱いは要確認", "自社向けの区分：A64FX は HPE Apollo 80 にも載ったため、2020年代は外販ありとした"],
   "chains": {
     "1970s": {
       "dev": [
@@ -58,7 +58,7 @@
         {"layer": "DEV", "label": "ロジック（ソシオネクストへ）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T10"], "va": 1}
       ],
       "sys": [
-        {"layer": "DEV", "label": "SPARC64・A64FX（富岳）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3},
+        {"layer": "DEV", "label": "SPARC64・A64FX（富岳）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3, "own_use": true},
         {"layer": "SYS", "label": "スパコン京・富岳・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3},
         {"layer": "SVC", "label": "SI・クラウド", "acts": "CA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23"], "va": 4}
       ]
