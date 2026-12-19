@@ -598,31 +598,34 @@ function renderRight(sel, partners, chains, evs) {
   }
   // 相手
   const occupied = new Set(chains.find(ch => ch.ck === sel.ck).blocks.map(b => b.layer));
-  const li = (p, kind) => {
+  // 選んだブロックから見た向き：up＝相手がサプライヤ、down＝相手がカスタマー
+  const linksOf = (p, dir) => !p.linked ? [] : DATA.links.filter(l => l.decade === S.decade && (dir === "up" ? l.from === p.b.key && l.to === sel.key : l.from === sel.key && l.to === p.b.key));
+  const flowsOf = (p, dir) => p.linked ? linksOf(p, dir).map(l => l.flow) : p[dir];
+  const li = (p, kind, dir) => {
     const b = p.b, hidden = S.off[b.company] || S.segOff[b.ck];
     const why = [];
-    // 選んだブロックから見て、相手がサプライヤかカスタマーかを一行で示す（両方向の取引があれば両方）
-    const ls = p.linked ? DATA.links.filter(l => l.decade === S.decade && (l.from === b.key && l.to === sel.key || l.from === sel.key && l.to === b.key)) : [];
-    const up = p.linked ? ls.filter(l => l.to === sel.key).map(l => l.flow) : p.up, down = p.linked ? ls.filter(l => l.from === sel.key).map(l => l.flow) : p.down;
-    const names = fs => [...new Set(fs)].map(f => FLOW[f].name).join("・"), own = b.company === sel.company ? "社内" : "";
-    const rel = kind === "rival" ? "" : up.length && down.length ? `<b>⇄ ${own ? "社内で相互に供給" : "サプライヤ兼カスタマー"}</b>` : up.length ? `<b>← ${own}サプライヤ</b><span class="rd">：${esc(names(up))}を受け取る</span>` : `<b>→ ${own}カスタマー</b><span class="rd">：${esc(names(down))}を渡す</span>`;
-    ls.forEach(l => { if (l.note) why.push(l.note); });
-    if (up.length && down.length) why.unshift(`← ${names(up)}　→ ${names(down)}`);
+    if (dir) why.push([...new Set(flowsOf(p, dir))].map(f => FLOW[f].name).join("・"));
+    linksOf(p, dir).forEach(l => { if (l.note) why.push(l.note); });
     if (p.shared.length) why.push("テーマ " + p.shared.join("・"));
     else if (p.sharedG.length) why.push("グループ " + p.sharedG.map(g => GROUP[g].name).join("・"));
     if (p.serves.length) why.push("工程 " + p.serves.map(stepName).join("・"));
     const canAdopt = !p.linked || true;
     const adopt = canAdopt && !occupied.has(b.layer) && !b.ifAdopt ? `<button data-adopt="${b.key}" title="このブロックを自社に取り込んだら（if）">取り込む</button>` : "";
     const color = kind === "linked" ? "var(--a)" : kind === "cand" ? "var(--sign)" : kind === "rival" ? "var(--gapc)" : "var(--teal)";
-    return `<li data-go="${b.key}"><span class="dot" style="background:${color}"></span><div><div class="who">${esc(COMP[b.company].name)}<span class="sub">｜${esc(b.label)}</span>${hidden ? ' <span class="hid">（非表示）</span>' : ""}</div>${rel ? `<div class="rel" title="${esc(rel.replace(/<[^>]+>/g, ""))}">${rel}</div>` : ""}<div class="why">${rel && !(up.length && down.length) ? `<span class="rm">${esc(names([...up, ...down]))}　</span>` : ""}${esc(why.join("　"))}</div></div>${adopt}</li>`;
+    return `<li data-go="${b.key}"><span class="dot" style="background:${color}"></span><div><div class="who">${esc(COMP[b.company].name)}<span class="sub">｜${esc(b.label)}</span>${hidden ? ' <span class="hid">（非表示）</span>' : ""}</div><div class="why">${esc(why.join("　"))}</div></div>${adopt}</li>`;
   };
+  // サプライヤとカスタマーの群に分けて並べる（両方になりうる候補は、両方の群に入れる）
+  const roles = (list, kind) => [["up", "← サプライヤ", "このブロックの供給元"], ["down", "→ カスタマー", "このブロックの供給先"]].map(([dir, name, desc]) => {
+    const g = list.filter(p => flowsOf(p, dir).length);
+    return g.length ? `<h5 class="role">${name}（${g.length}）<span>${desc}</span></h5><ul class="plist">${foldList(g.map(p => li(p, kind, dir)), 8)}</ul>` : "";
+  }).join("");
   const L = partners.filter(p => p.linked), C = partners.filter(p => !p.linked && p.strong),
     Rv = partners.filter(p => p.rival), Wk = partners.filter(p => !p.linked && !p.strong && !p.rival);
-  h += `<h4>接続済み（${L.length}）</h4>` + (L.length ? `<ul class="plist">${L.map(p => li(p, "linked")).join("")}</ul>` : `<div class="hint">この年代の接続データはありません。</div>`);
+  h += `<h4>接続済み（${L.length}）</h4>` + (L.length ? roles(L, "linked") : `<div class="hint">この年代の接続データはありません。</div>`);
   h += ownUseNote(sel);
-  h += `<h4>未接続の有力候補（${C.length}）</h4><div class="hint">形が合い、大テーマか工程も重なる相手（線は上位10件）。</div>` + (C.length ? `<ul class="plist">${C.slice(0, 14).map(p => li(p, "cand")).join("")}</ul>` : "");
+  h += `<h4>未接続の有力候補（${C.length}）</h4><div class="hint">形が合い、大テーマか工程も重なる相手（線は上位10件）。</div>` + roles(C, "cand");
   if (Rv.length) h += `<h4>同じ形の競合（${Rv.length}）</h4><div class="hint">同じ階層で、入れるもの・出すものと、製品の種別（または大テーマ）が同じ相手。</div><ul class="plist">${Rv.slice(0, 10).map(p => li(p, "rival")).join("")}</ul>`;
-  if (!S.onlyTheme && Wk.length) h += `<h4>形だけ合う相手（${Wk.length}）</h4><ul class="plist">${Wk.slice(0, 8).map(p => li(p, "weak")).join("")}</ul>`;
+  if (!S.onlyTheme && Wk.length) h += `<h4>形だけ合う相手（${Wk.length}）</h4>${roles(Wk, "weak")}`;
   // if レバー
   const f = ifOf(S.decade, sel.ck) || {};
   const on = (k) => f[k] && f[k][sel.layer];
@@ -660,6 +663,7 @@ function legendHTML() {
 }
 
 document.getElementById("right").addEventListener("click", e => {
+  if (toggleMore(e)) return;
   if (e.target.closest("[data-desel]")) { S.sel = null; render(); return; }
   if (e.target.closest("[data-forces]")) { openForces(); return; }
   const go = e.target.closest("[data-go]");
@@ -1000,6 +1004,16 @@ function fcard(b, extra, cls, flow) {
 // 多いときは先頭の n 件だけを出し、残りは「ほか ◯ 件」を押すと開く
 const foldList = (cards, n) => cards.slice(0, n).join("") + (cards.length > n
   ? `<div class="frest" hidden>${cards.slice(n).join("")}</div><button class="fmore" data-fmore="${cards.length - n}" aria-expanded="false">ほか ${cards.length - n} 件を表示 ▾</button>` : "");
+function toggleMore(e) {
+  const more = e.target.closest("[data-fmore]");
+  if (!more) return false;
+  const rest = more.previousElementSibling, open = rest.hidden;
+  rest.hidden = !open;
+  more.setAttribute("aria-expanded", open);
+  more.textContent = open ? "閉じる ▴" : `ほか ${more.dataset.fmore} 件を表示 ▾`;
+  if (!open) more.scrollIntoView({block: "nearest"});
+  return true;
+}
 function openForces() {
   if (!S.sel) return;
   const sel = effChains(S.decade).flatMap(c => c.blocks).find(b => b.key === S.sel);
@@ -1078,16 +1092,7 @@ function closeForces() {
 document.getElementById("forcesBtn").addEventListener("click", e => { e.stopPropagation(); openForces(); });
 document.getElementById("forces").addEventListener("click", e => {
   if (e.target.closest(".fclose")) { closeForces(); return; }
-  const more = e.target.closest("[data-fmore]");
-  if (more) {
-    const rest = more.previousElementSibling, open = rest.hidden;
-    rest.hidden = !open;
-    more.setAttribute("aria-expanded", open);
-    more.textContent = open ? "閉じる ▴" : `ほか ${more.dataset.fmore} 件を表示 ▾`;
-    if (!open) more.scrollIntoView({block: "nearest"});
-    drawForceLines();
-    return;
-  }
+  if (toggleMore(e)) { drawForceLines(); return; }
   const card = e.target.closest("[data-fkey]");
   if (card) {
     const key = card.dataset.fkey, ck = key.split(":")[0];
