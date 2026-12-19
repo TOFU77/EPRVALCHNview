@@ -142,6 +142,7 @@ const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
 function visibleChains(chains) {
   return chains.filter(ch => !S.off[ch.company] && !S.segOff[ch.ck]);
 }
+// 企業の並び：その年代に持つ最も上流の階層 → 企業の種類（左パネルと同じ順） → 名簿の順
 function orderCompanies(chains) {
   const minL = {};
   chains.forEach(ch => ch.blocks.forEach(b => {
@@ -149,7 +150,8 @@ function orderCompanies(chains) {
     if (minL[ch.company] == null || i < minL[ch.company]) minL[ch.company] = i;
   }));
   const idx = Object.fromEntries(DATA.companies.map((c, i) => [c.id, i]));
-  return Object.keys(minL).sort((a, b) => minL[a] - minL[b] || idx[a] - idx[b]);
+  const type = id => TYPE_ORDER.indexOf(COMP[id].type);
+  return Object.keys(minL).sort((a, b) => minL[a] - minL[b] || type(a) - type(b) || idx[a] - idx[b]);
 }
 
 // ---------- 相手探し ----------
