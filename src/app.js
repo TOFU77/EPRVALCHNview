@@ -197,8 +197,10 @@ function partnersOf(sel, chains) {
     const rival = !lk && b.layer === sel.layer && b.in[0] === sel.in[0] && b.out[0] === sel.out[0] && (b.role || "") === (sel.role || "") && (b.themes || []).some(t => selThemes.has(t));
     if (!up.length && !down.length && !lk && !rival) return;
     // buys（部材として買うテーマ：PC・サーバのメモリなど）は、その部材を売る相手とだけ突き合わせる。競合の判定には使わない
-    const bought = [...(up.includes("semi") ? (b.themes || []).filter(t => (sel.buys || []).includes(t)) : []),
-      ...(down.includes("semi") ? (b.buys || []).filter(t => selThemes.has(t)) : [])];
+    // buys_from: "DEV" の買い手（スマートフォン）は、チップだけを買い、SSD などの完成した部品は買わない
+    const takes = (buyer, seller) => !buyer.buys_from || buyer.buys_from === seller.layer;
+    const bought = [...(up.includes("semi") && takes(sel, b) ? (b.themes || []).filter(t => (sel.buys || []).includes(t)) : []),
+      ...(down.includes("semi") && takes(b, sel) ? (b.buys || []).filter(t => selThemes.has(t)) : [])];
     const shared = [...new Set([...(b.themes || []).filter(t => selThemes.has(t)), ...bought])];
     const sharedG = [...new Set((b.themes || []).map(t => THEME[t] && THEME[t].group).filter(g => selGroups.has(g)))];
     const sv = [...steps(b.serves)].filter(s => steps(sel.mfg).has(s)).concat([...steps(sel.serves)].filter(s => steps(b.mfg).has(s)));

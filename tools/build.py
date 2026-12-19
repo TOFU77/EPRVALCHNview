@@ -70,6 +70,8 @@ def validate(d):
                 warns.append(f'{where}:{b["layer"]} テーマが空')
             if set(b.get("buys", [])) & set(b.get("themes", [])) or (b.get("buys") and "semi" not in b["in"]):
                 errs.append(f'{where}:{b["layer"]} buys は themes と重ねず、部品・チップを買うブロックだけに付ける')
+            if "buys_from" in b and (b["buys_from"] not in layers or not b.get("buys")):
+                errs.append(f'{where}:{b["layer"]} buys_from は buys と一緒に、階層の id で書く')
             if b.get("own_use"):
                 if b["layer"] != "DEV" or "semi" not in b["out"]:
                     errs.append(f'{where}:{b["layer"]} own_use は部品・チップを出すデバイスのブロックだけ')

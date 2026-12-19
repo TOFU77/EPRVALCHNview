@@ -45,7 +45,7 @@
         {"layer": "DEV", "label": "Exynos", "acts": "DPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10"], "va": 3}
       ],
       "mx": [
-        {"layer": "SYS", "label": "Galaxy", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T22"], "va": 4}
+        {"layer": "SYS", "label": "Galaxy", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T22"], "va": 4, "buys": ["T12", "T13"], "buys_from": "DEV"}
       ]
     },
     "2020s": {
@@ -59,7 +59,7 @@
         {"layer": "DEV", "label": "Exynos", "acts": "DPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10"], "va": 2}
       ],
       "mx": [
-        {"layer": "SYS", "label": "Galaxy", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T22"], "va": 4}
+        {"layer": "SYS", "label": "Galaxy", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T22"], "va": 4, "buys": ["T12", "T13"], "buys_from": "DEV"}
       ]
     }
   },
