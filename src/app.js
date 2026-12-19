@@ -1059,7 +1059,9 @@ function openForces() {
   const center = LAYERS.map(layer => {
     const b = m.blocks.find(x => x.layer === layer);
     if (b) return blockCard(b, b.key !== sel.key);
-    const other = ownAll.filter(x => x.layer === layer && x.ck !== sel.ck);
+    // 並置の事業（standalone：互いに前後の工程にならない、独立した事業）は、前後の工程として並べない
+    const alone = id => c.segments.find(z => z.id === id).standalone;
+    const other = alone(sel.segment) ? [] : ownAll.filter(x => x.layer === layer && x.ck !== sel.ck && !alone(x.segment));
     return other.map(x => blockCard(x, true, c.segments.find(z => z.id === x.segment).name)).join("");
   }).filter(Boolean).join(`<div class="fjoint">⇣</div>`);
   const el = document.getElementById("forces");

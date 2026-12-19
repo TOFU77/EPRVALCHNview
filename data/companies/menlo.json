@@ -6,19 +6,22 @@
   "status": "done",
   "semi_tech_player": "Menlo",
   "segments": [
-    {"id": "ai", "name": "ローカル AI・ヒューマノイド"}
+    {"id": "jan", "name": "ローカル AI（Jan）", "standalone": true},
+    {"id": "robot", "name": "ヒューマノイド（Asimov）", "standalone": true}
   ],
-  "sources": ["https://menlo.ai/blog", "AI21"],
+  "sources": ["https://www.menlo.ai/products", "https://menlo.ai/blog", "AI21"],
   "memo": ["公開年は要確認"],
   "chains": {
     "2020s": {
-      "ai": [
-        {"layer": "SYS", "label": "Asimov（OSS ヒューマノイド）", "acts": "RD", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T25"], "va": 1, "kind": ["fa"]},
+      "jan": [
         {"layer": "SVC", "label": "Jan（LLM のローカル実行）", "acts": "RDC", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 1, "role": "platform"}
+      ],
+      "robot": [
+        {"layer": "SYS", "label": "Asimov（OSS ヒューマノイド）", "acts": "RD", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T25"], "va": 1, "kind": ["fa"]}
       ]
     }
   },
   "events": [
-    {"year": 2024, "segment": "ai", "layer": "SVC", "move": "OUT", "dir": 1, "title": "Jan でローカル LLM の実行環境を公開", "source": "AI21"}
+    {"year": 2024, "segment": "jan", "layer": "SVC", "move": "OUT", "dir": 1, "title": "Jan でローカル LLM の実行環境を公開", "source": "AI21"}
   ]
 }

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "2.0.0",
+  "version": "2.0.1",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -1013,8 +1013,14 @@
    "type": "システム・クラウド",
    "segments": [
     {
-     "id": "ai",
-     "name": "ローカル AI・ヒューマノイド"
+     "id": "jan",
+     "name": "ローカル AI（Jan）",
+     "standalone": true
+    },
+    {
+     "id": "robot",
+     "name": "ヒューマノイド（Asimov）",
+     "standalone": true
     }
    ],
    "status": "done"
@@ -11747,7 +11753,31 @@
   {
    "decade": "2020s",
    "company": "menlo",
-   "segment": "ai",
+   "segment": "jan",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "Jan（LLM のローカル実行）",
+     "acts": "RDC",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T11",
+      "T23"
+     ],
+     "va": 1,
+     "role": "platform"
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "menlo",
+   "segment": "robot",
    "blocks": [
     {
      "layer": "SYS",
@@ -11767,23 +11797,6 @@
      "kind": [
       "fa"
      ]
-    },
-    {
-     "layer": "SVC",
-     "label": "Jan（LLM のローカル実行）",
-     "acts": "RDC",
-     "in": [
-      "prod"
-     ],
-     "out": [
-      "svc"
-     ],
-     "themes": [
-      "T11",
-      "T23"
-     ],
-     "va": 1,
-     "role": "platform"
     }
    ]
   },
@@ -18558,7 +18571,7 @@
    "decade": "2020s",
    "company": "menlo",
    "year": 2024,
-   "segment": "ai",
+   "segment": "jan",
    "layer": "SVC",
    "move": "OUT",
    "dir": 1,
