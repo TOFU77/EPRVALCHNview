@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "1.6.1",
+  "version": "1.7",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -9176,10 +9176,13 @@
       "semi"
      ],
      "themes": [
-      "T23",
+      "T23"
+     ],
+     "va": 4,
+     "buys": [
       "T17"
      ],
-     "va": 4
+     "buys_from": "DEV"
     }
    ]
   },
@@ -9238,7 +9241,14 @@
       "T23",
       "T25"
      ],
-     "va": 4
+     "va": 4,
+     "buys": [
+      "T18",
+      "T17",
+      "T12",
+      "T13"
+     ],
+     "buys_from": "DEV"
     }
    ]
   },
@@ -9297,10 +9307,16 @@
      ],
      "themes": [
       "T23",
-      "T25",
-      "T17"
+      "T25"
      ],
-     "va": 4
+     "va": 4,
+     "buys": [
+      "T18",
+      "T17",
+      "T12",
+      "T13"
+     ],
+     "buys_from": "DEV"
     }
    ]
   },
@@ -13573,10 +13589,13 @@
       "prod"
      ],
      "themes": [
-      "T23",
+      "T23"
+     ],
+     "va": 5,
+     "buys": [
       "T17"
      ],
-     "va": 5
+     "buys_from": "DEV"
     }
    ]
   },
@@ -13631,10 +13650,13 @@
       "prod"
      ],
      "themes": [
-      "T23",
+      "T23"
+     ],
+     "va": 5,
+     "buys": [
       "T17"
      ],
-     "va": 5
+     "buys_from": "DEV"
     }
    ]
   },
@@ -13691,10 +13713,16 @@
      ],
      "themes": [
       "T23",
-      "T17",
       "T26"
      ],
-     "va": 5
+     "va": 5,
+     "buys": [
+      "T18",
+      "T17",
+      "T12",
+      "T13"
+     ],
+     "buys_from": "DEV"
     }
    ]
   },
@@ -13715,10 +13743,16 @@
      ],
      "themes": [
       "T23",
-      "T17",
       "T25"
      ],
-     "va": 5
+     "va": 5,
+     "buys": [
+      "T18",
+      "T17",
+      "T12",
+      "T13"
+     ],
+     "buys_from": "DEV"
     },
     {
      "layer": "SVC",
@@ -15162,6 +15196,13 @@
    "flow": "semi"
   },
   {
+   "decade": "2010s",
+   "from": "sony.is:DEV",
+   "to": "denso.auto:SYS",
+   "flow": "semi",
+   "note": "車載カメラ（2016、夜間の歩行者検知）"
+  },
+  {
    "decade": "2020s",
    "from": "lasertec.insp:MFG",
    "to": "dnp.ele:MAT",
@@ -15371,6 +15412,20 @@
    "to": "toyota.auto:SYS",
    "flow": "semi",
    "note": "ECU・車載部品"
+  },
+  {
+   "decade": "2020s",
+   "from": "rohm.sc:DEV",
+   "to": "toyota.auto:SYS",
+   "flow": "semi",
+   "note": "SiC（bZ5、中国向け、2025）"
+  },
+  {
+   "decade": "2020s",
+   "from": "infineon.atv:DEV",
+   "to": "toyota.auto:SYS",
+   "flow": "semi",
+   "note": "SiC（bZ4X の車載充電器など）"
   }
  ],
  "events": [

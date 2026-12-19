@@ -859,6 +859,7 @@ function forcesModel(sel) {
     }
   });
   const sup = {}, cus = {}, rivals = new Map(), seen = new Set();
+  const ownThemes = b => (blocks[blocks.findIndex(x => x.key === b.key) - 1] || {}).themes || [];   // 自社の前の工程のテーマ
   [sel].forEach(b => {
     partnersOf(b, chains).forEach(p => {
       if (p.b.company === sel.company && p.b.ck === sel.ck) return;
@@ -868,12 +869,13 @@ function forcesModel(sel) {
       const downs = p.linked ? (p.linked.dir === "down" ? [p.linked.flow] : []) : p.down;
       // 物質・装置は「何の」物質・装置かで分ける（相手ブロックの主テーマ）。EUV 露光のような独占が見えるように
       const gk = f => (f === "tool" || f === "mat") && p.b.themes && p.b.themes[0] ? f + "|" + p.b.themes[0] : f;
-      // 部材として買うテーマ（メモリ）は、DRAM・NAND を別の束にする。両方を売る相手は両方に載せる
+      // 部材として買うテーマ（メモリ・イメージセンサ・パワー半導体）は、テーマごとに別の束にする。複数を売る相手はそれぞれに載せる
       const mem = (b.buys || []).filter(t => (p.b.themes || []).includes(t));
       const gks = f => f === "semi" && mem.length ? mem.map(t => f + "|" + t) : [gk(f)];
       ups.forEach(f => { const k = "u" + p.b.key + f + b.key; if (seen.has(k)) return; seen.add(k);
         gks(f).forEach(g => (sup[g] = sup[g] || []).push({p, at: b, flow: f,
-          internal: !(f === "semi" && mem.length) && internalIn.has(b.key + "|" + f)})); });   // 自社チップがあっても、メモリは外から買う
+          // 買うテーマの束は、自社の前の工程がそのテーマを作っているときだけ「社内でも賄う」（Mac のメモリは外から、トヨタのパワー半導体は内製も）
+          internal: internalIn.has(b.key + "|" + f) && (!g.startsWith("semi|") || ownThemes(b).includes(g.split("|")[1]))})); });
       downs.forEach(f => { const k = "d" + p.b.key + f + b.key; if (seen.has(k)) return; seen.add(k);
         (cus[f] = cus[f] || []).push({p, at: b, flow: f, internal: internalOut.has(b.key + "|" + f)}); });
     });
@@ -882,7 +884,10 @@ function forcesModel(sel) {
   const iPrev = blocks.findIndex(b => b.key === sel.key);
   const pb = blocks[iPrev - 1], nb = blocks[iPrev + 1];
   const own = (b, f, at) => ({p: {b, linked: {dir: "", flow: f, note: "社内"}, shared: [], serves: [], score: 1000}, at, flow: f, internal: true, own: true});
-  if (pb && internalIn.has(sel.key + "|" + sel.in[0])) (sup[sel.in[0]] = sup[sel.in[0]] || []).unshift(own(pb, sel.in[0], sel));
+  if (pb && internalIn.has(sel.key + "|" + sel.in[0])) {
+    const ts = sel.in[0] === "semi" ? (sel.buys || []).filter(t => (pb.themes || []).includes(t)) : [];
+    (ts.length ? ts.map(t => "semi|" + t) : [sel.in[0]]).forEach(g => (sup[g] = sup[g] || []).unshift(own(pb, sel.in[0], sel)));
+  }
   if (nb && internalOut.has(sel.key + "|" + sel.out[0])) (cus[sel.out[0]] = cus[sel.out[0]] || []).unshift(own(nb, sel.out[0], sel));
   const sortL = a => a.sort((x, y) => (y.p.linked ? 1 : 0) - (x.p.linked ? 1 : 0) || y.p.score - x.p.score);
   Object.values(sup).forEach(sortL); Object.values(cus).forEach(sortL);

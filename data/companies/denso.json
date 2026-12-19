@@ -8,7 +8,7 @@
   "segments": [
     {"id": "auto", "name": "車載製品（エレクトロニクス・パワートレイン）"}
   ],
-  "sources": ["https://www.denso.com/jp/ja/news/newsroom/", "https://www.denso.com/jp/ja/about-us/investors/", "https://monoist.itmedia.co.jp/mn/articles/1904/09/news012.html"],
+  "sources": ["https://www.denso.com/jp/ja/news/newsroom/", "https://www.denso.com/jp/ja/about-us/investors/", "https://monoist.itmedia.co.jp/mn/articles/1904/09/news012.html", "https://monoist.itmedia.co.jp/mn/articles/1610/25/news078.html"],
   "memo": ["ECU は完成車メーカーに入る部品として出力を「部品・チップ」にしている", "自社向けの区分：車載 IC は自社の ECU 向けとみなした。外販の有無は要確認"],
   "chains": {
     "1970s": {
@@ -36,21 +36,21 @@
       "auto": [
         {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "車載 IC・センサ・パワー", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T19", "T17"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "ECU・HV 部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23", "T17"], "va": 4}
+        {"layer": "SYS", "label": "ECU・HV 部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23"], "va": 4, "buys": ["T17"], "buys_from": "DEV"}
       ]
     },
     "2010s": {
       "auto": [
         {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "車載 IC・センサ・パワー", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T15", "T19", "T17"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "ECU・ADAS 部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23", "T25"], "va": 4}
+        {"layer": "SYS", "label": "ECU・ADAS 部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23", "T25"], "va": 4, "buys": ["T18", "T17", "T12", "T13"], "buys_from": "DEV"}
       ]
     },
     "2020s": {
       "auto": [
         {"layer": "MFG", "label": "自社ファブ（旧トヨタ広瀬を統合）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 3, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "パワー半導体・車載 SoC・センサ", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T17", "T15", "T19"], "va": 4, "own_use": true},
-        {"layer": "SYS", "label": "電動化・ADAS 部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23", "T25", "T17"], "va": 4}
+        {"layer": "SYS", "label": "電動化・ADAS 部品", "acts": "RDPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T23", "T25"], "va": 4, "buys": ["T18", "T17", "T12", "T13"], "buys_from": "DEV"}
       ]
     }
   },
@@ -63,6 +63,7 @@
     {"decade": "2010s", "from": "renesas.auto:DEV", "to": "denso.auto:SYS", "flow": "semi", "note": "車載マイコン"},
     {"decade": "2020s", "from": "renesas.auto:DEV", "to": "denso.auto:SYS", "flow": "semi", "note": "車載マイコン"},
     {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "denso.auto:DEV", "flow": "cap", "note": "JASM"},
-    {"decade": "2020s", "from": "infineon.atv:DEV", "to": "denso.auto:SYS", "flow": "semi"}
+    {"decade": "2020s", "from": "infineon.atv:DEV", "to": "denso.auto:SYS", "flow": "semi"},
+    {"decade": "2010s", "from": "sony.is:DEV", "to": "denso.auto:SYS", "flow": "semi", "note": "車載カメラ（2016、夜間の歩行者検知）"}
   ]
 }

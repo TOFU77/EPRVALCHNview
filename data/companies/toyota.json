@@ -8,8 +8,8 @@
   "segments": [
     {"id": "auto", "name": "自動車"}
   ],
-  "sources": ["https://global.toyota/jp/newsroom/", "https://global.toyota/jp/ir/", "https://monoist.itmedia.co.jp/mn/spv/1806/04/news035.html"],
-  "memo": ["広瀬工場の稼働年（1989）は要確認"],
+  "sources": ["https://global.toyota/jp/newsroom/", "https://global.toyota/jp/ir/", "https://monoist.itmedia.co.jp/mn/spv/1806/04/news035.html", "https://monoist.itmedia.co.jp/mn/articles/2507/14/news068.html", "https://eetimes.itmedia.co.jp/ee/spv/2602/09/news116.html"],
+  "memo": ["広瀬工場の稼働年（1989）は要確認", "要確認：車が画像センサ・メモリを本格的に使い始めた年代（2010年代とした）"],
   "chains": {
     "1970s": {
       "auto": [
@@ -25,26 +25,26 @@
       "auto": [
         {"layer": "MFG", "label": "広瀬工場（車載半導体）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "パワー半導体（IGBT）・制御 IC", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "自動車・プリウス", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T17"], "va": 5}
+        {"layer": "SYS", "label": "自動車・プリウス", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 5, "buys": ["T17"], "buys_from": "DEV"}
       ]
     },
     "2000s": {
       "auto": [
         {"layer": "MFG", "label": "広瀬工場（車載半導体）", "acts": "RPMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04", "T17"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "HV 用パワー半導体・PCU", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "自動車（HV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T17"], "va": 5}
+        {"layer": "SYS", "label": "自動車（HV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 5, "buys": ["T17"], "buys_from": "DEV"}
       ]
     },
     "2010s": {
       "auto": [
         {"layer": "MFG", "label": "広瀬工場（SiC 試作）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 2, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
         {"layer": "DEV", "label": "HV 用パワー半導体・PCU", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T15"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "自動車（HV・FCV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T17", "T26"], "va": 5}
+        {"layer": "SYS", "label": "自動車（HV・FCV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T26"], "va": 5, "buys": ["T18", "T17", "T12", "T13"], "buys_from": "DEV"}
       ]
     },
     "2020s": {
       "auto": [
-        {"layer": "SYS", "label": "自動車（電動化・SDV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T17", "T25"], "va": 5},
+        {"layer": "SYS", "label": "自動車（電動化・SDV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T25"], "va": 5, "buys": ["T18", "T17", "T12", "T13"], "buys_from": "DEV"},
         {"layer": "SVC", "label": "コネクティッド・Arene（車載ソフト）", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3, "role": "captive"}
       ]
     }
@@ -60,6 +60,8 @@
     {"decade": "1990s", "from": "denso.auto:SYS", "to": "toyota.auto:SYS", "flow": "semi", "note": "ECU・車載部品"},
     {"decade": "2000s", "from": "denso.auto:SYS", "to": "toyota.auto:SYS", "flow": "semi", "note": "ECU・車載部品"},
     {"decade": "2010s", "from": "denso.auto:SYS", "to": "toyota.auto:SYS", "flow": "semi", "note": "ECU・車載部品"},
-    {"decade": "2020s", "from": "denso.auto:SYS", "to": "toyota.auto:SYS", "flow": "semi", "note": "ECU・車載部品"}
+    {"decade": "2020s", "from": "denso.auto:SYS", "to": "toyota.auto:SYS", "flow": "semi", "note": "ECU・車載部品"},
+    {"decade": "2020s", "from": "rohm.sc:DEV", "to": "toyota.auto:SYS", "flow": "semi", "note": "SiC（bZ5、中国向け、2025）"},
+    {"decade": "2020s", "from": "infineon.atv:DEV", "to": "toyota.auto:SYS", "flow": "semi", "note": "SiC（bZ4X の車載充電器など）"}
   ]
 }
