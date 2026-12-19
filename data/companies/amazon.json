@@ -1,0 +1,58 @@
+{
+  "id": "amazon",
+  "name": "Amazon（AWS）",
+  "country": "US",
+  "type": "システム・クラウド",
+  "status": "done",
+  "segments": [
+    {"id": "aws", "name": "Amazon Web Services（AWS）"}
+  ],
+  "sources": ["AI21", "https://www.aboutamazon.com/news/aws/amazon-ai-chips-business-history", "https://en.wikipedia.org/wiki/Annapurna_Labs", "https://www.aboutamazon.com/news/aws/trainium-3-ultraserver-faster-ai-training-lower-cost", "https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential", "https://semiconductorx.com/chip-supplier-ring.php?C=AWS-TRN3", "https://hidekazu-konishi.com/entry/amazon_ec2_instance_types_history_and_timeline.html", "https://www.networkworld.com/article/4254485/amazon-starts-testing-trainium-outside-aws-as-it-targets-customer-data-centers-in-2027.html", "https://en.wikichip.org/wiki/graviton1"],
+  "memo": ["要確認：自社設計サーバを始めた時期（2000年代はサービスだけを置いた）", "要確認：Inferentia（2010年代）の製造委託先", "Trainium3 の供給網（TSMC・SK hynix・Micron・Alchip）は第三者の分析による。Amazon は公表していない", "小売・広告・デバイス（Alexa など）のセグメントは載せていない"],
+  "chains": {
+    "2000s": {
+      "aws": [
+        {"layer": "SVC", "label": "S3・EC2（クラウドの開業）", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "aws": [
+        {"layer": "DEV", "label": "Nitro・Graviton・Inferentia（自社設計）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 3, "note": "2015 Annapurna Labs 買収から。自社のクラウドだけで使う"},
+        {"layer": "SYS", "label": "自社設計サーバ", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T10", "T11"], "va": 3},
+        {"layer": "SVC", "label": "AWS（EC2・S3・Lambda）", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5}
+      ]
+    },
+    "2020s": {
+      "aws": [
+        {"layer": "DEV", "label": "Trainium・Graviton", "acts": "RD", "in": ["cap", "ip", "semi"], "out": ["semi"], "themes": ["T11", "T10", "T08"], "va": 4, "note": "Trainium の社外販売は 2027 年後半の予定。それまでは AWS の中で使う"},
+        {"layer": "SYS", "label": "Trainium UltraServer・自社設計サーバ", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11", "T10", "T23"], "va": 4},
+        {"layer": "SVC", "label": "AWS・Bedrock", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 5, "note": "チップ・クラウド・モデル提供の各層に並行して投資（AI21）"}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2006, "segment": "aws", "layer": "SVC", "move": "OUT", "dir": 1, "title": "S3・EC2 でクラウドを開業"},
+    {"year": 2015, "segment": "aws", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Annapurna Labs を買収（チップ設計を取り込む）"},
+    {"year": 2018, "segment": "aws", "layer": "DEV", "move": "VA", "dir": 1, "title": "Arm ベースの自社 CPU「Graviton」を投入"},
+    {"year": 2023, "segment": "aws", "layer": "SVC", "move": "OUT", "dir": 1, "title": "Anthropic に出資し、生成AIの提供を広げる", "source": "AI21"},
+    {"year": 2025, "segment": "aws", "layer": "SYS", "move": "VA", "dir": 1, "title": "Project Rainier：Trainium2 を50万基超つなぐ", "source": "AI21"},
+    {"year": 2026, "segment": "aws", "layer": "DEV", "move": "OUT", "dir": 1, "title": "Trainium を社外にも売る方針を表明（2027 年後半の予定）"}
+  ],
+  "links": [
+    {"decade": "2010s", "from": "intel.dc:DEV", "to": "amazon.aws:SYS", "flow": "semi", "note": "EC2 の Xeon（専用品を含む）"},
+    {"decade": "2010s", "from": "amd.cpu:DEV", "to": "amazon.aws:SYS", "flow": "semi", "note": "2018 EPYC のインスタンス"},
+    {"decade": "2010s", "from": "nvidia.cn:DEV", "to": "amazon.aws:SYS", "flow": "semi", "note": "EC2 の GPU インスタンス"},
+    {"decade": "2010s", "from": "arm.lic:DEV", "to": "amazon.aws:DEV", "flow": "ip", "note": "Graviton"},
+    {"decade": "2010s", "from": "tsmc.fdy:MFG", "to": "amazon.aws:DEV", "flow": "cap", "note": "Graviton（16nm）"},
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "amazon.aws:DEV", "flow": "cap", "note": "Trainium3（3nm・CoWoS）"},
+    {"decade": "2020s", "from": "arm.lic:DEV", "to": "amazon.aws:DEV", "flow": "ip", "note": "Graviton"},
+    {"decade": "2020s", "from": "skhynix.dram:DEV", "to": "amazon.aws:DEV", "flow": "semi", "note": "Trainium3 の HBM3E"},
+    {"decade": "2020s", "from": "micron.mem:DEV", "to": "amazon.aws:DEV", "flow": "semi", "note": "Trainium3 の HBM3E（第二の供給元）"},
+    {"decade": "2020s", "from": "intel.dc:DEV", "to": "amazon.aws:SYS", "flow": "semi", "note": "EC2 の Xeon（専用品を含む）"},
+    {"decade": "2020s", "from": "amd.cpu:DEV", "to": "amazon.aws:SYS", "flow": "semi", "note": "EC2 の EPYC"},
+    {"decade": "2020s", "from": "nvidia.cn:DEV", "to": "amazon.aws:SYS", "flow": "semi", "note": "EC2 の GPU（P6 など）"}
+  ],
+  "pending_links": [
+    {"partner": "Alchip", "decade": "2020s", "note": "Trainium3 の一部の物理設計・パッケージ設計"}
+  ]
+}

@@ -1,4 +1,4 @@
-# EPRVALCHNview：バリューチェーン・ブロックビューワー（v1.3.2）
+# EPRVALCHNview：バリューチェーン・ブロックビューワー（v1.4）
 
 企業の事業（IR セグメント）ごとのバリューチェーンを、結合相手が形で決まるブロック（Scratch のブロックのような凸凹）として描き、企業の戦略を見比べ、企業と企業の接続と、まだ無い有力な接続を見つけるためのビューワーです。半導体産業の技術開発に焦点を置き、semi-tech-dashboard-draft の 5 階層・大テーマ・アイコンを引き継ぎます。
 
@@ -32,7 +32,7 @@ python tools/new_company.py --list-semitech   # semi-tech のプレイヤーの�
 ## フォルダ
 
 ```
-data/companies/      企業 1 社 = 1 ファイル（書く側の単位。59 社）
+data/companies/      企業 1 社 = 1 ファイル（書く側の単位。60 社）
 data/master/vc_master.json  共通の定義（階層・主活動・工程・形・動き・種類）
 data/vc_data.json    組み立て結果（spec/schema.md の形。build.py が作る）
 data/master/          大テーマ・グループ（semi-tech-dashboard-draft から写したもの）

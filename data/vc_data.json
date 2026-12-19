@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "1.0",
+  "version": "1.4",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -243,6 +243,7 @@
   "apple",
   "google",
   "microsoft",
+  "amazon",
   "toyota"
  ],
  "companies": [
@@ -651,6 +652,19 @@
     {
      "id": "cloud",
      "name": "Intelligent Cloud（Azure）"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "amazon",
+   "name": "Amazon（AWS）",
+   "country": "US",
+   "type": "システム・クラウド",
+   "segments": [
+    {
+     "id": "aws",
+     "name": "Amazon Web Services（AWS）"
     }
    ],
    "status": "done"
@@ -7383,6 +7397,149 @@
    ]
   },
   {
+   "decade": "2000s",
+   "company": "amazon",
+   "segment": "aws",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "S3・EC2（クラウドの開業）",
+     "acts": "RDCA",
+     "in": [
+      "prod"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "amazon",
+   "segment": "aws",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "Nitro・Graviton・Inferentia（自社設計）",
+     "acts": "RD",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T10",
+      "T11"
+     ],
+     "va": 3,
+     "note": "2015 Annapurna Labs 買収から。自社のクラウドだけで使う"
+    },
+    {
+     "layer": "SYS",
+     "label": "自社設計サーバ",
+     "acts": "DP",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23",
+      "T10",
+      "T11"
+     ],
+     "va": 3
+    },
+    {
+     "layer": "SVC",
+     "label": "AWS（EC2・S3・Lambda）",
+     "acts": "RDCA",
+     "in": [
+      "prod",
+      "svc"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T23",
+      "T11"
+     ],
+     "va": 5
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "amazon",
+   "segment": "aws",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "Trainium・Graviton",
+     "acts": "RD",
+     "in": [
+      "cap",
+      "ip",
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T11",
+      "T10",
+      "T08"
+     ],
+     "va": 4,
+     "note": "Trainium の社外販売は 2027 年後半の予定。それまでは AWS の中で使う"
+    },
+    {
+     "layer": "SYS",
+     "label": "Trainium UltraServer・自社設計サーバ",
+     "acts": "DP",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T11",
+      "T10",
+      "T23"
+     ],
+     "va": 4
+    },
+    {
+     "layer": "SVC",
+     "label": "AWS・Bedrock",
+     "acts": "RDCA",
+     "in": [
+      "prod",
+      "svc"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T23",
+      "T11"
+     ],
+     "va": 5,
+     "note": "チップ・クラウド・モデル提供の各層に並行して投資（AI21）"
+    }
+   ]
+  },
+  {
    "decade": "1980s",
    "company": "nintendo",
    "segment": "game",
@@ -13972,6 +14129,90 @@
    "note": "Azure の GPU"
   },
   {
+   "decade": "2010s",
+   "from": "intel.dc:DEV",
+   "to": "amazon.aws:SYS",
+   "flow": "semi",
+   "note": "EC2 の Xeon（専用品を含む）"
+  },
+  {
+   "decade": "2010s",
+   "from": "amd.cpu:DEV",
+   "to": "amazon.aws:SYS",
+   "flow": "semi",
+   "note": "2018 EPYC のインスタンス"
+  },
+  {
+   "decade": "2010s",
+   "from": "nvidia.cn:DEV",
+   "to": "amazon.aws:SYS",
+   "flow": "semi",
+   "note": "EC2 の GPU インスタンス"
+  },
+  {
+   "decade": "2010s",
+   "from": "arm.lic:DEV",
+   "to": "amazon.aws:DEV",
+   "flow": "ip",
+   "note": "Graviton"
+  },
+  {
+   "decade": "2010s",
+   "from": "tsmc.fdy:MFG",
+   "to": "amazon.aws:DEV",
+   "flow": "cap",
+   "note": "Graviton（16nm）"
+  },
+  {
+   "decade": "2020s",
+   "from": "tsmc.fdy:MFG",
+   "to": "amazon.aws:DEV",
+   "flow": "cap",
+   "note": "Trainium3（3nm・CoWoS）"
+  },
+  {
+   "decade": "2020s",
+   "from": "arm.lic:DEV",
+   "to": "amazon.aws:DEV",
+   "flow": "ip",
+   "note": "Graviton"
+  },
+  {
+   "decade": "2020s",
+   "from": "skhynix.dram:DEV",
+   "to": "amazon.aws:DEV",
+   "flow": "semi",
+   "note": "Trainium3 の HBM3E"
+  },
+  {
+   "decade": "2020s",
+   "from": "micron.mem:DEV",
+   "to": "amazon.aws:DEV",
+   "flow": "semi",
+   "note": "Trainium3 の HBM3E（第二の供給元）"
+  },
+  {
+   "decade": "2020s",
+   "from": "intel.dc:DEV",
+   "to": "amazon.aws:SYS",
+   "flow": "semi",
+   "note": "EC2 の Xeon（専用品を含む）"
+  },
+  {
+   "decade": "2020s",
+   "from": "amd.cpu:DEV",
+   "to": "amazon.aws:SYS",
+   "flow": "semi",
+   "note": "EC2 の EPYC"
+  },
+  {
+   "decade": "2020s",
+   "from": "nvidia.cn:DEV",
+   "to": "amazon.aws:SYS",
+   "flow": "semi",
+   "note": "EC2 の GPU（P6 など）"
+  },
+  {
    "decade": "2000s",
    "from": "amd.semi:DEV",
    "to": "nintendo.game:SYS",
@@ -15196,6 +15437,16 @@
   },
   {
    "decade": "2000s",
+   "company": "amazon",
+   "year": 2006,
+   "segment": "aws",
+   "layer": "SVC",
+   "move": "OUT",
+   "dir": 1,
+   "title": "S3・EC2 でクラウドを開業"
+  },
+  {
+   "decade": "2000s",
    "company": "infineon",
    "year": 2006,
    "segment": "atv",
@@ -15573,6 +15824,16 @@
   },
   {
    "decade": "2010s",
+   "company": "amazon",
+   "year": 2015,
+   "segment": "aws",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Annapurna Labs を買収（チップ設計を取り込む）"
+  },
+  {
+   "decade": "2010s",
    "company": "hp",
    "year": 2015,
    "segment": "ps",
@@ -15722,6 +15983,16 @@
    "move": "OUTSOURCE",
    "dir": 1,
    "title": "メモリ事業を分社・売却（キオクシア）"
+  },
+  {
+   "decade": "2010s",
+   "company": "amazon",
+   "year": 2018,
+   "segment": "aws",
+   "layer": "DEV",
+   "move": "VA",
+   "dir": 1,
+   "title": "Arm ベースの自社 CPU「Graviton」を投入"
   },
   {
    "decade": "2010s",
@@ -16050,6 +16321,17 @@
   },
   {
    "decade": "2020s",
+   "company": "amazon",
+   "year": 2023,
+   "segment": "aws",
+   "layer": "SVC",
+   "move": "OUT",
+   "dir": 1,
+   "title": "Anthropic に出資し、生成AIの提供を広げる",
+   "source": "AI21"
+  },
+  {
+   "decade": "2020s",
    "company": "infineon",
    "year": 2023,
    "segment": "power",
@@ -16235,6 +16517,17 @@
   },
   {
    "decade": "2020s",
+   "company": "amazon",
+   "year": 2025,
+   "segment": "aws",
+   "layer": "SYS",
+   "move": "VA",
+   "dir": 1,
+   "title": "Project Rainier：Trainium2 を50万基超つなぐ",
+   "source": "AI21"
+  },
+  {
+   "decade": "2020s",
    "company": "nttdb",
    "year": 2025,
    "segment": "ict",
@@ -16265,6 +16558,16 @@
   },
   {
    "decade": "2020s",
+   "company": "amazon",
+   "year": 2026,
+   "segment": "aws",
+   "layer": "DEV",
+   "move": "OUT",
+   "dir": 1,
+   "title": "Trainium を社外にも売る方針を表明（2027 年後半の予定）"
+  },
+  {
+   "decade": "2020s",
    "company": "sei",
    "year": 2026,
    "segment": "cs",
@@ -16274,7 +16577,14 @@
    "title": "窒素極性 GaN HEMT の量産技術（NEDO）"
   }
  ],
- "pendingLinks": [],
+ "pendingLinks": [
+  {
+   "partner": "Alchip",
+   "decade": "2020s",
+   "note": "Trainium3 の一部の物理設計・パッケージ設計",
+   "company": "amazon"
+  }
+ ],
  "themes": [
   {
    "id": "T01",
