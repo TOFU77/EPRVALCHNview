@@ -58,7 +58,7 @@ button{font:inherit;color:inherit}
 
 /* 中央：描画面 */
 .canvas-area{flex:1;position:relative;min-width:0;display:flex}
-.canvas-wrap{flex:1;position:relative;overflow:auto;min-width:0;background:
+.canvas-wrap{flex:1;position:relative;overflow-anchor:none;overflow:auto;min-width:0;background:
   radial-gradient(circle at 1px 1px, #2c241c 1px, transparent 0) 0 0/18px 18px, var(--surface-1)}
 #cv{display:block}
 .cvbody{display:flex;align-items:flex-start;width:max-content}

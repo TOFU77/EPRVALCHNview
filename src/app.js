@@ -201,7 +201,37 @@ function partnersOf(sel, chains) {
 
 // ---------- 描画 ----------
 const svg = document.getElementById("cv");
-function render() {
+// 描き直しても、ハイライト中のブロックを画面の同じ位置に保つための記録
+const view = {pos: {}, sel: null, padT: 0};
+// 描き直す前に、動かしたくないブロック（錨）と画面上の位置を決める。画面の外にあるときは錨にしない
+function findAnchor(wrap) {
+  const at = key => {
+    const p = key && view.pos[key];
+    if (!p) return null;
+    const x = p.x - wrap.scrollLeft, y = p.y + view.padT - wrap.scrollTop;
+    return x + p.w > GUT && x < wrap.clientWidth && y + p.h > HEADH && y < wrap.clientHeight ? {key, x, y} : null;
+  };
+  return at(S.sel) || at(view.sel);
+}
+// 錨が元の位置に来るスクロール量と、上下・右に足りない余白を求める
+function settle(wrap, anchor, pos, W, H) {
+  let key = null;
+  if (anchor) {   // 新しい年代にブロックが無ければ、同じ事業、同じ企業の行で合わせる
+    const ck = anchor.key.split(":")[0], keys = Object.keys(pos);
+    key = pos[anchor.key] ? anchor.key : keys.find(k => k.startsWith(ck + ":")) || keys.find(k => k.startsWith(ck.split(".")[0] + "."));
+  }
+  const top = key ? pos[key].y - anchor.y : Math.max(0, wrap.scrollTop - view.padT);
+  const left = key === (anchor && anchor.key) && key ? pos[key].x - anchor.x : wrap.scrollLeft;
+  return {top, left,
+    padT: Math.max(0, Math.ceil(-top)),
+    padB: key ? Math.max(0, Math.ceil(top + wrap.clientHeight - H)) : 0,
+    padR: key ? Math.max(0, Math.ceil(left + wrap.clientWidth - W)) : 0};
+}
+
+// jump：ハイライトを別の場所へ移す操作（転換点・右の一覧）。位置は保たず、このあと scrollToKey で移る
+function render(jump) {
+  const wrap = document.getElementById("wrap");
+  const anchor = jump === true ? null : findAnchor(wrap);
   GUT = MQ.matches ? 112 : 172;
   PIN_Y = S.compact ? 14 : 20;
   persist();
@@ -376,26 +406,32 @@ function render() {
   });
 
   const H = Math.max(y + 30, 300);
-  svg.setAttribute("width", W);
-  svg.setAttribute("height", H);
-  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
-  svg.innerHTML = bandParts.join("").replace(/__H__/g, H) + head + parts.join("") + lines.join("");
+  const fit = settle(wrap, anchor, pos, W, H);
+  const fullW = W + fit.padR, fullH = fit.padT + H + fit.padB, y0 = -fit.padT;
+  const band = h => bandParts.join("").replace(/y="0"/g, `y="${y0}"`).replace(/__H__/g, h);
+  svg.setAttribute("width", fullW);
+  svg.setAttribute("height", fullH);
+  svg.setAttribute("viewBox", `0 ${y0} ${fullW} ${fullH}`);
+  svg.innerHTML = band(fullH) + parts.join("") + lines.join("");
   // 行ラベルは別の SVG に描き、横にスクロールしても左端に残す（縦は本体と一緒に動く）
   const ls = document.getElementById("cvLabels");
-  ls.setAttribute("width", GUT); ls.setAttribute("height", H); ls.setAttribute("viewBox", `0 0 ${GUT} ${H}`);
+  ls.setAttribute("width", GUT); ls.setAttribute("height", fullH); ls.setAttribute("viewBox", `0 ${y0} ${GUT} ${fullH}`);
   svg.style.marginLeft = -GUT + "px";
-  ls.innerHTML = `<rect x="0" y="0" width="${GUT}" height="${H}" fill="#1e1610"/><line x1="${GUT - .5}" y1="0" x2="${GUT - .5}" y2="${H}" stroke="#4a3d31"/>` + labelParts.join("");
+  ls.innerHTML = `<rect x="0" y="${y0}" width="${GUT}" height="${fullH}" fill="#1e1610"/><line x1="${GUT - .5}" y1="${y0}" x2="${GUT - .5}" y2="${y0 + fullH}" stroke="#4a3d31"/>` + labelParts.join("");
   // 列見出しは別の SVG に描き、スクロールしても上端に残す（本体の見出し部分に重ねる）
   const hs = document.getElementById("cvHead");
-  hs.setAttribute("width", W); hs.setAttribute("height", HEADH); hs.setAttribute("viewBox", `0 0 ${W} ${HEADH}`);
+  hs.setAttribute("width", fullW); hs.setAttribute("height", HEADH); hs.setAttribute("viewBox", `0 0 ${fullW} ${HEADH}`);
   hs.style.marginBottom = -HEADH + "px";
-  hs.innerHTML = `<rect x="0" y="0" width="${W}" height="${HEADH}" fill="#1e1610"/>` + bandParts.join("").replace(/__H__/g, HEADH) + head +
-    `<line x1="0" y1="${HEADH - .5}" x2="${W}" y2="${HEADH - .5}" stroke="#4a3d31"/>`;
+  hs.innerHTML = `<rect x="0" y="0" width="${fullW}" height="${HEADH}" fill="#1e1610"/>` + bandParts.join("").replace(/__H__/g, HEADH) + head +
+    `<line x1="0" y1="${HEADH - .5}" x2="${fullW}" y2="${HEADH - .5}" stroke="#4a3d31"/>`;
 
+  view.pos = pos; view.sel = sel ? sel.key : null; view.padT = fit.padT;
   renderFocus(sel, pos, vis.length);
   renderRight(sel, partners, chains, evs);
   renderEvents(evs);
   markLauncher();
+  wrap.scrollTop = fit.top + fit.padT;
+  wrap.scrollLeft = fit.left;
 }
 
 // ---------- 年代 ----------
@@ -612,7 +648,7 @@ document.getElementById("right").addEventListener("click", e => {
     const key = go.dataset.go, ck = key.split(":")[0], cid = ck.split(".")[0];
     delete S.off[cid]; delete S.segOff[ck];
     S.sel = key; focusFresh = true;
-    render();
+    render(true);
     scrollToKey(key);
   }
 });
@@ -643,7 +679,7 @@ function jumpTo(decade, key) {
   const dist = b => Math.abs(LAYERS.indexOf(b.layer) - LAYERS.indexOf(layer));
   const hit = ch && ch.blocks.slice().sort((a, b) => dist(a) - dist(b))[0];
   S.sel = hit ? hit.key : null; focusFresh = true;
-  render();
+  render(true);
   showDecade();
   if (hit) scrollToKey(hit.key);
 }
@@ -751,7 +787,7 @@ function renderFocus(sel, pos, nRows) {
   const p = pos[sel.key];
   grp.hidden = false;
   grp.style.left = (p.x + p.w + 16) + "px";
-  grp.style.top = Math.max(2, p.y - 26) + "px";
+  grp.style.top = Math.max(2, p.y - 26) + view.padT + "px";
   btn.textContent = S.focus ? "すべて表示に戻す" : "ハイライトだけに絞る";
   if (focusFresh) { grp.classList.remove("fade"); void grp.offsetWidth; grp.classList.add("fade"); focusFresh = false; }
   bar.hidden = !S.focus;
@@ -761,13 +797,11 @@ document.getElementById("focusBtn").addEventListener("click", e => {
   e.stopPropagation();
   S.focus = !S.focus; focusFresh = true;
   render();
-  if (S.sel) scrollToKey(S.sel);
 });
 document.getElementById("focusBar").addEventListener("click", e => {
   if (!e.target.closest("#focusOff")) return;
   S.focus = false; focusFresh = true;
   render();
-  if (S.sel) scrollToKey(S.sel);
 });
 
 const tg = (id, k) => {
