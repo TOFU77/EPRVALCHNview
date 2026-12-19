@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "1.5",
+  "version": "1.6",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -571,6 +571,19 @@
     {
      "id": "mem",
      "name": "メモリ（DRAM・NAND・HBM）"
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "sandisk",
+   "name": "SanDisk",
+   "country": "US",
+   "type": "IDM",
+   "segments": [
+    {
+     "id": "flash",
+     "name": "フラッシュ製品（データセンター・エッジ・消費者向け）"
     }
    ],
    "status": "done"
@@ -2178,7 +2191,7 @@
     },
     {
      "layer": "DEV",
-     "label": "NAND・SSD",
+     "label": "NAND",
      "acts": "DPC",
      "in": [
       "cap"
@@ -2190,6 +2203,21 @@
       "T13"
      ],
      "va": 2
+    },
+    {
+     "layer": "SYS",
+     "label": "SSD（X25-M）",
+     "acts": "DPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 3
     }
    ]
   },
@@ -2313,6 +2341,21 @@
       "T13"
      ],
      "va": 2
+    },
+    {
+     "layer": "SYS",
+     "label": "SSD・Optane",
+     "acts": "DPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 3
     }
    ]
   },
@@ -2513,7 +2556,10 @@
       "T22",
       "T10"
      ],
-     "va": 4
+     "va": 4,
+     "buys": [
+      "T12"
+     ]
     },
     {
      "layer": "SVC",
@@ -2594,7 +2640,10 @@
       "T10",
       "T22"
      ],
-     "va": 4
+     "va": 4,
+     "buys": [
+      "T12"
+     ]
     },
     {
      "layer": "SVC",
@@ -2673,7 +2722,10 @@
       "T10",
       "T22"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12"
+     ]
     },
     {
      "layer": "SVC",
@@ -2752,7 +2804,11 @@
       "T22",
       "T10"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -2926,6 +2982,22 @@
       "T13"
      ],
      "va": 5
+    },
+    {
+     "layer": "SYS",
+     "label": "SSD",
+     "acts": "DPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 2,
+     "note": "2006 SSD を載せた PC を韓国で発売"
     }
    ]
   },
@@ -3009,6 +3081,21 @@
       "T13"
      ],
      "va": 5
+    },
+    {
+     "layer": "SYS",
+     "label": "SSD",
+     "acts": "DPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 4
     }
    ]
   },
@@ -3118,6 +3205,22 @@
      ],
      "va": 4,
      "note": "HBM 認定で追う側に（AI21）"
+    },
+    {
+     "layer": "SYS",
+     "label": "SSD（企業向け首位）",
+     "acts": "DPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 4,
+     "note": "企業向け SSD の売上シェア約32%（2026年3Q、TrendForce）"
     }
    ]
   },
@@ -3384,6 +3487,21 @@
       "T13"
      ],
      "va": 2
+    },
+    {
+     "layer": "SYS",
+     "label": "SSD",
+     "acts": "DPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 2
     }
    ]
   },
@@ -3455,7 +3573,7 @@
     },
     {
      "layer": "DEV",
-     "label": "NAND・Solidigm SSD",
+     "label": "NAND",
      "acts": "RDPC",
      "in": [
       "cap"
@@ -3467,6 +3585,22 @@
       "T13"
      ],
      "va": 3
+    },
+    {
+     "layer": "SYS",
+     "label": "SSD（Solidigm を含む）",
+     "acts": "DPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 4,
+     "note": "企業向け SSD の売上シェア約22%で2位（2026年3Q、TrendForce）"
     }
    ]
   },
@@ -4427,7 +4561,11 @@
      "themes": [
       "T11"
      ],
-     "va": 4
+     "va": 4,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -4510,7 +4648,11 @@
       "T11",
       "T22"
      ],
-     "va": 5
+     "va": 5,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -4627,7 +4769,10 @@
       "T10",
       "T23"
      ],
-     "va": 4
+     "va": 4,
+     "buys": [
+      "T12"
+     ]
     }
    ]
   },
@@ -4650,7 +4795,10 @@
       "T10",
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12"
+     ]
     }
    ]
   },
@@ -4735,7 +4883,11 @@
      "themes": [
       "T10"
      ],
-     "va": 4
+     "va": 4,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -4817,7 +4969,11 @@
      "themes": [
       "T10"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -4917,7 +5073,11 @@
      "themes": [
       "T10"
      ],
-     "va": 4
+     "va": 4,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -5050,7 +5210,10 @@
       "T10",
       "T23"
      ],
-     "va": 5
+     "va": 5,
+     "buys": [
+      "T12"
+     ]
     },
     {
      "layer": "SVC",
@@ -5124,7 +5287,10 @@
       "T10",
       "T23"
      ],
-     "va": 5
+     "va": 5,
+     "buys": [
+      "T12"
+     ]
     },
     {
      "layer": "SVC",
@@ -5165,7 +5331,10 @@
       "T23"
      ],
      "va": 3,
-     "note": "CPU を Intel、OS を Microsoft から調達"
+     "note": "CPU を Intel、OS を Microsoft から調達",
+     "buys": [
+      "T12"
+     ]
     }
    ]
   },
@@ -5221,7 +5390,10 @@
       "T10",
       "T23"
      ],
-     "va": 4
+     "va": 4,
+     "buys": [
+      "T12"
+     ]
     },
     {
      "layer": "SVC",
@@ -5259,7 +5431,10 @@
      "themes": [
       "T10"
      ],
-     "va": 2
+     "va": 2,
+     "buys": [
+      "T12"
+     ]
     }
    ]
   },
@@ -5315,7 +5490,10 @@
       "T10",
       "T23"
      ],
-     "va": 4
+     "va": 4,
+     "buys": [
+      "T12"
+     ]
     },
     {
      "layer": "SVC",
@@ -5353,7 +5531,11 @@
      "themes": [
       "T10"
      ],
-     "va": 1
+     "va": 1,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -5392,7 +5574,11 @@
       "T10",
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -5451,7 +5637,11 @@
       "T10",
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -5490,7 +5680,10 @@
      "themes": [
       "T23"
      ],
-     "va": 2
+     "va": 2,
+     "buys": [
+      "T12"
+     ]
     },
     {
      "layer": "SVC",
@@ -5546,7 +5739,11 @@
       "T11",
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -5603,7 +5800,11 @@
       "T11",
       "T23"
      ],
-     "va": 4
+     "va": 4,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -6226,6 +6427,21 @@
       "T13"
      ],
      "va": 4
+    },
+    {
+     "layer": "SYS",
+     "label": "SSD",
+     "acts": "DPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 3
     }
    ]
   },
@@ -6289,6 +6505,22 @@
       "T13"
      ],
      "va": 4
+    },
+    {
+     "layer": "SYS",
+     "label": "キオクシア SSD",
+     "acts": "DPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 3,
+     "note": "企業向け SSD の売上シェア約11%で4位（2026年3Q、TrendForce）"
     }
    ]
   },
@@ -6448,6 +6680,21 @@
       "T13"
      ],
      "va": 4
+    },
+    {
+     "layer": "SYS",
+     "label": "SSD（Crucial・企業向け）",
+     "acts": "DPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 3
     }
    ]
   },
@@ -6491,6 +6738,225 @@
       "T11"
      ],
      "va": 4
+    },
+    {
+     "layer": "SYS",
+     "label": "SSD（企業向けに集中）",
+     "acts": "DPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 4,
+     "note": "企業向け SSD の売上シェア約19%で3位（2026年3Q、TrendForce）"
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "sandisk",
+   "segment": "flash",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "フラッシュメモリ",
+     "acts": "RDC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 2,
+     "note": "1988 SunDisk として創業。当時は自社工場を持たない"
+    },
+    {
+     "layer": "SYS",
+     "label": "メモリカード",
+     "acts": "DPQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 2
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "sandisk",
+   "segment": "flash",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "四日市（東芝と合弁）",
+     "acts": "PMQ",
+     "in": [
+      "mat",
+      "tool"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 3,
+     "mfg": "litho depo etch cmp impl yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "NAND フラッシュ",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 4
+    },
+    {
+     "layer": "SYS",
+     "label": "メモリカード",
+     "acts": "DPQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "sandisk",
+   "segment": "flash",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "四日市（東芝と合弁・3D NAND）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool",
+      "svc"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 4,
+     "mfg": "litho depo etch cmp impl yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "BiCS NAND",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 4
+    },
+    {
+     "layer": "SYS",
+     "label": "SSD・メモリカード（WD 傘下）",
+     "acts": "DPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "sandisk",
+   "segment": "flash",
+   "blocks": [
+    {
+     "layer": "MFG",
+     "label": "四日市・北上（キオクシアと合弁）",
+     "acts": "RPMQ",
+     "in": [
+      "mat",
+      "tool",
+      "svc"
+     ],
+     "out": [
+      "cap"
+     ],
+     "themes": [
+      "T04"
+     ],
+     "va": 4,
+     "mfg": "litho depo etch cmp impl yield"
+    },
+    {
+     "layer": "DEV",
+     "label": "BiCS NAND",
+     "acts": "RDPC",
+     "in": [
+      "cap"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 4
+    },
+    {
+     "layer": "SYS",
+     "label": "SSD（データセンター・PC）",
+     "acts": "DPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T13"
+     ],
+     "va": 3,
+     "note": "企業向け SSD の売上シェア約8%で5位（2026年3Q、TrendForce）"
     }
    ]
   },
@@ -6762,7 +7228,11 @@
      "themes": [
       "T11"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -7288,7 +7758,11 @@
       "T23",
       "T14"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -7386,7 +7860,11 @@
       "T11",
       "T23"
      ],
-     "va": 4
+     "va": 4,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -7468,7 +7946,11 @@
       "T10",
       "T11"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -7530,7 +8012,11 @@
       "T10",
       "T23"
      ],
-     "va": 4
+     "va": 4,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -7773,7 +8259,10 @@
       "T23"
      ],
      "va": 3,
-     "note": "利益は CPU と OS に落ち、組立は薄利（系譜 第五章）"
+     "note": "利益は CPU と OS に落ち、組立は薄利（系譜 第五章）",
+     "buys": [
+      "T12"
+     ]
     }
    ]
   },
@@ -7797,7 +8286,10 @@
       "T10",
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12"
+     ]
     }
    ]
   },
@@ -7822,7 +8314,11 @@
       "T10",
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -7847,7 +8343,11 @@
       "T10",
       "T23"
      ],
-     "va": 2
+     "va": 2,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -7873,7 +8373,11 @@
       "T23",
       "T11"
      ],
-     "va": 2
+     "va": 2,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -7897,7 +8401,10 @@
       "T10",
       "T23"
      ],
-     "va": 2
+     "va": 2,
+     "buys": [
+      "T12"
+     ]
     }
    ]
   },
@@ -7922,7 +8429,10 @@
       "T23"
      ],
      "va": 3,
-     "note": "部品在庫を持たず、注文を受けてから組む"
+     "note": "部品在庫を持たず、注文を受けてから組む",
+     "buys": [
+      "T12"
+     ]
     }
    ]
   },
@@ -7947,7 +8457,11 @@
       "T10",
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -7971,7 +8485,10 @@
       "T10",
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12"
+     ]
     }
    ]
   },
@@ -7996,7 +8513,11 @@
       "T10",
       "T23"
      ],
-     "va": 2
+     "va": 2,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -8018,10 +8539,13 @@
      ],
      "themes": [
       "T10",
-      "T23",
-      "T13"
+      "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -8063,7 +8587,11 @@
       "T23",
       "T11"
      ],
-     "va": 2
+     "va": 2,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -8088,7 +8616,11 @@
       "T23"
      ],
      "va": 4,
-     "note": "導入基盤の提供に徹する（AI21）"
+     "note": "導入基盤の提供に徹する（AI21）",
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -8112,7 +8644,10 @@
       "T10",
       "T23"
      ],
-     "va": 2
+     "va": 2,
+     "buys": [
+      "T12"
+     ]
     }
    ]
   },
@@ -8136,7 +8671,11 @@
       "T10",
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -8161,7 +8700,11 @@
       "T23",
       "T22"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -8185,7 +8728,11 @@
       "T10",
       "T23"
      ],
-     "va": 2
+     "va": 2,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -8211,7 +8758,11 @@
       "T11",
       "T22"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -8235,7 +8786,11 @@
       "T11",
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     }
    ]
   },
@@ -9217,7 +9772,10 @@
       "T10",
       "T23"
      ],
-     "va": 4
+     "va": 4,
+     "buys": [
+      "T12"
+     ]
     },
     {
      "layer": "SVC",
@@ -9296,7 +9854,10 @@
       "T10",
       "T23"
      ],
-     "va": 4
+     "va": 4,
+     "buys": [
+      "T12"
+     ]
     },
     {
      "layer": "SVC",
@@ -9375,7 +9936,10 @@
       "T10",
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12"
+     ]
     },
     {
      "layer": "SVC",
@@ -9453,7 +10017,11 @@
       "T10",
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -9549,7 +10117,11 @@
       "T10",
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -9605,7 +10177,11 @@
       "T10",
       "T23"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -11065,7 +11641,11 @@
      "themes": [
       "T11"
      ],
-     "va": 2
+     "va": 2,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -12118,7 +12698,11 @@
       "T11",
       "T22"
      ],
-     "va": 3
+     "va": 3,
+     "buys": [
+      "T12",
+      "T13"
+     ]
     },
     {
      "layer": "SVC",
@@ -15276,6 +15860,16 @@
   },
   {
    "decade": "2000s",
+   "company": "sandisk",
+   "year": 2000,
+   "segment": "flash",
+   "layer": "MFG",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "東芝と NAND の合弁会社をつくると発表"
+  },
+  {
+   "decade": "2000s",
    "company": "sony",
    "year": 2001,
    "segment": "gns",
@@ -15419,6 +16013,16 @@
   },
   {
    "decade": "2000s",
+   "company": "samsung",
+   "year": 2006,
+   "segment": "mem",
+   "layer": "SYS",
+   "move": "OUT",
+   "dir": 1,
+   "title": "SSD を載せた PC を発売"
+  },
+  {
+   "decade": "2000s",
    "company": "sony",
    "year": 2006,
    "segment": "gns",
@@ -15527,6 +16131,16 @@
    "move": "OUT",
    "dir": 1,
    "title": "Snapdragon（モデム＋アプリプロセッサ）"
+  },
+  {
+   "decade": "2000s",
+   "company": "intel",
+   "year": 2008,
+   "segment": "mem",
+   "layer": "SYS",
+   "move": "OUT",
+   "dir": 1,
+   "title": "X25-M で PC 向け SSD に参入"
   },
   {
    "decade": "2000s",
@@ -15925,6 +16539,16 @@
    "move": "INSOURCE",
    "dir": 1,
    "title": "DGX-1：システムを自社で組む"
+  },
+  {
+   "decade": "2010s",
+   "company": "sandisk",
+   "year": 2016,
+   "segment": "flash",
+   "layer": "SYS",
+   "move": "IN",
+   "dir": 1,
+   "title": "Western Digital の傘下に入る"
   },
   {
    "decade": "2010s",
@@ -16527,6 +17151,26 @@
    "move": "INSOURCE",
    "dir": 1,
    "title": "C1 モデムを自社設計"
+  },
+  {
+   "decade": "2020s",
+   "company": "micron",
+   "year": 2025,
+   "segment": "mem",
+   "layer": "SYS",
+   "move": "OUT",
+   "dir": -1,
+   "title": "消費者向け Crucial からの撤退を発表"
+  },
+  {
+   "decade": "2020s",
+   "company": "sandisk",
+   "year": 2025,
+   "segment": "flash",
+   "layer": "SYS",
+   "move": "OUTSOURCE",
+   "dir": 1,
+   "title": "Western Digital から分離して独立"
   },
   {
    "decade": "2020s",

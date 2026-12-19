@@ -9,7 +9,7 @@
     {"id": "fdy", "name": "DS：ファウンドリ・System LSI"},
     {"id": "mx", "name": "DX：MX（スマートフォン）"}
   ],
-  "sources": ["系譜", "AI21"],
+  "sources": ["系譜", "AI21", "https://phys.org/news/2006-05-samsung-world-pcs-nand-flash-based.html", "https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep"],
   "chains": {
     "1980s": {
       "mem": [
@@ -26,7 +26,8 @@
     "2000s": {
       "mem": [
         {"layer": "MFG", "label": "メモリファブ", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 4},
-        {"layer": "DEV", "label": "DRAM・NAND", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 5}
+        {"layer": "DEV", "label": "DRAM・NAND", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 5},
+        {"layer": "SYS", "label": "SSD", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 2, "note": "2006 SSD を載せた PC を韓国で発売"}
       ],
       "fdy": [
         {"layer": "MFG", "label": "System LSI ファブ", "acts": "PMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "ip"], "out": ["cap"], "themes": ["T06", "T07"], "va": 3},
@@ -36,7 +37,8 @@
     "2010s": {
       "mem": [
         {"layer": "MFG", "label": "メモリファブ（3D NAND）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 5},
-        {"layer": "DEV", "label": "DRAM・NAND・HBM2", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 5}
+        {"layer": "DEV", "label": "DRAM・NAND・HBM2", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 5},
+        {"layer": "SYS", "label": "SSD", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 4}
       ],
       "fdy": [
         {"layer": "MFG", "label": "ファウンドリ（2017 事業部化）", "acts": "PMQC", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "ip", "svc"], "out": ["cap"], "themes": ["T06", "T07"], "va": 3},
@@ -49,7 +51,8 @@
     "2020s": {
       "mem": [
         {"layer": "MFG", "label": "メモリファブ", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T08"], "va": 4},
-        {"layer": "DEV", "label": "DRAM・NAND・HBM", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 4, "note": "HBM 認定で追う側に（AI21）"}
+        {"layer": "DEV", "label": "DRAM・NAND・HBM", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 4, "note": "HBM 認定で追う側に（AI21）"},
+        {"layer": "SYS", "label": "SSD（企業向け首位）", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 4, "note": "企業向け SSD の売上シェア約32%（2026年3Q、TrendForce）"}
       ],
       "fdy": [
         {"layer": "MFG", "label": "ファウンドリ（3nm GAA）", "acts": "RPMQC", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool", "ip", "svc"], "out": ["cap"], "themes": ["T06", "T07"], "va": 3},
@@ -63,6 +66,7 @@
   "events": [
     {"year": 1983, "segment": "mem", "layer": "DEV", "move": "OUT", "dir": 1, "title": "64K DRAM で参入"},
     {"year": 1992, "segment": "mem", "layer": "DEV", "move": "VA", "dir": 1, "title": "DRAM 世界首位に"},
+    {"year": 2006, "segment": "mem", "layer": "SYS", "move": "OUT", "dir": 1, "title": "SSD を載せた PC を発売"},
     {"year": 2017, "segment": "fdy", "layer": "MFG", "move": "OUT", "dir": 1, "title": "ファウンドリを独立事業部に"},
     {"year": 2025, "segment": "mem", "layer": "DEV", "move": "VA", "dir": -1, "title": "HBM 認定で SK hynix に先行を許す", "source": "AI21"}
   ],

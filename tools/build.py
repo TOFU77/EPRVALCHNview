@@ -63,11 +63,13 @@ def validate(d):
             for s in (b.get("mfg", "") + " " + b.get("serves", "")).split():
                 if s not in steps:
                     errs.append(f"{where}: 不明な工程 {s}")
-            for t in b.get("themes", []):
+            for t in b.get("themes", []) + b.get("buys", []):
                 if t not in theme_ids:
                     errs.append(f"{where}: 不明なテーマ {t}")
             if not b.get("themes"):
                 warns.append(f'{where}:{b["layer"]} テーマが空')
+            if set(b.get("buys", [])) & set(b.get("themes", [])) or (b.get("buys") and "semi" not in b["in"]):
+                errs.append(f'{where}:{b["layer"]} buys は themes と重ねず、部品・チップを買うブロックだけに付ける')
             if b.get("own_use"):
                 if b["layer"] != "DEV" or "semi" not in b["out"]:
                     errs.append(f'{where}:{b["layer"]} own_use は部品・チップを出すデバイスのブロックだけ')

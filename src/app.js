@@ -196,7 +196,10 @@ function partnersOf(sel, chains) {
     // 競合は、さらに大テーマが 1 つ以上重なる相手に限る（同じ形でも別の技術なら競合とみなさない）
     const rival = !lk && b.layer === sel.layer && b.in[0] === sel.in[0] && b.out[0] === sel.out[0] && (b.role || "") === (sel.role || "") && (b.themes || []).some(t => selThemes.has(t));
     if (!up.length && !down.length && !lk && !rival) return;
-    const shared = (b.themes || []).filter(t => selThemes.has(t));
+    // buys（部材として買うテーマ：PC・サーバのメモリなど）は、その部材を売る相手とだけ突き合わせる。競合の判定には使わない
+    const bought = [...(up.includes("semi") ? (b.themes || []).filter(t => (sel.buys || []).includes(t)) : []),
+      ...(down.includes("semi") ? (b.buys || []).filter(t => selThemes.has(t)) : [])];
+    const shared = [...new Set([...(b.themes || []).filter(t => selThemes.has(t)), ...bought])];
     const sharedG = [...new Set((b.themes || []).map(t => THEME[t] && THEME[t].group).filter(g => selGroups.has(g)))];
     const sv = [...steps(b.serves)].filter(s => steps(sel.mfg).has(s)).concat([...steps(sel.serves)].filter(s => steps(b.mfg).has(s)));
     const strong = !rival && (!!lk || shared.length > 0 || sv.length > 0);   // グループだけの重なりは「形だけ」側に置く
@@ -569,7 +572,7 @@ function renderRight(sel, partners, chains, evs) {
     h += `<h4>要素技術（semi-tech の大テーマ）</h4><div class="themes">` + sel.themes.map(t => {
       const th = THEME[t];
       return `<div class="theme"><img src="${ICON(th.group)}" alt="">${esc(t)} ${esc(th.name)}</div>`;
-    }).join("") + `</div>`;
+    }).join("") + (sel.buys || []).map(t => `<div class="theme"><img src="${ICON(THEME[t].group)}" alt="">${esc(t)} ${esc(THEME[t].name)}<span class="sub">（買って使う）</span></div>`).join("") + `</div>`;
   }
   const mine = evs.filter(e => e.company === sel.company && e.segment === sel.segment);
   if (mine.length) {
@@ -863,8 +866,12 @@ function forcesModel(sel) {
       const downs = p.linked ? (p.linked.dir === "down" ? [p.linked.flow] : []) : p.down;
       // 物質・装置は「何の」物質・装置かで分ける（相手ブロックの主テーマ）。EUV 露光のような独占が見えるように
       const gk = f => (f === "tool" || f === "mat") && p.b.themes && p.b.themes[0] ? f + "|" + p.b.themes[0] : f;
+      // 部材として買うテーマ（メモリ）は、DRAM・NAND を別の束にする。両方を売る相手は両方に載せる
+      const mem = (b.buys || []).filter(t => (p.b.themes || []).includes(t));
+      const gks = f => f === "semi" && mem.length ? mem.map(t => f + "|" + t) : [gk(f)];
       ups.forEach(f => { const k = "u" + p.b.key + f + b.key; if (seen.has(k)) return; seen.add(k);
-        (sup[gk(f)] = sup[gk(f)] || []).push({p, at: b, flow: f, internal: internalIn.has(b.key + "|" + f)}); });
+        gks(f).forEach(g => (sup[g] = sup[g] || []).push({p, at: b, flow: f,
+          internal: !(f === "semi" && mem.length) && internalIn.has(b.key + "|" + f)})); });   // 自社チップがあっても、メモリは外から買う
       downs.forEach(f => { const k = "d" + p.b.key + f + b.key; if (seen.has(k)) return; seen.add(k);
         (cus[f] = cus[f] || []).push({p, at: b, flow: f, internal: internalOut.has(b.key + "|" + f)}); });
     });
@@ -883,7 +890,8 @@ function forcesModel(sel) {
   const subs = [], sseen = new Set();
   Object.values(cus).flat().filter(c => !c.own).forEach(c => {
     const own = chains.find(ch => ch.ck === c.p.b.ck);
-    const same = own && own.blocks.find(x => x.layer === c.at.layer && !x.ifRemoved);
+    const same = own && own.blocks.find(x => x.layer === c.at.layer && !x.ifRemoved &&
+      x.out[0] === c.at.out[0] && (x.themes || []).some(t => (c.at.themes || []).includes(t)));   // 同じ形の出力で、同じ大テーマのものを作っているときだけ
     if (same && !sseen.has(same.key)) { sseen.add(same.key); subs.push({b: same, cust: c.p.b, at: c.at}); }
   });
   // 力の強さ（目安）

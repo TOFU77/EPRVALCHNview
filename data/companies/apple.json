@@ -13,12 +13,12 @@
   "chains": {
     "1980s": {
       "mac": [
-        {"layer": "SYS", "label": "Macintosh（Motorola 68000）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4}
+        {"layer": "SYS", "label": "Macintosh（Motorola 68000）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4, "buys": ["T12"]}
       ]
     },
     "1990s": {
       "mac": [
-        {"layer": "SYS", "label": "Power Macintosh（PowerPC）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3}
+        {"layer": "SYS", "label": "Power Macintosh（PowerPC）", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12"]}
       ],
       "newton": [
         {"layer": "SYS", "label": "Newton（ARM610）", "acts": "RDPC", "in": ["semi", "ip"], "out": ["prod"], "themes": ["T10"], "va": 1}
@@ -30,7 +30,7 @@
         {"layer": "SVC", "label": "iTunes・App Store", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "role": "captive"}
       ],
       "mac": [
-        {"layer": "SYS", "label": "Mac（Intel 移行）", "acts": "DPQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 4}
+        {"layer": "SYS", "label": "Mac（Intel 移行）", "acts": "DPQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 4, "buys": ["T12", "T13"]}
       ]
     },
     "2010s": {
@@ -40,7 +40,7 @@
         {"layer": "SVC", "label": "App Store・iCloud", "acts": "DCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5, "role": "captive"}
       ],
       "mac": [
-        {"layer": "SYS", "label": "Mac（Intel CPU）", "acts": "DPQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 3}
+        {"layer": "SYS", "label": "Mac（Intel CPU）", "acts": "DPQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 3, "buys": ["T12", "T13"]}
       ]
     },
     "2020s": {
@@ -51,7 +51,7 @@
       ],
       "mac": [
         {"layer": "DEV", "label": "Mシリーズ", "acts": "RDPC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10", "T11"], "va": 5, "own_use": true},
-        {"layer": "SYS", "label": "Mac", "acts": "DPQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 4}
+        {"layer": "SYS", "label": "Mac", "acts": "DPQC", "in": ["semi"], "out": ["prod"], "themes": ["T10"], "va": 4, "buys": ["T12", "T13"]}
       ]
     }
   },

@@ -23,7 +23,7 @@
     },
     "2020s": {
       "tel": [
-        {"layer": "SYS", "label": "AI データセンター（DGX SuperPOD）", "acts": "DPC", "in": ["semi", "prod"], "out": ["prod"], "themes": ["T11", "T22"], "va": 3},
+        {"layer": "SYS", "label": "AI データセンター（DGX SuperPOD）", "acts": "DPC", "in": ["semi", "prod"], "out": ["prod"], "themes": ["T11", "T22"], "va": 3, "buys": ["T12", "T13"]},
         {"layer": "SVC", "label": "通信・AI 計算基盤", "acts": "DCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T22", "T11"], "va": 4}
       ]
     }

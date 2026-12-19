@@ -1,0 +1,46 @@
+{
+  "id": "sandisk",
+  "name": "SanDisk",
+  "country": "US",
+  "type": "IDM",
+  "status": "done",
+  "segments": [
+    {"id": "flash", "name": "フラッシュ製品（データセンター・エッジ・消費者向け）"}
+  ],
+  "sources": ["系譜", "https://en.wikipedia.org/wiki/SanDisk", "https://www.sandisk.com/en-ca/company/newsroom/press-releases/2026/2026-01-29-sandisk-reports-fiscal-second-quarter-2026-financial-results", "https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep"],
+  "memo": ["製造は東芝（キオクシア）との合弁。両社のファイルに同じ四日市の工場が出る", "要確認：1990年代の製造委託先、SSD を始めた時期（2010年代とした）"],
+  "chains": {
+    "1990s": {
+      "flash": [
+        {"layer": "DEV", "label": "フラッシュメモリ", "acts": "RDC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 2, "note": "1988 SunDisk として創業。当時は自社工場を持たない"},
+        {"layer": "SYS", "label": "メモリカード", "acts": "DPQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 2}
+      ]
+    },
+    "2000s": {
+      "flash": [
+        {"layer": "MFG", "label": "四日市（東芝と合弁）", "acts": "PMQ", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 3, "mfg": "litho depo etch cmp impl yield"},
+        {"layer": "DEV", "label": "NAND フラッシュ", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 4},
+        {"layer": "SYS", "label": "メモリカード", "acts": "DPQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 4}
+      ]
+    },
+    "2010s": {
+      "flash": [
+        {"layer": "MFG", "label": "四日市（東芝と合弁・3D NAND）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 4, "mfg": "litho depo etch cmp impl yield"},
+        {"layer": "DEV", "label": "BiCS NAND", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 4},
+        {"layer": "SYS", "label": "SSD・メモリカード（WD 傘下）", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3}
+      ]
+    },
+    "2020s": {
+      "flash": [
+        {"layer": "MFG", "label": "四日市・北上（キオクシアと合弁）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 4, "mfg": "litho depo etch cmp impl yield"},
+        {"layer": "DEV", "label": "BiCS NAND", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 4},
+        {"layer": "SYS", "label": "SSD（データセンター・PC）", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3, "note": "企業向け SSD の売上シェア約8%で5位（2026年3Q、TrendForce）"}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2000, "segment": "flash", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "東芝と NAND の合弁会社をつくると発表"},
+    {"year": 2016, "segment": "flash", "layer": "SYS", "move": "IN", "dir": 1, "title": "Western Digital の傘下に入る"},
+    {"year": 2025, "segment": "flash", "layer": "SYS", "move": "OUTSOURCE", "dir": 1, "title": "Western Digital から分離して独立"}
+  ]
+}

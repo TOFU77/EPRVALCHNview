@@ -23,7 +23,7 @@
       "infra": [
         {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "mfg": "litho depo etch impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06", "T04"], "va": 3},
         {"layer": "DEV", "label": "ロジック・メモリ設計", "acts": "RDP", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T12"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "System/370", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 5},
+        {"layer": "SYS", "label": "System/370", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 5, "buys": ["T12"]},
         {"layer": "SVC", "label": "リース・保守・ソフト", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "role": "aftermarket"}
       ]
     },
@@ -31,46 +31,46 @@
       "infra": [
         {"layer": "MFG", "label": "自社ファブ", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06", "T04"], "va": 3},
         {"layer": "DEV", "label": "ロジック・メモリ設計", "acts": "RDP", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T12"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "メインフレーム", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 5},
+        {"layer": "SYS", "label": "メインフレーム", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 5, "buys": ["T12"]},
         {"layer": "SVC", "label": "保守・ソフト", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "role": "aftermarket"}
       ],
       "pc": [
-        {"layer": "SYS", "label": "IBM PC（オープン構成）", "acts": "DPC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "note": "CPU を Intel、OS を Microsoft から調達"}
+        {"layer": "SYS", "label": "IBM PC（オープン構成）", "acts": "DPC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "note": "CPU を Intel、OS を Microsoft から調達", "buys": ["T12"]}
       ]
     },
     "1990s": {
       "infra": [
         {"layer": "MFG", "label": "自社ファブ（銅配線・SOI）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06", "T04"], "va": 3},
         {"layer": "DEV", "label": "POWER・メインフレームCPU", "acts": "RDP", "in": ["cap"], "out": ["semi"], "themes": ["T10"], "va": 3},
-        {"layer": "SYS", "label": "メインフレーム・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4},
+        {"layer": "SYS", "label": "メインフレーム・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4, "buys": ["T12"]},
         {"layer": "SVC", "label": "サービス事業（ガースナー改革）", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
       ],
       "pc": [
-        {"layer": "SYS", "label": "PC（互換機と競争）", "acts": "DPC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10"], "va": 2}
+        {"layer": "SYS", "label": "PC（互換機と競争）", "acts": "DPC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10"], "va": 2, "buys": ["T12"]}
       ]
     },
     "2000s": {
       "infra": [
         {"layer": "MFG", "label": "自社ファブ（共同開発連合）", "acts": "RPMQ", "mfg": "litho depo etch cmp impl dice bond pkg test yield", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T06", "T04"], "va": 3},
         {"layer": "DEV", "label": "POWER・z CPU", "acts": "RDP", "in": ["cap"], "out": ["semi"], "themes": ["T10"], "va": 3},
-        {"layer": "SYS", "label": "メインフレーム・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4},
+        {"layer": "SYS", "label": "メインフレーム・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 4, "buys": ["T12"]},
         {"layer": "SVC", "label": "サービス・ソフト", "acts": "CA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 5}
       ],
       "pc": [
-        {"layer": "SYS", "label": "ThinkPad（Lenovo へ売却）", "acts": "DPC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10"], "va": 1}
+        {"layer": "SYS", "label": "ThinkPad（Lenovo へ売却）", "acts": "DPC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10"], "va": 1, "buys": ["T12", "T13"]}
       ]
     },
     "2010s": {
       "infra": [
         {"layer": "DEV", "label": "POWER・z CPU 設計", "acts": "RDP", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T10"], "va": 3},
-        {"layer": "SYS", "label": "メインフレーム・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3},
+        {"layer": "SYS", "label": "メインフレーム・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12", "T13"]},
         {"layer": "SVC", "label": "サービス・Watson・クラウド", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 4}
       ]
     },
     "2020s": {
       "infra": [
         {"layer": "DEV", "label": "Power10・z16 CPU 設計", "acts": "RDP", "in": ["cap", "ip"], "out": ["semi", "ip"], "themes": ["T10", "T11"], "va": 3, "own_use": true},
-        {"layer": "SYS", "label": "メインフレーム・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3},
+        {"layer": "SYS", "label": "メインフレーム・サーバ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12", "T13"]},
         {"layer": "SVC", "label": "ハイブリッドクラウド・watsonx", "acts": "RDCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T23", "T11"], "va": 4}
       ]
     }

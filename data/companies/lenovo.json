@@ -12,28 +12,28 @@
   "chains": {
     "1990s": {
       "idg": [
-        {"layer": "SYS", "label": "聯想（Legend）PC・中国市場", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2}
+        {"layer": "SYS", "label": "聯想（Legend）PC・中国市場", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2, "buys": ["T12"]}
       ]
     },
     "2000s": {
       "idg": [
-        {"layer": "SYS", "label": "ThinkPad・ThinkCentre", "acts": "RDSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3}
+        {"layer": "SYS", "label": "ThinkPad・ThinkCentre", "acts": "RDSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12", "T13"]}
       ]
     },
     "2010s": {
       "idg": [
-        {"layer": "SYS", "label": "PC 世界首位・Motorola スマホ", "acts": "RDSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23", "T22"], "va": 3}
+        {"layer": "SYS", "label": "PC 世界首位・Motorola スマホ", "acts": "RDSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23", "T22"], "va": 3, "buys": ["T12", "T13"]}
       ],
       "isg": [
-        {"layer": "SYS", "label": "サーバ（IBM x86 を取得）", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2}
+        {"layer": "SYS", "label": "サーバ（IBM x86 を取得）", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2, "buys": ["T12", "T13"]}
       ]
     },
     "2020s": {
       "idg": [
-        {"layer": "SYS", "label": "AI PC・スマホ", "acts": "RDSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23", "T11", "T22"], "va": 3}
+        {"layer": "SYS", "label": "AI PC・スマホ", "acts": "RDSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23", "T11", "T22"], "va": 3, "buys": ["T12", "T13"]}
       ],
       "isg": [
-        {"layer": "SYS", "label": "AI サーバ", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T11", "T23"], "va": 3}
+        {"layer": "SYS", "label": "AI サーバ", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T11", "T23"], "va": 3, "buys": ["T12", "T13"]}
       ]
     }
   },

@@ -12,37 +12,37 @@
   "chains": {
     "1980s": {
       "csg": [
-        {"layer": "SYS", "label": "PC's Limited（直販）", "acts": "SMC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2}
+        {"layer": "SYS", "label": "PC's Limited（直販）", "acts": "SMC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2, "buys": ["T12"]}
       ]
     },
     "1990s": {
       "csg": [
-        {"layer": "SYS", "label": "受注生産・直販（BTO）", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "note": "部品在庫を持たず、注文を受けてから組む"}
+        {"layer": "SYS", "label": "受注生産・直販（BTO）", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "note": "部品在庫を持たず、注文を受けてから組む", "buys": ["T12"]}
       ]
     },
     "2000s": {
       "csg": [
-        {"layer": "SYS", "label": "PC（組立を ODM へ移行）", "acts": "DSQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3}
+        {"layer": "SYS", "label": "PC（組立を ODM へ移行）", "acts": "DSQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12", "T13"]}
       ],
       "isg": [
-        {"layer": "SYS", "label": "PowerEdge サーバ", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3}
+        {"layer": "SYS", "label": "PowerEdge サーバ", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12"]}
       ]
     },
     "2010s": {
       "csg": [
-        {"layer": "SYS", "label": "PC", "acts": "DSQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2}
+        {"layer": "SYS", "label": "PC", "acts": "DSQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2, "buys": ["T12", "T13"]}
       ],
       "isg": [
-        {"layer": "SYS", "label": "サーバ・ストレージ（EMC）", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23", "T13"], "va": 3},
+        {"layer": "SYS", "label": "サーバ・ストレージ（EMC）", "acts": "DSMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12", "T13"]},
         {"layer": "SVC", "label": "VMware", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T23"], "va": 4, "role": "platform"}
       ]
     },
     "2020s": {
       "csg": [
-        {"layer": "SYS", "label": "AI PC", "acts": "DSQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23", "T11"], "va": 2}
+        {"layer": "SYS", "label": "AI PC", "acts": "DSQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23", "T11"], "va": 2, "buys": ["T12", "T13"]}
       ],
       "isg": [
-        {"layer": "SYS", "label": "AI サーバ（Dell AI Factory）", "acts": "DSMQCA", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T11", "T23"], "va": 4, "note": "導入基盤の提供に徹する（AI21）"}
+        {"layer": "SYS", "label": "AI サーバ（Dell AI Factory）", "acts": "DSMQCA", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T11", "T23"], "va": 4, "note": "導入基盤の提供に徹する（AI21）", "buys": ["T12", "T13"]}
       ]
     }
   },

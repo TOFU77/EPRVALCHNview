@@ -9,7 +9,8 @@
     {"id": "mem", "name": "メモリ（→キオクシア）"},
     {"id": "lsi", "name": "システムLSI"}
   ],
-  "sources": ["系譜", "AI21"],
+  "sources": ["系譜", "AI21", "https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep"],
+  "memo": ["要確認：東芝が SSD を始めた時期（2010年代とした）"],
   "chains": {
     "1980s": {
       "mem": [
@@ -40,7 +41,8 @@
     "2010s": {
       "mem": [
         {"layer": "MFG", "label": "四日市・北上（3D NAND）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
-        {"layer": "DEV", "label": "BiCS FLASH", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 4}
+        {"layer": "DEV", "label": "BiCS FLASH", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 4},
+        {"layer": "SYS", "label": "SSD", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3}
       ],
       "lsi": [
         {"layer": "DEV", "label": "車載・産業向け LSI（縮小）", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T10", "T15"], "va": 2}
@@ -49,7 +51,8 @@
     "2020s": {
       "mem": [
         {"layer": "MFG", "label": "キオクシア 四日市・北上", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
-        {"layer": "DEV", "label": "キオクシア BiCS FLASH", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 4}
+        {"layer": "DEV", "label": "キオクシア BiCS FLASH", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 4},
+        {"layer": "SYS", "label": "キオクシア SSD", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3, "note": "企業向け SSD の売上シェア約11%で4位（2026年3Q、TrendForce）"}
       ]
     }
   },

@@ -20,7 +20,7 @@
     "2020s": {
       "ai": [
         {"layer": "DEV", "label": "MN-Core 2・推論チップ", "acts": "RDC", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T11", "T10"], "va": 3},
-        {"layer": "SYS", "label": "MN-3 スーパーコンピュータ", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11"], "va": 2},
+        {"layer": "SYS", "label": "MN-3 スーパーコンピュータ", "acts": "DP", "in": ["semi"], "out": ["prod"], "themes": ["T11"], "va": 2, "buys": ["T12", "T13"]},
         {"layer": "SVC", "label": "PLaMo（LLM）・AI ソリューション", "acts": "RDCA", "in": ["prod"], "out": ["svc"], "themes": ["T11", "T23"], "va": 3, "role": "platform"}
       ]
     }

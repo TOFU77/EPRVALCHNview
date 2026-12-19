@@ -8,7 +8,8 @@
   "segments": [
     {"id": "mem", "name": "メモリ（DRAM・NAND・HBM）"}
   ],
-  "sources": ["系譜", "AI21"],
+  "sources": ["系譜", "AI21", "https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep", "https://www.theregister.com/2025/12/03/micron_cuts_crucial/"],
+  "memo": ["要確認：Micron が SSD を始めた時期（2010年代とした）"],
   "chains": {
     "1980s": {
       "mem": [
@@ -31,19 +32,22 @@
     "2010s": {
       "mem": [
         {"layer": "MFG", "label": "DRAM（広島を含む）・NAND", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
-        {"layer": "DEV", "label": "DRAM・NAND", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 4}
+        {"layer": "DEV", "label": "DRAM・NAND", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13"], "va": 4},
+        {"layer": "SYS", "label": "SSD（Crucial・企業向け）", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3}
       ]
     },
     "2020s": {
       "mem": [
         {"layer": "MFG", "label": "DRAM・HBM 積層・NAND", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T08"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
-        {"layer": "DEV", "label": "HBM3E・DRAM・NAND", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13", "T11"], "va": 4}
+        {"layer": "DEV", "label": "HBM3E・DRAM・NAND", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T12", "T13", "T11"], "va": 4},
+        {"layer": "SYS", "label": "SSD（企業向けに集中）", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 4, "note": "企業向け SSD の売上シェア約19%で3位（2026年3Q、TrendForce）"}
       ]
     }
   },
   "events": [
     {"year": 1998, "segment": "mem", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "TI の DRAM 事業を取得"},
     {"year": 2013, "segment": "mem", "layer": "MFG", "move": "INSOURCE", "dir": 1, "title": "エルピーダを取得（広島工場）"},
-    {"year": 2024, "segment": "mem", "layer": "DEV", "move": "VA", "dir": 1, "title": "HBM3E を NVIDIA に供給"}
+    {"year": 2024, "segment": "mem", "layer": "DEV", "move": "VA", "dir": 1, "title": "HBM3E を NVIDIA に供給"},
+    {"year": 2025, "segment": "mem", "layer": "SYS", "move": "OUT", "dir": -1, "title": "消費者向け Crucial からの撤退を発表"}
   ]
 }

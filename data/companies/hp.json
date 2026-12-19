@@ -11,27 +11,27 @@
   "chains": {
     "1980s": {
       "ps": [
-        {"layer": "SYS", "label": "Compaq Portable（IBM 互換機）", "acts": "DPMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "note": "利益は CPU と OS に落ち、組立は薄利（系譜 第五章）"}
+        {"layer": "SYS", "label": "Compaq Portable（IBM 互換機）", "acts": "DPMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "note": "利益は CPU と OS に落ち、組立は薄利（系譜 第五章）", "buys": ["T12"]}
       ]
     },
     "1990s": {
       "ps": [
-        {"layer": "SYS", "label": "Compaq Presario・ProLiant", "acts": "DPMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3}
+        {"layer": "SYS", "label": "Compaq Presario・ProLiant", "acts": "DPMQC", "in": ["semi", "svc"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12"]}
       ]
     },
     "2000s": {
       "ps": [
-        {"layer": "SYS", "label": "HP Pavilion・Compaq（ODM 活用）", "acts": "DPQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3}
+        {"layer": "SYS", "label": "HP Pavilion・Compaq（ODM 活用）", "acts": "DPQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23"], "va": 3, "buys": ["T12", "T13"]}
       ]
     },
     "2010s": {
       "ps": [
-        {"layer": "SYS", "label": "HP Inc の PC", "acts": "DPQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2}
+        {"layer": "SYS", "label": "HP Inc の PC", "acts": "DPQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23"], "va": 2, "buys": ["T12", "T13"]}
       ]
     },
     "2020s": {
       "ps": [
-        {"layer": "SYS", "label": "AI PC", "acts": "DPQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23", "T11"], "va": 2}
+        {"layer": "SYS", "label": "AI PC", "acts": "DPQC", "in": ["semi", "svc", "cap"], "out": ["prod"], "themes": ["T10", "T23", "T11"], "va": 2, "buys": ["T12", "T13"]}
       ]
     }
   },

@@ -11,7 +11,8 @@
     {"id": "dc", "name": "データセンター・AI"},
     {"id": "fdy", "name": "Intel Foundry"}
   ],
-  "sources": ["系譜", "AI21"],
+  "sources": ["系譜", "AI21", "https://en.wikipedia.org/wiki/X25-M"],
+  "memo": ["SSD は NAND とともに 2021年から SK hynix（Solidigm）へ移ったため、2020年代には置いていない"],
   "chains": {
     "1970s": {
       "mem": [
@@ -46,7 +47,8 @@
       ],
       "mem": [
         {"layer": "MFG", "label": "IMFT（Micron と合弁）", "acts": "PMQ", "mfg": "litho depo etch cmp impl", "in": ["mat", "tool"], "out": ["cap"], "themes": ["T04"], "va": 2},
-        {"layer": "DEV", "label": "NAND・SSD", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 2}
+        {"layer": "DEV", "label": "NAND", "acts": "DPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 2},
+        {"layer": "SYS", "label": "SSD（X25-M）", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3}
       ]
     },
     "2010s": {
@@ -60,7 +62,8 @@
       ],
       "mem": [
         {"layer": "MFG", "label": "NANDファブ（大連）", "acts": "PMQ", "mfg": "litho depo etch cmp impl", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04"], "va": 2},
-        {"layer": "DEV", "label": "NAND・Optane", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 2}
+        {"layer": "DEV", "label": "NAND・Optane", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T13"], "va": 2},
+        {"layer": "SYS", "label": "SSD・Optane", "acts": "DPMQC", "in": ["semi"], "out": ["semi"], "themes": ["T13"], "va": 3}
       ]
     },
     "2020s": {
@@ -86,6 +89,7 @@
     {"year": 1985, "segment": "mem", "layer": "DEV", "move": "OUT", "dir": -1, "title": "DRAM から撤退", "note": "資源配分プロセスが下した決断", "source": "系譜 ケース⑥"},
     {"year": 1986, "segment": "ccg", "layer": "DEV", "move": "VA", "dir": 1, "title": "80386 をセカンドソースなしで供給"},
     {"year": 1991, "segment": "ccg", "layer": "DEV", "move": "VA", "dir": 1, "title": "Intel Inside", "source": "系譜 ケース⑧"},
+    {"year": 2008, "segment": "mem", "layer": "SYS", "move": "OUT", "dir": 1, "title": "X25-M で PC 向け SSD に参入"},
     {"year": 2015, "segment": "dc", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Altera 買収（FPGA）"},
     {"year": 2018, "segment": "ccg", "layer": "MFG", "move": "VA", "dir": -1, "title": "10nm の遅延", "source": "系譜 ケース⑮"},
     {"year": 2021, "segment": "fdy", "layer": "MFG", "move": "OUT", "dir": 1, "title": "IDM 2.0：外部向けファウンドリ"},
