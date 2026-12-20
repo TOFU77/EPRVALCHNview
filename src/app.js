@@ -292,6 +292,7 @@ function render(jump) {
   const anchor = jump === true ? null : findAnchor(wrap), want = S.sel;
   GUT = MQ.matches ? 112 : 172;
   PIN_Y = S.compact ? 14 : 20;
+  revealPartners(jump === true);
   persist();
   renderDecades();
   renderLeft();
@@ -526,7 +527,7 @@ function renderLeft() {
   const hit = c => !q || (c.name + " " + c.id + " " + c.segments.map(s => s.name).join(" ") + (labels[c.id] || "")).toLowerCase().includes(q);
   S.grpClosed = S.grpClosed || {draft: true};
   let h = `<h3>企業（${S.decade}）</h3><div class="bulk"><button data-bulk="all">すべて</button><button data-bulk="none">なし</button><button data-bulk="present">この年代の企業</button><button data-bulk="featured" title="${esc((DATA.featured || []).map(id => COMP[id] && COMP[id].name).join("・"))}">代表的な企業</button></div>`;
-  h += `<h3>事業の種類</h3><div class="doms">` + DATA.domains.map(d => {
+  h += `<h3>事業から絞り込んで探す</h3><div class="doms">` + DATA.domains.map(d => {
     const st = domState(d.id);
     return st === null ? "" : `<button class="dom ${st}" data-dom="${d.id}" aria-pressed="${st === "on" ? "true" : st === "off" ? "false" : "mixed"}" title="${esc(d.desc)}"><img src="assets/icons/${d.icon}.png" alt="">${esc(d.name)}</button>`;
   }).join("") + `</div>`;
@@ -560,27 +561,59 @@ function renderLeft() {
   if (q && !h.includes('class="co')) h += `<div class="hint">「${esc(q)}」に当たる企業はありません。</div>`;
   document.getElementById("left").innerHTML = h;
 }
-// ---------- 事業の種類：当てはまる事業のチェックをまとめて ON/OFF する。状態は企業・事業のチェックボックスだけが持ち、ボタンの見た目はそこから決める ----------
+// ---------- 事業から絞り込んで探す：押した種類の事業だけを ON にする（ほかは OFF）。関心のある事業の入口で、そこからブロックを押すたびに取引先を表示へ戻す ----------
+// 絞り込みの実体は企業・事業のチェックボックス。S.entry は、どの種類を入口にしているかだけを覚える
 const SEGS = DATA.companies.filter(c => c.status !== "draft").flatMap(c => c.segments.map(s => ({cid: c.id, key: `${c.id}.${s.id}`, domains: s.domains || []})));
 const segOn = s => !S.off[s.cid] && !S.segOff[s.key];
 function domState(id) {
   const m = SEGS.filter(s => s.domains.includes(id)), n = m.filter(segOn).length;
-  return !m.length ? null : n === m.length ? "on" : n ? "part" : "off";
+  if (!m.length) return null;
+  if (S.entry) return S.entry === id ? "on" : "off";
+  return n === m.length ? "on" : n ? "part" : "off";
 }
-function toggleDomain(id) {
-  const turnOn = domState(id) !== "on";
-  const inside = d => SEGS.every(s => !s.domains.includes(d) || s.domains.includes(id));   // この種類に丸ごと含まれる種類（航空宇宙の中の防衛防災）は、一緒に点いただけなので残さない
-  const keep = turnOn ? [] : DATA.domains.map(d => d.id).filter(d => d !== id && domState(d) === "on" && !inside(d));   // 消すとき、ほかの ON の種類にも入る事業は残す
-  const want = {};
-  SEGS.forEach(s => { want[s.key] = !s.domains.includes(id) ? segOn(s) : turnOn || s.domains.some(d => keep.includes(d)); });
+function enterDomain(id) {
+  S.off = {}; S.segOff = {};
   DATA.companies.forEach(c => {
     const ss = SEGS.filter(s => s.cid === c.id);
-    if (!ss.length) return;
-    const any = ss.some(s => want[s.key]);
-    if (any) delete S.off[c.id]; else S.off[c.id] = true;
-    // 企業ごと OFF にするときは、事業のチェックは全部戻しておく（あとで企業を ON にしたとき、空の行にならない）
-    ss.forEach(s => { if (!any || want[s.key]) delete S.segOff[s.key]; else S.segOff[s.key] = true; });
+    if (!ss.some(s => s.domains.includes(id))) S.off[c.id] = true;   // 企業ごと OFF のときは、事業のチェックは触らない
+    else ss.forEach(s => { if (!s.domains.includes(id)) S.segOff[s.key] = true; });
   });
+  S.entry = id; S.sel = null; S.focus = false;
+  closeForces();
+  render(true);
+  document.getElementById("wrap").scrollTo(0, 0);
+}
+// 隠れている事業を表示に戻す。入口から辿っているときは、その事業だけを戻す（同じ企業のほかの事業は隠したまま）
+function showSeg(ck) {
+  const cid = ck.split(".")[0];
+  if (S.entry && S.off[cid]) SEGS.forEach(s => { if (s.cid === cid) S.segOff[s.key] = true; });
+  delete S.off[cid]; delete S.segOff[ck];
+}
+// 入口から辿っているとき、選んだブロックの接続先と有力候補を表示に戻す。同じ選択の間は一度だけ（そのあと手で外したチェックを戻さない）
+let revealed = S.sel ? S.decade + S.sel : null;
+function revealPartners(jump) {
+  const key = S.sel ? S.decade + S.sel : null;
+  if (key === revealed) return;
+  revealed = key;
+  if (!key || !S.entry) return;
+  const chains = effChains(S.decade), sel = chains.flatMap(c => c.blocks).find(b => b.key === S.sel);
+  if (!sel) return;
+  const ps = partnersOf(sel, chains).filter(p => p.linked || p.strong);
+  const added = ps.some(p => S.off[p.b.company] || S.segOff[p.b.ck]);
+  ps.forEach(p => showSeg(p.b.ck));
+  if (added && !jump) requestAnimationFrame(() => showTogether(sel.key, ps.map(p => p.b.key)));
+}
+// 表示に加わった相手が画面の外にあるとき、押したブロックを画面に残したまま、相手の行がいちばん多く見える位置まで動かす（動きは最小にする）
+function showTogether(key, others) {
+  const wrap = document.getElementById("wrap"), me = view.pos[key];
+  if (!me || S.sel !== key) return;
+  const M = 10, H = wrap.clientHeight - HEADH, now = wrap.scrollTop - view.padT + HEADH;   // now：見えている範囲の上端（描画座標）
+  const rows = others.map(k => view.pos[k]).filter(Boolean);
+  const fits = (q, t) => q.y - M >= t && q.y + q.h + M <= t + H;
+  const tops = [now, ...[me, ...rows].flatMap(q => [q.y - M, q.y + q.h + M - H])].filter(t => fits(me, t));
+  const count = t => rows.filter(q => fits(q, t)).length;
+  const best = tops.sort((a, b) => count(b) - count(a) || Math.abs(a - now) - Math.abs(b - now))[0];
+  if (best != null && Math.abs(best - now) > 1) wrap.scrollTo({top: best + view.padT - HEADH, behavior: "smooth"});
 }
 document.getElementById("coSearch").addEventListener("input", () => renderLeft());
 document.getElementById("left").addEventListener("click", e => {
@@ -589,10 +622,10 @@ document.getElementById("left").addEventListener("click", e => {
   const gp = e.target.closest("[data-grp]");
   if (gp) { S.grpClosed[gp.dataset.grp] = !S.grpClosed[gp.dataset.grp]; persist(); renderLeft(); return; }
   const dm = e.target.closest("[data-dom]");
-  if (dm) { toggleDomain(dm.dataset.dom); render(); return; }
+  if (dm) { enterDomain(dm.dataset.dom); return; }
   const bk = e.target.closest("[data-bulk]");
   if (bk) {
-    S.segOff = {};   // 事業の種類で外したチェックも戻す
+    S.entry = null; S.segOff = {};   // 事業からの絞り込みを終え、外したチェックも戻す
     const present = new Set(byDecade[S.decade].map(ch => ch.company));
     DATA.companies.forEach(c => {
       if (bk.dataset.bulk === "all") delete S.off[c.id];
@@ -689,7 +722,7 @@ function renderRight(sel, partners, chains, evs) {
 }
 
 function legendHTML() {
-  let h = `<h2>見方</h2><div class="hint">ブロックを押すと、かみ合う相手が光ります。左の一覧で企業と事業を ON/OFF、上で年代を切り替えます。</div>`;
+  let h = `<h2>見方</h2><div class="hint">ブロックを押すと、かみ合う相手が光ります。左の一覧で企業と事業を ON/OFF、上で年代を切り替えます。「事業から絞り込んで探す」で入口の事業を選ぶと、ブロックを押すたびに、その接続先と候補が表示に加わります。</div>`;
   h += `<h4>ブロック</h4><div class="hint">1 行 = 1 企業の 1 事業（IR セグメント）。列 = 5 階層。高さ = 付加価値の大きさ。小さな文字は自社で持つ主活動：` +
     DATA.activities.map(a => `<b>${a.id}</b> ${esc(a.name)}`).join("、") + `。右下のアイコンは要素技術のグループ。</div>`;
   h += `<h4>凸凹の形 = やりとりされるもの</h4><div class="legend">` +
@@ -743,7 +776,7 @@ document.getElementById("right").addEventListener("click", e => {
   }
   if (go && !e.target.closest("button")) {
     const key = go.dataset.go, ck = key.split(":")[0], cid = ck.split(".")[0];
-    delete S.off[cid]; delete S.segOff[ck];
+    showSeg(ck);
     S.sel = key; focusFresh = true;
     render(true);
     scrollToKey(key);
@@ -773,7 +806,7 @@ function jumpTo(decade, key) {
   const inForces = !document.getElementById("forces").hidden;
   closeSheets();
   S.decade = decade;
-  delete S.off[ck.split(".")[0]]; delete S.segOff[ck];
+  showSeg(ck);
   const ch = effChains(decade).find(c => c.ck === ck);
   const dist = b => Math.abs(LAYERS.indexOf(b.layer) - LAYERS.indexOf(layer));
   const hit = ch && ch.blocks.slice().sort((a, b) => dist(a) - dist(b))[0];
@@ -1144,7 +1177,7 @@ document.getElementById("forces").addEventListener("click", e => {
   const card = e.target.closest("[data-fkey]");
   if (card) {
     const key = card.dataset.fkey, ck = key.split(":")[0];
-    delete S.off[ck.split(".")[0]]; delete S.segOff[ck];
+    showSeg(ck);
     S.sel = key; focusFresh = true;
     render();
     if (!inView(key)) scrollToKey(key);   // 閉じたときに、移った先のブロックが見えているようにする
