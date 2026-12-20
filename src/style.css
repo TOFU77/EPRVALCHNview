@@ -164,6 +164,7 @@ button{font:inherit;color:inherit}
 @keyframes focusfade{0%,83%{opacity:1}100%{opacity:.28}}
 .focusbar{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:4;background:#3a2f1c;border:1.5px solid var(--sign);border-radius:16px;padding:4px 6px 4px 14px;font-size:12px;color:var(--accent);display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.5)}
 .focusbar[hidden]{display:none}
+.entrybar{top:auto;bottom:16px}
 .forcesbtn{border-color:var(--teal);color:var(--teal);background:#1f2a28}
 .focusbar button{border:none;background:var(--sign);color:#1e1610;border-radius:12px;padding:3px 12px;font-weight:700;cursor:pointer;font-size:12px}
 .focusbar .k{font-size:10.5px;color:var(--text-muted);border:1px solid var(--line);border-radius:3px;padding:0 4px;margin-right:6px}

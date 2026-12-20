@@ -151,8 +151,10 @@ function blockH(b) {
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;"}[c]));
 const clip = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
 
-function visibleChains(chains) {
-  return chains.filter(ch => !S.off[ch.company] && !S.segOff[ch.ck]);
+// 表示する行：チェックの入った事業と、選んでいるブロックの事業・その接続先と有力候補の事業（shown）。
+// 取引先は選んでいる間だけ出し、チェックは変えない。選択を外すか別のブロックへ移れば、残す必要のない行は消える
+function visibleChains(chains, shown) {
+  return chains.filter(ch => (!S.off[ch.company] && !S.segOff[ch.ck]) || shown.has(ch.ck));
 }
 // 企業の並び：その年代に持つ最も上流の階層 → 企業の種類（左パネルと同じ順） → 名簿の順
 function orderCompanies(chains) {
@@ -292,12 +294,11 @@ function render(jump) {
   const anchor = jump === true ? null : findAnchor(wrap), want = S.sel;
   GUT = MQ.matches ? 112 : 172;
   PIN_Y = S.compact ? 14 : 20;
-  revealPartners(jump === true);
   persist();
   renderDecades();
   renderLeft();
+  renderEntry();
   const chains = effChains(S.decade);
-  let vis = visibleChains(chains);
   const prev = DATA.decades[DATA.decades.indexOf(S.decade) - 1];
   const prevChains = prev ? Object.fromEntries(byDecade[prev].map(ch => [chainKey(ch), ch])) : {};
   const evs = DATA.events.filter(e => e.decade === S.decade);
@@ -308,10 +309,14 @@ function render(jump) {
   const partners = sel ? partnersOf(sel, chains) : [];
   const pmap = new Map(partners.map(p => [p.b.key, p]));
   if (!sel) S.focus = false;
+  const near = partners.filter(p => p.linked || p.strong);
+  const shown = new Set(sel ? [sel.ck, ...near.map(p => p.b.ck)] : []);
+  let vis = visibleChains(chains, shown);
+  // ブロックを押して新しく現れた取引先があれば、描いたあとに見える位置まで動かす（年代や絞り込みの変更では動かさない）
+  if (sel && jump !== true && view.sel !== sel.key && near.some(p => !view.pos[p.b.key])) requestAnimationFrame(() => showTogether(sel.key, near.map(p => p.b.key)));
   // 「ハイライトだけに絞る」：選んだ事業と、接続済み・有力候補のある事業の行だけ残す
   if (sel && S.focus) {
-    const keep = new Set([sel.ck, ...partners.filter(p => p.linked || p.strong).map(p => p.b.ck)]);
-    vis = vis.filter(ch => keep.has(ch.ck));
+    vis = vis.filter(ch => shown.has(ch.ck));
   }
 
   const W = colX("SVC") + COLW + 40;
@@ -561,7 +566,7 @@ function renderLeft() {
   if (q && !h.includes('class="co')) h += `<div class="hint">「${esc(q)}」に当たる企業はありません。</div>`;
   document.getElementById("left").innerHTML = h;
 }
-// ---------- 事業から絞り込んで探す：押した種類の事業だけを ON にする（ほかは OFF）。関心のある事業の入口で、そこからブロックを押すたびに取引先を表示へ戻す ----------
+// ---------- 事業から絞り込んで探す：押した種類の事業だけを ON にする（ほかは OFF）。関心のある事業の入口で、そこからブロックを押して取引先を辿る ----------
 // 絞り込みの実体は企業・事業のチェックボックス。S.entry は、どの種類を入口にしているかだけを覚える
 const SEGS = DATA.companies.filter(c => c.status !== "draft").flatMap(c => c.segments.map(s => ({cid: c.id, key: `${c.id}.${s.id}`, domains: s.domains || []})));
 const segOn = s => !S.off[s.cid] && !S.segOff[s.key];
@@ -572,6 +577,7 @@ function domState(id) {
   return n === m.length ? "on" : n ? "part" : "off";
 }
 function enterDomain(id) {
+  if (!S.entry) S.before = {off: S.off, segOff: S.segOff};   // 「絞り込みを解除」で戻す先
   S.off = {}; S.segOff = {};
   DATA.companies.forEach(c => {
     const ss = SEGS.filter(s => s.cid === c.id);
@@ -583,25 +589,17 @@ function enterDomain(id) {
   render(true);
   document.getElementById("wrap").scrollTo(0, 0);
 }
-// 隠れているブロックを、その企業まるごと表示に戻す
-function showCompany(cid) {
-  delete S.off[cid];
-  SEGS.forEach(s => { if (s.cid === cid) delete S.segOff[s.key]; });
+function renderEntry() {
+  const el = document.getElementById("entryBar"), d = S.entry && DATA.domains.find(x => x.id === S.entry);
+  el.hidden = !d;
+  if (d) el.innerHTML = `「${esc(d.name)}」に絞り込み中<button id="entryOff">絞り込みを解除</button>`;
 }
-// 入口から辿っているとき、選んだブロックの接続先と有力候補を表示に戻す。同じ選択の間は一度だけ（そのあと手で外したチェックを戻さない）
-let revealed = S.sel ? S.decade + S.sel : null;
-function revealPartners(jump) {
-  const key = S.sel ? S.decade + S.sel : null;
-  if (key === revealed) return;
-  revealed = key;
-  if (!key || !S.entry) return;
-  const chains = effChains(S.decade), sel = chains.flatMap(c => c.blocks).find(b => b.key === S.sel);
-  if (!sel) return;
-  const ps = partnersOf(sel, chains).filter(p => p.linked || p.strong);
-  const added = ps.some(p => S.off[p.b.company] || S.segOff[p.b.ck]);
-  ps.forEach(p => showCompany(p.b.company));
-  if (added && !jump) requestAnimationFrame(() => showTogether(sel.key, ps.map(p => p.b.key)));
-}
+document.getElementById("entryBar").addEventListener("click", e => {
+  if (!e.target.closest("#entryOff")) return;
+  const b = S.before || {off: {}, segOff: {}};
+  S.off = b.off; S.segOff = b.segOff; S.entry = S.before = null;
+  render();
+});
 // 表示に加わった相手が画面の外にあるとき、押したブロックを画面に残したまま、相手の行がいちばん多く見える位置まで動かす（動きは最小にする）
 function showTogether(key, others) {
   const wrap = document.getElementById("wrap"), me = view.pos[key];
@@ -624,7 +622,8 @@ document.getElementById("left").addEventListener("click", e => {
   if (dm) { enterDomain(dm.dataset.dom); return; }
   const bk = e.target.closest("[data-bulk]");
   if (bk) {
-    S.entry = null; S.segOff = {};   // 事業からの絞り込みを終え、外したチェックも戻す
+    S.entry = S.before = null; S.segOff = {};   // 事業からの絞り込みを終え、外したチェックも戻す
+    if (bk.dataset.bulk === "none") S.sel = null;
     const present = new Set(byDecade[S.decade].map(ch => ch.company));
     DATA.companies.forEach(c => {
       if (bk.dataset.bulk === "all") delete S.off[c.id];
@@ -639,6 +638,8 @@ document.getElementById("left").addEventListener("change", e => {
   const t = e.target;
   if (t.dataset.co) { if (t.checked) delete S.off[t.dataset.co]; else S.off[t.dataset.co] = true; }
   if (t.dataset.seg) { if (t.checked) delete S.segOff[t.dataset.seg]; else S.segOff[t.dataset.seg] = true; }
+  // 選んでいるブロックの企業・事業のチェックを外したら、選択も外す（外したのに行が残らないように）
+  if (!t.checked && S.sel && (S.sel.startsWith(t.dataset.co + ".") || S.sel.startsWith(t.dataset.seg + ":"))) S.sel = null;
   render();
 });
 
@@ -680,7 +681,7 @@ function renderRight(sel, partners, chains, evs) {
   const linksOf = (p, dir) => !p.linked ? [] : DATA.links.filter(l => l.decade === S.decade && (dir === "up" ? l.from === p.b.key && l.to === sel.key : l.from === sel.key && l.to === p.b.key));
   const flowsOf = (p, dir) => p.linked ? linksOf(p, dir).map(l => l.flow) : p[dir];
   const li = (p, kind, dir) => {
-    const b = p.b, hidden = S.off[b.company] || S.segOff[b.ck];
+    const b = p.b, hidden = !view.pos[b.key];
     const why = [];
     if (dir) why.push([...new Set(flowsOf(p, dir))].map(f => FLOW[f].name).join("・"));
     linksOf(p, dir).forEach(l => { if (l.note) why.push(l.note); });
@@ -721,7 +722,7 @@ function renderRight(sel, partners, chains, evs) {
 }
 
 function legendHTML() {
-  let h = `<h2>見方</h2><div class="hint">ブロックを押すと、かみ合う相手が光ります。左の一覧で企業と事業を ON/OFF、上で年代を切り替えます。「事業から絞り込んで探す」で入口の事業を選ぶと、ブロックを押すたびに、その接続先と候補の企業が表示に加わります。</div>`;
+  let h = `<h2>見方</h2><div class="hint">ブロックを押すと、かみ合う相手が光ります。左の一覧で企業と事業を ON/OFF、上で年代を切り替えます。押したブロックの接続先と候補は、左で OFF にしていても、選んでいる間は表示します。</div>`;
   h += `<h4>ブロック</h4><div class="hint">1 行 = 1 企業の 1 事業（IR セグメント）。列 = 5 階層。高さ = 付加価値の大きさ。小さな文字は自社で持つ主活動：` +
     DATA.activities.map(a => `<b>${a.id}</b> ${esc(a.name)}`).join("、") + `。右下のアイコンは要素技術のグループ。</div>`;
   h += `<h4>凸凹の形 = やりとりされるもの</h4><div class="legend">` +
@@ -774,8 +775,7 @@ document.getElementById("right").addEventListener("click", e => {
     return;
   }
   if (go && !e.target.closest("button")) {
-    const key = go.dataset.go, ck = key.split(":")[0], cid = ck.split(".")[0];
-    showCompany(ck.split(".")[0]);
+    const key = go.dataset.go;
     S.sel = key; focusFresh = true;
     render(true);
     scrollToKey(key);
@@ -805,7 +805,6 @@ function jumpTo(decade, key) {
   const inForces = !document.getElementById("forces").hidden;
   closeSheets();
   S.decade = decade;
-  showCompany(ck.split(".")[0]);
   const ch = effChains(decade).find(c => c.ck === ck);
   const dist = b => Math.abs(LAYERS.indexOf(b.layer) - LAYERS.indexOf(layer));
   const hit = ch && ch.blocks.slice().sort((a, b) => dist(a) - dist(b))[0];
@@ -1175,8 +1174,7 @@ document.getElementById("forces").addEventListener("click", e => {
   if (toggleMore(e)) { drawForceLines(); return; }
   const card = e.target.closest("[data-fkey]");
   if (card) {
-    const key = card.dataset.fkey, ck = key.split(":")[0];
-    showCompany(ck.split(".")[0]);
+    const key = card.dataset.fkey;
     S.sel = key; focusFresh = true;
     render();
     if (!inView(key)) scrollToKey(key);   // 閉じたときに、移った先のブロックが見えているようにする
