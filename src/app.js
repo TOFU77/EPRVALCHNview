@@ -583,11 +583,10 @@ function enterDomain(id) {
   render(true);
   document.getElementById("wrap").scrollTo(0, 0);
 }
-// 隠れている事業を表示に戻す。入口から辿っているときは、その事業だけを戻す（同じ企業のほかの事業は隠したまま）
-function showSeg(ck) {
-  const cid = ck.split(".")[0];
-  if (S.entry && S.off[cid]) SEGS.forEach(s => { if (s.cid === cid) S.segOff[s.key] = true; });
-  delete S.off[cid]; delete S.segOff[ck];
+// 隠れているブロックを、その企業まるごと表示に戻す
+function showCompany(cid) {
+  delete S.off[cid];
+  SEGS.forEach(s => { if (s.cid === cid) delete S.segOff[s.key]; });
 }
 // 入口から辿っているとき、選んだブロックの接続先と有力候補を表示に戻す。同じ選択の間は一度だけ（そのあと手で外したチェックを戻さない）
 let revealed = S.sel ? S.decade + S.sel : null;
@@ -600,7 +599,7 @@ function revealPartners(jump) {
   if (!sel) return;
   const ps = partnersOf(sel, chains).filter(p => p.linked || p.strong);
   const added = ps.some(p => S.off[p.b.company] || S.segOff[p.b.ck]);
-  ps.forEach(p => showSeg(p.b.ck));
+  ps.forEach(p => showCompany(p.b.company));
   if (added && !jump) requestAnimationFrame(() => showTogether(sel.key, ps.map(p => p.b.key)));
 }
 // 表示に加わった相手が画面の外にあるとき、押したブロックを画面に残したまま、相手の行がいちばん多く見える位置まで動かす（動きは最小にする）
@@ -722,7 +721,7 @@ function renderRight(sel, partners, chains, evs) {
 }
 
 function legendHTML() {
-  let h = `<h2>見方</h2><div class="hint">ブロックを押すと、かみ合う相手が光ります。左の一覧で企業と事業を ON/OFF、上で年代を切り替えます。「事業から絞り込んで探す」で入口の事業を選ぶと、ブロックを押すたびに、その接続先と候補が表示に加わります。</div>`;
+  let h = `<h2>見方</h2><div class="hint">ブロックを押すと、かみ合う相手が光ります。左の一覧で企業と事業を ON/OFF、上で年代を切り替えます。「事業から絞り込んで探す」で入口の事業を選ぶと、ブロックを押すたびに、その接続先と候補の企業が表示に加わります。</div>`;
   h += `<h4>ブロック</h4><div class="hint">1 行 = 1 企業の 1 事業（IR セグメント）。列 = 5 階層。高さ = 付加価値の大きさ。小さな文字は自社で持つ主活動：` +
     DATA.activities.map(a => `<b>${a.id}</b> ${esc(a.name)}`).join("、") + `。右下のアイコンは要素技術のグループ。</div>`;
   h += `<h4>凸凹の形 = やりとりされるもの</h4><div class="legend">` +
@@ -776,7 +775,7 @@ document.getElementById("right").addEventListener("click", e => {
   }
   if (go && !e.target.closest("button")) {
     const key = go.dataset.go, ck = key.split(":")[0], cid = ck.split(".")[0];
-    showSeg(ck);
+    showCompany(ck.split(".")[0]);
     S.sel = key; focusFresh = true;
     render(true);
     scrollToKey(key);
@@ -806,7 +805,7 @@ function jumpTo(decade, key) {
   const inForces = !document.getElementById("forces").hidden;
   closeSheets();
   S.decade = decade;
-  showSeg(ck);
+  showCompany(ck.split(".")[0]);
   const ch = effChains(decade).find(c => c.ck === ck);
   const dist = b => Math.abs(LAYERS.indexOf(b.layer) - LAYERS.indexOf(layer));
   const hit = ch && ch.blocks.slice().sort((a, b) => dist(a) - dist(b))[0];
@@ -1177,7 +1176,7 @@ document.getElementById("forces").addEventListener("click", e => {
   const card = e.target.closest("[data-fkey]");
   if (card) {
     const key = card.dataset.fkey, ck = key.split(":")[0];
-    showSeg(ck);
+    showCompany(ck.split(".")[0]);
     S.sel = key; focusFresh = true;
     render();
     if (!inView(key)) scrollToKey(key);   // 閉じたときに、移った先のブロックが見えているようにする
