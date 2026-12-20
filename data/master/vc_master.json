@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "2.0.3",
+  "version": "2.0.4",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -256,7 +256,11 @@
   "nintendo",
   "hp",
   "dell",
-  "lenovo"
+  "lenovo",
+  "honda",
+  "boeing",
+  "spacex",
+  "mhi"
  ],
  "featured": [
   "shinetsu",
@@ -294,6 +298,8 @@
   {"id": "car", "name": "自動車", "icon": "dom_car", "desc": "自動車・車載部品と、車載半導体"},
   {"id": "physical", "name": "フィジカルAI", "icon": "dom_physical", "desc": "ロボット・FA・産業機器と、そのチップ"},
   {"id": "energy", "name": "エネルギー", "icon": "dom_energy", "desc": "パワー半導体・電源"},
+  {"id": "aero", "name": "航空宇宙", "icon": "dom_aero", "desc": "航空機・ロケット・衛星"},
+  {"id": "defense", "name": "防衛防災", "icon": "dom_defense", "desc": "防衛装備・レーダー・安全保障向けの衛星"},
   {"id": "med", "name": "医療", "icon": "dom_med", "desc": "医療機器"},
   {"id": "base", "name": "半導体基盤", "icon": "grp_G03", "desc": "材料・装置・受託製造・設計（どの応用にも使われる）"}
  ],
@@ -344,6 +350,22 @@
   {
    "id": "fa",
    "name": "FA・ロボット"
+  },
+  {
+   "id": "aircraft",
+   "name": "航空機"
+  },
+  {
+   "id": "rocket",
+   "name": "ロケット・宇宙船"
+  },
+  {
+   "id": "satellite",
+   "name": "人工衛星"
+  },
+  {
+   "id": "defense",
+   "name": "防衛装備"
   },
   {
    "id": "ssd",

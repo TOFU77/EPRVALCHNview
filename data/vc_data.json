@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "2.0.3",
+  "version": "2.0.4",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -298,6 +298,18 @@
    "desc": "パワー半導体・電源"
   },
   {
+   "id": "aero",
+   "name": "航空宇宙",
+   "icon": "dom_aero",
+   "desc": "航空機・ロケット・衛星"
+  },
+  {
+   "id": "defense",
+   "name": "防衛防災",
+   "icon": "dom_defense",
+   "desc": "防衛装備・レーダー・安全保障向けの衛星"
+  },
+  {
    "id": "med",
    "name": "医療",
    "icon": "dom_med",
@@ -357,6 +369,22 @@
   {
    "id": "fa",
    "name": "FA・ロボット"
+  },
+  {
+   "id": "aircraft",
+   "name": "航空機"
+  },
+  {
+   "id": "rocket",
+   "name": "ロケット・宇宙船"
+  },
+  {
+   "id": "satellite",
+   "name": "人工衛星"
+  },
+  {
+   "id": "defense",
+   "name": "防衛装備"
   },
   {
    "id": "ssd",
@@ -1082,6 +1110,93 @@
    "status": "done"
   },
   {
+   "id": "honda",
+   "name": "ホンダ",
+   "country": "JP",
+   "type": "システム・クラウド",
+   "segments": [
+    {
+     "id": "auto",
+     "name": "四輪事業",
+     "domains": [
+      "car"
+     ]
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "boeing",
+   "name": "ボーイング",
+   "country": "US",
+   "type": "システム・クラウド",
+   "segments": [
+    {
+     "id": "bca",
+     "name": "民間航空機（Commercial Airplanes）",
+     "standalone": true,
+     "domains": [
+      "aero"
+     ]
+    },
+    {
+     "id": "bds",
+     "name": "防衛・宇宙（Defense, Space & Security）",
+     "standalone": true,
+     "domains": [
+      "aero",
+      "defense"
+     ]
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "spacex",
+   "name": "SpaceX",
+   "country": "US",
+   "type": "システム・クラウド",
+   "segments": [
+    {
+     "id": "launch",
+     "name": "ロケット・宇宙船（Falcon・Dragon・Starship）",
+     "standalone": true,
+     "domains": [
+      "aero",
+      "defense"
+     ]
+    },
+    {
+     "id": "star",
+     "name": "Starlink（衛星通信）",
+     "standalone": true,
+     "domains": [
+      "aero",
+      "telecom",
+      "defense"
+     ]
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "mhi",
+   "name": "三菱重工業",
+   "country": "JP",
+   "type": "システム・クラウド",
+   "segments": [
+    {
+     "id": "ads",
+     "name": "航空・防衛・宇宙",
+     "domains": [
+      "aero",
+      "defense"
+     ]
+    }
+   ],
+   "status": "done"
+  },
+  {
    "id": "advantest",
    "name": "アドバンテスト",
    "country": "JP",
@@ -1291,6 +1406,14 @@
      "name": "インダストリー・モビリティ（FA・自動車機器）",
      "domains": [
       "physical"
+     ]
+    },
+    {
+     "id": "def",
+     "name": "インフラ（防衛・宇宙システム）",
+     "domains": [
+      "aero",
+      "defense"
      ]
     }
    ],
@@ -1569,7 +1692,8 @@
      "id": "mdrf",
      "name": "Microcontrollers, Digital ICs and RF",
      "domains": [
-      "physical"
+      "physical",
+      "telecom"
      ]
     }
    ],
@@ -9624,6 +9748,996 @@
   },
   {
    "decade": "1970s",
+   "company": "honda",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "自動車（シビック）",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 3,
+     "kind": [
+      "car"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "honda",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "自動車（アコード）",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4,
+     "kind": [
+      "car"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "honda",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "自動車・インサイト（HV）",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4,
+     "buys": [
+      "T17"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "car"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "honda",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "自動車（HV）",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4,
+     "buys": [
+      "T17"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "car"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "honda",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "自動車（HV・FCV）",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23",
+      "T26"
+     ],
+     "va": 4,
+     "buys": [
+      "T18",
+      "T17",
+      "T12",
+      "T13"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "car"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "honda",
+   "segment": "auto",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "SDV 用 SoC（ルネサスと共同開発）",
+     "acts": "RD",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 2,
+     "own_use": true
+    },
+    {
+     "layer": "SYS",
+     "label": "自動車（電動化・SDV）",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23",
+      "T25"
+     ],
+     "va": 4,
+     "buys": [
+      "T18",
+      "T17",
+      "T12",
+      "T13"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "car"
+     ],
+     "power": {
+      "note": "電力の損失を減らすため、EV に SiC を採用する",
+      "source": "https://motor-fan.jp/?p=40621"
+     }
+    }
+   ]
+  },
+  {
+   "decade": "1960s",
+   "company": "boeing",
+   "segment": "bca",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "707・727・737",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "aircraft"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "1960s",
+   "company": "boeing",
+   "segment": "bds",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "ミニットマン・サターン V",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "rocket",
+      "satellite",
+      "defense"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "1970s",
+   "company": "boeing",
+   "segment": "bca",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "737・747",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 5,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "aircraft"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "1970s",
+   "company": "boeing",
+   "segment": "bds",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "ミサイル・宇宙機",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "rocket",
+      "satellite",
+      "defense"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "boeing",
+   "segment": "bca",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "757・767",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 5,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "aircraft"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "boeing",
+   "segment": "bds",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "宇宙機・防衛システム",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "rocket",
+      "satellite",
+      "defense"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "boeing",
+   "segment": "bca",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "777・737NG",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 5,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "aircraft"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "boeing",
+   "segment": "bds",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "防衛（McDonnell Douglas と合併）・宇宙",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "rocket",
+      "satellite",
+      "defense"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "boeing",
+   "segment": "bca",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "737NG・787 の開発",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "aircraft"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "boeing",
+   "segment": "bds",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "戦闘機・衛星（旧ヒューズ）",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4,
+     "buys": [
+      "T15",
+      "T16"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "rocket",
+      "satellite",
+      "defense"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "boeing",
+   "segment": "bca",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "787・737 MAX",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "aircraft"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "boeing",
+   "segment": "bds",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "戦闘機・衛星・宇宙機",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4,
+     "buys": [
+      "T15",
+      "T16"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "rocket",
+      "satellite",
+      "defense"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "boeing",
+   "segment": "bca",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "737 MAX・787",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 3,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "aircraft"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "boeing",
+   "segment": "bds",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "航空宇宙・防衛向けチップの設計（Intel 18A）",
+     "acts": "RD",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T29"
+     ],
+     "va": 2,
+     "own_use": true
+    },
+    {
+     "layer": "SYS",
+     "label": "戦闘機・衛星・宇宙機",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 3,
+     "buys": [
+      "T15",
+      "T16"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "rocket",
+      "satellite",
+      "defense"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "spacex",
+   "segment": "launch",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "Falcon 1",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 1,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "rocket"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "spacex",
+   "segment": "launch",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "Falcon 9・Dragon（再使用）",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "rocket"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "spacex",
+   "segment": "launch",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "Falcon 9・Starship",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 5,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "rocket"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "spacex",
+   "segment": "star",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "Starlink 衛星・端末",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T22"
+     ],
+     "va": 4,
+     "buys": [
+      "T15",
+      "T16"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "satellite",
+      "telecom"
+     ]
+    },
+    {
+     "layer": "SVC",
+     "label": "Starlink 通信・Starshield",
+     "acts": "DCA",
+     "in": [
+      "prod",
+      "svc"
+     ],
+     "out": [
+      "svc"
+     ],
+     "themes": [
+      "T22"
+     ],
+     "va": 4,
+     "buys_kind": [
+      "satellite"
+     ],
+     "self_supplied": true
+    }
+   ]
+  },
+  {
+   "decade": "1970s",
+   "company": "mhi",
+   "segment": "ads",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "戦闘機・N-I ロケット",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 3,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "rocket",
+      "defense"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "mhi",
+   "segment": "ads",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "F-15J・H-I ロケット",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 3,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "rocket",
+      "defense"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "mhi",
+   "segment": "ads",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "F-2 の開発・H-II ロケット",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 3,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "rocket",
+      "defense"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "mhi",
+   "segment": "ads",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "F-2・H-IIA ロケット",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 3,
+     "buys": [
+      "T15",
+      "T16"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "rocket",
+      "defense"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "mhi",
+   "segment": "ads",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "衛星用の耐放射線 MPU（SOI-SOC2）",
+     "acts": "RD",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T29"
+     ],
+     "va": 2,
+     "own_use": true
+    },
+    {
+     "layer": "SYS",
+     "label": "H-IIA/B ロケット・防衛装備",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4,
+     "buys": [
+      "T15",
+      "T16"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "rocket",
+      "defense"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "mhi",
+   "segment": "ads",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "次世代の宇宙用 MPU（SOI-SOC4）",
+     "acts": "RD",
+     "in": [
+      "cap",
+      "ip"
+     ],
+     "out": [
+      "semi"
+     ],
+     "themes": [
+      "T29"
+     ],
+     "va": 2,
+     "own_use": true
+    },
+    {
+     "layer": "SYS",
+     "label": "H3 ロケット・防衛装備",
+     "acts": "RDPSMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T23"
+     ],
+     "va": 4,
+     "buys": [
+      "T15",
+      "T16"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "rocket",
+      "defense"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "1970s",
    "company": "advantest",
    "segment": "ats",
    "blocks": [
@@ -11967,6 +13081,36 @@
    ]
   },
   {
+   "decade": "1980s",
+   "company": "melco",
+   "segment": "def",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "レーダー・人工衛星",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T16"
+     ],
+     "va": 3,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "satellite",
+      "defense"
+     ]
+    }
+   ]
+  },
+  {
    "decade": "1990s",
    "company": "melco",
    "segment": "dev",
@@ -12028,6 +13172,36 @@
      "va": 4,
      "kind": [
       "fa"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "melco",
+   "segment": "def",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "レーダー・人工衛星",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T16"
+     ],
+     "va": 3,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "satellite",
+      "defense"
      ]
     }
    ]
@@ -12099,6 +13273,36 @@
    ]
   },
   {
+   "decade": "2000s",
+   "company": "melco",
+   "segment": "def",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "標準衛星 DS2000・レーダー",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T16"
+     ],
+     "va": 3,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "satellite",
+      "defense"
+     ]
+    }
+   ]
+  },
+  {
    "decade": "2010s",
    "company": "melco",
    "segment": "dev",
@@ -12134,7 +13338,8 @@
      ],
      "themes": [
       "T17",
-      "T20"
+      "T20",
+      "T16"
      ],
      "va": 4
     }
@@ -12167,6 +13372,36 @@
    ]
   },
   {
+   "decade": "2010s",
+   "company": "melco",
+   "segment": "def",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "衛星・レーダー・ミサイル",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T16"
+     ],
+     "va": 4,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "satellite",
+      "defense"
+     ]
+    }
+   ]
+  },
+  {
    "decade": "2020s",
    "company": "melco",
    "segment": "dev",
@@ -12192,7 +13427,7 @@
     },
     {
      "layer": "DEV",
-     "label": "SiC・IGBT モジュール・光デバイス",
+     "label": "SiC・IGBT モジュール・光・高周波（GaN）",
      "acts": "RDPC",
      "in": [
       "cap"
@@ -12202,7 +13437,8 @@
      ],
      "themes": [
       "T17",
-      "T20"
+      "T20",
+      "T16"
      ],
      "va": 4,
      "sells": [
@@ -12233,6 +13469,36 @@
      "va": 4,
      "kind": [
       "fa"
+     ]
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "melco",
+   "segment": "def",
+   "blocks": [
+    {
+     "layer": "SYS",
+     "label": "衛星・レーダー・ミサイル",
+     "acts": "RDPMQC",
+     "in": [
+      "semi"
+     ],
+     "out": [
+      "prod"
+     ],
+     "themes": [
+      "T16"
+     ],
+     "va": 4,
+     "buys": [
+      "T15"
+     ],
+     "buys_from": "DEV",
+     "kind": [
+      "satellite",
+      "defense"
      ]
     }
    ]
@@ -17080,6 +18346,30 @@
    "flow": "semi"
   },
   {
+   "decade": "2020s",
+   "from": "renesas.auto:DEV",
+   "to": "honda.auto:SYS",
+   "flow": "semi",
+   "note": "運転支援の R-Car・RH850（2021〜）",
+   "source": "https://www.renesas.com/en/about/newsroom/renesas-automotive-semiconductors-selected-honda-adas"
+  },
+  {
+   "decade": "2020s",
+   "from": "intel.fdy:MFG",
+   "to": "boeing.bds:DEV",
+   "flow": "cap",
+   "note": "国防向け計画 RAMP-C で 18A を使う（試作段階）",
+   "source": "https://newsroom.intel.com/intel-foundry/ramp-c-program-intel-18a-adds-strategic-defense-industrial-base-customers"
+  },
+  {
+   "decade": "2020s",
+   "from": "st.mdrf:DEV",
+   "to": "spacex.star:SYS",
+   "flow": "semi",
+   "note": "端末の RF チップ（BiCMOS）とマイコン。共同設計で累計数十億個",
+   "source": "https://newsroom.st.com/media-center/press-item.html/t4741.html"
+  },
+  {
    "decade": "2010s",
    "from": "renesas.auto:DEV",
    "to": "denso.auto:SYS",
@@ -17799,6 +19089,17 @@
   },
   {
    "decade": "1990s",
+   "company": "boeing",
+   "year": 1997,
+   "segment": "bds",
+   "layer": "SYS",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "マクドネル・ダグラスと合併（防衛を厚くする）",
+   "source": "https://boeing.mediaroom.com/1997-07-31-Boeing-Completes-McDonnell-Douglas-Merger?asPDF=1"
+  },
+  {
+   "decade": "1990s",
    "company": "toyota",
    "year": 1997,
    "segment": "auto",
@@ -17869,6 +19170,16 @@
   },
   {
    "decade": "1990s",
+   "company": "honda",
+   "year": 1999,
+   "segment": "auto",
+   "layer": "SYS",
+   "move": "VA",
+   "dir": 1,
+   "title": "インサイト：ハイブリッド車を自社開発"
+  },
+  {
+   "decade": "1990s",
    "company": "infineon",
    "year": 1999,
    "segment": "atv",
@@ -17906,6 +19217,17 @@
    "move": "INSOURCE",
    "dir": 1,
    "title": "住友金属と三菱マテリアルがウェハ事業を統合"
+  },
+  {
+   "decade": "2000s",
+   "company": "boeing",
+   "year": 2000,
+   "segment": "bds",
+   "layer": "SYS",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "ヒューズの衛星事業を取得",
+   "source": "https://boeing.mediaroom.com/2000-10-06-Boeing-Concludes-Acquisition-of-Hughes-Space-and-Communications-Businesses?asPDF=1"
   },
   {
    "decade": "2000s",
@@ -18041,6 +19363,17 @@
   },
   {
    "decade": "2000s",
+   "company": "boeing",
+   "year": 2005,
+   "segment": "bca",
+   "layer": "SYS",
+   "move": "OUTSOURCE",
+   "dir": 1,
+   "title": "ウィチタ工場を売却し、胴体を外部（Spirit）から買う",
+   "source": "https://en.wikipedia.org/wiki/Spirit_AeroSystems"
+  },
+  {
+   "decade": "2000s",
    "company": "asml",
    "year": 2006,
    "segment": "sys",
@@ -18123,6 +19456,17 @@
   },
   {
    "decade": "2000s",
+   "company": "melco",
+   "year": 2006,
+   "segment": "def",
+   "layer": "SYS",
+   "move": "OUT",
+   "dir": 1,
+   "title": "標準衛星 DS2000 が国際入札でひまわり 7号に採用",
+   "source": "https://www.mitsubishielectric.co.jp/society/space/satellite/platform.html"
+  },
+  {
+   "decade": "2000s",
    "company": "softbank",
    "year": 2006,
    "segment": "tel",
@@ -18170,6 +19514,17 @@
    "move": "OUT",
    "dir": 1,
    "title": "Snapdragon（モデム＋アプリプロセッサ）"
+  },
+  {
+   "decade": "2000s",
+   "company": "mhi",
+   "year": 2007,
+   "segment": "ads",
+   "layer": "SYS",
+   "move": "OUT",
+   "dir": 1,
+   "title": "H-IIA の打上げ輸送サービスを民間として担う",
+   "source": "https://www.mhi.com/jp/business/products-services/space-defense/launch-service/mhi-launch-services"
   },
   {
    "decade": "2000s",
@@ -18375,6 +19730,17 @@
    "move": "OUT",
    "dir": -1,
    "title": "携帯向け OMAP から撤退"
+  },
+  {
+   "decade": "2010s",
+   "company": "spacex",
+   "year": 2012,
+   "segment": "launch",
+   "layer": "SYS",
+   "move": "OUT",
+   "dir": 1,
+   "title": "Dragon が ISS へ到達（民間初の補給へ）",
+   "source": "https://en.wikipedia.org/wiki/SpaceX"
   },
   {
    "decade": "2010s",
@@ -18641,6 +20007,17 @@
   },
   {
    "decade": "2010s",
+   "company": "spacex",
+   "year": 2017,
+   "segment": "launch",
+   "layer": "SYS",
+   "move": "COST",
+   "dir": 1,
+   "title": "Falcon 9 の 1段目を再使用",
+   "source": "https://en.wikipedia.org/wiki/SpaceX"
+  },
+  {
+   "decade": "2010s",
    "company": "lasertec",
    "year": 2017,
    "segment": "insp",
@@ -18751,6 +20128,17 @@
    "dir": 1,
    "title": "M1：Mac の CPU を自社設計に",
    "source": "系譜 ケース⑬"
+  },
+  {
+   "decade": "2020s",
+   "company": "spacex",
+   "year": 2020,
+   "segment": "star",
+   "layer": "SVC",
+   "move": "OUT",
+   "dir": 1,
+   "title": "Starlink の一般向け試験を始める",
+   "source": "https://en.wikipedia.org/wiki/Starlink"
   },
   {
    "decade": "2020s",
@@ -18934,6 +20322,17 @@
   },
   {
    "decade": "2020s",
+   "company": "spacex",
+   "year": 2022,
+   "segment": "star",
+   "layer": "SVC",
+   "move": "OUT",
+   "dir": 1,
+   "title": "政府・防衛向けの Starshield を発表",
+   "source": "https://www.cnbc.com/2022/12/05/spacex-unveils-starshield-a-military-variation-of-starlink-satellites.html"
+  },
+  {
+   "decade": "2020s",
    "company": "pconnect",
    "year": 2022,
    "segment": "gemba",
@@ -19045,6 +20444,28 @@
    "dir": 1,
    "title": "Anthropic に出資し、生成AIの提供を広げる",
    "source": "AI21"
+  },
+  {
+   "decade": "2020s",
+   "company": "honda",
+   "year": 2023,
+   "segment": "auto",
+   "layer": "SYS",
+   "move": "IN",
+   "dir": 1,
+   "title": "TSMC と半導体調達で戦略的協業に合意",
+   "source": "https://car.watch.impress.co.jp/docs/news/1496925.html"
+  },
+  {
+   "decade": "2020s",
+   "company": "boeing",
+   "year": 2023,
+   "segment": "bds",
+   "layer": "DEV",
+   "move": "IN",
+   "dir": 1,
+   "title": "Intel と協業し、18A を航空宇宙向けに使う",
+   "source": "https://boeing.mediaroom.com/news-releases-statements?item=131297"
   },
   {
    "decade": "2020s",
@@ -19264,6 +20685,39 @@
   },
   {
    "decade": "2020s",
+   "company": "honda",
+   "year": 2025,
+   "segment": "auto",
+   "layer": "DEV",
+   "move": "IN",
+   "dir": 1,
+   "title": "ルネサスと SDV 用の高性能 SoC を共同開発",
+   "source": "https://global.honda/jp/news/2025/c250108b.html"
+  },
+  {
+   "decade": "2020s",
+   "company": "boeing",
+   "year": 2025,
+   "segment": "bca",
+   "layer": "SYS",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Spirit AeroSystems を買い戻す",
+   "source": "https://investors.boeing.com/investors/news/press-release-details/2025/Boeing-Completes-Acquisition-of-Spirit-AeroSystems/default.aspx"
+  },
+  {
+   "decade": "2020s",
+   "company": "mhi",
+   "year": 2025,
+   "segment": "ads",
+   "layer": "DEV",
+   "move": "VA",
+   "dir": 1,
+   "title": "JAXA と次世代の宇宙用 MPU（SOI-SOC4）の開発を完了",
+   "source": "https://www.ard.jaxa.jp/eng/research/soisoc/soisoc.html"
+  },
+  {
+   "decade": "2020s",
    "company": "nttdb",
    "year": 2025,
    "segment": "ict",
@@ -19301,6 +20755,17 @@
    "move": "OUT",
    "dir": 1,
    "title": "Trainium を社外にも売る方針を表明（2027 年後半の予定）"
+  },
+  {
+   "decade": "2020s",
+   "company": "spacex",
+   "year": 2026,
+   "segment": "star",
+   "layer": "SYS",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "自社の半導体工場 Terafab を計画",
+   "source": "https://www.trendforce.com/news/2026/10/21/news-musk-targets-terafab-chip-volume-production-in-3q28-first-sram-test-chip-by-mid-2027/"
   },
   {
    "decade": "2020s",

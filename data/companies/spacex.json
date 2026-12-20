@@ -1,0 +1,44 @@
+{
+  "id": "spacex",
+  "name": "SpaceX",
+  "country": "US",
+  "type": "システム・クラウド",
+  "status": "done",
+  "segments": [
+    {"id": "launch", "name": "ロケット・宇宙船（Falcon・Dragon・Starship）", "standalone": true, "domains": ["aero", "defense"]},
+    {"id": "star", "name": "Starlink（衛星通信）", "standalone": true, "domains": ["aero", "telecom", "defense"]}
+  ],
+  "sources": ["https://newsroom.st.com/media-center/press-item.html/t4741.html", "https://en.wikipedia.org/wiki/SpaceX", "https://www.cnbc.com/2022/12/05/spacex-unveils-starshield-a-military-variation-of-starlink-satellites.html", "https://www.trendforce.com/news/2026/10/21/news-musk-targets-terafab-chip-volume-production-in-3q28-first-sram-test-chip-by-mid-2027/"],
+  "memo": ["Terafab は計画段階（量産の目標は 2028年）なので、製造のブロックは置いていない", "打上げサービスはロケットのブロックに含めた"],
+  "chains": {
+    "2000s": {
+      "launch": [
+        {"layer": "SYS", "label": "Falcon 1", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 1, "buys": ["T15"], "buys_from": "DEV", "kind": ["rocket"]}
+      ]
+    },
+    "2010s": {
+      "launch": [
+        {"layer": "SYS", "label": "Falcon 9・Dragon（再使用）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4, "buys": ["T15"], "buys_from": "DEV", "kind": ["rocket"]}
+      ]
+    },
+    "2020s": {
+      "launch": [
+        {"layer": "SYS", "label": "Falcon 9・Starship", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 5, "buys": ["T15"], "buys_from": "DEV", "kind": ["rocket"]}
+      ],
+      "star": [
+        {"layer": "SYS", "label": "Starlink 衛星・端末", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T22"], "va": 4, "buys": ["T15", "T16"], "buys_from": "DEV", "kind": ["satellite", "telecom"]},
+        {"layer": "SVC", "label": "Starlink 通信・Starshield", "acts": "DCA", "in": ["prod", "svc"], "out": ["svc"], "themes": ["T22"], "va": 4, "buys_kind": ["satellite"], "self_supplied": true}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2012, "segment": "launch", "layer": "SYS", "move": "OUT", "dir": 1, "title": "Dragon が ISS へ到達（民間初の補給へ）", "source": "https://en.wikipedia.org/wiki/SpaceX"},
+    {"year": 2017, "segment": "launch", "layer": "SYS", "move": "COST", "dir": 1, "title": "Falcon 9 の 1段目を再使用", "source": "https://en.wikipedia.org/wiki/SpaceX"},
+    {"year": 2020, "segment": "star", "layer": "SVC", "move": "OUT", "dir": 1, "title": "Starlink の一般向け試験を始める", "source": "https://en.wikipedia.org/wiki/Starlink"},
+    {"year": 2022, "segment": "star", "layer": "SVC", "move": "OUT", "dir": 1, "title": "政府・防衛向けの Starshield を発表", "source": "https://www.cnbc.com/2022/12/05/spacex-unveils-starshield-a-military-variation-of-starlink-satellites.html"},
+    {"year": 2026, "segment": "star", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "自社の半導体工場 Terafab を計画", "source": "https://www.trendforce.com/news/2026/10/21/news-musk-targets-terafab-chip-volume-production-in-3q28-first-sram-test-chip-by-mid-2027/"}
+  ],
+  "links": [
+    {"decade": "2020s", "from": "st.mdrf:DEV", "to": "spacex.star:SYS", "flow": "semi", "note": "端末の RF チップ（BiCMOS）とマイコン。共同設計で累計数十億個", "source": "https://newsroom.st.com/media-center/press-item.html/t4741.html"}
+  ]
+}

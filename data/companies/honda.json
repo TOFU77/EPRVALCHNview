@@ -1,0 +1,53 @@
+{
+  "id": "honda",
+  "name": "ホンダ",
+  "country": "JP",
+  "type": "システム・クラウド",
+  "status": "done",
+  "segments": [
+    {"id": "auto", "name": "四輪事業", "domains": ["car"]}
+  ],
+  "sources": ["https://global.honda/jp/news/2025/c250108b.html", "https://www.renesas.com/en/about/newsroom/renesas-automotive-semiconductors-selected-honda-adas", "https://car.watch.impress.co.jp/docs/news/1496925.html", "https://motor-fan.jp/?p=40621"],
+  "memo": ["要確認：車が画像センサ・メモリを本格的に使い始めた年代（トヨタと同じ 2010年代とした）", "Rapidus への出資は報道のみ（2025年6月）なので、接続にしていない", "二輪・航空（HondaJet）は半導体との関わりを確認していないため載せていない"],
+  "chains": {
+    "1970s": {
+      "auto": [
+        {"layer": "SYS", "label": "自動車（シビック）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 3, "kind": ["car"]}
+      ]
+    },
+    "1980s": {
+      "auto": [
+        {"layer": "SYS", "label": "自動車（アコード）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4, "kind": ["car"]}
+      ]
+    },
+    "1990s": {
+      "auto": [
+        {"layer": "SYS", "label": "自動車・インサイト（HV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4, "buys": ["T17"], "buys_from": "DEV", "kind": ["car"]}
+      ]
+    },
+    "2000s": {
+      "auto": [
+        {"layer": "SYS", "label": "自動車（HV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4, "buys": ["T17"], "buys_from": "DEV", "kind": ["car"]}
+      ]
+    },
+    "2010s": {
+      "auto": [
+        {"layer": "SYS", "label": "自動車（HV・FCV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T26"], "va": 4, "buys": ["T18", "T17", "T12", "T13"], "buys_from": "DEV", "kind": ["car"]}
+      ]
+    },
+    "2020s": {
+      "auto": [
+        {"layer": "DEV", "label": "SDV 用 SoC（ルネサスと共同開発）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T23"], "va": 2, "own_use": true},
+        {"layer": "SYS", "label": "自動車（電動化・SDV）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23", "T25"], "va": 4, "buys": ["T18", "T17", "T12", "T13"], "buys_from": "DEV", "kind": ["car"], "power": {"note": "電力の損失を減らすため、EV に SiC を採用する", "source": "https://motor-fan.jp/?p=40621"}}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1999, "segment": "auto", "layer": "SYS", "move": "VA", "dir": 1, "title": "インサイト：ハイブリッド車を自社開発"},
+    {"year": 2023, "segment": "auto", "layer": "SYS", "move": "IN", "dir": 1, "title": "TSMC と半導体調達で戦略的協業に合意", "source": "https://car.watch.impress.co.jp/docs/news/1496925.html"},
+    {"year": 2025, "segment": "auto", "layer": "DEV", "move": "IN", "dir": 1, "title": "ルネサスと SDV 用の高性能 SoC を共同開発", "source": "https://global.honda/jp/news/2025/c250108b.html"}
+  ],
+  "links": [
+    {"decade": "2020s", "from": "renesas.auto:DEV", "to": "honda.auto:SYS", "flow": "semi", "note": "運転支援の R-Car・RH850（2021〜）", "source": "https://www.renesas.com/en/about/newsroom/renesas-automotive-semiconductors-selected-honda-adas"}
+  ]
+}

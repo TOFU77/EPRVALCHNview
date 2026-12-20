@@ -1,0 +1,51 @@
+{
+  "id": "mhi",
+  "name": "三菱重工業",
+  "country": "JP",
+  "type": "システム・クラウド",
+  "status": "done",
+  "segments": [
+    {"id": "ads", "name": "航空・防衛・宇宙", "domains": ["aero", "defense"]}
+  ],
+  "sources": ["https://www.mhi.com/jp/business/products-services/space-defense", "https://www.mhi.com/jp/business/products-services/space-defense/exploration-rover-satellite-equipment/mission-data-processor", "https://www.mhi.com/jp/news/1109275109.html", "https://www.mhi.com/jp/business/products-services/space-defense/launch-service/mhi-launch-services", "https://www.ard.jaxa.jp/eng/research/soisoc/soisoc.html"],
+  "memo": ["衛星用 MPU の製造委託先は確認できていない", "要確認：SOI-SOC2 の開発時期（2010年代に置いた）"],
+  "chains": {
+    "1970s": {
+      "ads": [
+        {"layer": "SYS", "label": "戦闘機・N-I ロケット", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 3, "buys": ["T15"], "buys_from": "DEV", "kind": ["rocket", "defense"]}
+      ]
+    },
+    "1980s": {
+      "ads": [
+        {"layer": "SYS", "label": "F-15J・H-I ロケット", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 3, "buys": ["T15"], "buys_from": "DEV", "kind": ["rocket", "defense"]}
+      ]
+    },
+    "1990s": {
+      "ads": [
+        {"layer": "SYS", "label": "F-2 の開発・H-II ロケット", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 3, "buys": ["T15"], "buys_from": "DEV", "kind": ["rocket", "defense"]}
+      ]
+    },
+    "2000s": {
+      "ads": [
+        {"layer": "SYS", "label": "F-2・H-IIA ロケット", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 3, "buys": ["T15", "T16"], "buys_from": "DEV", "kind": ["rocket", "defense"]}
+      ]
+    },
+    "2010s": {
+      "ads": [
+        {"layer": "DEV", "label": "衛星用の耐放射線 MPU（SOI-SOC2）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T29"], "va": 2, "own_use": true},
+        {"layer": "SYS", "label": "H-IIA/B ロケット・防衛装備", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4, "buys": ["T15", "T16"], "buys_from": "DEV", "kind": ["rocket", "defense"]}
+      ]
+    },
+    "2020s": {
+      "ads": [
+        {"layer": "DEV", "label": "次世代の宇宙用 MPU（SOI-SOC4）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T29"], "va": 2, "own_use": true},
+        {"layer": "SYS", "label": "H3 ロケット・防衛装備", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4, "buys": ["T15", "T16"], "buys_from": "DEV", "kind": ["rocket", "defense"]}
+      ]
+    }
+  },
+  "events": [
+    {"year": 2007, "segment": "ads", "layer": "SYS", "move": "OUT", "dir": 1, "title": "H-IIA の打上げ輸送サービスを民間として担う", "source": "https://www.mhi.com/jp/business/products-services/space-defense/launch-service/mhi-launch-services"},
+    {"year": 2025, "segment": "ads", "layer": "DEV", "move": "VA", "dir": 1, "title": "JAXA と次世代の宇宙用 MPU（SOI-SOC4）の開発を完了", "source": "https://www.ard.jaxa.jp/eng/research/soisoc/soisoc.html"}
+  ],
+  "links": []
+}

@@ -569,7 +569,8 @@ function domState(id) {
 }
 function toggleDomain(id) {
   const turnOn = domState(id) !== "on";
-  const keep = turnOn ? [] : DATA.domains.map(d => d.id).filter(d => d !== id && domState(d) === "on");   // 消すとき、ほかの ON の種類にも入る事業は残す
+  const inside = d => SEGS.every(s => !s.domains.includes(d) || s.domains.includes(id));   // この種類に丸ごと含まれる種類（航空宇宙の中の防衛防災）は、一緒に点いただけなので残さない
+  const keep = turnOn ? [] : DATA.domains.map(d => d.id).filter(d => d !== id && domState(d) === "on" && !inside(d));   // 消すとき、ほかの ON の種類にも入る事業は残す
   const want = {};
   SEGS.forEach(s => { want[s.key] = !s.domains.includes(id) ? segOn(s) : turnOn || s.domains.some(d => keep.includes(d)); });
   DATA.companies.forEach(c => {
@@ -639,7 +640,7 @@ function renderRight(sel, partners, chains, evs) {
   const mine = evs.filter(e => e.company === sel.company && e.segment === sel.segment);
   if (mine.length) {
     h += `<h4>この年代の動き（${esc(sg.name)}）</h4><ul class="evlist">` + mine.map(e =>
-      `<li><span class="mv" style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span>${e.year} ${esc(e.title)}${e.source ? `<span class="sub">（${esc(e.source)}）</span>` : ""}</li>`).join("") + `</ul>`;
+      `<li><span class="mv" style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span>${e.year} ${esc(e.title)}${!e.source ? "" : /^https?:/.test(e.source) ? ` <a class="sub" href="${esc(e.source)}" target="_blank" rel="noopener">出典</a>` : `<span class="sub">（${esc(e.source)}）</span>`}</li>`).join("") + `</ul>`;
   }
   // 相手
   const occupied = new Set(chains.find(ch => ch.ck === sel.ck).blocks.map(b => b.layer));

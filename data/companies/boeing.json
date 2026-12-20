@@ -1,0 +1,82 @@
+{
+  "id": "boeing",
+  "name": "ボーイング",
+  "country": "US",
+  "type": "システム・クラウド",
+  "status": "done",
+  "segments": [
+    {"id": "bca", "name": "民間航空機（Commercial Airplanes）", "standalone": true, "domains": ["aero"]},
+    {"id": "bds", "name": "防衛・宇宙（Defense, Space & Security）", "standalone": true, "domains": ["aero", "defense"]}
+  ],
+  "sources": ["https://boeing.mediaroom.com/news-releases-statements?item=131297", "https://newsroom.intel.com/intel-foundry/ramp-c-program-intel-18a-adds-strategic-defense-industrial-base-customers", "https://boeing.mediaroom.com/1997-07-31-Boeing-Completes-McDonnell-Douglas-Merger?asPDF=1", "https://boeing.mediaroom.com/2000-10-06-Boeing-Concludes-Acquisition-of-Hughes-Space-and-Communications-Businesses?asPDF=1", "https://investors.boeing.com/investors/news/press-release-details/2025/Boeing-Completes-Acquisition-of-Spirit-AeroSystems/default.aspx"],
+  "memo": ["1960年代のミニットマン II の IC は、TI が Autonetics（North American Aviation）から受注したもの（computerhistory.org）。ボーイングとの直接の取引は確認できず、接続にしていない", "サービス事業（Global Services）は、半導体との関わりが確認できないため載せていない", "要確認：年代ごとの付加価値の水準"],
+  "chains": {
+    "1960s": {
+      "bca": [
+        {"layer": "SYS", "label": "707・727・737", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4, "buys": ["T15"], "buys_from": "DEV", "kind": ["aircraft"]}
+      ],
+      "bds": [
+        {"layer": "SYS", "label": "ミニットマン・サターン V", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4, "buys": ["T15"], "buys_from": "DEV", "kind": ["rocket", "satellite", "defense"]}
+      ]
+    },
+    "1970s": {
+      "bca": [
+        {"layer": "SYS", "label": "737・747", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 5, "buys": ["T15"], "buys_from": "DEV", "kind": ["aircraft"]}
+      ],
+      "bds": [
+        {"layer": "SYS", "label": "ミサイル・宇宙機", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4, "buys": ["T15"], "buys_from": "DEV", "kind": ["rocket", "satellite", "defense"]}
+      ]
+    },
+    "1980s": {
+      "bca": [
+        {"layer": "SYS", "label": "757・767", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 5, "buys": ["T15"], "buys_from": "DEV", "kind": ["aircraft"]}
+      ],
+      "bds": [
+        {"layer": "SYS", "label": "宇宙機・防衛システム", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4, "buys": ["T15"], "buys_from": "DEV", "kind": ["rocket", "satellite", "defense"]}
+      ]
+    },
+    "1990s": {
+      "bca": [
+        {"layer": "SYS", "label": "777・737NG", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 5, "buys": ["T15"], "buys_from": "DEV", "kind": ["aircraft"]}
+      ],
+      "bds": [
+        {"layer": "SYS", "label": "防衛（McDonnell Douglas と合併）・宇宙", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4, "buys": ["T15"], "buys_from": "DEV", "kind": ["rocket", "satellite", "defense"]}
+      ]
+    },
+    "2000s": {
+      "bca": [
+        {"layer": "SYS", "label": "737NG・787 の開発", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4, "buys": ["T15"], "buys_from": "DEV", "kind": ["aircraft"]}
+      ],
+      "bds": [
+        {"layer": "SYS", "label": "戦闘機・衛星（旧ヒューズ）", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4, "buys": ["T15", "T16"], "buys_from": "DEV", "kind": ["rocket", "satellite", "defense"]}
+      ]
+    },
+    "2010s": {
+      "bca": [
+        {"layer": "SYS", "label": "787・737 MAX", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4, "buys": ["T15"], "buys_from": "DEV", "kind": ["aircraft"]}
+      ],
+      "bds": [
+        {"layer": "SYS", "label": "戦闘機・衛星・宇宙機", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 4, "buys": ["T15", "T16"], "buys_from": "DEV", "kind": ["rocket", "satellite", "defense"]}
+      ]
+    },
+    "2020s": {
+      "bca": [
+        {"layer": "SYS", "label": "737 MAX・787", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 3, "buys": ["T15"], "buys_from": "DEV", "kind": ["aircraft"]}
+      ],
+      "bds": [
+        {"layer": "DEV", "label": "航空宇宙・防衛向けチップの設計（Intel 18A）", "acts": "RD", "in": ["cap", "ip"], "out": ["semi"], "themes": ["T29"], "va": 2, "own_use": true},
+        {"layer": "SYS", "label": "戦闘機・衛星・宇宙機", "acts": "RDPSMQC", "in": ["semi"], "out": ["prod"], "themes": ["T23"], "va": 3, "buys": ["T15", "T16"], "buys_from": "DEV", "kind": ["rocket", "satellite", "defense"]}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1997, "segment": "bds", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "マクドネル・ダグラスと合併（防衛を厚くする）", "source": "https://boeing.mediaroom.com/1997-07-31-Boeing-Completes-McDonnell-Douglas-Merger?asPDF=1"},
+    {"year": 2000, "segment": "bds", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "ヒューズの衛星事業を取得", "source": "https://boeing.mediaroom.com/2000-10-06-Boeing-Concludes-Acquisition-of-Hughes-Space-and-Communications-Businesses?asPDF=1"},
+    {"year": 2005, "segment": "bca", "layer": "SYS", "move": "OUTSOURCE", "dir": 1, "title": "ウィチタ工場を売却し、胴体を外部（Spirit）から買う", "source": "https://en.wikipedia.org/wiki/Spirit_AeroSystems"},
+    {"year": 2023, "segment": "bds", "layer": "DEV", "move": "IN", "dir": 1, "title": "Intel と協業し、18A を航空宇宙向けに使う", "source": "https://boeing.mediaroom.com/news-releases-statements?item=131297"},
+    {"year": 2025, "segment": "bca", "layer": "SYS", "move": "INSOURCE", "dir": 1, "title": "Spirit AeroSystems を買い戻す", "source": "https://investors.boeing.com/investors/news/press-release-details/2025/Boeing-Completes-Acquisition-of-Spirit-AeroSystems/default.aspx"}
+  ],
+  "links": [
+    {"decade": "2020s", "from": "intel.fdy:MFG", "to": "boeing.bds:DEV", "flow": "cap", "note": "国防向け計画 RAMP-C で 18A を使う（試作段階）", "source": "https://newsroom.intel.com/intel-foundry/ramp-c-program-intel-18a-adds-strategic-defense-industrial-base-customers"}
+  ]
+}

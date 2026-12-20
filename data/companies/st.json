@@ -7,7 +7,7 @@
   "semi_tech_player": "STMicro",
   "segments": [
     {"id": "apms", "name": "Analog, Power & Discrete, MEMS and Sensors", "domains": ["car", "energy"]},
-    {"id": "mdrf", "name": "Microcontrollers, Digital ICs and RF", "domains": ["physical"]}
+    {"id": "mdrf", "name": "Microcontrollers, Digital ICs and RF", "domains": ["physical", "telecom"]}
   ],
   "sources": ["https://newsroom.st.com/all-news/browse", "https://investors.st.com/"],
   "chains": {

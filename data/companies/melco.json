@@ -7,9 +7,11 @@
   "semi_tech_player": "三菱電機",
   "segments": [
     {"id": "dev", "name": "電子デバイス（パワー半導体・光デバイス）", "domains": ["energy", "car"]},
-    {"id": "fa", "name": "インダストリー・モビリティ（FA・自動車機器）", "domains": ["physical"]}
+    {"id": "fa", "name": "インダストリー・モビリティ（FA・自動車機器）", "domains": ["physical"]},
+    {"id": "def", "name": "インフラ（防衛・宇宙システム）", "domains": ["aero", "defense"]}
   ],
-  "sources": ["https://www.mitsubishielectric.co.jp/ja/pr/", "https://www.mitsubishielectric.co.jp/ir/"],
+  "sources": ["https://www.mitsubishielectric.co.jp/ja/pr/", "https://www.mitsubishielectric.co.jp/ir/", "https://www.mitsubishielectric.co.jp/society/space/satellite/platform.html", "https://www.mitsubishielectric.co.jp/ja/pr/2026/1204_sd/", "https://www.mitsubishielectric.co.jp/ja/pr/pdf/2016/0927.pdf"],
+  "memo": ["GaN 増幅器はレーダー向けに外販している。自社の防衛・宇宙事業への社内供給は確認できていないので、接続にしていない"],
   "chains": {
     "1980s": {
       "dev": [
@@ -18,6 +20,9 @@
       ],
       "fa": [
         {"layer": "SYS", "label": "FA 機器・シーケンサ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 4, "kind": ["fa"]}
+      ],
+      "def": [
+        {"layer": "SYS", "label": "レーダー・人工衛星", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T16"], "va": 3, "buys": ["T15"], "buys_from": "DEV", "kind": ["satellite", "defense"]}
       ]
     },
     "1990s": {
@@ -27,6 +32,9 @@
       ],
       "fa": [
         {"layer": "SYS", "label": "FA 機器・サーボ", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 4, "kind": ["fa"]}
+      ],
+      "def": [
+        {"layer": "SYS", "label": "レーダー・人工衛星", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T16"], "va": 3, "buys": ["T15"], "buys_from": "DEV", "kind": ["satellite", "defense"]}
       ]
     },
     "2000s": {
@@ -36,30 +44,40 @@
       ],
       "fa": [
         {"layer": "SYS", "label": "FA 機器・自動車機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24"], "va": 4, "kind": ["fa"]}
+      ],
+      "def": [
+        {"layer": "SYS", "label": "標準衛星 DS2000・レーダー", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T16"], "va": 3, "buys": ["T15"], "buys_from": "DEV", "kind": ["satellite", "defense"]}
       ]
     },
     "2010s": {
       "dev": [
         {"layer": "MFG", "label": "パワー半導体ファブ（SiC）", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
-        {"layer": "DEV", "label": "IGBT・SiC パワーモジュール", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T20"], "va": 4}
+        {"layer": "DEV", "label": "IGBT・SiC パワーモジュール", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T20", "T16"], "va": 4}
       ],
       "fa": [
         {"layer": "SYS", "label": "FA・e-F@ctory", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T28"], "va": 4, "kind": ["fa"]}
+      ],
+      "def": [
+        {"layer": "SYS", "label": "衛星・レーダー・ミサイル", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T16"], "va": 4, "buys": ["T15"], "buys_from": "DEV", "kind": ["satellite", "defense"]}
       ]
     },
     "2020s": {
       "dev": [
         {"layer": "MFG", "label": "8 インチ SiC 新工場", "acts": "RPMQ", "in": ["mat", "tool", "svc"], "out": ["cap"], "themes": ["T04", "T17"], "va": 4, "mfg": "litho depo etch cmp impl dice bond pkg test yield"},
-        {"layer": "DEV", "label": "SiC・IGBT モジュール・光デバイス", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T20"], "va": 4, "sells": ["T17"]}
+        {"layer": "DEV", "label": "SiC・IGBT モジュール・光・高周波（GaN）", "acts": "RDPC", "in": ["cap"], "out": ["semi"], "themes": ["T17", "T20", "T16"], "va": 4, "sells": ["T17"]}
       ],
       "fa": [
         {"layer": "SYS", "label": "FA・自動車機器", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T24", "T28"], "va": 4, "kind": ["fa"]}
+      ],
+      "def": [
+        {"layer": "SYS", "label": "衛星・レーダー・ミサイル", "acts": "RDPMQC", "in": ["semi"], "out": ["prod"], "themes": ["T16"], "va": 4, "buys": ["T15"], "buys_from": "DEV", "kind": ["satellite", "defense"]}
       ]
     }
   },
   "events": [
     {"year": 2003, "segment": "dev", "layer": "DEV", "move": "OUTSOURCE", "dir": 1, "title": "マイコン・ロジックをルネサスへ移す"},
     {"year": 2003, "segment": "dev", "layer": "DEV", "move": "OUT", "dir": -1, "title": "DRAM をエルピーダへ譲渡"},
+    {"year": 2006, "segment": "def", "layer": "SYS", "move": "OUT", "dir": 1, "title": "標準衛星 DS2000 が国際入札でひまわり 7号に採用", "source": "https://www.mitsubishielectric.co.jp/society/space/satellite/platform.html"},
     {"year": 2023, "segment": "dev", "layer": "MFG", "move": "OUT", "dir": 1, "title": "8 インチ SiC の新工場を決定"}
   ],
   "links": [
