@@ -921,6 +921,53 @@ function scrollToKey(key) {
 }
 
 // ---------- 描画面の操作 ----------
+// マウスで空白を掴んで移動する。タッチはブラウザ標準のスクロールに任せる。
+{
+  const wrap = document.getElementById("wrap");
+  let pan = null, suppressClick = false;
+  const finish = () => {
+    if (!pan) return;
+    const id = pan.id;
+    pan = null;
+    wrap.classList.remove("panning");
+    if (wrap.hasPointerCapture(id)) wrap.releasePointerCapture(id);
+  };
+  wrap.addEventListener("pointerdown", e => {
+    if (pan) return;
+    suppressClick = false;
+    if (e.pointerType !== "mouse" || e.button !== 0 || !e.isPrimary) return;
+    // ブロック・前年代の影・操作ボタン・行ラベルでは開始しない。
+    if (!svg.contains(e.target) || e.target.closest(".blk, .ghost")) return;
+    const r = wrap.getBoundingClientRect();
+    if (e.clientY < r.top + HEADH || e.clientX < r.left + GUT) return;
+    pan = {id: e.pointerId, x: e.clientX, y: e.clientY,
+      left: wrap.scrollLeft, top: wrap.scrollTop, moved: false};
+  });
+  window.addEventListener("pointermove", e => {
+    if (!pan || e.pointerId !== pan.id) return;
+    if (!(e.buttons & 1)) { finish(); return; }
+    const dx = e.clientX - pan.x, dy = e.clientY - pan.y;
+    if (!pan.moved) {
+      if (Math.hypot(dx, dy) < 5) return; // 空白の通常クリックと区別する
+      pan.moved = suppressClick = true;
+      wrap.setPointerCapture(e.pointerId);
+      wrap.classList.add("panning");
+    }
+    e.preventDefault();
+    wrap.scrollLeft = pan.left - dx;
+    wrap.scrollTop = pan.top - dy;
+  });
+  ["pointerup", "pointercancel", "lostpointercapture"].forEach(type =>
+    window.addEventListener(type, e => { if (pan && e.pointerId === pan.id) finish(); }));
+  window.addEventListener("blur", finish);
+  // ドラッグ後に出る click で、選択やハイライトを解除しない。
+  wrap.addEventListener("click", e => {
+    if (!suppressClick) return;
+    suppressClick = false;
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
+}
 svg.addEventListener("click", e => {
   const g = e.target.closest(".blk");
   S.sel = g ? (S.sel === g.dataset.key ? null : g.dataset.key) : null;
