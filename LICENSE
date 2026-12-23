@@ -5,10 +5,18 @@ EPRVALCHNview（バリューチェーン・ブロックビューワー）
 ライセンス（CC BY-NC 4.0）で提供します。第三者の権利を含むものには適用しません。
 企業名・製品名は各社の商標です。出来事の解釈は資料に基づく試案です。
 
+プログラム（src/ の JavaScript・CSS・HTML テンプレート、tools/ と novelize/ の
+スクリプト、およびそれらから生成した docs/ の中のプログラム部分）は、このライセンスの
+対象に含めません。このファイルはプログラムの利用を許諾するものではありません。
+
 The original commentary, figures and data in this repository are licensed under
 the Creative Commons Attribution-NonCommercial 4.0 International License
 (CC BY-NC 4.0), excluding any third-party rights. Company and product names are
 trademarks of their respective owners.
+
+The program code (the JavaScript, CSS and HTML template in src/, the scripts in
+tools/ and novelize/, and the code parts of the files generated from them in
+docs/) is not covered by this license, and this file grants no license to use it.
 
 日本語の概要：https://creativecommons.org/licenses/by-nc/4.0/deed.ja
 Legal code: https://creativecommons.org/licenses/by-nc/4.0/legalcode
