@@ -785,26 +785,36 @@ document.getElementById("right").addEventListener("click", e => {
 });
 
 // 転換点そのものを識別し、同じブロックの異なる出来事も区別する。
-const novelizePage = e => NOVELIZE_MAP[JSON.stringify([e.company, e.year, e.segment, e.layer, e.title])] || "";
+const novelizeInfo = e => NOVELIZE_MAP[JSON.stringify([e.company, e.year, e.segment, e.layer, e.title])] || null;
+// URLには転換点IDを一つだけ記録。通常のブロック選択では古いIDを消す。
+function setEventURL(ref) {
+  const url = new URL(location.href);
+  if (ref) url.searchParams.set("event", ref);
+  else if (url.searchParams.has("event")) url.searchParams.delete("event");
+  else return;
+  if (url.href !== location.href) {
+    try { history.replaceState(history.state, "", url); } catch (e) { /* ローカル閲覧等でURL更新不可でも描画する */ }
+  }
+}
 // ---------- 下の帯：転換点 ----------
 function renderEvents(evs) {
   const el = document.getElementById("events");
   const list = evs.slice().sort((a, b) => a.year - b.year);
   el.innerHTML = `<button class="lab" data-launch="1" title="全年代の転換点を縦に並べて開く" aria-haspopup="dialog">産業の転換点 <span class="d">${S.decade}</span> ⧉</button>` + (list.length ? list.map(e =>
-    `<span class="ev" data-ev="${e.company}.${e.segment}:${e.layer}" data-novelize="${esc(novelizePage(e))}" title="${esc(e.note || e.title)}"><span class="y">${e.year}</span><span class="mv" style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span> ${esc(COMP[e.company].name)}：${esc(e.title)}</span>`).join("")
+    `<span class="ev" data-ev="${EVENTS.findIndex(x => x.e === e)}" title="${esc(e.note || e.title)}"><span class="y">${e.year}</span><span class="mv" style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span> ${esc(COMP[e.company].name)}：${esc(e.title)}</span>`).join("")
     : `<span class="hint">この年代の転換点はまだ入っていません。</span>`);
 }
 document.getElementById("events").addEventListener("click", e => {
   if (e.target.closest("[data-launch]")) { toggleLauncher(); return; }
   const ev = e.target.closest("[data-ev]");
-  if (ev) jumpTo(S.decade, ev.dataset.ev, ev.dataset.novelize);
+  if (ev) jumpToEvent(+ev.dataset.ev);
 });
 
 // 転換点へ移る：年代を切り替え、企業を表示に戻し、ブロックを選ぶ。
 // 5つの力を見ている間は、背後の描画面を移したうえで、移った先のブロックの5つの力へ切り替える（閉じるとそのブロックの位置にいる）。
 // 切り出し・撤退でその年代にブロックが残っていないときは、同じ事業の近い階層のブロックを選ぶ
 let novelizeSelection = null;
-function jumpTo(decade, key, chapter = "") {
+function jumpTo(decade, key, info = null) {
   const [ck, layer] = key.split(":");
   const inForces = !document.getElementById("forces").hidden;
   closeSheets();
@@ -813,7 +823,7 @@ function jumpTo(decade, key, chapter = "") {
   const dist = b => Math.abs(LAYERS.indexOf(b.layer) - LAYERS.indexOf(layer));
   const hit = ch && ch.blocks.slice().sort((a, b) => dist(a) - dist(b))[0];
   S.sel = hit ? hit.key : null; focusFresh = true;
-  novelizeSelection = hit && chapter ? {decade, key: hit.key, chapter} : null;
+  novelizeSelection = hit && info ? {decade, key: hit.key, ...info} : null;
   render(true);
   showDecade();
   if (hit) scrollToKey(hit.key);
@@ -822,7 +832,7 @@ function jumpTo(decade, key, chapter = "") {
 }
 
 // ---------- 転換点ランチャー（全年代を縦に並べた独立のポップアップ） ----------
-const EVENTS = DATA.events.map(e => ({e, key: `${e.company}.${e.segment}:${e.layer}`})).sort((a, b) => a.e.year - b.e.year);
+const EVENTS = DATA.events.map(e => ({e, key: `${e.company}.${e.segment}:${e.layer}`, info: novelizeInfo(e)})).sort((a, b) => a.e.year - b.e.year);
 let launched = null;   // 最後に押した項目 {i, decade, sel}
 const launcher = document.getElementById("launcher");
 function buildLauncher() {
@@ -861,16 +871,20 @@ document.getElementById("launcherClose").addEventListener("click", () => { launc
 document.getElementById("launcherList").addEventListener("click", e => {
   const b = e.target.closest("[data-li]");
   if (!b) return;
-  const i = +b.dataset.li, x = EVENTS[i];
-  jumpTo(x.e.decade, x.key, novelizePage(x.e));
+  jumpToEvent(+b.dataset.li);
+});
+function jumpToEvent(i) {
+  const x = EVENTS[i];
+  if (!x) return;
+  jumpTo(x.e.decade, x.key, x.info);
   launched = {i, decade: S.decade, sel: S.sel};
   markLauncher();
-});
+}
 (() => {   // 見出しをつかんで動かす
   const head = document.getElementById("launcherHead");
   let d = null;
   head.addEventListener("pointerdown", e => {
-    if (e.target.closest("button")) return;
+    if (e.target.closest("button,a")) return;
     const r = launcher.getBoundingClientRect();
     d = {x: e.clientX - r.left, y: e.clientY - r.top};
     head.setPointerCapture(e.pointerId);
@@ -928,10 +942,11 @@ let focusFresh = false;
 function renderFocus(sel, pos, nRows) {
   const btn = document.getElementById("focusBtn"), bar = document.getElementById("focusBar"), grp = document.getElementById("focusGroup");
   const novel = document.getElementById("focusNovelize");
-  if (!sel || !pos[sel.key]) { novelizeSelection = null; novel.hidden = true; grp.hidden = true; bar.hidden = true; return; }
+  if (!sel || !pos[sel.key]) { novelizeSelection = null; setEventURL(null); novel.hidden = true; grp.hidden = true; bar.hidden = true; return; }
   if (!novelizeSelection || novelizeSelection.decade !== S.decade || novelizeSelection.key !== sel.key) novelizeSelection = null;
+  setEventURL(novelizeSelection?.ref);
   novel.hidden = !novelizeSelection;
-  if (novelizeSelection) novel.href = "novelize/" + encodeURIComponent(novelizeSelection.chapter) + "/";
+  if (novelizeSelection) novel.href = "novelize/" + encodeURIComponent(novelizeSelection.chapter) + "/?event=" + encodeURIComponent(novelizeSelection.ref);
   const p = pos[sel.key];
   grp.hidden = false;
   grp.style.left = (p.x + p.w + 16) + "px";
@@ -1207,6 +1222,9 @@ document.getElementById("helpBody").innerHTML = legendHTML();
 MQ.addEventListener("change", () => { placeToggles(); render(); });
 placeToggles();
 
-render();
-showDecade();
+// URLの指定を保存済み状態より優先し、転換点タップと同じ経路で表示する。
+const initialRef = new URLSearchParams(location.search).get("event");
+const initialEvent = initialRef ? EVENTS.findIndex(x => x.info?.ref === initialRef) : -1;
+if (initialEvent >= 0) jumpToEvent(initialEvent);
+else { render(); showDecade(); }
 })();
