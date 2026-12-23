@@ -16,18 +16,25 @@ LINK = re.compile(r'\[([^\]]+)\]\((https://[^\s)]+)\)')
 def key(event):
     return json.dumps([event[k] for k in FIELDS], ensure_ascii=False, separators=(',', ':'))
 
+def event_ref(event):
+    return f"E{event['index']:03d}"
+
 def mapping(data):
     current = {key(e) for e in data['events']}
     covered = set()
     result = {}
+    refs = set()
     for c in CHAPTERS:
         for e in c['events']:
             k = key(e)
             if k in covered: raise ValueError(f'重複: {e}')
             covered.add(k)
+            ref = event_ref(e)
+            if ref in refs: raise ValueError(f"転換点IDの重複: {ref}")
+            refs.add(ref)
             if k not in current: raise ValueError(f'転換点の変更を確認してください: {e}')
             if (HERE / 'manuscripts' / (c['id'] + '.md')).exists():
-                result[k] = c['id']
+                result[k] = {'chapter': c['id'], 'ref': ref}
     return result
 
 def esc(s):
@@ -40,24 +47,37 @@ def inline(s):
         i = m.end()
     return ''.join(out) + esc(s[i:])
 
-def page(title, css, depth, body):
+def page(title, css, depth, body, event_refs=()):
+    back = depth + "../" + ("?event=" + event_refs[0] if event_refs else "")
+    # 本編から特定の転換点を経由した場合だけ、その頁内の対応IDに戻す。
+    script = "" if not event_refs else '''<script>
+const back = document.querySelector(".back");
+const ref = new URLSearchParams(location.search).get("event");
+if (back.dataset.eventRefs.split(" ").includes(ref)) {
+  const url = new URL(back.href);
+  url.searchParams.set("event", ref);
+  back.href = url.href;
+}
+</script>'''
     return f'''<!doctype html>
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>{esc(title)} — {SERIES}</title><link rel="stylesheet" href="{css}"></head>
-<body><header class="masthead"><a class="series" href="{depth}contents.html">{SERIES}</a><a class="back" href="{depth}../">本編に戻る</a></header>
+<body><header class="masthead"><a class="series" href="{depth}contents.html">{SERIES}</a><a class="back" href="{esc(back)}" data-event-refs="{esc(" ".join(event_refs))}">本編に戻る</a></header>
 {body}
+{script}
 </body></html>
 '''
 
 def read(c):
     path = HERE / 'manuscripts' / (c['id'] + '.md')
     if not path.exists(): return None
-    title, *paras = path.read_text().strip().split('\n\n')
+    body, _, sources = path.read_text().strip().partition("\n## 参考資料\n")
+    title, *paras = body.strip().split('\n\n')
     assert title == '# ' + c['title'], path
     assert paras, path
-    return paras
+    return paras, [line[2:] for line in sources.splitlines() if line.startswith("- ")]
 
 def main():
     data = json.loads((ROOT / 'data/vc_data.json').read_text())
@@ -71,7 +91,7 @@ def main():
     def page_link(i, label):
         if 0 <= i < len(written): return f'<a class="page-link" href="../{written[i][0]["id"]}/">{label}</a>'
         return f'<button class="page-link" disabled>{label}</button>'
-    for i,(c,paras) in enumerate(written):
+    for i,(c,(paras,refs)) in enumerate(written):
         years = [e['year'] for e in c['events']]
         span = str(min(years)) if min(years)==max(years) else f'{min(years)}–{max(years)}'
         toc.append(f'<li><a href="{c["id"]}/">{esc(c["title"])}</a><small>{span}年 · {len(years)}件の転換点</small></li>')
@@ -84,16 +104,18 @@ def main():
                 label = f'{esc(label)}　<a href="{esc(source)}" target="_blank" rel="noopener noreferrer">資料</a>'
             else:
                 label = esc(label) + (f'（{esc(source)}）' if source else '')
-            sources.append(f'<li>{label}</li>')
+            sources.append(f'<li>{label}　<a href="../../?event={event_ref(e)}">本編で見る</a></li>')
+        references = "".join(f"<li>{inline(ref)}</li>" for ref in refs)
         body = f'''<main><header><div class="chapter">第{i+1}頁　{span}年</div><h1>{esc(c['title'])}</h1></header><hr>
 <article>{article}</article>
 <nav class="pages" aria-label="ページ移動">{page_link(i-1,'‹ 前の頁')}<a class="page-count" href="../contents.html">{i+1} / {len(written)}</a>{page_link(i+1,'次の頁 ›')}</nav>
 <details><summary>本編の対応する転換点（{len(years)}件）</summary>
 <p>本編に収録された出来事をもとに再構成した読み物です。実際に現地で取材した記録ではありません。本文のリンクは関連するWikipediaの項目です。</p><ul>{''.join(sources)}</ul></details>
+<details><summary>この頁の参考資料</summary><ul>{references}</ul></details>
 <footer class="reader-copy">© 2026 福田徹 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja" target="_blank" rel="license noopener noreferrer">CC BY-NC 4.0</a></footer></main>'''
         dest = DEST / c['id']
         dest.mkdir(exist_ok=True)
-        (dest / 'index.html').write_text(page(c['title'],'../style.css','../',body))
+        (dest / 'index.html').write_text(page(c['title'],'../style.css','../',body, [event_ref(e) for e in c['events']]))
     body = f'<main><h1>目次</h1><p class="chapter">全{len(written)}頁 · {len(mapped)}件の転換点</p><ol class="contents">{"".join(toc)}</ol></main>'
     (DEST/'contents.html').write_text(page('目次','style.css','',body))
     if written:
