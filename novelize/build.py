@@ -63,6 +63,8 @@ if (back.dataset.eventRefs.split(" ").includes(ref)) {
 <html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
+<link rel="icon" type="image/png" sizes="32x32" href="{depth}../assets/favicon-32.png">
+<link rel="apple-touch-icon" href="{depth}../assets/apple-touch-icon.png">
 <title>{esc(title)} — {SERIES}</title><link rel="stylesheet" href="{css}"></head>
 <body><header class="masthead"><a class="series" href="{depth}contents.html">{SERIES}</a><a class="back" href="{esc(back)}" data-event-refs="{esc(" ".join(event_refs))}">本編に戻る</a></header>
 {body}
@@ -117,9 +119,10 @@ def main():
         dest.mkdir(exist_ok=True)
         (dest / 'index.html').write_text(page(c['title'],'../style.css','../',body, [event_ref(e) for e in c['events']]))
     body = f'<main><h1>目次</h1><p class="chapter">全{len(written)}頁 · {len(mapped)}件の転換点</p><ol class="contents">{"".join(toc)}</ol></main>'
-    (DEST/'contents.html').write_text(page('目次','style.css','',body))
-    if written:
-        (DEST/'index.html').write_text(page(SERIES,'style.css','',f'<main><h1>{SERIES}</h1><p><a class="page-link" href="{written[0][0]["id"]}/">第一頁から読む</a></p><p><a href="contents.html">目次から選ぶ</a></p></main>'))
+    # 入口を目次に統合する。従来の contents.html も既存リンク用に維持。
+    contents = page('目次','style.css','',body)
+    (DEST/'contents.html').write_text(contents)
+    (DEST/'index.html').write_text(contents)
     print(f'執筆済み {len(written)}/{len(CHAPTERS)}頁、{len(mapped)}/{len(data["events"])}件 ({len(mapped)/len(data["events"]):.1%})')
 
 if __name__ == '__main__':
