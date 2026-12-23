@@ -8,6 +8,7 @@
 外部ライブラリは使わない。
 """
 import json
+import runpy
 import shutil
 import sys
 from pathlib import Path
@@ -145,11 +146,13 @@ def main():
         print("検査 OK：" + summary)
         return
     vcdata.ASSEMBLED.write_text(json.dumps(d, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    reader = runpy.run_path(str(ROOT / "novelize/build.py"))
+    novelize_map = reader["mapping"](d)
     tpl = (ROOT / "src/template.html").read_text(encoding="utf-8")
     html = (
         tpl.replace("/*__CSS__*/", (ROOT / "src/style.css").read_text(encoding="utf-8"))
         .replace("/*__DATA__*/", "const DATA = " + json.dumps(d, ensure_ascii=False) + ";")
-        .replace("/*__JS__*/", (ROOT / "src/app.js").read_text(encoding="utf-8"))
+        .replace("/*__JS__*/", "const NOVELIZE_MAP = " + json.dumps(novelize_map, ensure_ascii=False) + ";\n" + (ROOT / "src/app.js").read_text(encoding="utf-8"))
     )
     out = ROOT / "docs"
     out.mkdir(exist_ok=True)

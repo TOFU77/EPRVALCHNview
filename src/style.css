@@ -339,3 +339,14 @@ button{font:inherit;color:inherit}
 @media (max-width:760px){.launcher{left:4vw;width:92vw;bottom:44px;height:38vh}}
 
 .ownuse{border-left:3px solid var(--sand);padding:3px 8px;margin:8px 0}
+
+/* ノベライズへの控えめな補助リンク */
+.novelize-link{align-self:center;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap;background:var(--surface-2);border:1px solid var(--line);color:var(--text-secondary);border-radius:6px;padding:3px 9px;font-size:11px;font-weight:500;text-decoration:none;line-height:1.4;cursor:pointer}
+.novelize-link:hover,.novelize-link:focus-visible{border-color:var(--teal);color:var(--text-primary)}
+.novelize-link[hidden]{display:none}
+.focus-novelize{align-self:center;border-radius:12px}
+.focusgroup:focus-within{opacity:1 !important;animation:none}
+.launcher-tools{flex:none;padding:5px 12px;border-bottom:1px solid var(--line)}
+.legend-copy{margin-top:18px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;color:var(--text-secondary)}
+.legend-copy a,.mascot .license-link{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.mascot .license-link:hover{transform:none;color:var(--text-primary)}

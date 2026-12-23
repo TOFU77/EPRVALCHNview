@@ -1,0 +1,38 @@
+:root {
+  background:#141919; color:#c5c3b9; color-scheme:dark;
+  font-family:"Yu Gothic","游ゴシック",YuGothic,"Hiragino Kaku Gothic ProN","Noto Sans CJK JP",system-ui,sans-serif;
+  font-size:100%; -webkit-text-size-adjust:100%;
+}
+* { box-sizing:border-box; }
+body { margin:0; }
+a { color:#a9ccc0; text-underline-offset:.24em; }
+a:focus-visible, summary:focus-visible { outline:2px solid #b0d1c5; outline-offset:4px; }
+.masthead { max-width:760px; margin:auto; padding:18px clamp(20px,5vw,48px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; font-size:.82rem; }
+.series { color:#c3d2cc; text-decoration:none; letter-spacing:.12em; }
+.back,.page-link { border:1px solid #65746e; border-radius:5px; text-decoration:none; padding:10px 13px; min-height:44px; color:#c5d8ce; background:transparent; font:inherit; display:inline-flex; align-items:center; justify-content:center; }
+main { max-width:760px; margin:0 auto 36px; padding:clamp(32px,7vw,70px) clamp(22px,8vw,86px); background:#202727; border-top:2px solid #86a397; }
+.chapter { color:#a9bbb3; font-size:.86rem; letter-spacing:.1em; }
+h1 { font-weight:600; font-size:clamp(1.65rem,5.3vw,2.3rem); letter-spacing:.045em; margin:1.05em 0 .65em; line-height:1.55; }
+hr { border:0; border-top:1px solid #52615a; margin:30px 0 38px; }
+article { font-size:clamp(.98rem,2.4vw,1.1rem); font-weight:500; line-height:2.12; letter-spacing:.025em; overflow-wrap:break-word; }
+article p { margin:0 0 1.36em; text-indent:1em; }
+article p:first-of-type { text-indent:0; }
+article a { color:#a9c5b8; text-decoration-color:#76998a; text-decoration-thickness:1px; }
+.ending { text-align:center; color:#91a89b; padding:16px 0 26px; }
+.pages { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:8px; border-top:1px solid #52615a; padding:24px 0 26px; font-size:.85rem; }
+.pages > :first-child { justify-self:start; }
+.pages > :last-child { justify-self:end; }
+.page-link:disabled { color:#7f8d86; border-color:#46514d; }
+.page-count { color:#a9bbb3; text-decoration:none; padding:12px 6px; }
+details { font-size:.82rem; color:#b1bdb7; line-height:1.8; border-top:1px solid #43524b; padding-top:16px; }
+summary { cursor:pointer; }
+details ul { padding-left:1.3em; }
+details li { margin:.5em 0; }
+.contents { list-style:none; margin:25px 0 0; padding:0; }
+.contents li { border-top:1px solid #43524b; padding:16px 0; display:grid; gap:5px; }
+.contents li a { font-weight:600; }
+.contents small,.unwritten { color:#95a39b; }
+@media(max-width:760px) { main { margin-bottom:0; padding-inline:clamp(18px,5.6vw,40px); } }
+@media print { :root, main { color:#222; background:white; } main { max-width:none; margin:0; padding:0; border:0; } .masthead,.pages { display:none; } a,article a {color:#222;} }
+.reader-copy { margin-top:24px; font-size:.75rem; color:#9ca9a2; }
+.reader-copy a {color:inherit;}
