@@ -17,6 +17,8 @@ python tools/new_company.py --list-semitech   # semi-tech のプレイヤーの�
 
 `docs/index.html` をブラウザで開きます（ファイルを直接開いても動きます）。外部ライブラリは使いません。
 
+独立の読み物：[企業と半導体産業の通史](https://tofu77.github.io/EPRVALCHNview/novelize/)（転換点204件・全44頁）。転換点ランチャーと転換点から移ったブロックの補助ボタンから別タブで開けます。原稿と章の対応は [novelize/README.md](novelize/README.md)。
+
 ## 画面
 
 | 場所 | できること |
@@ -53,5 +55,6 @@ docs/                 公開用（GitHub Pages を想定）
 
 ---
 
-© 2026 福田徹  
+© 2026 福田徹 · [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/deed.ja)
+オリジナルの解説・図表・データに適用（第三者の権利を除く）。
 企業名・製品名は各社の商標です。

@@ -1,0 +1,1898 @@
+[
+  {
+    "id": "E001",
+    "title": "IBM System/360・信越化学・東京応化工業",
+    "events": [
+      {
+        "index": 1,
+        "company": "ibm",
+        "year": 1964,
+        "segment": "infra",
+        "layer": "SYS",
+        "title": "System/360 で部品から全層を内製"
+      },
+      {
+        "index": 2,
+        "company": "shinetsu",
+        "year": 1967,
+        "segment": "mat",
+        "layer": "MAT",
+        "title": "シリコンウェハ事業を立ち上げ"
+      },
+      {
+        "index": 3,
+        "company": "tok",
+        "year": 1968,
+        "segment": "mat",
+        "layer": "MAT",
+        "title": "半導体用フォトレジストに参入"
+      }
+    ]
+  },
+  {
+    "id": "E004",
+    "title": "Intel 1103・4004・TIの電卓とDSP",
+    "events": [
+      {
+        "index": 4,
+        "company": "intel",
+        "year": 1970,
+        "segment": "mem",
+        "layer": "DEV",
+        "title": "1103 DRAM を発売"
+      },
+      {
+        "index": 5,
+        "company": "intel",
+        "year": 1971,
+        "segment": "ccg",
+        "layer": "DEV",
+        "title": "4004 マイクロプロセッサ"
+      },
+      {
+        "index": 6,
+        "company": "ti",
+        "year": 1972,
+        "segment": "calc",
+        "layer": "SYS",
+        "title": "電卓を自社で売る（チップから完成品へ）"
+      },
+      {
+        "index": 12,
+        "company": "ti",
+        "year": 1982,
+        "segment": "semi",
+        "layer": "DEV",
+        "title": "DSP（TMS320）を発売"
+      }
+    ]
+  },
+  {
+    "id": "E007",
+    "title": "ファナック・MOTOMAN",
+    "events": [
+      {
+        "index": 7,
+        "company": "fanuc",
+        "year": 1972,
+        "segment": "fa",
+        "layer": "SYS",
+        "title": "富士通から独立"
+      },
+      {
+        "index": 8,
+        "company": "fujitsu",
+        "year": 1972,
+        "segment": "sys",
+        "layer": "SYS",
+        "title": "NC 部門をファナックとして分離"
+      },
+      {
+        "index": 9,
+        "company": "yaskawa",
+        "year": 1977,
+        "segment": "mc",
+        "layer": "SYS",
+        "title": "全電気式の産業用ロボット MOTOMAN"
+      }
+    ]
+  },
+  {
+    "id": "E010",
+    "title": "IBM PC・MS-DOS・Macintosh",
+    "events": [
+      {
+        "index": 10,
+        "company": "ibm",
+        "year": 1981,
+        "segment": "pc",
+        "layer": "SYS",
+        "title": "IBM PC：CPU と OS を外部調達"
+      },
+      {
+        "index": 11,
+        "company": "microsoft",
+        "year": 1981,
+        "segment": "win",
+        "layer": "SVC",
+        "title": "IBM PC に MS-DOS を供給（権利は手元に残す）"
+      },
+      {
+        "index": 13,
+        "company": "amd",
+        "year": 1982,
+        "segment": "cpu",
+        "layer": "DEV",
+        "title": "Intel と x86 のセカンドソース契約"
+      },
+      {
+        "index": 14,
+        "company": "hp",
+        "year": 1982,
+        "segment": "ps",
+        "layer": "SYS",
+        "title": "Compaq が IBM 互換機を発売（BIOS を独自に再実装）"
+      },
+      {
+        "index": 19,
+        "company": "apple",
+        "year": 1984,
+        "segment": "mac",
+        "layer": "SYS",
+        "title": "Macintosh を発売"
+      },
+      {
+        "index": 20,
+        "company": "dell",
+        "year": 1984,
+        "segment": "csg",
+        "layer": "SYS",
+        "title": "大学寮で PC の直販を始める"
+      },
+      {
+        "index": 25,
+        "company": "intel",
+        "year": 1986,
+        "segment": "ccg",
+        "layer": "DEV",
+        "title": "80386 をセカンドソースなしで供給"
+      }
+    ]
+  },
+  {
+    "id": "E015",
+    "title": "64K DRAM・NANDフラッシュ",
+    "events": [
+      {
+        "index": 15,
+        "company": "samsung",
+        "year": 1983,
+        "segment": "mem",
+        "layer": "DEV",
+        "title": "64K DRAM で参入"
+      },
+      {
+        "index": 22,
+        "company": "intel",
+        "year": 1985,
+        "segment": "mem",
+        "layer": "DEV",
+        "title": "DRAM から撤退"
+      },
+      {
+        "index": 23,
+        "company": "nec",
+        "year": 1985,
+        "segment": "dram",
+        "layer": "DEV",
+        "title": "DRAM 世界首位"
+      },
+      {
+        "index": 24,
+        "company": "advantest",
+        "year": 1985,
+        "segment": "ats",
+        "layer": "MFG",
+        "title": "タケダ理研からアドバンテストへ（メモリテスタで伸長）"
+      },
+      {
+        "index": 27,
+        "company": "toshiba",
+        "year": 1987,
+        "segment": "mem",
+        "layer": "DEV",
+        "title": "NAND フラッシュを発表"
+      }
+    ]
+  },
+  {
+    "id": "E016",
+    "title": "ファミコン・電子体温計・PlayStation",
+    "events": [
+      {
+        "index": 16,
+        "company": "nintendo",
+        "year": 1983,
+        "segment": "game",
+        "layer": "SYS",
+        "title": "ファミコンを発売"
+      },
+      {
+        "index": 17,
+        "company": "terumo",
+        "year": 1983,
+        "segment": "med",
+        "layer": "SYS",
+        "title": "電子体温計を発売"
+      },
+      {
+        "index": 36,
+        "company": "sony",
+        "year": 1994,
+        "segment": "gns",
+        "layer": "SYS",
+        "title": "PlayStation で参入"
+      }
+    ]
+  },
+  {
+    "id": "E018",
+    "title": "ASML・東京エレクトロン・TSMC・ST",
+    "events": [
+      {
+        "index": 18,
+        "company": "asml",
+        "year": 1984,
+        "segment": "sys",
+        "layer": "MFG",
+        "title": "モジュールを外部調達する統合者として創業"
+      },
+      {
+        "index": 21,
+        "company": "tel",
+        "year": 1985,
+        "segment": "spe",
+        "layer": "MFG",
+        "title": "販売代理から自社開発・製造へ"
+      },
+      {
+        "index": 26,
+        "company": "tsmc",
+        "year": 1987,
+        "segment": "fdy",
+        "layer": "MFG",
+        "title": "純粋ファウンドリとして設立"
+      },
+      {
+        "index": 28,
+        "company": "st",
+        "year": 1987,
+        "segment": "apms",
+        "layer": "DEV",
+        "title": "SGS と Thomson の半導体部門が合併"
+      }
+    ]
+  },
+  {
+    "id": "E029",
+    "title": "広瀬工場・プリウス・インサイト",
+    "events": [
+      {
+        "index": 29,
+        "company": "toyota",
+        "year": 1989,
+        "segment": "auto",
+        "layer": "MFG",
+        "title": "広瀬工場で車載半導体の内製を始める"
+      },
+      {
+        "index": 41,
+        "company": "toyota",
+        "year": 1997,
+        "segment": "auto",
+        "layer": "DEV",
+        "title": "プリウス：HV 用パワー半導体を自社開発"
+      },
+      {
+        "index": 48,
+        "company": "honda",
+        "year": 1999,
+        "segment": "auto",
+        "layer": "SYS",
+        "title": "インサイト：ハイブリッド車を自社開発"
+      }
+    ]
+  },
+  {
+    "id": "E030",
+    "title": "Arm・メガチップス・Qualcomm",
+    "events": [
+      {
+        "index": 30,
+        "company": "arm",
+        "year": 1990,
+        "segment": "lic",
+        "layer": "DEV",
+        "title": "IP ライセンス事業として独立"
+      },
+      {
+        "index": 31,
+        "company": "apple",
+        "year": 1990,
+        "segment": "newton",
+        "layer": "SYS",
+        "title": "Acorn・VLSI と Arm を共同設立（Newton 向け）"
+      },
+      {
+        "index": 32,
+        "company": "megachips",
+        "year": 1990,
+        "segment": "asic",
+        "layer": "DEV",
+        "title": "ファブレスの ASIC 会社として設立"
+      },
+      {
+        "index": 47,
+        "company": "qualcomm",
+        "year": 1999,
+        "segment": "qct",
+        "layer": "DEV",
+        "title": "端末・基地局事業を売り、チップとライセンスに絞る"
+      }
+    ]
+  },
+  {
+    "id": "E033",
+    "title": "Intel Inside・Windows 95・Dell",
+    "events": [
+      {
+        "index": 33,
+        "company": "intel",
+        "year": 1991,
+        "segment": "ccg",
+        "layer": "DEV",
+        "title": "Intel Inside"
+      },
+      {
+        "index": 35,
+        "company": "ibm",
+        "year": 1993,
+        "segment": "infra",
+        "layer": "SVC",
+        "title": "ガースナー改革でサービス中心へ"
+      },
+      {
+        "index": 37,
+        "company": "hp",
+        "year": 1994,
+        "segment": "ps",
+        "layer": "SYS",
+        "title": "Compaq が PC 出荷で世界首位に"
+      },
+      {
+        "index": 38,
+        "company": "microsoft",
+        "year": 1995,
+        "segment": "win",
+        "layer": "SVC",
+        "title": "Windows 95"
+      },
+      {
+        "index": 39,
+        "company": "dell",
+        "year": 1996,
+        "segment": "csg",
+        "layer": "SYS",
+        "title": "Web 直販の BTO で在庫を減らす"
+      }
+    ]
+  },
+  {
+    "id": "E034",
+    "title": "DRAM・Micron・エルピーダ",
+    "events": [
+      {
+        "index": 34,
+        "company": "samsung",
+        "year": 1992,
+        "segment": "mem",
+        "layer": "DEV",
+        "title": "DRAM 世界首位に"
+      },
+      {
+        "index": 43,
+        "company": "ti",
+        "year": 1998,
+        "segment": "semi",
+        "layer": "DEV",
+        "title": "DRAM 事業を Micron に売却"
+      },
+      {
+        "index": 44,
+        "company": "micron",
+        "year": 1998,
+        "segment": "mem",
+        "layer": "MFG",
+        "title": "TI の DRAM 事業を取得"
+      },
+      {
+        "index": 45,
+        "company": "nec",
+        "year": 1999,
+        "segment": "dram",
+        "layer": "DEV",
+        "title": "DRAM を日立との合弁（エルピーダ）へ切り出す"
+      },
+      {
+        "index": 46,
+        "company": "skhynix",
+        "year": 1999,
+        "segment": "dram",
+        "layer": "MFG",
+        "title": "LG 半導体を統合"
+      }
+    ]
+  },
+  {
+    "id": "E040",
+    "title": "Boeing・DS2000・H-IIA",
+    "events": [
+      {
+        "index": 40,
+        "company": "boeing",
+        "year": 1997,
+        "segment": "bds",
+        "layer": "SYS",
+        "title": "マクドネル・ダグラスと合併（防衛を厚くする）"
+      },
+      {
+        "index": 53,
+        "company": "boeing",
+        "year": 2000,
+        "segment": "bds",
+        "layer": "SYS",
+        "title": "ヒューズの衛星事業を取得"
+      },
+      {
+        "index": 67,
+        "company": "boeing",
+        "year": 2005,
+        "segment": "bca",
+        "layer": "SYS",
+        "title": "ウィチタ工場を売却し、胴体を外部（Spirit）から買う"
+      },
+      {
+        "index": 76,
+        "company": "melco",
+        "year": 2006,
+        "segment": "def",
+        "layer": "SYS",
+        "title": "標準衛星 DS2000 が国際入札でひまわり 7号に採用"
+      },
+      {
+        "index": 82,
+        "company": "mhi",
+        "year": 2007,
+        "segment": "ads",
+        "layer": "SYS",
+        "title": "H-IIA の打上げ輸送サービスを民間として担う"
+      }
+    ]
+  },
+  {
+    "id": "E042",
+    "title": "信越化学・SUMCO・日立ハイテク・富士フイルム",
+    "events": [
+      {
+        "index": 42,
+        "company": "shinetsu",
+        "year": 1998,
+        "segment": "mat",
+        "layer": "MAT",
+        "title": "KrF フォトレジストに参入"
+      },
+      {
+        "index": 52,
+        "company": "sumco",
+        "year": 1999,
+        "segment": "si",
+        "layer": "MAT",
+        "title": "住友金属と三菱マテリアルがウェハ事業を統合"
+      },
+      {
+        "index": 56,
+        "company": "hitachihigh",
+        "year": 2001,
+        "segment": "nano",
+        "layer": "MFG",
+        "title": "日立製作所の計測・半導体装置部門と日製産業が統合し発足"
+      },
+      {
+        "index": 63,
+        "company": "fujifilm",
+        "year": 2004,
+        "segment": "mat",
+        "layer": "MAT",
+        "title": "Arch Chemicals の電子材料事業を取得"
+      },
+      {
+        "index": 78,
+        "company": "sumco",
+        "year": 2006,
+        "segment": "si",
+        "layer": "MAT",
+        "title": "コマツ電子金属を取得（SUMCO TECHXIV）"
+      }
+    ]
+  },
+  {
+    "id": "E049",
+    "title": "Infineon・onsemi・ルネサス・Qimonda",
+    "events": [
+      {
+        "index": 49,
+        "company": "infineon",
+        "year": 1999,
+        "segment": "atv",
+        "layer": "DEV",
+        "title": "Siemens から半導体部門として分社"
+      },
+      {
+        "index": 51,
+        "company": "onsemi",
+        "year": 1999,
+        "segment": "psg",
+        "layer": "DEV",
+        "title": "Motorola の標準品部門から独立"
+      },
+      {
+        "index": 58,
+        "company": "melco",
+        "year": 2003,
+        "segment": "dev",
+        "layer": "DEV",
+        "title": "マイコン・ロジックをルネサスへ移す"
+      },
+      {
+        "index": 59,
+        "company": "melco",
+        "year": 2003,
+        "segment": "dev",
+        "layer": "DEV",
+        "title": "DRAM をエルピーダへ譲渡"
+      },
+      {
+        "index": 60,
+        "company": "renesas",
+        "year": 2003,
+        "segment": "auto",
+        "layer": "DEV",
+        "title": "日立と三菱の半導体（マイコン・ロジック）を統合して発足"
+      },
+      {
+        "index": 75,
+        "company": "infineon",
+        "year": 2006,
+        "segment": "atv",
+        "layer": "DEV",
+        "title": "メモリを Qimonda として分離"
+      }
+    ]
+  },
+  {
+    "id": "E050",
+    "title": "NTTコミュニケーションズ・SoftBank・iPhone",
+    "events": [
+      {
+        "index": 50,
+        "company": "nttdb",
+        "year": 1999,
+        "segment": "ict",
+        "layer": "SVC",
+        "title": "NTT 再編で NTT コミュニケーションズとして発足"
+      },
+      {
+        "index": 77,
+        "company": "softbank",
+        "year": 2006,
+        "segment": "tel",
+        "layer": "SVC",
+        "title": "ボーダフォン日本法人を買収（モバイル網）"
+      },
+      {
+        "index": 89,
+        "company": "softbank",
+        "year": 2008,
+        "segment": "tel",
+        "layer": "SVC",
+        "title": "iPhone を国内で発売"
+      }
+    ]
+  },
+  {
+    "id": "E054",
+    "title": "Cell・Xbox・PlayStation",
+    "events": [
+      {
+        "index": 54,
+        "company": "sony",
+        "year": 2001,
+        "segment": "gns",
+        "layer": "MFG",
+        "title": "Cell を東芝・IBM と開発し、製造まで持つ"
+      },
+      {
+        "index": 55,
+        "company": "microsoft",
+        "year": 2001,
+        "segment": "pc",
+        "layer": "SYS",
+        "title": "Xbox でハードを自社に"
+      },
+      {
+        "index": 70,
+        "company": "sony",
+        "year": 2006,
+        "segment": "gns",
+        "layer": "SYS",
+        "title": "PS3 の GPU は NVIDIA（RSX）"
+      },
+      {
+        "index": 84,
+        "company": "sony",
+        "year": 2008,
+        "segment": "gns",
+        "layer": "MFG",
+        "title": "長崎の Cell ラインを東芝へ譲渡"
+      },
+      {
+        "index": 86,
+        "company": "toshiba",
+        "year": 2008,
+        "segment": "lsi",
+        "layer": "MFG",
+        "title": "ソニーの長崎 Cell ラインを取得"
+      },
+      {
+        "index": 106,
+        "company": "sony",
+        "year": 2013,
+        "segment": "gns",
+        "layer": "SYS",
+        "title": "PS4 は AMD のセミカスタム APU に"
+      },
+      {
+        "index": 108,
+        "company": "amd",
+        "year": 2013,
+        "segment": "semi",
+        "layer": "DEV",
+        "title": "PS4・Xbox One にセミカスタム APU"
+      }
+    ]
+  },
+  {
+    "id": "E057",
+    "title": "HP・Lenovo・Mac・Dell",
+    "events": [
+      {
+        "index": 57,
+        "company": "hp",
+        "year": 2002,
+        "segment": "ps",
+        "layer": "SYS",
+        "title": "HP が Compaq を合併"
+      },
+      {
+        "index": 65,
+        "company": "ibm",
+        "year": 2005,
+        "segment": "pc",
+        "layer": "SYS",
+        "title": "PC 事業を Lenovo に売却"
+      },
+      {
+        "index": 66,
+        "company": "lenovo",
+        "year": 2005,
+        "segment": "idg",
+        "layer": "SYS",
+        "title": "IBM の PC 事業を取得"
+      },
+      {
+        "index": 72,
+        "company": "apple",
+        "year": 2006,
+        "segment": "mac",
+        "layer": "SYS",
+        "title": "Mac の CPU を Intel へ移行"
+      },
+      {
+        "index": 87,
+        "company": "dell",
+        "year": 2008,
+        "segment": "csg",
+        "layer": "SYS",
+        "title": "PC の組立を ODM へ（自社工場を売却）"
+      }
+    ]
+  },
+  {
+    "id": "E061",
+    "title": "GaN基板・SiCrystal・ユーディナデバイス",
+    "events": [
+      {
+        "index": 61,
+        "company": "sei",
+        "year": 2003,
+        "segment": "cs",
+        "layer": "MAT",
+        "title": "GaN 基板の量産を始める"
+      },
+      {
+        "index": 91,
+        "company": "rohm",
+        "year": 2009,
+        "segment": "sc",
+        "layer": "MAT",
+        "title": "SiCrystal を買収（SiC 基板を内製）"
+      },
+      {
+        "index": 92,
+        "company": "sei",
+        "year": 2009,
+        "segment": "cs",
+        "layer": "DEV",
+        "title": "ユーディナデバイス（富士通と合弁）を完全子会社化"
+      }
+    ]
+  },
+  {
+    "id": "E062",
+    "title": "CMOSイメージセンサ・Aptina・OmniVision",
+    "events": [
+      {
+        "index": 62,
+        "company": "sony",
+        "year": 2004,
+        "segment": "is",
+        "layer": "DEV",
+        "title": "CCD から CMOS へ軸足を移す"
+      },
+      {
+        "index": 101,
+        "company": "sony",
+        "year": 2012,
+        "segment": "is",
+        "layer": "DEV",
+        "title": "積層型 CMOS センサ"
+      },
+      {
+        "index": 114,
+        "company": "onsemi",
+        "year": 2014,
+        "segment": "isg",
+        "layer": "DEV",
+        "title": "Aptina を買収（イメージセンサ）"
+      },
+      {
+        "index": 137,
+        "company": "omnivision",
+        "year": 2019,
+        "segment": "cis",
+        "layer": "DEV",
+        "title": "Will Semiconductor（中国）の傘下に入る"
+      }
+    ]
+  },
+  {
+    "id": "E064",
+    "title": "MediaTek・Snapdragon・Apple A4",
+    "events": [
+      {
+        "index": 64,
+        "company": "mediatek",
+        "year": 2005,
+        "segment": "soc",
+        "layer": "DEV",
+        "title": "ターンキーで携帯の開発費を下げる"
+      },
+      {
+        "index": 81,
+        "company": "qualcomm",
+        "year": 2007,
+        "segment": "qct",
+        "layer": "DEV",
+        "title": "Snapdragon（モデム＋アプリプロセッサ）"
+      },
+      {
+        "index": 85,
+        "company": "apple",
+        "year": 2008,
+        "segment": "iphone",
+        "layer": "DEV",
+        "title": "P.A. Semi 買収（SoC 設計の取り込み）"
+      },
+      {
+        "index": 94,
+        "company": "apple",
+        "year": 2010,
+        "segment": "iphone",
+        "layer": "DEV",
+        "title": "A4：自社設計 SoC"
+      },
+      {
+        "index": 102,
+        "company": "ti",
+        "year": 2012,
+        "segment": "semi",
+        "layer": "DEV",
+        "title": "携帯向け OMAP から撤退"
+      }
+    ]
+  },
+  {
+    "id": "E068",
+    "title": "液浸露光・EUV・High-NA EUV",
+    "events": [
+      {
+        "index": 68,
+        "company": "asml",
+        "year": 2006,
+        "segment": "sys",
+        "layer": "MFG",
+        "title": "液浸露光でニコンを逆転"
+      },
+      {
+        "index": 99,
+        "company": "asml",
+        "year": 2012,
+        "segment": "sys",
+        "layer": "MFG",
+        "title": "顧客3社の共同出資と Cymer 買収"
+      },
+      {
+        "index": 131,
+        "company": "lasertec",
+        "year": 2017,
+        "segment": "insp",
+        "layer": "MFG",
+        "title": "EUV 光でのマスクブランクス検査装置"
+      },
+      {
+        "index": 164,
+        "company": "asml",
+        "year": 2023,
+        "segment": "sys",
+        "layer": "MFG",
+        "title": "High-NA EUV の出荷開始"
+      }
+    ]
+  },
+  {
+    "id": "E069",
+    "title": "SSD・エルピーダ・キオクシア",
+    "events": [
+      {
+        "index": 69,
+        "company": "samsung",
+        "year": 2006,
+        "segment": "mem",
+        "layer": "SYS",
+        "title": "SSD を載せた PC を発売"
+      },
+      {
+        "index": 83,
+        "company": "intel",
+        "year": 2008,
+        "segment": "mem",
+        "layer": "SYS",
+        "title": "X25-M で PC 向け SSD に参入"
+      },
+      {
+        "index": 100,
+        "company": "nec",
+        "year": 2012,
+        "segment": "dram",
+        "layer": "DEV",
+        "title": "エルピーダ破綻（翌年 Micron へ）"
+      },
+      {
+        "index": 107,
+        "company": "micron",
+        "year": 2013,
+        "segment": "mem",
+        "layer": "MFG",
+        "title": "エルピーダを取得（広島工場）"
+      },
+      {
+        "index": 134,
+        "company": "toshiba",
+        "year": 2018,
+        "segment": "mem",
+        "layer": "DEV",
+        "title": "メモリ事業を分社・売却（キオクシア）"
+      }
+    ]
+  },
+  {
+    "id": "E071",
+    "title": "CUDA・ATI・GlobalFoundries・Zen",
+    "events": [
+      {
+        "index": 71,
+        "company": "nvidia",
+        "year": 2006,
+        "segment": "cuda",
+        "layer": "SVC",
+        "title": "CUDA：ソフトの層を自社で持つ"
+      },
+      {
+        "index": 73,
+        "company": "amd",
+        "year": 2006,
+        "segment": "semi",
+        "layer": "DEV",
+        "title": "ATI 買収（GPU を取り込む）"
+      },
+      {
+        "index": 90,
+        "company": "amd",
+        "year": 2009,
+        "segment": "cpu",
+        "layer": "MFG",
+        "title": "製造を GlobalFoundries として分離（ファブレス化）"
+      },
+      {
+        "index": 129,
+        "company": "amd",
+        "year": 2017,
+        "segment": "cpu",
+        "layer": "DEV",
+        "title": "Zen で性能を取り戻す"
+      },
+      {
+        "index": 133,
+        "company": "intel",
+        "year": 2018,
+        "segment": "ccg",
+        "layer": "MFG",
+        "title": "10nm の遅延"
+      }
+    ]
+  },
+  {
+    "id": "E074",
+    "title": "AWS・Azure・TPU・Graviton",
+    "events": [
+      {
+        "index": 74,
+        "company": "amazon",
+        "year": 2006,
+        "segment": "aws",
+        "layer": "SVC",
+        "title": "S3・EC2 でクラウドを開業"
+      },
+      {
+        "index": 95,
+        "company": "microsoft",
+        "year": 2010,
+        "segment": "cloud",
+        "layer": "SVC",
+        "title": "Azure を開始"
+      },
+      {
+        "index": 116,
+        "company": "google",
+        "year": 2015,
+        "segment": "cloud",
+        "layer": "DEV",
+        "title": "TPU を自社設計"
+      },
+      {
+        "index": 117,
+        "company": "amazon",
+        "year": 2015,
+        "segment": "aws",
+        "layer": "DEV",
+        "title": "Annapurna Labs を買収（チップ設計を取り込む）"
+      },
+      {
+        "index": 135,
+        "company": "amazon",
+        "year": 2018,
+        "segment": "aws",
+        "layer": "DEV",
+        "title": "Arm ベースの自社 CPU「Graviton」を投入"
+      }
+    ]
+  },
+  {
+    "id": "E079",
+    "title": "TSMC OIP・IBM・富士通・ソシオネクスト",
+    "events": [
+      {
+        "index": 79,
+        "company": "tsmc",
+        "year": 2007,
+        "segment": "fdy",
+        "layer": "MFG",
+        "title": "設計エコシステム（OIP）を出力に加える"
+      },
+      {
+        "index": 80,
+        "company": "ti",
+        "year": 2007,
+        "segment": "semi",
+        "layer": "MFG",
+        "title": "先端デジタルの製造をファウンドリへ（ファブライト）"
+      },
+      {
+        "index": 88,
+        "company": "fujitsu",
+        "year": 2008,
+        "segment": "dev",
+        "layer": "DEV",
+        "title": "半導体を富士通マイクロエレクトロニクスとして分社"
+      },
+      {
+        "index": 110,
+        "company": "ibm",
+        "year": 2014,
+        "segment": "infra",
+        "layer": "MFG",
+        "title": "半導体製造を GlobalFoundries へ譲渡"
+      },
+      {
+        "index": 113,
+        "company": "fujitsu",
+        "year": 2014,
+        "segment": "dev",
+        "layer": "MFG",
+        "title": "三重工場をファウンドリとして UMC と合弁へ"
+      },
+      {
+        "index": 120,
+        "company": "fujitsu",
+        "year": 2015,
+        "segment": "dev",
+        "layer": "DEV",
+        "title": "SoC 設計をソシオネクストへ統合"
+      },
+      {
+        "index": 122,
+        "company": "socionext",
+        "year": 2015,
+        "segment": "soc",
+        "layer": "DEV",
+        "title": "富士通とパナソニックの SoC 事業を統合して発足"
+      }
+    ]
+  },
+  {
+    "id": "E093",
+    "title": "ST-Ericsson・ルネサス・300mmアナログ・Verigy",
+    "events": [
+      {
+        "index": 93,
+        "company": "st",
+        "year": 2009,
+        "segment": "mdrf",
+        "layer": "DEV",
+        "title": "無線を ST-Ericsson（合弁）へ切り出す"
+      },
+      {
+        "index": 96,
+        "company": "renesas",
+        "year": 2010,
+        "segment": "auto",
+        "layer": "DEV",
+        "title": "NEC エレクトロニクスと統合"
+      },
+      {
+        "index": 97,
+        "company": "ti",
+        "year": 2011,
+        "segment": "semi",
+        "layer": "MFG",
+        "title": "300mm アナログでコストを下げる"
+      },
+      {
+        "index": 98,
+        "company": "advantest",
+        "year": 2011,
+        "segment": "ats",
+        "layer": "MFG",
+        "title": "Verigy を買収（SoC テスタ）"
+      },
+      {
+        "index": 104,
+        "company": "renesas",
+        "year": 2012,
+        "segment": "auto",
+        "layer": "MFG",
+        "title": "40nm 以降の先端マイコンを TSMC へ委託"
+      }
+    ]
+  },
+  {
+    "id": "E103",
+    "title": "Dragon・Falcon 9・Starlink",
+    "events": [
+      {
+        "index": 103,
+        "company": "spacex",
+        "year": 2012,
+        "segment": "launch",
+        "layer": "SYS",
+        "title": "Dragon が ISS へ到達（民間初の補給へ）"
+      },
+      {
+        "index": 130,
+        "company": "spacex",
+        "year": 2017,
+        "segment": "launch",
+        "layer": "SYS",
+        "title": "Falcon 9 の 1段目を再使用"
+      },
+      {
+        "index": 142,
+        "company": "spacex",
+        "year": 2020,
+        "segment": "star",
+        "layer": "SVC",
+        "title": "Starlink の一般向け試験を始める"
+      },
+      {
+        "index": 161,
+        "company": "spacex",
+        "year": 2022,
+        "segment": "star",
+        "layer": "SVC",
+        "title": "政府・防衛向けの Starshield を発表"
+      }
+    ]
+  },
+  {
+    "id": "E105",
+    "title": "HBM・InFO・CoWoS",
+    "events": [
+      {
+        "index": 105,
+        "company": "skhynix",
+        "year": 2013,
+        "segment": "dram",
+        "layer": "DEV",
+        "title": "世界初の HBM"
+      },
+      {
+        "index": 123,
+        "company": "tsmc",
+        "year": 2016,
+        "segment": "fdy",
+        "layer": "MFG",
+        "title": "InFO・CoWoS で後工程を取り込む"
+      },
+      {
+        "index": 128,
+        "company": "samsung",
+        "year": 2017,
+        "segment": "fdy",
+        "layer": "MFG",
+        "title": "ファウンドリを独立事業部に"
+      },
+      {
+        "index": 180,
+        "company": "tsmc",
+        "year": 2024,
+        "segment": "fdy",
+        "layer": "MFG",
+        "title": "CoWoS の生産能力を倍増"
+      },
+      {
+        "index": 181,
+        "company": "skhynix",
+        "year": 2024,
+        "segment": "dram",
+        "layer": "DEV",
+        "title": "NVIDIA と設計段階から HBM を共創"
+      },
+      {
+        "index": 182,
+        "company": "micron",
+        "year": 2024,
+        "segment": "mem",
+        "layer": "DEV",
+        "title": "HBM3E を NVIDIA に供給"
+      },
+      {
+        "index": 190,
+        "company": "samsung",
+        "year": 2025,
+        "segment": "mem",
+        "layer": "DEV",
+        "title": "HBM 認定で SK hynix に先行を許す"
+      }
+    ]
+  },
+  {
+    "id": "E109",
+    "title": "Lenovo・HPE・EMC・VMware",
+    "events": [
+      {
+        "index": 109,
+        "company": "lenovo",
+        "year": 2013,
+        "segment": "idg",
+        "layer": "SYS",
+        "title": "PC 出荷で世界首位に"
+      },
+      {
+        "index": 111,
+        "company": "lenovo",
+        "year": 2014,
+        "segment": "isg",
+        "layer": "SYS",
+        "title": "IBM の x86 サーバ事業を取得"
+      },
+      {
+        "index": 112,
+        "company": "lenovo",
+        "year": 2014,
+        "segment": "idg",
+        "layer": "SYS",
+        "title": "Motorola Mobility を取得"
+      },
+      {
+        "index": 118,
+        "company": "hp",
+        "year": 2015,
+        "segment": "ps",
+        "layer": "SYS",
+        "title": "HP Inc と HPE に分割"
+      },
+      {
+        "index": 126,
+        "company": "dell",
+        "year": 2016,
+        "segment": "isg",
+        "layer": "SYS",
+        "title": "EMC 買収（ストレージ・VMware）"
+      },
+      {
+        "index": 153,
+        "company": "dell",
+        "year": 2021,
+        "segment": "isg",
+        "layer": "SVC",
+        "title": "VMware を分離"
+      }
+    ]
+  },
+  {
+    "id": "E115",
+    "title": "Altera・Broadcom・Xilinx・VMware",
+    "events": [
+      {
+        "index": 115,
+        "company": "intel",
+        "year": 2015,
+        "segment": "dc",
+        "layer": "DEV",
+        "title": "Altera 買収（FPGA）"
+      },
+      {
+        "index": 125,
+        "company": "broadcom",
+        "year": 2016,
+        "segment": "semi",
+        "layer": "DEV",
+        "title": "Avago が Broadcom を買収"
+      },
+      {
+        "index": 160,
+        "company": "amd",
+        "year": 2022,
+        "segment": "cpu",
+        "layer": "DEV",
+        "title": "Xilinx 買収（FPGA）"
+      },
+      {
+        "index": 170,
+        "company": "broadcom",
+        "year": 2023,
+        "segment": "sw",
+        "layer": "SVC",
+        "title": "VMware 買収（ソフトを取り込む）"
+      }
+    ]
+  },
+  {
+    "id": "E119",
+    "title": "ファナック・Preferred Networks・MN-Core",
+    "events": [
+      {
+        "index": 119,
+        "company": "fanuc",
+        "year": 2015,
+        "segment": "fa",
+        "layer": "SVC",
+        "title": "Preferred Networks に出資（AI）"
+      },
+      {
+        "index": 136,
+        "company": "pfn",
+        "year": 2018,
+        "segment": "ai",
+        "layer": "DEV",
+        "title": "MN-Core を自社設計"
+      }
+    ]
+  },
+  {
+    "id": "E121",
+    "title": "Infineon・onsemi・ルネサス",
+    "events": [
+      {
+        "index": 121,
+        "company": "infineon",
+        "year": 2015,
+        "segment": "power",
+        "layer": "DEV",
+        "title": "International Rectifier 買収"
+      },
+      {
+        "index": 127,
+        "company": "onsemi",
+        "year": 2016,
+        "segment": "psg",
+        "layer": "DEV",
+        "title": "Fairchild を買収（パワー半導体）"
+      },
+      {
+        "index": 132,
+        "company": "renesas",
+        "year": 2017,
+        "segment": "iiot",
+        "layer": "DEV",
+        "title": "Intersil 買収（アナログ・電源）"
+      },
+      {
+        "index": 138,
+        "company": "renesas",
+        "year": 2019,
+        "segment": "iiot",
+        "layer": "DEV",
+        "title": "IDT 買収"
+      },
+      {
+        "index": 139,
+        "company": "st",
+        "year": 2019,
+        "segment": "apms",
+        "layer": "MAT",
+        "title": "Norstel 買収（SiC 基板を内製）"
+      },
+      {
+        "index": 145,
+        "company": "infineon",
+        "year": 2020,
+        "segment": "atv",
+        "layer": "DEV",
+        "title": "Cypress 買収（マイコン・接続）"
+      },
+      {
+        "index": 157,
+        "company": "onsemi",
+        "year": 2021,
+        "segment": "psg",
+        "layer": "MAT",
+        "title": "GT Advanced Technologies を買収（SiC 結晶）"
+      },
+      {
+        "index": 159,
+        "company": "renesas",
+        "year": 2021,
+        "segment": "iiot",
+        "layer": "DEV",
+        "title": "Dialog 買収（電源・接続）"
+      },
+      {
+        "index": 175,
+        "company": "infineon",
+        "year": 2023,
+        "segment": "power",
+        "layer": "DEV",
+        "title": "GaN Systems 買収"
+      },
+      {
+        "index": 178,
+        "company": "onsemi",
+        "year": 2023,
+        "segment": "psg",
+        "layer": "MFG",
+        "title": "GlobalFoundries の300mm 工場を取得"
+      },
+      {
+        "index": 187,
+        "company": "renesas",
+        "year": 2024,
+        "segment": "iiot",
+        "layer": "SVC",
+        "title": "Altium 買収（電子設計ソフト）"
+      }
+    ]
+  },
+  {
+    "id": "E124",
+    "title": "DGX・Mellanox・MI300・AI Factory",
+    "events": [
+      {
+        "index": 124,
+        "company": "nvidia",
+        "year": 2016,
+        "segment": "cn",
+        "layer": "SYS",
+        "title": "DGX-1：システムを自社で組む"
+      },
+      {
+        "index": 140,
+        "company": "nvidia",
+        "year": 2020,
+        "segment": "cn",
+        "layer": "SYS",
+        "title": "Mellanox 買収（ネットワーク）"
+      },
+      {
+        "index": 167,
+        "company": "nvidia",
+        "year": 2023,
+        "segment": "cn",
+        "layer": "SVC",
+        "title": "DGX Cloud・NIM でサービスを出力に加える"
+      },
+      {
+        "index": 169,
+        "company": "amd",
+        "year": 2023,
+        "segment": "cpu",
+        "layer": "DEV",
+        "title": "MI300 で AI アクセラレータに参入"
+      },
+      {
+        "index": 183,
+        "company": "foxconn",
+        "year": 2024,
+        "segment": "ems",
+        "layer": "SYS",
+        "title": "AI サーバ（GB200 ラック）の組立を拡大"
+      },
+      {
+        "index": 184,
+        "company": "dell",
+        "year": 2024,
+        "segment": "isg",
+        "layer": "SYS",
+        "title": "Dell AI Factory with NVIDIA"
+      },
+      {
+        "index": 189,
+        "company": "intel",
+        "year": 2025,
+        "segment": "dc",
+        "layer": "DEV",
+        "title": "Falcon Shores を社内評価用に格下げ"
+      },
+      {
+        "index": 194,
+        "company": "amd",
+        "year": 2025,
+        "segment": "cpu",
+        "layer": "SYS",
+        "title": "ZT Systems 買収（ラック設計）"
+      }
+    ]
+  },
+  {
+    "id": "E141",
+    "title": "Apple M1・Nuvia・Arm CSS・C1",
+    "events": [
+      {
+        "index": 141,
+        "company": "apple",
+        "year": 2020,
+        "segment": "mac",
+        "layer": "DEV",
+        "title": "M1：Mac の CPU を自社設計に"
+      },
+      {
+        "index": 152,
+        "company": "qualcomm",
+        "year": 2021,
+        "segment": "qct",
+        "layer": "DEV",
+        "title": "Nuvia 買収（CPU コアを自社設計）"
+      },
+      {
+        "index": 166,
+        "company": "arm",
+        "year": 2023,
+        "segment": "lic",
+        "layer": "DEV",
+        "title": "Compute Subsystems：コアから束へ"
+      },
+      {
+        "index": 192,
+        "company": "apple",
+        "year": 2025,
+        "segment": "iphone",
+        "layer": "DEV",
+        "title": "C1 モデムを自社設計"
+      }
+    ]
+  },
+  {
+    "id": "E143",
+    "title": "デンソー・ミライズ・JASM・SDV",
+    "events": [
+      {
+        "index": 143,
+        "company": "denso",
+        "year": 2020,
+        "segment": "auto",
+        "layer": "MFG",
+        "title": "トヨタの電子部品事業（広瀬工場）を集約"
+      },
+      {
+        "index": 144,
+        "company": "denso",
+        "year": 2020,
+        "segment": "auto",
+        "layer": "DEV",
+        "title": "トヨタとミライズテクノロジーズを設立（次世代半導体の研究）"
+      },
+      {
+        "index": 147,
+        "company": "toyota",
+        "year": 2020,
+        "segment": "auto",
+        "layer": "MFG",
+        "title": "電子部品事業（広瀬工場）をデンソーへ移管"
+      },
+      {
+        "index": 151,
+        "company": "sony",
+        "year": 2021,
+        "segment": "is",
+        "layer": "MFG",
+        "title": "JASM（TSMC 熊本）に出資し、ロジック層を外部からも"
+      },
+      {
+        "index": 154,
+        "company": "denso",
+        "year": 2021,
+        "segment": "auto",
+        "layer": "DEV",
+        "title": "JASM（TSMC 熊本）に出資"
+      },
+      {
+        "index": 173,
+        "company": "honda",
+        "year": 2023,
+        "segment": "auto",
+        "layer": "SYS",
+        "title": "TSMC と半導体調達で戦略的協業に合意"
+      },
+      {
+        "index": 196,
+        "company": "honda",
+        "year": 2025,
+        "segment": "auto",
+        "layer": "DEV",
+        "title": "ルネサスと SDV 用の高性能 SoC を共同開発"
+      }
+    ]
+  },
+  {
+    "id": "E146",
+    "title": "レゾナック・Inpria・JSR",
+    "events": [
+      {
+        "index": 146,
+        "company": "resonac",
+        "year": 2020,
+        "segment": "semi",
+        "layer": "MAT",
+        "title": "昭和電工が日立化成を買収（前工程＋後工程材料）"
+      },
+      {
+        "index": 155,
+        "company": "jsr",
+        "year": 2021,
+        "segment": "ds",
+        "layer": "MAT",
+        "title": "Inpria 買収（金属酸化物レジスト）"
+      },
+      {
+        "index": 185,
+        "company": "jsr",
+        "year": 2024,
+        "segment": "ds",
+        "layer": "MAT",
+        "title": "JIC による買収で非公開化（業界再編の受け皿）"
+      },
+      {
+        "index": 201,
+        "company": "resonac",
+        "year": 2025,
+        "segment": "semi",
+        "layer": "MAT",
+        "title": "AI 向け後工程材料で半導体材料が過去最高益"
+      }
+    ]
+  },
+  {
+    "id": "E148",
+    "title": "IDM 2.0・Rapidus・Meteor Lake",
+    "events": [
+      {
+        "index": 148,
+        "company": "intel",
+        "year": 2021,
+        "segment": "fdy",
+        "layer": "MFG",
+        "title": "IDM 2.0：外部向けファウンドリ"
+      },
+      {
+        "index": 163,
+        "company": "rapidus",
+        "year": 2022,
+        "segment": "fdy",
+        "layer": "MFG",
+        "title": "設立（2nm ロジックの受託を目指す）"
+      },
+      {
+        "index": 165,
+        "company": "intel",
+        "year": 2023,
+        "segment": "ccg",
+        "layer": "DEV",
+        "title": "Meteor Lake の一部タイルを TSMC へ"
+      },
+      {
+        "index": 174,
+        "company": "boeing",
+        "year": 2023,
+        "segment": "bds",
+        "layer": "DEV",
+        "title": "Intel と協業し、18A を航空宇宙向けに使う"
+      },
+      {
+        "index": 200,
+        "company": "rapidus",
+        "year": 2025,
+        "segment": "fdy",
+        "layer": "MFG",
+        "title": "千歳の IIM-1 で試作ラインを稼働"
+      }
+    ]
+  },
+  {
+    "id": "E149",
+    "title": "Solidigm・Crucial",
+    "events": [
+      {
+        "index": 149,
+        "company": "intel",
+        "year": 2021,
+        "segment": "mem",
+        "layer": "DEV",
+        "title": "NAND 事業を SK hynix に売却"
+      },
+      {
+        "index": 150,
+        "company": "skhynix",
+        "year": 2021,
+        "segment": "nand",
+        "layer": "DEV",
+        "title": "Intel NAND を取得（Solidigm）"
+      },
+      {
+        "index": 193,
+        "company": "micron",
+        "year": 2025,
+        "segment": "mem",
+        "layer": "SYS",
+        "title": "消費者向け Crucial からの撤退を発表"
+      }
+    ]
+  },
+  {
+    "id": "E156",
+    "title": "オリンパス・エビデント",
+    "events": [
+      {
+        "index": 156,
+        "company": "olympus",
+        "year": 2021,
+        "segment": "med",
+        "layer": "SYS",
+        "title": "映像（カメラ）事業を売却"
+      },
+      {
+        "index": 177,
+        "company": "olympus",
+        "year": 2023,
+        "segment": "med",
+        "layer": "SYS",
+        "title": "科学事業（エビデント）を売却し医療に絞る"
+      }
+    ]
+  },
+  {
+    "id": "E158",
+    "title": "Blue Yonder・パナソニック コネクト・NTTドコモビジネス",
+    "events": [
+      {
+        "index": 158,
+        "company": "pconnect",
+        "year": 2021,
+        "segment": "gemba",
+        "layer": "SVC",
+        "title": "Blue Yonder を買収"
+      },
+      {
+        "index": 162,
+        "company": "pconnect",
+        "year": 2022,
+        "segment": "gemba",
+        "layer": "SYS",
+        "title": "パナソニックの法人事業としてパナソニック コネクト発足"
+      },
+      {
+        "index": 199,
+        "company": "nttdb",
+        "year": 2025,
+        "segment": "ict",
+        "layer": "SVC",
+        "title": "NTT ドコモビジネスに改称（ドコモの法人事業と一体化）"
+      }
+    ]
+  },
+  {
+    "id": "E168",
+    "title": "Gemini・Maia・Cobalt・Rainier",
+    "events": [
+      {
+        "index": 168,
+        "company": "google",
+        "year": 2023,
+        "segment": "cloud",
+        "layer": "SVC",
+        "title": "Gemini を TPU 上で一体開発"
+      },
+      {
+        "index": 171,
+        "company": "microsoft",
+        "year": 2023,
+        "segment": "cloud",
+        "layer": "DEV",
+        "title": "Maia・Cobalt を自社設計"
+      },
+      {
+        "index": 172,
+        "company": "amazon",
+        "year": 2023,
+        "segment": "aws",
+        "layer": "SVC",
+        "title": "Anthropic に出資し、生成AIの提供を広げる"
+      },
+      {
+        "index": 186,
+        "company": "menlo",
+        "year": 2024,
+        "segment": "jan",
+        "layer": "SVC",
+        "title": "Jan でローカル LLM の実行環境を公開"
+      },
+      {
+        "index": 188,
+        "company": "softbank",
+        "year": 2024,
+        "segment": "tel",
+        "layer": "SYS",
+        "title": "AI 計算基盤を自社で構築"
+      },
+      {
+        "index": 195,
+        "company": "amazon",
+        "year": 2025,
+        "segment": "aws",
+        "layer": "SYS",
+        "title": "Project Rainier：Trainium2 を50万基超つなぐ"
+      },
+      {
+        "index": 202,
+        "company": "amazon",
+        "year": 2026,
+        "segment": "aws",
+        "layer": "DEV",
+        "title": "Trainium を社外にも売る方針を表明（2027 年後半の予定）"
+      }
+    ]
+  },
+  {
+    "id": "E176",
+    "title": "SiC新工場・窒素極性GaN HEMT",
+    "events": [
+      {
+        "index": 176,
+        "company": "melco",
+        "year": 2023,
+        "segment": "dev",
+        "layer": "MFG",
+        "title": "8 インチ SiC の新工場を決定"
+      },
+      {
+        "index": 179,
+        "company": "rohm",
+        "year": 2023,
+        "segment": "sc",
+        "layer": "MFG",
+        "title": "ソーラーフロンティアの国富工場を取得（SiC 増産）"
+      },
+      {
+        "index": 204,
+        "company": "sei",
+        "year": 2026,
+        "segment": "cs",
+        "layer": "DEV",
+        "title": "窒素極性 GaN HEMT の量産技術（NEDO）"
+      }
+    ]
+  },
+  {
+    "id": "E191",
+    "title": "Synopsys・Ansys",
+    "events": [
+      {
+        "index": 191,
+        "company": "synopsys",
+        "year": 2025,
+        "segment": "eda",
+        "layer": "SVC",
+        "title": "Ansys 買収（シミュレーション）"
+      }
+    ]
+  },
+  {
+    "id": "E197",
+    "title": "Spirit AeroSystems・SOI-SOC4・Terafab",
+    "events": [
+      {
+        "index": 197,
+        "company": "boeing",
+        "year": 2025,
+        "segment": "bca",
+        "layer": "SYS",
+        "title": "Spirit AeroSystems を買い戻す"
+      },
+      {
+        "index": 198,
+        "company": "mhi",
+        "year": 2025,
+        "segment": "ads",
+        "layer": "DEV",
+        "title": "JAXA と次世代の宇宙用 MPU（SOI-SOC4）の開発を完了"
+      },
+      {
+        "index": 203,
+        "company": "spacex",
+        "year": 2026,
+        "segment": "star",
+        "layer": "SYS",
+        "title": "自社の半導体工場 Terafab を計画"
+      }
+    ]
+  }
+]

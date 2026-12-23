@@ -738,6 +738,7 @@ function legendHTML() {
     `<div class="lg"><span class="glowkey" style="border:1.5px dotted var(--gapc)"></span>同じ形の競合（同じ階層・同じ入出力）</div>` +
     `<div class="lg"><span class="glowkey" style="border:1.5px dotted var(--teal)"></span>形だけ合う相手</div></div>`;
   h += `<h4>製造を工程まで展開</h4><div class="hint">製造の列が広がり、前工程・後工程・横断の 11 工程が並びます。塗り = 自社で行う工程、青緑の枠と点 = 装置・材料で供給する工程。</div>`;
+  h += `<div class="legend-copy">© 2026 福田徹 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja" target="_blank" rel="license noopener noreferrer">CC BY-NC 4.0</a><div class="hint">オリジナルの解説・図表・データに適用（第三者の権利を除く）。企業名・製品名は各社の商標です。</div></div>`;
   return h;
 }
 
@@ -783,24 +784,27 @@ document.getElementById("right").addEventListener("click", e => {
   }
 });
 
+// 転換点そのものを識別し、同じブロックの異なる出来事も区別する。
+const novelizePage = e => NOVELIZE_MAP[JSON.stringify([e.company, e.year, e.segment, e.layer, e.title])] || "";
 // ---------- 下の帯：転換点 ----------
 function renderEvents(evs) {
   const el = document.getElementById("events");
   const list = evs.slice().sort((a, b) => a.year - b.year);
   el.innerHTML = `<button class="lab" data-launch="1" title="全年代の転換点を縦に並べて開く" aria-haspopup="dialog">産業の転換点 <span class="d">${S.decade}</span> ⧉</button>` + (list.length ? list.map(e =>
-    `<span class="ev" data-ev="${e.company}.${e.segment}:${e.layer}" title="${esc(e.note || e.title)}"><span class="y">${e.year}</span><span class="mv" style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span> ${esc(COMP[e.company].name)}：${esc(e.title)}</span>`).join("")
+    `<span class="ev" data-ev="${e.company}.${e.segment}:${e.layer}" data-novelize="${esc(novelizePage(e))}" title="${esc(e.note || e.title)}"><span class="y">${e.year}</span><span class="mv" style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span> ${esc(COMP[e.company].name)}：${esc(e.title)}</span>`).join("")
     : `<span class="hint">この年代の転換点はまだ入っていません。</span>`);
 }
 document.getElementById("events").addEventListener("click", e => {
   if (e.target.closest("[data-launch]")) { toggleLauncher(); return; }
   const ev = e.target.closest("[data-ev]");
-  if (ev) jumpTo(S.decade, ev.dataset.ev);
+  if (ev) jumpTo(S.decade, ev.dataset.ev, ev.dataset.novelize);
 });
 
 // 転換点へ移る：年代を切り替え、企業を表示に戻し、ブロックを選ぶ。
 // 5つの力を見ている間は、背後の描画面を移したうえで、移った先のブロックの5つの力へ切り替える（閉じるとそのブロックの位置にいる）。
 // 切り出し・撤退でその年代にブロックが残っていないときは、同じ事業の近い階層のブロックを選ぶ
-function jumpTo(decade, key) {
+let novelizeSelection = null;
+function jumpTo(decade, key, chapter = "") {
   const [ck, layer] = key.split(":");
   const inForces = !document.getElementById("forces").hidden;
   closeSheets();
@@ -809,6 +813,7 @@ function jumpTo(decade, key) {
   const dist = b => Math.abs(LAYERS.indexOf(b.layer) - LAYERS.indexOf(layer));
   const hit = ch && ch.blocks.slice().sort((a, b) => dist(a) - dist(b))[0];
   S.sel = hit ? hit.key : null; focusFresh = true;
+  novelizeSelection = hit && chapter ? {decade, key: hit.key, chapter} : null;
   render(true);
   showDecade();
   if (hit) scrollToKey(hit.key);
@@ -857,7 +862,7 @@ document.getElementById("launcherList").addEventListener("click", e => {
   const b = e.target.closest("[data-li]");
   if (!b) return;
   const i = +b.dataset.li, x = EVENTS[i];
-  jumpTo(x.e.decade, x.key);
+  jumpTo(x.e.decade, x.key, novelizePage(x.e));
   launched = {i, decade: S.decade, sel: S.sel};
   markLauncher();
 });
@@ -922,7 +927,11 @@ document.addEventListener("keydown", e => {
 let focusFresh = false;
 function renderFocus(sel, pos, nRows) {
   const btn = document.getElementById("focusBtn"), bar = document.getElementById("focusBar"), grp = document.getElementById("focusGroup");
-  if (!sel || !pos[sel.key]) { grp.hidden = true; bar.hidden = true; return; }
+  const novel = document.getElementById("focusNovelize");
+  if (!sel || !pos[sel.key]) { novelizeSelection = null; novel.hidden = true; grp.hidden = true; bar.hidden = true; return; }
+  if (!novelizeSelection || novelizeSelection.decade !== S.decade || novelizeSelection.key !== sel.key) novelizeSelection = null;
+  novel.hidden = !novelizeSelection;
+  if (novelizeSelection) novel.href = "novelize/" + encodeURIComponent(novelizeSelection.chapter) + "/";
   const p = pos[sel.key];
   grp.hidden = false;
   grp.style.left = (p.x + p.w + 16) + "px";
