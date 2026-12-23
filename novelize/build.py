@@ -64,7 +64,7 @@ def main():
     mapped = mapping(data)
     company = {c['id']: c['name'] for c in data['companies']}
     details = {key(e): e for e in data['events']}
-    written = [(c, read(c)) for c in CHAPTERS if read(c)]
+    written = [(c, paras) for c in CHAPTERS if (paras := read(c))]
     DEST.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(HERE / 'style.css', DEST / 'style.css')
     toc = []

@@ -160,6 +160,7 @@ def main():
     shutil.copytree(ROOT / "assets/icons", out / "assets/icons", dirs_exist_ok=True)
     for f in ("mascot.webp", "favicon-32.png", "apple-touch-icon.png"):
         shutil.copy2(ROOT / "assets" / f, out / "assets" / f)
+    reader["main"]()
     print("data/vc_data.json と docs/index.html を作成：" + summary)
 
 
