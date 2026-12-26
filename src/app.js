@@ -230,6 +230,8 @@ function partnersOf(sel, chains) {
   const out = [];
   all.forEach(b => {
     if (b.ck === sel.ck) return;
+    // 同じ会社で同じ階層にある別の事業は、競合にも取引の候補にもしない（社内の別の階層との取引は残す）
+    if (b.company === sel.company && b.layer === sel.layer && !linked.has(b.key)) return;
     const up = [...new Set(buyIn(sel).filter(f => sellOut(b).includes(f) && canSell(b, sel, f)))];     // b が sel に供給できる
     const down = [...new Set(sellOut(sel).filter(f => buyIn(b).includes(f) && canSell(sel, b, f)))];   // sel が b に供給できる
     const lk = linked.get(b.key);
