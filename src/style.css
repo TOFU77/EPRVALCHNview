@@ -235,7 +235,7 @@ button{font:inherit;color:inherit}
 .forces[hidden]{display:none}
 .fhead{position:sticky;top:0;z-index:3;display:flex;justify-content:space-between;align-items:center;padding:10px 0 8px;background:#1e1610;border-bottom:1px solid var(--line);font-size:13px}
 .fhead .pclose{display:block;position:static;font-size:22px}
-.fgrid{position:relative;z-index:2;display:grid;grid-template-columns:1fr minmax(260px,1.1fr) 1fr;grid-template-areas:"top top top" "left center right" "bot bot bot";gap:14px 40px;margin-top:12px}
+.fgrid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,1.1fr) minmax(0,1fr);grid-template-areas:"top top top" "left center right" "bot bot bot";gap:14px 40px;margin-top:12px}
 .fz h5{margin:0 0 8px;font-size:12px;color:var(--accent);font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .fz h5 .cnt{font-weight:400;color:var(--text-muted);font-size:11px}
 .fexp{grid-area:exp;background:#251d16;border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:12px;line-height:1.65}

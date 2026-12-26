@@ -87,6 +87,8 @@
 {"decade": "2020s", "from_block": "tsmc.fdy:MFG", "to_block": "synopsys.eda:SVC", "flow": "ip", "basis": "source_not_recorded", "note": "PDK・設計協業（OIP）", "source_url": null},
 {"decade": "2010s", "from_block": "tsmc.fdy:MFG", "to_block": "cadence.eda:SVC", "flow": "ip", "basis": "source_not_recorded", "note": "PDK・設計協業（OIP）", "source_url": null},
 {"decade": "2020s", "from_block": "tsmc.fdy:MFG", "to_block": "cadence.eda:SVC", "flow": "ip", "basis": "documented", "note": "PDK・設計協業。OIP の年間最優秀パートナー（2025・2026）", "source_url": "https://community.cadence.com/cadence_blogs_8/b/corporate-news/posts/cadence-recognized-as-tsmc-oip-partner-of-the-year-at-2025-ecosystem-forum"},
+{"decade": "2020s", "from_block": "tsmc.fdy:MFG", "to_block": "siemenseda.ic:SVC", "flow": "ip", "basis": "documented", "note": "物理検証の認定（N2・3DFabric の積層）", "source_url": "https://news.siemens.com/en-us/tsmc-oip-2023/"},
+{"decade": "2020s", "from_block": "tsmc.fdy:MFG", "to_block": "siemenseda.pkg:SVC", "flow": "ip", "basis": "documented", "note": "3DFabric Alliance。InFO の設計フローの認定", "source_url": "https://eda.sw.siemens.com/en-US/ic-packaging/semiconductor-foundry-support"},
 {"decade": "1990s", "from_block": "tsmc.fdy:MFG", "to_block": "nvidia.gfx:DEV", "flow": "cap", "basis": "source_not_recorded", "note": "1998 から製造委託", "source_url": null},
 {"decade": "1990s", "from_block": "synopsys.eda:SVC", "to_block": "nvidia.gfx:DEV", "flow": "ip", "basis": "source_not_recorded", "note": null, "source_url": null},
 {"decade": "2000s", "from_block": "tsmc.fdy:MFG", "to_block": "nvidia.gfx:DEV", "flow": "cap", "basis": "source_not_recorded", "note": null, "source_url": null},

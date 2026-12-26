@@ -2,7 +2,7 @@
  "format_version": "1.0",
  "dataset": "EPRVALCHNview",
  "title": "半導体産業のバリューチェーンのデータ",
- "description": "半導体にかかわる企業67社について、1960年代から2020年代までの事業の入出力と主活動、企業間の接続、産業の転換点204件をまとめたデータです。",
+ "description": "半導体にかかわる企業68社について、1960年代から2020年代までの事業の入出力と主活動、企業間の接続、産業の転換点215件をまとめたデータです。",
  "data_date": "2026-12-27",
  "data_date_note": "企業データと分類の定義を最後に改めた日",
  "creator": "福田徹",
@@ -17,10 +17,10 @@
  },
  "stability": "公開時点の内容。更新、形式の維持、過去の版の保存は約束しない。",
  "counts": {
-  "events": 204,
-  "companies": 104,
-  "blocks": 646,
-  "relations": 286,
+  "events": 215,
+  "companies": 106,
+  "blocks": 656,
+  "relations": 288,
   "vocabulary": 105
  },
  "excluded": [
@@ -38,9 +38,9 @@
    "url": "https://tofu77.github.io/EPRVALCHNview/data/events.json",
    "media_type": "application/json",
    "encoding": "UTF-8",
-   "records": 204,
-   "bytes": 100250,
-   "sha256": "adced6a46b17b6436d0a1eeaee4ddd083fe3d10f1bf09e4838def69fe10857e1",
+   "records": 215,
+   "bytes": 106463,
+   "sha256": "8ab496262ff1ace4997143b9409e17402a3a22a9db3a47df304cb0018eec9003",
    "description": "産業の転換点"
   },
   {
@@ -49,9 +49,9 @@
    "url": "https://tofu77.github.io/EPRVALCHNview/data/events.csv",
    "media_type": "text/csv",
    "encoding": "UTF-8 (BOM)",
-   "records": 204,
-   "bytes": 50175,
-   "sha256": "7d5d2eb1a4439a5b945022dea91932d77580d0a9501b0f77703dad4b1e9cc32f",
+   "records": 215,
+   "bytes": 53715,
+   "sha256": "2797e943d836bb55dd870e59f942535fabc013d4c3c7fdae2a83ccd456775a06",
    "description": "産業の転換点"
   },
   {
@@ -60,9 +60,9 @@
    "url": "https://tofu77.github.io/EPRVALCHNview/data/companies.json",
    "media_type": "application/json",
    "encoding": "UTF-8",
-   "records": 104,
-   "bytes": 37821,
-   "sha256": "f237000ebfae6ea18f62a2b696641a33dfb31c794c2f72eb56d4c3d986d0760d",
+   "records": 106,
+   "bytes": 39058,
+   "sha256": "19c9bfed8f49144373e09f6b057c9608833829be692d5e8bee36f88b1b978ff6",
    "description": "企業と事業"
   },
   {
@@ -71,9 +71,9 @@
    "url": "https://tofu77.github.io/EPRVALCHNview/data/companies.csv",
    "media_type": "text/csv",
    "encoding": "UTF-8 (BOM)",
-   "records": 104,
-   "bytes": 19904,
-   "sha256": "27d508004b1857f8697cdc6101339dee0c3c6d92bbc61fc295db042de74b5d85",
+   "records": 106,
+   "bytes": 20781,
+   "sha256": "d2687c63fd0e49604b20b424db63f3160743af1f1256104e3fd97f8b0c80c1c7",
    "description": "企業と事業"
   },
   {
@@ -82,9 +82,9 @@
    "url": "https://tofu77.github.io/EPRVALCHNview/data/blocks.json",
    "media_type": "application/json",
    "encoding": "UTF-8",
-   "records": 646,
-   "bytes": 315569,
-   "sha256": "adaa8a1e5462aa8785e523de0e2866abfccdb308c38148ac32691aebde79011f",
+   "records": 656,
+   "bytes": 320304,
+   "sha256": "06bdbc0037201e737ca767db623b341ae8b11c270d7c921170b94bcf99ce56a1",
    "description": "年代別の事業ブロック"
   },
   {
@@ -93,9 +93,9 @@
    "url": "https://tofu77.github.io/EPRVALCHNview/data/blocks.csv",
    "media_type": "text/csv",
    "encoding": "UTF-8 (BOM)",
-   "records": 646,
-   "bytes": 81887,
-   "sha256": "a8b04fe6e249b605606bd7dfe6c6f114b3fe0db8959376fed7912a9461209ca1",
+   "records": 656,
+   "bytes": 83095,
+   "sha256": "11b339023b67699a91617a5c27960731b9ee62aa7045487a9e8deee9420092f3",
    "description": "年代別の事業ブロック"
   },
   {
@@ -104,9 +104,9 @@
    "url": "https://tofu77.github.io/EPRVALCHNview/data/relations.json",
    "media_type": "application/json",
    "encoding": "UTF-8",
-   "records": 286,
-   "bytes": 56443,
-   "sha256": "8c7fff8571ddf8a869c95ee25d7e99ce5a69d482a9ccb8282741ff4f44cb3b11",
+   "records": 288,
+   "bytes": 56968,
+   "sha256": "0f2cce06cc81df9aac967fb3724802ac3b48c44d62d3961d256a36447735d259",
    "description": "企業間の接続"
   },
   {
@@ -115,9 +115,9 @@
    "url": "https://tofu77.github.io/EPRVALCHNview/data/relations.csv",
    "media_type": "text/csv",
    "encoding": "UTF-8 (BOM)",
-   "records": 286,
-   "bytes": 27466,
-   "sha256": "d5de885d07f3c6656efcafbebfdb06bebf9e25b8f8ac90817f97d741490e6adf",
+   "records": 288,
+   "bytes": 27795,
+   "sha256": "3b616e73a65fb11e071f7968b1160b46bddb72f4ca4d0e2f58bdd38994154beb",
    "description": "企業間の接続"
   },
   {

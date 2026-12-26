@@ -1,0 +1,66 @@
+{
+  "id": "siemenseda",
+  "name": "Siemens EDA（旧 Mentor Graphics）",
+  "country": "US",
+  "type": "IP・EDA",
+  "status": "done",
+  "segments": [
+    {"id": "ic", "name": "IC の検証・テスト（Calibre・Tessent）", "standalone": true, "domains": ["base"]},
+    {"id": "pkg", "name": "パッケージ・基板設計（Xpedition）", "standalone": true, "domains": ["base"]}
+  ],
+  "sources": ["https://en.wikipedia.org/wiki/Mentor_Graphics", "https://press.siemens.com/global/en/pressrelease/siemens-closes-mentor-graphics-acquisition", "https://news.siemens.com/en-us/tsmc-oip-2023/", "https://eda.sw.siemens.com/en-US/ic-packaging/semiconductor-foundry-support", "https://news.siemens.com/ja-jp/siemens-to-acquire-excellicon/"],
+  "memo": ["2016年までは Mentor Graphics の事業として描き、2017年に Siemens が買収した（いまは Siemens Digital Industries Software の一部）", "要確認：Calibre の投入年と、年代ごとの付加価値の水準"],
+  "chains": {
+    "1980s": {
+      "ic": [
+        {"layer": "SVC", "label": "回路設計（ワークステーション上の CAE）", "acts": "RDC", "in": ["ip", "svc"], "out": ["ip"], "themes": ["T09"], "va": 4}
+      ],
+      "pkg": [
+        {"layer": "SVC", "label": "基板設計", "acts": "RDC", "in": ["ip", "svc"], "out": ["ip"], "themes": ["T09"], "va": 3}
+      ]
+    },
+    "1990s": {
+      "ic": [
+        {"layer": "SVC", "label": "設計・検証", "acts": "RDC", "in": ["ip", "svc"], "out": ["ip"], "themes": ["T09"], "va": 3}
+      ],
+      "pkg": [
+        {"layer": "SVC", "label": "基板設計", "acts": "RDC", "in": ["ip", "svc"], "out": ["ip"], "themes": ["T09"], "va": 3}
+      ]
+    },
+    "2000s": {
+      "ic": [
+        {"layer": "SVC", "label": "物理検証・テスト・エミュレーション", "acts": "RDC", "in": ["ip", "svc"], "out": ["ip"], "themes": ["T09", "T05"], "va": 4}
+      ],
+      "pkg": [
+        {"layer": "SVC", "label": "基板設計", "acts": "RDC", "in": ["ip", "svc"], "out": ["ip"], "themes": ["T09"], "va": 3}
+      ]
+    },
+    "2010s": {
+      "ic": [
+        {"layer": "SVC", "label": "物理検証（Calibre）・テスト（Tessent）・エミュレーション", "acts": "RDCA", "in": ["ip", "svc"], "out": ["ip"], "themes": ["T09", "T05"], "va": 4}
+      ],
+      "pkg": [
+        {"layer": "SVC", "label": "基板・パッケージ設計", "acts": "RDC", "in": ["ip", "svc"], "out": ["ip"], "themes": ["T08", "T09"], "va": 3}
+      ]
+    },
+    "2020s": {
+      "ic": [
+        {"layer": "SVC", "label": "物理検証・テスト（3D IC を含む）", "acts": "RDCA", "in": ["ip", "svc"], "out": ["ip"], "themes": ["T09", "T05", "T08"], "va": 4}
+      ],
+      "pkg": [
+        {"layer": "SVC", "label": "3D IC・パッケージ設計（Innovator3D IC）", "acts": "RDCA", "in": ["ip", "svc"], "out": ["ip"], "themes": ["T08", "T09"], "va": 4}
+      ]
+    }
+  },
+  "events": [
+    {"year": 1981, "segment": "ic", "layer": "SVC", "move": "OUT", "dir": 1, "title": "ワークステーションで動く設計ツールで創業", "source": "https://en.wikipedia.org/wiki/Mentor_Graphics"},
+    {"year": 2002, "segment": "ic", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "IKOS を買収（エミュレーション）", "source": "https://en.wikipedia.org/wiki/Mentor_Graphics"},
+    {"year": 2009, "segment": "ic", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "LogicVision を買収（製造テスト）", "source": "https://en.wikipedia.org/wiki/Mentor_Graphics"},
+    {"year": 2017, "segment": "ic", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "Siemens が Mentor Graphics を買収", "source": "https://press.siemens.com/global/en/pressrelease/siemens-closes-mentor-graphics-acquisition"},
+    {"year": 2025, "segment": "ic", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "Excellicon の買収を発表（タイミング制約）", "source": "https://news.siemens.com/ja-jp/siemens-to-acquire-excellicon/"}
+  ],
+  "links": [
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "siemenseda.ic:SVC", "flow": "ip", "note": "物理検証の認定（N2・3DFabric の積層）", "source": "https://news.siemens.com/en-us/tsmc-oip-2023/"},
+    {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "siemenseda.pkg:SVC", "flow": "ip", "note": "3DFabric Alliance。InFO の設計フローの認定", "source": "https://eda.sw.siemens.com/en-US/ic-packaging/semiconductor-foundry-support"}
+  ]
+}

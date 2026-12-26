@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "2.0.11",
+  "version": "2.0.12",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -227,7 +227,8 @@
   "システム・クラウド"
  ],
  "companyNextTo": {
-  "cadence": "synopsys"
+  "cadence": "synopsys",
+  "siemenseda": "cadence"
  },
  "featured": [
   "shinetsu",
@@ -731,6 +732,31 @@
     {
      "id": "ip",
      "name": "設計IP",
+     "domains": [
+      "base"
+     ]
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "siemenseda",
+   "name": "Siemens EDA（旧 Mentor Graphics）",
+   "country": "US",
+   "type": "IP・EDA",
+   "segments": [
+    {
+     "id": "ic",
+     "name": "IC の検証・テスト（Calibre・Tessent）",
+     "standalone": true,
+     "domains": [
+      "base"
+     ]
+    },
+    {
+     "id": "pkg",
+     "name": "パッケージ・基板設計（Xpedition）",
+     "standalone": true,
      "domains": [
       "base"
      ]
@@ -5347,6 +5373,242 @@
      "themes": [
       "T14",
       "T08"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "siemenseda",
+   "segment": "ic",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "回路設計（ワークステーション上の CAE）",
+     "acts": "RDC",
+     "in": [
+      "ip",
+      "svc"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T09"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "siemenseda",
+   "segment": "pkg",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "基板設計",
+     "acts": "RDC",
+     "in": [
+      "ip",
+      "svc"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T09"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "siemenseda",
+   "segment": "ic",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "設計・検証",
+     "acts": "RDC",
+     "in": [
+      "ip",
+      "svc"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T09"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "siemenseda",
+   "segment": "pkg",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "基板設計",
+     "acts": "RDC",
+     "in": [
+      "ip",
+      "svc"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T09"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "siemenseda",
+   "segment": "ic",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "物理検証・テスト・エミュレーション",
+     "acts": "RDC",
+     "in": [
+      "ip",
+      "svc"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T09",
+      "T05"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "siemenseda",
+   "segment": "pkg",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "基板設計",
+     "acts": "RDC",
+     "in": [
+      "ip",
+      "svc"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T09"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "siemenseda",
+   "segment": "ic",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "物理検証（Calibre）・テスト（Tessent）・エミュレーション",
+     "acts": "RDCA",
+     "in": [
+      "ip",
+      "svc"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T09",
+      "T05"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "siemenseda",
+   "segment": "pkg",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "基板・パッケージ設計",
+     "acts": "RDC",
+     "in": [
+      "ip",
+      "svc"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T08",
+      "T09"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "siemenseda",
+   "segment": "ic",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "物理検証・テスト（3D IC を含む）",
+     "acts": "RDCA",
+     "in": [
+      "ip",
+      "svc"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T09",
+      "T05",
+      "T08"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "siemenseda",
+   "segment": "pkg",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "3D IC・パッケージ設計（Innovator3D IC）",
+     "acts": "RDCA",
+     "in": [
+      "ip",
+      "svc"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T08",
+      "T09"
      ],
      "va": 4
     }
@@ -17475,6 +17737,22 @@
    "source": "https://community.cadence.com/cadence_blogs_8/b/corporate-news/posts/cadence-recognized-as-tsmc-oip-partner-of-the-year-at-2025-ecosystem-forum"
   },
   {
+   "decade": "2020s",
+   "from": "tsmc.fdy:MFG",
+   "to": "siemenseda.ic:SVC",
+   "flow": "ip",
+   "note": "物理検証の認定（N2・3DFabric の積層）",
+   "source": "https://news.siemens.com/en-us/tsmc-oip-2023/"
+  },
+  {
+   "decade": "2020s",
+   "from": "tsmc.fdy:MFG",
+   "to": "siemenseda.pkg:SVC",
+   "flow": "ip",
+   "note": "3DFabric Alliance。InFO の設計フローの認定",
+   "source": "https://eda.sw.siemens.com/en-US/ic-packaging/semiconductor-foundry-support"
+  },
+  {
    "decade": "1990s",
    "from": "tsmc.fdy:MFG",
    "to": "nvidia.gfx:DEV",
@@ -18977,6 +19255,17 @@
   },
   {
    "decade": "1980s",
+   "company": "siemenseda",
+   "year": 1981,
+   "segment": "ic",
+   "layer": "SVC",
+   "move": "OUT",
+   "dir": 1,
+   "title": "ワークステーションで動く設計ツールで創業",
+   "source": "https://en.wikipedia.org/wiki/Mentor_Graphics"
+  },
+  {
+   "decade": "1980s",
    "company": "ibm",
    "year": 1981,
    "segment": "pc",
@@ -19178,6 +19467,17 @@
   },
   {
    "decade": "1980s",
+   "company": "cadence",
+   "year": 1988,
+   "segment": "eda",
+   "layer": "SVC",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "SDA Systems と ECAD の合併で設立",
+   "source": "https://en.wikipedia.org/wiki/Cadence_Design_Systems"
+  },
+  {
+   "decade": "1980s",
    "company": "toyota",
    "year": 1989,
    "segment": "auto",
@@ -19228,6 +19528,17 @@
    "dir": 1,
    "title": "Intel Inside",
    "source": "系譜 ケース⑧"
+  },
+  {
+   "decade": "1990s",
+   "company": "cadence",
+   "year": 1991,
+   "segment": "eda",
+   "layer": "SVC",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Valid Logic を買収（基板設計）",
+   "source": "https://en.wikipedia.org/wiki/Cadence_Design_Systems"
   },
   {
    "decade": "1990s",
@@ -19461,6 +19772,17 @@
    "move": "INSOURCE",
    "dir": 1,
    "title": "日立製作所の計測・半導体装置部門と日製産業が統合し発足"
+  },
+  {
+   "decade": "2000s",
+   "company": "siemenseda",
+   "year": 2002,
+   "segment": "ic",
+   "layer": "SVC",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "IKOS を買収（エミュレーション）",
+   "source": "https://en.wikipedia.org/wiki/Mentor_Graphics"
   },
   {
    "decade": "2000s",
@@ -19802,6 +20124,17 @@
   },
   {
    "decade": "2000s",
+   "company": "siemenseda",
+   "year": 2009,
+   "segment": "ic",
+   "layer": "SVC",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "LogicVision を買収（製造テスト）",
+   "source": "https://en.wikipedia.org/wiki/Mentor_Graphics"
+  },
+  {
+   "decade": "2000s",
    "company": "amd",
    "year": 2009,
    "segment": "cpu",
@@ -19839,6 +20172,17 @@
    "move": "OUTSOURCE",
    "dir": 1,
    "title": "無線を ST-Ericsson（合弁）へ切り出す"
+  },
+  {
+   "decade": "2010s",
+   "company": "cadence",
+   "year": 2010,
+   "segment": "ip",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Denali を買収（メモリ・検証 IP）",
+   "source": "https://en.wikipedia.org/wiki/Cadence_Design_Systems"
   },
   {
    "decade": "2010s",
@@ -19975,6 +20319,17 @@
    "move": "OUTSOURCE",
    "dir": 1,
    "title": "PS4 は AMD のセミカスタム APU に"
+  },
+  {
+   "decade": "2010s",
+   "company": "cadence",
+   "year": 2013,
+   "segment": "ip",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Tensilica を買収（プロセッサ IP）",
+   "source": "https://en.wikipedia.org/wiki/Cadence_Design_Systems"
   },
   {
    "decade": "2010s",
@@ -20197,6 +20552,17 @@
    "move": "OUT",
    "dir": 1,
    "title": "ファウンドリを独立事業部に"
+  },
+  {
+   "decade": "2010s",
+   "company": "siemenseda",
+   "year": 2017,
+   "segment": "ic",
+   "layer": "SVC",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Siemens が Mentor Graphics を買収",
+   "source": "https://press.siemens.com/global/en/pressrelease/siemens-closes-mentor-graphics-acquisition"
   },
   {
    "decade": "2010s",
@@ -20743,6 +21109,17 @@
   },
   {
    "decade": "2020s",
+   "company": "cadence",
+   "year": 2024,
+   "segment": "eda",
+   "layer": "SVC",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "BETA CAE を買収（構造解析）",
+   "source": "https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2024/cadence-completes-acquisition-of-beta-cae.html"
+  },
+  {
+   "decade": "2020s",
    "company": "micron",
    "year": 2024,
    "segment": "mem",
@@ -20844,6 +21221,28 @@
    "move": "INSOURCE",
    "dir": 1,
    "title": "Ansys 買収（シミュレーション）"
+  },
+  {
+   "decade": "2020s",
+   "company": "cadence",
+   "year": 2025,
+   "segment": "ip",
+   "layer": "DEV",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Arm の Artisan 基盤 IP を買収",
+   "source": "https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2025/cadence-completes-acquisition-of-arm-artisan-foundation-ip.html"
+  },
+  {
+   "decade": "2020s",
+   "company": "siemenseda",
+   "year": 2025,
+   "segment": "ic",
+   "layer": "SVC",
+   "move": "INSOURCE",
+   "dir": 1,
+   "title": "Excellicon の買収を発表（タイミング制約）",
+   "source": "https://news.siemens.com/ja-jp/siemens-to-acquire-excellicon/"
   },
   {
    "decade": "2020s",

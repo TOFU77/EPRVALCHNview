@@ -9,7 +9,7 @@
     {"id": "ip", "name": "設計IP", "domains": ["base"]}
   ],
   "sources": ["https://en.wikipedia.org/wiki/Cadence_Design_Systems", "https://investor.cadence.com/news/news-details/2026/Cadence-Reports-Fourth-Quarter-and-Fiscal-Year-2025-Financial-Results/default.aspx", "https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2025/cadence-completes-acquisition-of-arm-artisan-foundation-ip.html", "https://community.cadence.com/cadence_blogs_8/b/corporate-news/posts/cadence-recognized-as-tsmc-oip-partner-of-the-year-at-2025-ecosystem-forum"],
-  "memo": ["IR の報告セグメントは一つ。製品群（Core EDA・IP・System Design & Analysis）を目安に、EDA とシステム解析を一つ、IP を一つの事業にした", "転換点（1988 設立、2010 Denali、2013 Tensilica、2025 Arm Artisan の取得など）は、ノベライズの記事との対応が要るため、まだ入れていない", "要確認：年代ごとの付加価値の水準（1990s を EDA 首位として 4 にした）"],
+  "memo": ["IR の報告セグメントは一つ。製品群（Core EDA・IP・System Design & Analysis）を目安に、EDA とシステム解析を一つ、IP を一つの事業にした", "要確認：年代ごとの付加価値の水準（1990s を EDA 首位として 4 にした）"],
   "chains": {
     "1980s": {
       "eda": [
@@ -43,7 +43,14 @@
       ]
     }
   },
-  "events": [],
+  "events": [
+    {"year": 1988, "segment": "eda", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "SDA Systems と ECAD の合併で設立", "source": "https://en.wikipedia.org/wiki/Cadence_Design_Systems"},
+    {"year": 1991, "segment": "eda", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "Valid Logic を買収（基板設計）", "source": "https://en.wikipedia.org/wiki/Cadence_Design_Systems"},
+    {"year": 2010, "segment": "ip", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Denali を買収（メモリ・検証 IP）", "source": "https://en.wikipedia.org/wiki/Cadence_Design_Systems"},
+    {"year": 2013, "segment": "ip", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Tensilica を買収（プロセッサ IP）", "source": "https://en.wikipedia.org/wiki/Cadence_Design_Systems"},
+    {"year": 2024, "segment": "eda", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "BETA CAE を買収（構造解析）", "source": "https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2024/cadence-completes-acquisition-of-beta-cae.html"},
+    {"year": 2025, "segment": "ip", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Arm の Artisan 基盤 IP を買収", "source": "https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2025/cadence-completes-acquisition-of-arm-artisan-foundation-ip.html"}
+  ],
   "links": [
     {"decade": "2010s", "from": "tsmc.fdy:MFG", "to": "cadence.eda:SVC", "flow": "ip", "note": "PDK・設計協業（OIP）"},
     {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "cadence.eda:SVC", "flow": "ip", "note": "PDK・設計協業。OIP の年間最優秀パートナー（2025・2026）", "source": "https://community.cadence.com/cadence_blogs_8/b/corporate-news/posts/cadence-recognized-as-tsmc-oip-partner-of-the-year-at-2025-ecosystem-forum"}
