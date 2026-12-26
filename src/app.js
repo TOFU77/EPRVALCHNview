@@ -165,7 +165,15 @@ function orderCompanies(chains) {
   }));
   const idx = Object.fromEntries(DATA.companies.map((c, i) => [c.id, i]));
   const type = id => TYPE_ORDER.indexOf(COMP[id].type);
-  return Object.keys(minL).sort((a, b) => minL[a] - minL[b] || type(a) - type(b) || idx[a] - idx[b]);
+  const order = Object.keys(minL).sort((a, b) => minL[a] - minL[b] || type(a) - type(b) || idx[a] - idx[b]);
+  // 同業の組（Synopsys と Cadence）は、年代によって持つ階層が違っても隣に並べる（vc_master.json の companyNextTo）
+  Object.entries(DATA.companyNextTo || {}).forEach(([id, to]) => {
+    const i = order.indexOf(id), j = order.indexOf(to);
+    if (i < 0 || j < 0) return;
+    order.splice(i, 1);
+    order.splice(order.indexOf(to) + 1, 0, id);
+  });
+  return order;
 }
 
 // ---------- 相手探し ----------
