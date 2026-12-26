@@ -341,6 +341,25 @@ button{font:inherit;color:inherit}
 .lev.on{background:var(--surface-3);border-color:var(--accent)}
 .lev .y{flex:none;color:var(--text-secondary)}
 .lev .tx b{display:block}
+.lev.has-tri::after{content:"図";margin-left:auto;flex:none;align-self:center;font-size:10px;line-height:1.5;padding:0 4px;border:1px solid var(--line);border-radius:4px;color:var(--text-secondary)}
+/* 右パネルの説明の下に置く、技術創出事例分析の図。幅222pxで図の軸名が13.5pxになる */
+.tri-box{margin:14px 0 4px;line-height:1.6}
+.tri-h{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
+.right .tri-h h4{margin:0 auto 0 0;border:0;padding:3px 0}
+.tri-h button{min-width:28px;min-height:26px;border:1px solid var(--line);background:var(--surface-2);border-radius:5px;cursor:pointer;line-height:1;margin-bottom:3px}
+.tri-h .tri-x,.tri-open{display:none}
+.tri-b svg{display:block;width:222px;max-width:100%;height:auto;margin:6px auto}
+.tri-b p{margin:4px 0 0}
+.tri-l{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:0 14px;font-size:11px;margin-top:4px}
+.tri-l a{color:var(--text-secondary);padding:4px 0}
+@media (max-width:760px){
+  .tri-box:not(.open) .tri-b,.tri-box:not(.open) .tri-h button,.tri-box:not(.open) .tri-h span{display:none}
+  .tri-box:not(.open) .tri-open{display:block;width:100%;margin-top:6px;padding:6px;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);font-size:12px;line-height:1.45;text-align:left;cursor:pointer}
+  .tri-open svg{display:block;width:100%;height:auto}.tri-open svg text{display:none}
+  .tri-open i{display:block;font-style:normal;font-size:11px;color:var(--text-secondary);text-decoration:underline}
+  .tri-box.open{position:fixed;left:4vw;right:4vw;bottom:52px;z-index:31;max-height:80vh;overflow:auto;margin:0;padding:10px 14px 12px;background:var(--surface-1);border:1.5px solid var(--sand);border-radius:10px;box-shadow:0 8px 28px rgba(0,0,0,.6);font-size:13px}
+  .tri-box.open .tri-x{display:block}.tri-box.open .tri-h button{min-width:36px;min-height:34px}
+}
 @media (max-width:760px){.launcher{left:4vw;width:92vw;bottom:44px;height:38vh}}
 
 .ownuse{border-left:3px solid var(--sand);padding:3px 8px;margin:8px 0}

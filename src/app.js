@@ -673,7 +673,7 @@ function renderRight(sel, partners, chains, evs) {
   const mine = evs.filter(e => e.company === sel.company && e.segment === sel.segment);
   if (mine.length) {
     h += `<h4>この年代の動き（${esc(sg.name)}）</h4><ul class="evlist">` + mine.map(e =>
-      `<li><span class="mv" style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span>${e.year} ${esc(e.title)}${!e.source ? "" : /^https?:/.test(e.source) ? ` <a class="sub" href="${esc(e.source)}" target="_blank" rel="noopener">出典</a>` : `<span class="sub">（${esc(e.source)}）</span>`}</li>`).join("") + `</ul>`;
+      `<li><span class="mv" style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span>${e.year} ${esc(e.title)}${!e.source ? "" : /^https?:/.test(e.source) ? ` <a class="sub" href="${esc(e.source)}" target="_blank" rel="noopener">出典</a>` : `<span class="sub">（${esc(e.source)}）</span>`}</li>`).join("") + `</ul><section class="tri-box" hidden></section>`;
   }
   // 相手
   const occupied = new Set(chains.find(ch => ch.ck === sel.ck).blocks.map(b => b.layer));
@@ -719,6 +719,7 @@ function renderRight(sel, partners, chains, evs) {
     `<div class="row2"><button data-if="clear" style="flex:1">この事業の if を消す</button></div></div>` +
     `<div class="hint" style="margin-top:6px">内に取り込む（↙）は、上の候補の「取り込む」から。if は破線で重ねて描き、このブラウザにだけ年代ごとに保存します。</div></div>`;
   el.innerHTML = h;
+  if (mine.length) showTri(el.querySelector(".tri-box"), mine);
 }
 
 function legendHTML() {
@@ -842,6 +843,7 @@ function buildLauncher() {
       `<button class="lev" data-li="${i}" title="${esc(e.note || e.title)}"><span class="y">${e.year}</span><span class="mv" style="color:${MOVE_COLOR[e.move]}">${e.dir < 0 ? "−" : ""}${MOVE[e.move].glyph}</span><span class="tx"><b>${esc(COMP[e.company].name)}</b>${esc(e.title)}</span></button>`).join("") : "";
   }).join("");
   document.getElementById("launcherCount").textContent = `全 ${EVENTS.length} 件`;
+  loadTri().then(j => { if (j) launcher.querySelectorAll(".lev").forEach(b => b.classList.toggle("has-tri", triList(j, +b.dataset.li).length > 0)); });
 }
 function markLauncher() {
   if (launcher.hidden) return;
@@ -879,6 +881,46 @@ function jumpToEvent(i) {
   jumpTo(x.e.decade, x.key, x.info);
   launched = {i, decade: S.decade, sel: S.sel};
   markLauncher();
+}
+
+// ---------- 技術創出事例分析（https://github.com/TOFU77/semi-innov-triangle）の図 ----------
+// 右パネルの説明の下に、選んだ事業のこの年代の転換点につながる開発事例を出す。
+// 対応表も図も先方の JSON が持ち、読めないとき・対応が無いときは何も出さない。
+const TRI_URL = "https://tofu77.github.io/semi-innov-triangle/embed/valuechain.json";
+let triData = null;
+function loadTri() {
+  if (!triData) triData = fetch(TRI_URL).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(j => { if (j.schema !== 1) throw new Error("schema"); return j; });
+  return triData.catch(() => { triData = null; return null; });
+}
+const triList = (j, i) => (j.links[EVENTS[i]?.info?.ref] || []).filter(x => j.cases[x.id]);
+async function showTri(box, evs) {
+  const now = novelizeSelection?.ref, j = await loadTri();
+  if (!j || !box.isConnected) return;   // 待つ間に別のブロックへ移っていたら捨てる
+  // 押した転換点の事例を先に、その開発そのものを扱う事例を関連より先に。同じ事例は一度だけ
+  const all = evs.flatMap(e => { const i = EVENTS.findIndex(x => x.e === e), ref = EVENTS[i].info?.ref; return triList(j, i).map(x => ({...x, e, ref})); });
+  const rank = x => (x.ref === now ? 0 : 2) + (x.relation === "primary" ? 0 : 1);
+  const list = all.sort((a, b) => rank(a) - rank(b)).filter((x, n, a) => a.findIndex(y => y.id === x.id) === n);
+  if (!list.length) return;
+  let n = 0;
+  const draw = () => {
+    const x = list[n], c = j.cases[x.id], q = `?case=${encodeURIComponent(x.ref)}`, head = x.relation === "primary" ? "技術創出事例分析" : "関連する開発";
+    box.setAttribute("aria-label", head);
+    box.innerHTML = `<div class="tri-h"><h4>${head}</h4>${list.length > 1 ? `<button data-go="-1" aria-label="前の図">‹</button><span aria-live="polite">${n + 1} / ${list.length}</span><button data-go="1" aria-label="次の図">›</button>` : ""}<button class="tri-x" aria-label="閉じる">×</button></div>
+      <button class="tri-open" aria-label="${esc(c.title)}の図を大きく見る">${c.svg}<span>${esc(c.title)}</span><i>図を開く</i></button>
+      <div class="tri-b"><div class="sub">${x.e.year} ${esc(x.e.title)}</div>${c.svg}<b>${esc(c.title)}</b><div class="sub">${esc(c.org)}<br>${esc(c.period)}</div><p>${esc(c.summary)}</p>
+      <div class="tri-l"><a href="${esc(j.site)}${x.id}/${q}" target="_blank" rel="noopener">解説を読む</a><a href="${esc(j.site)}${q}&amp;focus=${x.id}" target="_blank" rel="noopener">全事例を比較</a></div></div>`;
+    box.querySelectorAll("[data-go]").forEach(b => b.onclick = () => {
+      const d = +b.dataset.go;
+      n = (n + d + list.length) % list.length; draw();
+      box.querySelector(`[data-go="${d}"]`).focus({preventScroll: true});
+    });
+    // 幅の狭いスマホの右パネルでは小さな見出しだけを置き、押すと手前に大きく開く
+    box.querySelector(".tri-open").onclick = () => { box.classList.add("open"); box.querySelector(".tri-x").focus(); };
+    box.querySelector(".tri-x").onclick = () => { box.classList.remove("open"); box.querySelector(".tri-open").focus(); };
+  };
+  draw();
+  box.hidden = false;
 }
 (() => {   // 見出しをつかんで動かす
   const head = document.getElementById("launcherHead");
@@ -976,6 +1018,8 @@ svg.addEventListener("click", e => {
 });
 document.addEventListener("keydown", e => {
   if (e.key !== "Escape") return;
+  const tri = document.querySelector(".tri-box.open .tri-x");
+  if (tri) { tri.click(); return; }
   if (!document.getElementById("forces").hidden) { closeForces(); return; }
   if (!launcher.hidden) { launcher.hidden = true; return; }
   if (S.focus) S.focus = false; else S.sel = null;   // 1 回目で絞り込みを解き、2 回目で選択を外す
