@@ -31,6 +31,15 @@ python tools/new_company.py --list-semitech   # semi-tech のプレイヤーの�
 | 右 | 選んだブロックの詳細、接続済み・候補の一覧、if レバー（外に切り出す・コスト・付加価値・入力/出力を増やす・候補を取り込む）。説明の下には、この年代の動きにつながる[技術創出事例分析](https://tofu77.github.io/semi-innov-triangle/)の図（対応表と図は先方の `embed/valuechain.json` を読む） |
 | 下の帯 | その年代の転換点（六つの動き）。押すとそのブロックへ移る 。見出しの「産業の転換点」を押すと、全年代を縦に並べたランチャーが開き、押した出来事の年代・ブロックへ移る（「図」の印は、右に開発の図が出る出来事） |
 
+## 研究・分析用データ
+
+https://tofu77.github.io/EPRVALCHNview/data/ で、転換点・企業と事業・年代別のブロック・企業間の接続・符号の一覧を JSON と CSV で配布します。`python tools/build.py` が `docs/data/` と `docs/sitemap.xml` を作り、`python -m unittest discover tests` で台帳と照合します。
+
+- 公開する列は `tools/open_data.py` の `tables()` に挙げた分だけです。企業ファイルの `memo`、保留中の接続、画面が計算する候補は出しません。
+- 接続は `basis` で、資料のURLがあるもの、資料を記録していないもの、未確認のものを区別します。
+- I番号・C番号との対応表は、[技術創出事例分析のデータ](https://tofu77.github.io/semi-innov-triangle/data/)にあります。
+- `tools/open_data_core.py` は三つのリポジトリで同じ内容です。直すときは三つとも直します。
+
 ## フォルダ
 
 ```
@@ -44,6 +53,8 @@ spec/schema.md        データ形式（産業史読解・IR読解の両エン�
 plan/構想.md          検討メモ（決めたこと・未決のこと）
 src/                  画面のテンプレート・CSS・JS
 tools/build.py        組み立てと検査
+tools/open_data.py    配布用データの公開する列と説明（open_data_core.py は共通部品）
+tests/                配布用データの検査
 tools/new_company.py  企業ファイルの下書きづくり
 manual/               データ収集手順
 docs/                 公開用（GitHub Pages を想定）

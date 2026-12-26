@@ -377,3 +377,9 @@ button{font:inherit;color:inherit}
 .legend-copy{margin-top:18px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;color:var(--text-secondary)}
 .legend-copy a,.mascot .license-link{color:inherit;text-decoration:underline;text-underline-offset:2px}
 .mascot .license-link:hover{transform:none;color:var(--text-primary)}
+
+/* 読み物とデータへのリンク、利用についての文 */
+.reading{display:flex;flex-wrap:wrap;gap:2px 12px;font-size:11px}
+.reading a,.notice a{color:var(--text-secondary)}
+.left .reading{margin-top:12px}
+.notice p{margin:0 0 8px}

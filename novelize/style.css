@@ -36,3 +36,14 @@ details li { margin:.5em 0; }
 @media print { :root, main { color:#222; background:white; } main { max-width:none; margin:0; padding:0; border:0; } .masthead,.pages { display:none; } a,article a {color:#222;} }
 .reader-copy { margin-top:24px; font-size:.75rem; color:#9ca9a2; }
 .reader-copy a {color:inherit;}
+/* データ案内 */
+.data { font-size:.92rem; line-height:1.85; max-width:960px; padding-inline:clamp(18px,5vw,56px); }
+.data h2 { font-size:1.2rem; margin:2.2em 0 .6em; }
+.data h3 { font-size:1rem; margin:1.8em 0 .4em; }
+.data .table,.data pre { overflow-x:auto; }
+.data table { border-collapse:collapse; width:100%; font-size:.84rem; }
+.data th,.data td { border-bottom:1px solid #43524b; padding:7px 12px 7px 0; text-align:left; vertical-align:top; }
+.data tbody th { font-weight:400; white-space:nowrap; }
+.data pre { background:#171c1c; padding:12px 16px; border-radius:6px; font-size:.8rem; line-height:1.6; }
+.data code { font-family:Consolas,"SFMono-Regular",Menlo,monospace; }
+.data li { margin:.4em 0; }

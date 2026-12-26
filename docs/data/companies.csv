@@ -1,0 +1,103 @@
+﻿company_id,company_name,country,company_type,segment_id,segment_name,domains,dashboard_player,source_urls
+shinetsu,信越化学,JP,素材,mat,電子材料（シリコンウェハ・レジスト）,base,信越化学,
+asml,ASML,NL,装置,sys,システム販売（露光装置）,base,ASML,
+asml,ASML,NL,装置,ibm,保守・アップグレード（Installed Base）,base,ASML,
+tel,東京エレクトロン,JP,装置,spe,半導体製造装置,base,東京エレクトロン,
+tsmc,TSMC,TW,受託製造,fdy,ファウンドリ,base,TSMC,
+ase,ASE（日月光）,TW,受託製造,atm,パッケージ・テスト（ATM）,base,,
+intel,Intel,US,IDM,mem,メモリ（DRAM → NAND）,memory,Intel,https://en.wikipedia.org/wiki/X25-M
+intel,Intel,US,IDM,ccg,クライアント（PC向けCPU）,compute,Intel,https://en.wikipedia.org/wiki/X25-M
+intel,Intel,US,IDM,dc,データセンター・AI,compute,Intel,https://en.wikipedia.org/wiki/X25-M
+intel,Intel,US,IDM,fdy,Intel Foundry,base,Intel,https://en.wikipedia.org/wiki/X25-M
+nec,NEC（→エルピーダ）,JP,IDM,dram,半導体（DRAM）,memory,,
+nec,NEC（→エルピーダ）,JP,IDM,it,コンピュータ・通信機器,compute;telecom,,
+samsung,Samsung電子,KR,IDM,mem,DS：メモリ,memory,,https://phys.org/news/2006-05-samsung-world-pcs-nand-flash-based.html;https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep;https://www.edge-ai-vision.com/2025/07/cmos-image-sensor-market-to-reach-more-than-30b-by-2030-driven-by-mobile-automotive-and-security-applications/
+samsung,Samsung電子,KR,IDM,fdy,DS：ファウンドリ・System LSI,base;consumer,,https://phys.org/news/2006-05-samsung-world-pcs-nand-flash-based.html;https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep;https://www.edge-ai-vision.com/2025/07/cmos-image-sensor-market-to-reach-more-than-30b-by-2030-driven-by-mobile-automotive-and-security-applications/
+samsung,Samsung電子,KR,IDM,mx,DX：MX（スマートフォン）,consumer,,https://phys.org/news/2006-05-samsung-world-pcs-nand-flash-based.html;https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep;https://www.edge-ai-vision.com/2025/07/cmos-image-sensor-market-to-reach-more-than-30b-by-2030-driven-by-mobile-automotive-and-security-applications/
+skhynix,SK hynix,KR,IDM,dram,DRAM（HBM含む）,memory,,https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep
+skhynix,SK hynix,KR,IDM,nand,NAND（Solidigm含む）,memory,,https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep
+sony,ソニー,JP,IDM,is,I&SS（イメージセンサ）,consumer;car,ソニーセミコン,
+sony,ソニー,JP,IDM,et,ET&S（カメラ・映像機器）,consumer,ソニーセミコン,
+sony,ソニー,JP,IDM,gns,G&NS（PlayStation）,consumer,ソニーセミコン,
+arm,Arm,UK,IP・EDA,lic,ライセンス・ロイヤルティ,base,,
+synopsys,Synopsys,US,IP・EDA,eda,設計自動化（EDA）,base,,
+synopsys,Synopsys,US,IP・EDA,ip,設計IP,base,,
+nvidia,NVIDIA,US,ファブレス,gfx,グラフィックス,compute;consumer,NVIDIA,
+nvidia,NVIDIA,US,ファブレス,cn,コンピュート&ネットワーキング,compute,NVIDIA,
+nvidia,NVIDIA,US,ファブレス,cuda,CUDA（GPU 計算の開発基盤）,compute,NVIDIA,
+mediatek,MediaTek,TW,ファブレス,soc,モバイル・スマートデバイスSoC,consumer;telecom,,
+apple,Apple,US,システム・クラウド,iphone,iPhone（＋サービス）,consumer,,
+apple,Apple,US,システム・クラウド,mac,Mac,compute,,
+apple,Apple,US,システム・クラウド,newton,Newton（携帯情報端末）,consumer,,
+ibm,IBM,US,システム・クラウド,infra,インフラ（メインフレーム・サーバ）,compute,,
+ibm,IBM,US,システム・クラウド,pc,パーソナルコンピュータ,compute,,
+google,Google（Alphabet）,US,システム・クラウド,cloud,Google Cloud・検索,compute,,
+ti,Texas Instruments,US,IDM,semi,アナログ・組込み半導体,car;energy,,
+ti,Texas Instruments,US,IDM,calc,電卓・教育機器,consumer,,
+toshiba,東芝（→キオクシア）,JP,IDM,mem,メモリ（→キオクシア）,memory,キオクシア,https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep
+toshiba,東芝（→キオクシア）,JP,IDM,lsi,システムLSI,consumer,キオクシア,https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep
+micron,Micron,US,IDM,mem,メモリ（DRAM・NAND・HBM）,memory,マイクロン,https://iconnect007.com/article/152635/global-top-five-enterprise-ssd-brands-post-482-qoq-revenue-growth-in-3q26/152632/aep;https://www.theregister.com/2025/12/03/micron_cuts_crucial/
+amd,AMD,US,ファブレス,cpu,クライアント・データセンター,compute,AMD,
+amd,AMD,US,ファブレス,semi,ゲーム（セミカスタム）,consumer,AMD,
+qualcomm,Qualcomm,US,ファブレス,qct,QCT（チップ）,consumer;telecom,,
+qualcomm,Qualcomm,US,ファブレス,qtl,QTL（特許ライセンス）,telecom,,
+broadcom,Broadcom,US,ファブレス,semi,半導体ソリューション（カスタムASIC・通信）,telecom;compute,,
+broadcom,Broadcom,US,ファブレス,sw,インフラソフト（VMware）,compute,,
+foxconn,鴻海（Foxconn）,TW,受託製造,ems,電子機器受託製造（EMS）,consumer;compute,,
+microsoft,Microsoft,US,システム・クラウド,win,Windows・Microsoft 365,compute,,
+microsoft,Microsoft,US,システム・クラウド,pc,Xbox・Surface,consumer;compute,,
+microsoft,Microsoft,US,システム・クラウド,cloud,Intelligent Cloud（Azure）,compute,,
+amazon,Amazon（AWS）,US,システム・クラウド,aws,Amazon Web Services（AWS）,compute,,https://www.aboutamazon.com/news/aws/amazon-ai-chips-business-history;https://en.wikipedia.org/wiki/Annapurna_Labs;https://www.aboutamazon.com/news/aws/trainium-3-ultraserver-faster-ai-training-lower-cost;https://newsletter.semianalysis.com/p/aws-trainium3-deep-dive-a-potential;https://semiconductorx.com/chip-supplier-ring.php?C=AWS-TRN3;https://hidekazu-konishi.com/entry/amazon_ec2_instance_types_history_and_timeline.html;https://www.networkworld.com/article/4254485/amazon-starts-testing-trainium-outside-aws-as-it-targets-customer-data-centers-in-2027.html;https://en.wikichip.org/wiki/graviton1
+nintendo,任天堂,JP,システム・クラウド,game,ゲーム専用機・ソフト,consumer,,
+hp,Compaq → HP,US,システム・クラウド,ps,PC（Compaq → HP Personal Systems）,compute,,
+dell,Dell,US,システム・クラウド,csg,CSG（PC）,compute,,
+dell,Dell,US,システム・クラウド,isg,ISG（サーバ・ストレージ）,compute,,
+lenovo,Lenovo,CN,システム・クラウド,idg,IDG（PC・スマートフォン）,compute;consumer,,
+lenovo,Lenovo,CN,システム・クラウド,isg,ISG（サーバ）,compute,,
+honda,ホンダ,JP,システム・クラウド,auto,四輪事業,car,,https://global.honda/jp/news/2025/c250108b.html;https://www.renesas.com/en/about/newsroom/renesas-automotive-semiconductors-selected-honda-adas;https://car.watch.impress.co.jp/docs/news/1496925.html;https://motor-fan.jp/?p=40621
+boeing,ボーイング,US,システム・クラウド,bca,民間航空機（Commercial Airplanes）,aero,,https://boeing.mediaroom.com/news-releases-statements?item=131297;https://newsroom.intel.com/intel-foundry/ramp-c-program-intel-18a-adds-strategic-defense-industrial-base-customers;https://boeing.mediaroom.com/1997-07-31-Boeing-Completes-McDonnell-Douglas-Merger?asPDF=1;https://boeing.mediaroom.com/2000-10-06-Boeing-Concludes-Acquisition-of-Hughes-Space-and-Communications-Businesses?asPDF=1;https://investors.boeing.com/investors/news/press-release-details/2025/Boeing-Completes-Acquisition-of-Spirit-AeroSystems/default.aspx
+boeing,ボーイング,US,システム・クラウド,bds,"防衛・宇宙（Defense, Space & Security）",aero;defense,,https://boeing.mediaroom.com/news-releases-statements?item=131297;https://newsroom.intel.com/intel-foundry/ramp-c-program-intel-18a-adds-strategic-defense-industrial-base-customers;https://boeing.mediaroom.com/1997-07-31-Boeing-Completes-McDonnell-Douglas-Merger?asPDF=1;https://boeing.mediaroom.com/2000-10-06-Boeing-Concludes-Acquisition-of-Hughes-Space-and-Communications-Businesses?asPDF=1;https://investors.boeing.com/investors/news/press-release-details/2025/Boeing-Completes-Acquisition-of-Spirit-AeroSystems/default.aspx
+spacex,SpaceX,US,システム・クラウド,launch,ロケット・宇宙船（Falcon・Dragon・Starship）,aero;defense,,https://newsroom.st.com/media-center/press-item.html/t4741.html;https://en.wikipedia.org/wiki/SpaceX;https://www.cnbc.com/2022/12/05/spacex-unveils-starshield-a-military-variation-of-starlink-satellites.html;https://www.trendforce.com/news/2026/10/21/news-musk-targets-terafab-chip-volume-production-in-3q28-first-sram-test-chip-by-mid-2027/
+spacex,SpaceX,US,システム・クラウド,star,Starlink（衛星通信）,aero;telecom;defense,,https://newsroom.st.com/media-center/press-item.html/t4741.html;https://en.wikipedia.org/wiki/SpaceX;https://www.cnbc.com/2022/12/05/spacex-unveils-starshield-a-military-variation-of-starlink-satellites.html;https://www.trendforce.com/news/2026/10/21/news-musk-targets-terafab-chip-volume-production-in-3q28-first-sram-test-chip-by-mid-2027/
+mhi,三菱重工業,JP,システム・クラウド,ads,航空・防衛・宇宙,aero;defense,,https://www.mhi.com/jp/business/products-services/space-defense;https://www.mhi.com/jp/business/products-services/space-defense/exploration-rover-satellite-equipment/mission-data-processor;https://www.mhi.com/jp/news/1109275109.html;https://www.mhi.com/jp/business/products-services/space-defense/launch-service/mhi-launch-services;https://www.ard.jaxa.jp/eng/research/soisoc/soisoc.html
+advantest,アドバンテスト,JP,装置,ats,半導体・部品テストシステム,base,アドバンテスト,https://www.advantest.com/ja/;https://www.advantest.com/ja/investors/
+denso,デンソー,JP,システム・クラウド,auto,車載製品（エレクトロニクス・パワートレイン）,car,デンソー,https://www.denso.com/jp/ja/news/newsroom/;https://www.denso.com/jp/ja/about-us/investors/;https://monoist.itmedia.co.jp/mn/articles/1904/09/news012.html;https://monoist.itmedia.co.jp/mn/articles/1610/25/news078.html
+dnp,大日本印刷（DNP）,JP,素材,ele,エレクトロニクス,base,DNP,https://www.dnp.co.jp/;https://www.dnp.co.jp/ir/
+fanuc,ファナック,JP,システム・クラウド,fa,FA・ロボット,physical,ファナック,https://www.fanuc.co.jp/ja/profile/pr/newsrelease/index.html;https://www.fanuc.co.jp/ja/ir/
+fujifilm,富士フイルム,JP,素材,mat,マテリアルズ（エレクトロニクス）,base,富士フイルム,https://www.fujifilm.com/jp/ja/news
+fujitsu,富士通,JP,システム・クラウド,dev,デバイスソリューション（半導体）,compute,富士通,https://global.fujitsu/ja-jp/;https://pr.fujitsu.com/jp/ir/
+fujitsu,富士通,JP,システム・クラウド,sys,ハードウェア・サービスソリューション,compute,富士通,https://global.fujitsu/ja-jp/;https://pr.fujitsu.com/jp/ir/
+hitachihigh,日立ハイテク,JP,装置,nano,ナノテクノロジー・ソリューション（半導体製造装置・計測）,base,日立ハイテク,https://www.hitachi-hightech.com/jp/ja/news/;https://www.hitachi-hightech.com/jp/ja/
+infineon,Infineon,DE,IDM,atv,Automotive,car,Infineon,https://www.infineon.com/about/press/press-releases;https://www.infineon.com/cms/en/about-infineon/investor/
+infineon,Infineon,DE,IDM,power,Green Industrial Power・Power & Sensor Systems,energy,Infineon,https://www.infineon.com/about/press/press-releases;https://www.infineon.com/cms/en/about-infineon/investor/
+jsr,JSR,JP,素材,ds,デジタルソリューション（半導体材料）,base,JSR,https://www.jsr.co.jp/news/;https://www.jsr.co.jp/jsr_e/ir/individual/ataglance;https://www.jsr.co.jp/jsr_e/company/assets/pdf/251211_JSR_corporate2025_EN.pdf
+lasertec,レーザーテック,JP,装置,insp,半導体関連装置（マスク・ウェハ検査）,base,レーザーテック,https://www.lasertec.co.jp/news/;https://www.lasertec.co.jp/ir/
+megachips,メガチップス,JP,ファブレス,asic,ASIC・LSI,consumer;physical,メガチップス,https://www.megachips.co.jp/product/product_news/;https://www.megachips.co.jp/ir/
+melco,三菱電機,JP,IDM,dev,電子デバイス（パワー半導体・光デバイス）,energy;car,三菱電機,https://www.mitsubishielectric.co.jp/ja/pr/;https://www.mitsubishielectric.co.jp/ir/;https://www.mitsubishielectric.co.jp/society/space/satellite/platform.html;https://www.mitsubishielectric.co.jp/ja/pr/2026/1204_sd/;https://www.mitsubishielectric.co.jp/ja/pr/pdf/2016/0927.pdf
+melco,三菱電機,JP,IDM,fa,インダストリー・モビリティ（FA・自動車機器）,physical,三菱電機,https://www.mitsubishielectric.co.jp/ja/pr/;https://www.mitsubishielectric.co.jp/ir/;https://www.mitsubishielectric.co.jp/society/space/satellite/platform.html;https://www.mitsubishielectric.co.jp/ja/pr/2026/1204_sd/;https://www.mitsubishielectric.co.jp/ja/pr/pdf/2016/0927.pdf
+melco,三菱電機,JP,IDM,def,インフラ（防衛・宇宙システム）,aero;defense,三菱電機,https://www.mitsubishielectric.co.jp/ja/pr/;https://www.mitsubishielectric.co.jp/ir/;https://www.mitsubishielectric.co.jp/society/space/satellite/platform.html;https://www.mitsubishielectric.co.jp/ja/pr/2026/1204_sd/;https://www.mitsubishielectric.co.jp/ja/pr/pdf/2016/0927.pdf
+menlo,Menlo Research,SG,システム・クラウド,jan,ローカル AI（Jan）,compute,Menlo,https://www.menlo.ai/products;https://menlo.ai/blog
+menlo,Menlo Research,SG,システム・クラウド,robot,ヒューマノイド（Asimov）,physical,Menlo,https://www.menlo.ai/products;https://menlo.ai/blog
+nttdb,NTTドコモビジネス,JP,システム・クラウド,ict,法人向け通信・ICT,telecom,NTTドコモビジネス,https://www.ntt.com/
+olympus,オリンパス,JP,システム・クラウド,med,医療（内視鏡・治療機器）,med,オリンパス,https://www.olympus.co.jp/news/company/;https://www.olympus.co.jp/ir/
+omnivision,OmniVision（豪威集団）,CN,ファブレス,cis,イメージセンサ,consumer;car,,https://en.wikipedia.org/wiki/OmniVision_Technologies;https://en.wikipedia.org/wiki/OmniVision_Group;https://www.techinsights.com/blog/automotive-image-sensor-market-share-2023-onsemi-leads-over-40-share;https://www.edge-ai-vision.com/2025/07/cmos-image-sensor-market-to-reach-more-than-30b-by-2030-driven-by-mobile-automotive-and-security-applications/
+onsemi,onsemi,US,IDM,psg,Power Solutions（パワー半導体）,energy;car,,https://onsemi.com/company/about-onsemi/company-history;https://en.wikipedia.org/wiki/Onsemi;https://www.techinsights.com/blog/automotive-image-sensor-market-share-2023-onsemi-leads-over-40-share
+onsemi,onsemi,US,IDM,isg,Intelligent Sensing（イメージセンサ）,car;physical,,https://onsemi.com/company/about-onsemi/company-history;https://en.wikipedia.org/wiki/Onsemi;https://www.techinsights.com/blog/automotive-image-sensor-market-share-2023-onsemi-leads-over-40-share
+pconnect,パナソニック コネクト,JP,システム・クラウド,gemba,現場ソリューション・Blue Yonder,physical,パナソニック コネクト,https://connect.panasonic.com/jp-ja/news;https://connect.panasonic.com/jp-ja/
+pfn,Preferred Networks,JP,ファブレス,ai,AI ソリューション・MN-Core,compute,Preferred Networks,https://www.preferred.jp/ja/news/
+rapidus,Rapidus,JP,受託製造,fdy,2nm ファウンドリ（立ち上げ中）,base,Rapidus,https://www.rapidus.inc/
+renesas,ルネサス,JP,IDM,auto,自動車向け事業,car,ルネサス,https://www.renesas.com/ja;https://www.renesas.com/ja/about/investor-relations
+renesas,ルネサス,JP,IDM,iiot,産業・インフラ・IoT 向け事業,physical;energy,ルネサス,https://www.renesas.com/ja;https://www.renesas.com/ja/about/investor-relations
+resonac,レゾナック,JP,素材,semi,半導体・電子材料,base,レゾナック,https://www.resonac.com/jp/news/;https://eetimes.itmedia.co.jp/ee/spv/2602/16/news076_2.html;https://monoist.itmedia.co.jp/mn/spv/2602/25/news014_2.html
+rohm,ローム,JP,IDM,sc,半導体素子・LSI,car;energy,ローム,https://www.rohm.co.jp/;https://www.rohm.co.jp/ir
+sei,住友電気工業,JP,素材,cs,化合物半導体（基板・GaN HEMT・光デバイス）,base;telecom,住友電気工業,https://sumitomoelectric.com/jp/pr-news-articles;https://www.nedo.go.jp/news/press/AA5_101987.html;https://eetimes.itmedia.co.jp/ee/spv/2612/14/news020.html
+socionext,ソシオネクスト,JP,ファブレス,soc,カスタム SoC（ソリューション SoC）,car;compute,ソシオネクスト,https://www.socionext.com/jp/topics/;https://www.socionext.com/jp/ir/
+softbank,ソフトバンク,JP,システム・クラウド,tel,コンシューマ・エンタープライズ（通信）,telecom;compute,ソフトバンク,https://www.softbank.jp/;https://www.softbank.jp/corp/ir/
+st,STMicroelectronics,CH,IDM,apms,"Analog, Power & Discrete, MEMS and Sensors",car;energy,STMicro,https://newsroom.st.com/all-news/browse;https://investors.st.com/
+st,STMicroelectronics,CH,IDM,mdrf,"Microcontrollers, Digital ICs and RF",physical;telecom,STMicro,https://newsroom.st.com/all-news/browse;https://investors.st.com/
+sumco,SUMCO,JP,素材,si,高純度シリコン,base,SUMCO,https://www.sumcosi.com/press/;https://www.sumcosi.com/ir/
+terumo,テルモ,JP,システム・クラウド,med,医療機器（心臓血管・ホスピタルケア）,med,テルモ,https://www.terumo.co.jp/newsrelease;https://www.terumo.co.jp/investors
+tok,東京応化工業,JP,素材,mat,材料事業,base,東京応化,https://www.tok.co.jp/news/;https://www.tok.co.jp/ir/
+tok,東京応化工業,JP,素材,eqp,装置事業,base,東京応化,https://www.tok.co.jp/news/;https://www.tok.co.jp/ir/
+toyota,トヨタ自動車,JP,システム・クラウド,auto,自動車,car,トヨタ,https://global.toyota/jp/newsroom/;https://global.toyota/jp/ir/;https://monoist.itmedia.co.jp/mn/spv/1806/04/news035.html;https://monoist.itmedia.co.jp/mn/articles/2507/14/news068.html;https://eetimes.itmedia.co.jp/ee/spv/2602/09/news116.html
+yaskawa,安川電機,JP,システム・クラウド,mc,モーションコントロール・ロボット,physical,安川電機,https://www.yaskawa.co.jp/newsrelease;https://www.yaskawa.co.jp/ir

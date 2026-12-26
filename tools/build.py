@@ -14,7 +14,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import open_data  # noqa: E402
 import vcdata  # noqa: E402
+from open_data_core import notice  # noqa: E402
 
 ROOT = vcdata.ROOT
 
@@ -152,7 +154,7 @@ def main():
     html = (
         tpl.replace("/*__CSS__*/", (ROOT / "src/style.css").read_text(encoding="utf-8"))
         .replace("/*__DATA__*/", "const DATA = " + json.dumps(d, ensure_ascii=False) + ";")
-        .replace("/*__JS__*/", "const NOVELIZE_MAP = " + json.dumps(novelize_map, ensure_ascii=False) + ";\n" + (ROOT / "src/app.js").read_text(encoding="utf-8"))
+        .replace("/*__JS__*/", "const NOTICE_HTML = " + json.dumps(notice(open_data.info(d), 4), ensure_ascii=False).replace("</", "<\\/") + ";\nconst NOVELIZE_MAP = " + json.dumps(novelize_map, ensure_ascii=False) + ";\n" + (ROOT / "src/app.js").read_text(encoding="utf-8"))
     )
     out = ROOT / "docs"
     out.mkdir(exist_ok=True)
@@ -161,7 +163,8 @@ def main():
     for f in ("mascot.webp", "favicon-32.png", "apple-touch-icon.png"):
         shutil.copy2(ROOT / "assets" / f, out / "assets" / f)
     reader["main"]()
-    print("data/vc_data.json と docs/index.html を作成：" + summary)
+    open_data.build(d, reader)
+    print("data/vc_data.json と docs/index.html、docs/data/ を作成：" + summary)
 
 
 if __name__ == "__main__":

@@ -10,6 +10,7 @@ HERE = ROOT / 'novelize'
 DEST = ROOT / 'docs/novelize'
 SERIES = '企業と半導体産業の通史'
 CHAPTERS = json.loads((HERE / 'chapters.json').read_text())
+SITE = 'https://tofu77.github.io/EPRVALCHNview/'
 FIELDS = ('company', 'year', 'segment', 'layer', 'title')
 LINK = re.compile(r'\[([^\]]+)\]\((https://[^\s)]+)\)')
 
@@ -47,7 +48,10 @@ def inline(s):
         i = m.end()
     return ''.join(out) + esc(s[i:])
 
-def page(title, css, depth, body, event_refs=()):
+def head(url, description):
+    return f'<link rel="canonical" href="{esc(url)}"><meta name="description" content="{esc(description)}">'
+
+def page(title, css, depth, body, event_refs=(), head=''):
     back = depth + "../" + ("?event=" + event_refs[0] if event_refs else "")
     # 本編から特定の転換点を経由した場合だけ、その頁内の対応IDに戻す。
     script = "" if not event_refs else '''<script>
@@ -65,7 +69,7 @@ if (back.dataset.eventRefs.split(" ").includes(ref)) {
 <meta name="color-scheme" content="dark">
 <link rel="icon" type="image/png" sizes="32x32" href="{depth}../assets/favicon-32.png">
 <link rel="apple-touch-icon" href="{depth}../assets/apple-touch-icon.png">
-<title>{esc(title)} — {SERIES}</title><link rel="stylesheet" href="{css}"></head>
+<title>{esc(title)} — {SERIES}</title><link rel="stylesheet" href="{css}">{head}</head>
 <body><header class="masthead"><a class="series" href="{depth}contents.html">{SERIES}</a><a class="back" href="{esc(back)}" data-event-refs="{esc(" ".join(event_refs))}">本編に戻る</a></header>
 {body}
 {script}
@@ -114,13 +118,14 @@ def main():
 <details><summary>本編の対応する転換点（{len(years)}件）</summary>
 <p>本編に収録された出来事をもとに再構成した読み物です。実際に現地で取材した記録ではありません。本文のリンクは関連するWikipediaの項目です。</p><ul>{''.join(sources)}</ul></details>
 <details><summary>この頁の参考資料</summary><ul>{references}</ul></details>
-<footer class="reader-copy">© 2026 福田徹 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja" target="_blank" rel="license noopener noreferrer">CC BY-NC 4.0</a></footer></main>'''
+<footer class="reader-copy">© 2026 福田徹 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja" target="_blank" rel="license noopener noreferrer">CC BY-NC 4.0</a> · <a href="../../data/">研究・分析用データ</a></footer></main>'''
         dest = DEST / c['id']
         dest.mkdir(exist_ok=True)
-        (dest / 'index.html').write_text(page(c['title'],'../style.css','../',body, [event_ref(e) for e in c['events']]))
-    body = f'<main><h1>目次</h1><p class="chapter">全{len(written)}頁 · {len(mapped)}件の転換点</p><ol class="contents">{"".join(toc)}</ol></main>'
+        (dest / 'index.html').write_text(page(c['title'],'../style.css','../',body, [event_ref(e) for e in c['events']],
+            head(f"{SITE}novelize/{c['id']}/", f"{span}年。" + '、'.join(f"{company[e['company']]}：{e['title']}" for e in c['events']))))
+    body = f'<main><h1>目次</h1><p class="chapter">全{len(written)}頁 · {len(mapped)}件の転換点</p><ol class="contents">{"".join(toc)}</ol><footer class="reader-copy"><a href="../data/">研究・分析用データ</a></footer></main>'
     # 入口を目次に統合する。従来の contents.html も既存リンク用に維持。
-    contents = page('目次','style.css','',body)
+    contents = page('目次','style.css','',body, head=head(SITE + 'novelize/', f'半導体と関連産業の転換点{len(mapped)}件を、{len(written)}頁の読み物でたどる目次'))
     (DEST/'contents.html').write_text(contents)
     (DEST/'index.html').write_text(contents)
     print(f'執筆済み {len(written)}/{len(CHAPTERS)}頁、{len(mapped)}/{len(data["events"])}件 ({len(mapped)/len(data["events"]):.1%})')

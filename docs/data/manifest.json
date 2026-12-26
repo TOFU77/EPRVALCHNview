@@ -1,0 +1,146 @@
+{
+ "format_version": "1.0",
+ "dataset": "EPRVALCHNview",
+ "title": "半導体産業のバリューチェーンのデータ",
+ "description": "半導体にかかわる企業66社について、1960年代から2020年代までの事業の入出力と主活動、企業間の接続、産業の転換点204件をまとめたデータです。",
+ "data_date": "2026-12-24",
+ "data_date_note": "企業データと分類の定義を最後に改めた日",
+ "creator": "福田徹",
+ "homepage": "https://tofu77.github.io/EPRVALCHNview/",
+ "documentation": "https://tofu77.github.io/EPRVALCHNview/data/",
+ "repository": "https://github.com/TOFU77/EPRVALCHNview",
+ "license": {
+  "name": "CC BY-NC 4.0",
+  "url": "https://creativecommons.org/licenses/by-nc/4.0/deed.ja",
+  "applies_to": "作者の見出し、分類、付加価値の目安、接続の整理",
+  "does_not_apply_to": "出典の資料そのもの、企業名・製品名などの第三者の権利、プログラム"
+ },
+ "stability": "公開時点の内容。更新、形式の維持、過去の版の保存は約束しない。",
+ "counts": {
+  "events": 204,
+  "companies": 102,
+  "blocks": 639,
+  "relations": 284,
+  "vocabulary": 105
+ },
+ "excluded": [
+  "画面が形や工程から計算する、未接続の有力な候補（資料で確かめた関係ではないため）",
+  "相手の事業を登録していない保留中の接続（1件）",
+  "企業ファイルの編集メモ、下書きの状態、画面の表示用の設定",
+  "電力の制約についての内部の記録",
+  "読み物の全文（article_url で読めます）",
+  "元資料の本文"
+ ],
+ "files": [
+  {
+   "table": "events",
+   "path": "data/events.json",
+   "url": "https://tofu77.github.io/EPRVALCHNview/data/events.json",
+   "media_type": "application/json",
+   "encoding": "UTF-8",
+   "records": 204,
+   "bytes": 100250,
+   "sha256": "39fe195a2e5df05ea71ef56e7a8ff561d937f89ced92b7b7a98d403e6fefa7ac",
+   "description": "産業の転換点"
+  },
+  {
+   "table": "events",
+   "path": "data/events.csv",
+   "url": "https://tofu77.github.io/EPRVALCHNview/data/events.csv",
+   "media_type": "text/csv",
+   "encoding": "UTF-8 (BOM)",
+   "records": 204,
+   "bytes": 50175,
+   "sha256": "7d5d2eb1a4439a5b945022dea91932d77580d0a9501b0f77703dad4b1e9cc32f",
+   "description": "産業の転換点"
+  },
+  {
+   "table": "companies",
+   "path": "data/companies.json",
+   "url": "https://tofu77.github.io/EPRVALCHNview/data/companies.json",
+   "media_type": "application/json",
+   "encoding": "UTF-8",
+   "records": 102,
+   "bytes": 36395,
+   "sha256": "6598400f860a48f2c37c76d0ee4b5bc58f6c16198a43ad2361c7305ad021a8f6",
+   "description": "企業と事業"
+  },
+  {
+   "table": "companies",
+   "path": "data/companies.csv",
+   "url": "https://tofu77.github.io/EPRVALCHNview/data/companies.csv",
+   "media_type": "text/csv",
+   "encoding": "UTF-8 (BOM)",
+   "records": 102,
+   "bytes": 18832,
+   "sha256": "cd8c6a0b09abcc3afd3603901534f3d0a05e7a492c4749ad1d4a50d72f614b1b",
+   "description": "企業と事業"
+  },
+  {
+   "table": "blocks",
+   "path": "data/blocks.json",
+   "url": "https://tofu77.github.io/EPRVALCHNview/data/blocks.json",
+   "media_type": "application/json",
+   "encoding": "UTF-8",
+   "records": 639,
+   "bytes": 312211,
+   "sha256": "5935ea40af359d4c29c31374467aead543dcdacefe4717be8e76cb20b829dcca",
+   "description": "年代別の事業ブロック"
+  },
+  {
+   "table": "blocks",
+   "path": "data/blocks.csv",
+   "url": "https://tofu77.github.io/EPRVALCHNview/data/blocks.csv",
+   "media_type": "text/csv",
+   "encoding": "UTF-8 (BOM)",
+   "records": 639,
+   "bytes": 80977,
+   "sha256": "81bdd697f3fc3ea171af22b0c1e56d93cadeb8d85a1344e0658a2fd0e833bb70",
+   "description": "年代別の事業ブロック"
+  },
+  {
+   "table": "relations",
+   "path": "data/relations.json",
+   "url": "https://tofu77.github.io/EPRVALCHNview/data/relations.json",
+   "media_type": "application/json",
+   "encoding": "UTF-8",
+   "records": 284,
+   "bytes": 55889,
+   "sha256": "73b4d261eef52d321c0eb3b1c68183912b6eda9d878d61cbd972b835a8b5a6bd",
+   "description": "企業間の接続"
+  },
+  {
+   "table": "relations",
+   "path": "data/relations.csv",
+   "url": "https://tofu77.github.io/EPRVALCHNview/data/relations.csv",
+   "media_type": "text/csv",
+   "encoding": "UTF-8 (BOM)",
+   "records": 284,
+   "bytes": 27110,
+   "sha256": "e7b4c9dbe24b1838cc74e6046d790d82af53f84d18ae053aab6675b330f318ab",
+   "description": "企業間の接続"
+  },
+  {
+   "table": "vocabulary",
+   "path": "data/vocabulary.json",
+   "url": "https://tofu77.github.io/EPRVALCHNview/data/vocabulary.json",
+   "media_type": "application/json",
+   "encoding": "UTF-8",
+   "records": 105,
+   "bytes": 10971,
+   "sha256": "6052c4113b3a47887260639ff1e85e6d52986ed9f6fa4ab6b1995d10a484707f",
+   "description": "符号の一覧"
+  },
+  {
+   "table": "vocabulary",
+   "path": "data/vocabulary.csv",
+   "url": "https://tofu77.github.io/EPRVALCHNview/data/vocabulary.csv",
+   "media_type": "text/csv",
+   "encoding": "UTF-8 (BOM)",
+   "records": 105,
+   "bytes": 4595,
+   "sha256": "e2344ad83c81c99074f4a0f0bed102010e142d0f152f700381f5d01b3aa346d6",
+   "description": "符号の一覧"
+  }
+ ]
+}

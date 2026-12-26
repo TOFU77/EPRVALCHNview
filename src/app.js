@@ -740,6 +740,7 @@ function legendHTML() {
     `<div class="lg"><span class="glowkey" style="border:1.5px dotted var(--teal)"></span>形だけ合う相手</div></div>`;
   h += `<h4>製造を工程まで展開</h4><div class="hint">製造の列が広がり、前工程・後工程・横断の 11 工程が並びます。塗り = 自社で行う工程、青緑の枠と点 = 装置・材料で供給する工程。</div>`;
   h += `<div class="legend-copy">© 2026 福田徹 · <a href="https://creativecommons.org/licenses/by-nc/4.0/deed.ja" target="_blank" rel="license noopener noreferrer">CC BY-NC 4.0</a><div class="hint">オリジナルの解説・図表・データに適用（第三者の権利を除く）。企業名・製品名は各社の商標です。</div></div>`;
+  h += `<div class="notice hint">${NOTICE_HTML}<p><a href="novelize/">事例を読む</a>　<a href="data/">研究・分析用データ</a></p></div>`;
   return h;
 }
 

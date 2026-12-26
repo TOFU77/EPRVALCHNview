@@ -1,0 +1,285 @@
+﻿decade,from_block,to_block,flow,basis,note,source_url
+1990s,asml.sys:MFG,tsmc.fdy:MFG,tool,source_not_recorded,,
+2000s,asml.sys:MFG,tsmc.fdy:MFG,tool,source_not_recorded,液浸の共同立ち上げ,
+2000s,tel.spe:MFG,tsmc.fdy:MFG,tool,source_not_recorded,,
+2000s,shinetsu.mat:MAT,tsmc.fdy:MFG,mat,unverified,（要確認：公表資料は未確認）,
+2010s,asml.sys:MFG,tsmc.fdy:MFG,tool,source_not_recorded,EUV 共同出資,
+2020s,asml.sys:MFG,tsmc.fdy:MFG,tool,source_not_recorded,,
+2020s,tel.spe:MFG,tsmc.fdy:MFG,tool,source_not_recorded,,
+2020s,shinetsu.mat:MAT,tsmc.fdy:MFG,mat,documented,ウェハとリソグラフィ材料で優秀サプライヤ表彰（2020・2022〜2025）,https://pr.tsmc.com/english/news/2995
+2020s,sumco.si:MAT,tsmc.fdy:MFG,mat,documented,ウェハで優秀サプライヤ表彰（2021・2023〜2026）,https://pr.tsmc.com/english/news/3086
+2020s,tok.mat:MAT,tsmc.fdy:MFG,mat,documented,優秀サプライヤ表彰（2024・2026）,https://pr.tsmc.com/english/news/3355
+2020s,resonac.semi:MAT,tsmc.fdy:MFG,mat,unverified,先端パッケージ材料（要確認：公表資料は未確認）,
+2020s,fujifilm.mat:MAT,tsmc.fdy:MFG,mat,unverified,CMP スラリ・レジスト（要確認：公表資料は未確認）,
+2020s,advantest.ats:MFG,tsmc.fdy:MFG,tool,source_not_recorded,AI 半導体のテスト,
+2020s,lasertec.insp:MFG,tsmc.fdy:MFG,tool,source_not_recorded,EUV マスク検査,
+2020s,hitachihigh.nano:MFG,tsmc.fdy:MFG,tool,source_not_recorded,測長 SEM,
+2000s,tok.mat:MAT,tsmc.fdy:MFG,mat,documented,リソグラフィ材料で優秀サプライヤ表彰（2009）,https://pr.tsmc.com/english/news/1590
+2010s,shinetsu.mat:MAT,tsmc.fdy:MFG,mat,documented,ウェハとリソグラフィ材料で優秀サプライヤ表彰（2014・2015・2017）,https://pr.tsmc.com/english/news/1873
+2010s,sumco.si:MAT,tsmc.fdy:MFG,mat,documented,ウェハで優秀サプライヤ表彰（2015・2017）,https://pr.tsmc.com/english/news/1873
+2010s,jsr.ds:MAT,tsmc.fdy:MFG,mat,documented,リソグラフィ材料で優秀サプライヤ表彰（2015）,https://pr.tsmc.com/english/news/1873
+2010s,tok.mat:MAT,tsmc.fdy:MFG,mat,documented,リソグラフィ材料で優秀サプライヤ表彰（2017）,https://pr.tsmc.com/english/news/1946
+2010s,fujifilm.mat:MAT,tsmc.fdy:MFG,mat,documented,CMP スラリで優秀サプライヤ表彰（2014）,https://pr.tsmc.com/english/news/1836
+2020s,jsr.ds:MAT,tsmc.fdy:MFG,mat,documented,優秀サプライヤ表彰（2025）,https://pr.tsmc.com/english/news/3274
+1990s,shinetsu.mat:MAT,intel.ccg:MFG,mat,unverified,（要確認：公表資料は未確認）,
+2010s,asml.sys:MFG,intel.ccg:MFG,tool,source_not_recorded,EUV 共同出資,
+2020s,tsmc.fdy:MFG,intel.ccg:DEV,cap,source_not_recorded,一部タイルを委託,
+2020s,asml.sys:MFG,intel.fdy:MFG,tool,source_not_recorded,High-NA 初号機,
+2020s,jsr.ds:MAT,intel.fdy:MFG,mat,unverified,EUV レジスト（要確認：公表資料は未確認）,
+2000s,shinetsu.mat:MAT,intel.ccg:MFG,mat,documented,ウェハで優秀サプライヤ表彰（2003年度）,https://www.intel.com/pressroom/archive/releases/2004/20040322corp_a.htm
+2000s,jsr.ds:MAT,intel.ccg:MFG,mat,documented,レジストと CMP 材料で優秀サプライヤ表彰（2003・2007年度）,https://www.intel.com/pressroom/archive/releases/2008/20080317corp_b.htm
+2000s,dnp.ele:MAT,intel.ccg:MFG,mat,documented,0.13µm 世代からフォトマスクを共同開発（2000〜）,https://www.intel.com/pressroom/archive/releases/2000/aw011700.htm
+2010s,shinetsu.mat:MAT,intel.ccg:MFG,mat,documented,ウェハ・レジスト・マスクブランクスで優秀サプライヤ表彰（2014・2015・2019年度ほか）,https://www.intc.com/news-events/press-releases/detail/287
+2010s,sumco.si:MAT,intel.ccg:MFG,mat,documented,エピ・研磨ウェハでサプライヤ表彰（2011〜2015・2019年度）,https://www.intc.com/news-events/press-releases/detail/358
+2010s,jsr.ds:MAT,intel.ccg:MFG,mat,documented,レジスト・実装材料・CMP 材料で最高位のサプライヤ表彰（2011〜2015年度）,https://www.intc.com/news-events/press-releases/detail/358
+2010s,tok.mat:MAT,intel.ccg:MFG,mat,documented,レジストと現像液で優秀サプライヤ表彰（2014・2015・2019年度）,https://www.intc.com/news-events/press-releases/detail/357
+2010s,fujifilm.mat:MAT,intel.ccg:MFG,mat,documented,薬品・スラリ・レジストでサプライヤ表彰（2013〜2015年度）,https://www.intc.com/news-events/press-releases/detail/357
+2020s,shinetsu.mat:MAT,intel.fdy:MFG,mat,documented,ウェハ・レジスト・マスクブランクスでサプライヤ表彰（2020・2024）,https://www.intel.com/content/www/us/en/newsroom/news/intel-announces-2024-epic-supplier-program-award-recipients.html
+2020s,sumco.si:MAT,intel.fdy:MFG,mat,documented,エピ・研磨ウェハでサプライヤ表彰（2020年度）,https://www.intc.com/news-events/press-releases/detail/1455
+2020s,tok.mat:MAT,intel.fdy:MFG,mat,documented,レジストと現像液でサプライヤ表彰（2020年度）,https://www.intc.com/news-events/press-releases/detail/1455
+2020s,fujifilm.mat:MAT,intel.fdy:MFG,mat,documented,半導体材料で最高位のサプライヤ表彰（2025）,https://www.fujifilm.com/my/en/news/hq/12337
+1970s,shinetsu.mat:MAT,nec.dram:MFG,mat,unverified,（要確認：公表資料は未確認）,
+1970s,nec.dram:DEV,nec.it:SYS,semi,source_not_recorded,社内供給,
+1970s,tel.spe:MFG,nec.dram:MFG,tool,source_not_recorded,,
+1980s,nec.dram:DEV,nec.it:SYS,semi,source_not_recorded,社内供給,
+1980s,shinetsu.mat:MAT,nec.dram:MFG,mat,unverified,（要確認：公表資料は未確認）,
+1980s,tel.spe:MFG,nec.dram:MFG,tool,source_not_recorded,,
+1990s,nec.dram:DEV,nec.it:SYS,semi,source_not_recorded,社内供給,
+1980s,advantest.ats:MFG,nec.dram:MFG,tool,source_not_recorded,,
+1990s,tel.spe:MFG,samsung.mem:MFG,tool,source_not_recorded,,
+1990s,shinetsu.mat:MAT,samsung.mem:MFG,mat,unverified,（要確認：公表資料は未確認）,
+2000s,asml.sys:MFG,samsung.mem:MFG,tool,source_not_recorded,,
+2000s,arm.lic:DEV,samsung.fdy:DEV,ip,source_not_recorded,,
+2010s,asml.sys:MFG,samsung.fdy:MFG,tool,source_not_recorded,EUV 共同出資,
+2010s,samsung.mem:DEV,samsung.mx:SYS,semi,source_not_recorded,社内供給,
+2010s,qualcomm.qct:DEV,samsung.mx:SYS,semi,source_not_recorded,,
+2020s,asml.sys:MFG,samsung.fdy:MFG,tool,source_not_recorded,,
+2020s,samsung.mem:DEV,samsung.mx:SYS,semi,source_not_recorded,社内供給,
+2020s,qualcomm.qct:DEV,samsung.mx:SYS,semi,source_not_recorded,,
+2020s,jsr.ds:MAT,samsung.fdy:MFG,mat,documented,EUV レジスト（2021年の報道）,https://www.ddaily.co.kr/page/view/2021080114450640755
+2020s,shinetsu.mat:MAT,samsung.fdy:MFG,mat,documented,EUV レジスト（2021年の報道）,https://www.ddaily.co.kr/page/view/2021080114450640755
+2020s,tok.mat:MAT,samsung.mem:MFG,mat,documented,EUV レジスト（2021年の報道、メモリのライン）,https://www.ddaily.co.kr/page/view/2021080114450640755
+2020s,fujifilm.mat:MAT,samsung.mem:MFG,mat,documented,半導体材料で最優秀サプライヤ賞（2025、事業の別は公表なし）,https://www.fujifilm.com/jp/ja/news/list/13138
+2020s,advantest.ats:MFG,skhynix.dram:MFG,tool,source_not_recorded,HBM のテスト,
+2020s,jsr.ds:MAT,skhynix.dram:MFG,mat,documented,次世代 DRAM 向けの金属酸化物 EUV レジストを共同開発（2022）,https://www.businesswire.com/news/home/20220802005747/en
+1980s,sony.is:DEV,sony.et:SYS,semi,source_not_recorded,社内供給,
+1990s,sony.is:DEV,sony.et:SYS,semi,source_not_recorded,社内供給,
+1990s,toshiba.lsi:MFG,sony.gns:DEV,cap,source_not_recorded,PlayStation 用 LSI,
+2000s,sony.is:DEV,sony.et:SYS,semi,source_not_recorded,社内供給,
+2000s,ibm.infra:MFG,sony.gns:DEV,cap,source_not_recorded,Cell の製造,
+2000s,nvidia.gfx:DEV,sony.gns:SYS,semi,source_not_recorded,PS3 の RSX,
+2000s,foxconn.ems:SYS,sony.gns:SYS,cap,source_not_recorded,PlayStation の組立,
+2010s,sony.is:DEV,sony.et:SYS,semi,source_not_recorded,社内供給,
+2010s,amd.semi:DEV,sony.gns:SYS,semi,source_not_recorded,PS4 の APU,
+2020s,tsmc.fdy:MFG,sony.is:MFG,cap,source_not_recorded,JASM（熊本）,
+2020s,amd.semi:DEV,sony.gns:SYS,semi,source_not_recorded,PS5 の APU,
+2000s,tsmc.fdy:MFG,synopsys.eda:SVC,ip,source_not_recorded,PDK・設計協業（OIP）,
+2010s,tsmc.fdy:MFG,synopsys.eda:SVC,ip,source_not_recorded,PDK・設計協業（OIP）,
+2020s,tsmc.fdy:MFG,synopsys.eda:SVC,ip,source_not_recorded,PDK・設計協業（OIP）,
+1990s,tsmc.fdy:MFG,nvidia.gfx:DEV,cap,source_not_recorded,1998 から製造委託,
+1990s,synopsys.eda:SVC,nvidia.gfx:DEV,ip,source_not_recorded,,
+2000s,tsmc.fdy:MFG,nvidia.gfx:DEV,cap,source_not_recorded,,
+2000s,tsmc.fdy:MFG,nvidia.cn:DEV,cap,source_not_recorded,,
+2010s,tsmc.fdy:MFG,nvidia.cn:DEV,cap,source_not_recorded,,
+2010s,samsung.mem:DEV,nvidia.cn:DEV,semi,source_not_recorded,P100 の HBM2,
+2010s,synopsys.eda:SVC,nvidia.cn:DEV,ip,source_not_recorded,,
+2020s,tsmc.fdy:MFG,nvidia.cn:DEV,cap,source_not_recorded,先端ロジック＋CoWoS,
+2020s,skhynix.dram:DEV,nvidia.cn:DEV,semi,source_not_recorded,HBM 供給・設計段階からの共創（AI21）,
+2020s,arm.lic:DEV,nvidia.cn:DEV,ip,source_not_recorded,Grace CPU,
+2020s,synopsys.eda:SVC,nvidia.cn:DEV,ip,source_not_recorded,,
+2020s,micron.mem:DEV,nvidia.cn:DEV,semi,source_not_recorded,HBM3E（H200）,
+2020s,foxconn.ems:SYS,nvidia.cn:SYS,cap,source_not_recorded,GB200 ラックの組立,
+2020s,infineon.power:DEV,nvidia.cn:SYS,semi,documented,800V 直流の電源方式で協業（2025〜、量産は 2027 年から）,https://developer.nvidia.com/blog/nvidia-800-v-hvdc-architecture-will-power-the-next-Generation-of-ai-factories
+2020s,rohm.sc:DEV,nvidia.cn:SYS,semi,documented,800V 直流の電源方式で協業（2025〜、量産は 2027 年から）,https://www.nasdaq.com/press-release/rohm-builds-future-ai-optimized-solutions-nvidia-800v-architecture-2025-06-12
+2020s,st.apms:DEV,nvidia.cn:SYS,semi,documented,800V 直流の電源方式で協業（2025〜、量産は 2027 年から）,https://blog.st.com/800-v-hvdc-data-center/
+2020s,ti.semi:DEV,nvidia.cn:SYS,semi,documented,800V 直流の電源方式で協業（2025〜、量産は 2027 年から）,https://www.ti.com/about-ti/newsroom/news-releases/2025/ti-teams-with-nvidia-to-bring-efficient-power-distribution-to-ai-infrastructure.html
+2020s,renesas.iiot:DEV,nvidia.cn:SYS,semi,documented,800V 直流の電源方式で協業（2025〜、量産は 2027 年から）,https://www.renesas.com/en/about/newsroom/renesas-powers-800-volt-direct-current-ai-data-center-architecture-next-generation-power
+2020s,onsemi.psg:DEV,nvidia.cn:SYS,semi,documented,800V 直流の電源方式で協業（2025〜、量産は 2027 年から）,https://www.onsemi.com/company/news-media/press-announcements/en/onsemi-collaborates-with-nvidia-to-accelerate-transition-to-800-vdc-power-solutions-for-next-generation-ai-data-centers
+2000s,dell.csg:SYS,nvidia.cuda:SVC,prod,documented,GeForce 搭載 PC,https://developer.nvidia.com/cuda-legacy-gpus
+2000s,hp.ps:SYS,nvidia.cuda:SVC,prod,documented,GeForce 搭載 PC,https://developer.nvidia.com/cuda-legacy-gpus
+2000s,lenovo.idg:SYS,nvidia.cuda:SVC,prod,documented,GeForce 搭載 PC,https://developer.nvidia.com/cuda-legacy-gpus
+2000s,apple.mac:SYS,nvidia.cuda:SVC,prod,documented,GeForce 搭載機（2007〜）,https://developer.nvidia.com/cuda-legacy-gpus
+2010s,dell.csg:SYS,nvidia.cuda:SVC,prod,documented,GeForce 搭載 PC,https://developer.nvidia.com/cuda-legacy-gpus
+2010s,hp.ps:SYS,nvidia.cuda:SVC,prod,documented,GeForce 搭載 PC,https://developer.nvidia.com/cuda-legacy-gpus
+2010s,lenovo.idg:SYS,nvidia.cuda:SVC,prod,documented,GeForce 搭載 PC,https://developer.nvidia.com/cuda-legacy-gpus
+2010s,microsoft.pc:SYS,nvidia.cuda:SVC,prod,documented,Surface の GeForce 搭載機,https://developer.nvidia.com/cuda-legacy-gpus
+2010s,apple.mac:SYS,nvidia.cuda:SVC,prod,documented,GeForce 搭載機（2014年頃まで）,https://developer.nvidia.com/cuda-legacy-gpus
+2020s,dell.csg:SYS,nvidia.cuda:SVC,prod,documented,GeForce RTX 搭載 PC,https://developer.nvidia.com/cuda-legacy-gpus
+2020s,hp.ps:SYS,nvidia.cuda:SVC,prod,documented,GeForce RTX 搭載 PC,https://developer.nvidia.com/cuda-legacy-gpus
+2020s,lenovo.idg:SYS,nvidia.cuda:SVC,prod,documented,GeForce RTX 搭載 PC,https://developer.nvidia.com/cuda-legacy-gpus
+2020s,microsoft.pc:SYS,nvidia.cuda:SVC,prod,documented,Surface の GeForce 搭載機,https://developer.nvidia.com/cuda-legacy-gpus
+2000s,tsmc.fdy:MFG,mediatek.soc:DEV,cap,source_not_recorded,,
+2000s,arm.lic:DEV,mediatek.soc:DEV,ip,source_not_recorded,,
+2010s,tsmc.fdy:MFG,mediatek.soc:DEV,cap,source_not_recorded,,
+2020s,tsmc.fdy:MFG,mediatek.soc:DEV,cap,source_not_recorded,,
+1990s,arm.lic:DEV,apple.newton:SYS,ip,source_not_recorded,Newton の CPU コア,
+1990s,ibm.infra:DEV,apple.mac:SYS,semi,source_not_recorded,PowerPC（AIM 連合）,
+2000s,samsung.fdy:DEV,apple.iphone:SYS,semi,source_not_recorded,初代 iPhone の SoC,
+2000s,samsung.mem:DEV,apple.iphone:SYS,semi,source_not_recorded,,
+2000s,intel.ccg:DEV,apple.mac:SYS,semi,source_not_recorded,2006 Intel 移行,
+2000s,toshiba.mem:DEV,apple.iphone:SYS,semi,source_not_recorded,iPod nano・iPhone の NAND,
+2000s,foxconn.ems:SYS,apple.iphone:SYS,cap,source_not_recorded,iPhone の組立,
+2010s,tsmc.fdy:MFG,apple.iphone:DEV,cap,source_not_recorded,2014 A8 から,
+2010s,samsung.fdy:MFG,apple.iphone:DEV,cap,source_not_recorded,A9 まで二社購買,
+2010s,sony.is:DEV,apple.iphone:SYS,semi,source_not_recorded,,
+2010s,arm.lic:DEV,apple.iphone:DEV,ip,source_not_recorded,,
+2010s,intel.ccg:DEV,apple.mac:SYS,semi,source_not_recorded,,
+2010s,toshiba.mem:DEV,apple.iphone:SYS,semi,source_not_recorded,,
+2010s,qualcomm.qct:DEV,apple.iphone:SYS,semi,source_not_recorded,モデム,
+2010s,broadcom.semi:DEV,apple.iphone:SYS,semi,source_not_recorded,RF・Wi-Fi,
+2010s,foxconn.ems:SYS,apple.iphone:SYS,cap,source_not_recorded,,
+2020s,tsmc.fdy:MFG,apple.iphone:DEV,cap,source_not_recorded,,
+2020s,tsmc.fdy:MFG,apple.mac:DEV,cap,source_not_recorded,,
+2020s,sony.is:DEV,apple.iphone:SYS,semi,source_not_recorded,,
+2020s,arm.lic:DEV,apple.mac:DEV,ip,source_not_recorded,,
+2020s,arm.lic:DEV,apple.iphone:DEV,ip,source_not_recorded,,
+2020s,qualcomm.qct:DEV,apple.iphone:SYS,semi,source_not_recorded,モデム（C1 で置き換え）,
+2020s,broadcom.semi:DEV,apple.iphone:SYS,semi,source_not_recorded,RF・Wi-Fi,
+2020s,foxconn.ems:SYS,apple.iphone:SYS,cap,source_not_recorded,,
+2010s,st.apms:DEV,apple.iphone:SYS,semi,source_not_recorded,MEMS センサ,
+1960s,shinetsu.mat:MAT,ibm.infra:MFG,mat,unverified,（要確認：公表資料は未確認）,
+1980s,intel.ccg:DEV,ibm.pc:SYS,semi,source_not_recorded,IBM PC が x86 を採用,
+1980s,microsoft.win:SVC,ibm.pc:SYS,svc,source_not_recorded,MS-DOS,
+1990s,intel.ccg:DEV,ibm.pc:SYS,semi,source_not_recorded,,
+1990s,microsoft.win:SVC,ibm.pc:SYS,svc,source_not_recorded,Windows,
+2020s,samsung.fdy:MFG,ibm.infra:DEV,cap,source_not_recorded,Power10 を 7nm で製造,
+2000s,intel.ccg:DEV,google.cloud:SYS,semi,source_not_recorded,,
+2010s,tsmc.fdy:MFG,google.cloud:DEV,cap,source_not_recorded,,
+2010s,intel.dc:DEV,google.cloud:SYS,semi,source_not_recorded,,
+2010s,broadcom.semi:DEV,google.cloud:DEV,ip,source_not_recorded,TPU の共同設計,
+2020s,tsmc.fdy:MFG,google.cloud:DEV,cap,source_not_recorded,,
+2020s,nvidia.cn:SYS,google.cloud:SVC,prod,source_not_recorded,Google Cloud の GPU 提供,
+2020s,broadcom.semi:DEV,google.cloud:DEV,ip,source_not_recorded,TPU の共同設計,
+1970s,ti.semi:DEV,ti.calc:SYS,semi,source_not_recorded,社内供給,
+2000s,tsmc.fdy:MFG,ti.semi:DEV,cap,source_not_recorded,先端デジタルを委託,
+2010s,sumco.si:MAT,ti.semi:MFG,mat,documented,ウェハで優秀サプライヤ表彰（2013発表）,https://www.ti.com/about-ti/newsroom/news-releases/2013/2013-04-04-ti-recognizes-12-suppliers-with-annual-excellence-award.html
+2010s,tok.mat:MAT,ti.semi:MFG,mat,documented,レジストと現像液で優秀サプライヤ表彰（2015・2019発表）,https://www.ti.com/about-ti/newsroom/news-releases/2015/2015-04-02-ti-recognizes-16-suppliers-with-annual-excellence-awards.html
+2020s,shinetsu.mat:MAT,micron.mem:MFG,mat,documented,前工程材料の優秀サプライヤ表彰（2023）,https://www.micron.com/about/company/suppliers/supplier-day
+2020s,tok.mat:MAT,micron.mem:MFG,mat,documented,前工程材料の品質で優秀サプライヤ表彰（2023）,https://www.micron.com/about/company/suppliers/supplier-day
+2020s,jsr.ds:MAT,micron.mem:MFG,mat,documented,前工程の品質で優秀サプライヤ表彰（2024）,https://news.jsrmicro.com/244639-jsr-receives-micron-global-supplier-award-for-outstanding-performance-in-front-end-quality
+2010s,tsmc.fdy:MFG,amd.cpu:DEV,cap,source_not_recorded,Zen 2（7nm）から,
+2010s,tsmc.fdy:MFG,amd.semi:DEV,cap,source_not_recorded,,
+2020s,tsmc.fdy:MFG,amd.cpu:DEV,cap,source_not_recorded,,
+2020s,tsmc.fdy:MFG,amd.semi:DEV,cap,source_not_recorded,,
+2020s,samsung.mem:DEV,amd.cpu:DEV,semi,source_not_recorded,MI300 の HBM,
+2000s,tsmc.fdy:MFG,qualcomm.qct:DEV,cap,source_not_recorded,,
+2000s,arm.lic:DEV,qualcomm.qct:DEV,ip,source_not_recorded,,
+2010s,samsung.fdy:MFG,qualcomm.qct:DEV,cap,source_not_recorded,Snapdragon 835 など,
+2010s,arm.lic:DEV,qualcomm.qct:DEV,ip,source_not_recorded,,
+2020s,tsmc.fdy:MFG,qualcomm.qct:DEV,cap,source_not_recorded,,
+2010s,tsmc.fdy:MFG,broadcom.semi:DEV,cap,source_not_recorded,,
+2020s,tsmc.fdy:MFG,broadcom.semi:DEV,cap,source_not_recorded,,
+2000s,nvidia.gfx:DEV,microsoft.pc:SYS,semi,source_not_recorded,初代 Xbox の GPU,
+2000s,intel.ccg:DEV,microsoft.pc:SYS,semi,source_not_recorded,初代 Xbox の CPU,
+2000s,ibm.infra:DEV,microsoft.pc:SYS,semi,source_not_recorded,Xbox 360 の CPU,
+2010s,amd.semi:DEV,microsoft.pc:SYS,semi,source_not_recorded,Xbox One の APU,
+2010s,intel.dc:DEV,microsoft.cloud:SYS,semi,source_not_recorded,,
+2020s,amd.cpu:SYS,microsoft.cloud:SVC,prod,source_not_recorded,Azure の MI300（AI21）,
+2020s,amd.semi:DEV,microsoft.pc:SYS,semi,source_not_recorded,Xbox Series の APU,
+2020s,tsmc.fdy:MFG,microsoft.cloud:DEV,cap,source_not_recorded,,
+2020s,nvidia.cn:SYS,microsoft.cloud:SVC,prod,source_not_recorded,Azure の GPU,
+2010s,intel.dc:DEV,amazon.aws:SYS,semi,source_not_recorded,EC2 の Xeon（専用品を含む）,
+2010s,amd.cpu:DEV,amazon.aws:SYS,semi,source_not_recorded,2018 EPYC のインスタンス,
+2010s,nvidia.cn:DEV,amazon.aws:SYS,semi,source_not_recorded,EC2 の GPU インスタンス,
+2010s,arm.lic:DEV,amazon.aws:DEV,ip,source_not_recorded,Graviton,
+2010s,tsmc.fdy:MFG,amazon.aws:DEV,cap,source_not_recorded,Graviton（16nm）,
+2020s,tsmc.fdy:MFG,amazon.aws:DEV,cap,source_not_recorded,Trainium3（3nm・CoWoS）,
+2020s,arm.lic:DEV,amazon.aws:DEV,ip,source_not_recorded,Graviton,
+2020s,skhynix.dram:DEV,amazon.aws:DEV,semi,source_not_recorded,Trainium3 の HBM3E,
+2020s,micron.mem:DEV,amazon.aws:DEV,semi,source_not_recorded,Trainium3 の HBM3E（第二の供給元）,
+2020s,intel.dc:DEV,amazon.aws:SYS,semi,source_not_recorded,EC2 の Xeon（専用品を含む）,
+2020s,amd.cpu:DEV,amazon.aws:SYS,semi,source_not_recorded,EC2 の EPYC,
+2020s,nvidia.cn:DEV,amazon.aws:SYS,semi,source_not_recorded,EC2 の GPU（P6 など）,
+2000s,amd.semi:DEV,nintendo.game:SYS,semi,source_not_recorded,Wii の GPU（旧 ATI）,
+2000s,ibm.infra:DEV,nintendo.game:SYS,semi,source_not_recorded,Wii の CPU,
+2010s,nvidia.gfx:DEV,nintendo.game:SYS,semi,source_not_recorded,Tegra X1,
+2020s,nvidia.gfx:DEV,nintendo.game:SYS,semi,source_not_recorded,カスタム Tegra,
+2000s,megachips.asic:DEV,nintendo.game:SYS,semi,source_not_recorded,ゲームカード用 ASIC,
+2010s,megachips.asic:DEV,nintendo.game:SYS,semi,source_not_recorded,ゲームカード用 ASIC,
+2020s,megachips.asic:DEV,nintendo.game:SYS,semi,source_not_recorded,ゲームカード用 ASIC,
+1980s,intel.ccg:DEV,hp.ps:SYS,semi,source_not_recorded,,
+1980s,microsoft.win:SVC,hp.ps:SYS,svc,source_not_recorded,,
+1990s,intel.ccg:DEV,hp.ps:SYS,semi,source_not_recorded,,
+1990s,microsoft.win:SVC,hp.ps:SYS,svc,source_not_recorded,,
+2000s,intel.ccg:DEV,hp.ps:SYS,semi,source_not_recorded,,
+2000s,microsoft.win:SVC,hp.ps:SYS,svc,source_not_recorded,,
+2000s,amd.cpu:DEV,hp.ps:SYS,semi,source_not_recorded,,
+2010s,intel.ccg:DEV,hp.ps:SYS,semi,source_not_recorded,,
+2010s,microsoft.win:SVC,hp.ps:SYS,svc,source_not_recorded,,
+2010s,foxconn.ems:SYS,hp.ps:SYS,cap,source_not_recorded,ODM 組立,
+2020s,intel.ccg:DEV,hp.ps:SYS,semi,source_not_recorded,,
+2020s,microsoft.win:SVC,hp.ps:SYS,svc,source_not_recorded,,
+2020s,qualcomm.qct:DEV,hp.ps:SYS,semi,source_not_recorded,Snapdragon X の AI PC,
+1980s,intel.ccg:DEV,dell.csg:SYS,semi,source_not_recorded,,
+1980s,microsoft.win:SVC,dell.csg:SYS,svc,source_not_recorded,,
+1990s,intel.ccg:DEV,dell.csg:SYS,semi,source_not_recorded,,
+1990s,microsoft.win:SVC,dell.csg:SYS,svc,source_not_recorded,,
+2000s,intel.ccg:DEV,dell.csg:SYS,semi,source_not_recorded,,
+2000s,microsoft.win:SVC,dell.csg:SYS,svc,source_not_recorded,,
+2000s,intel.ccg:DEV,dell.isg:SYS,semi,source_not_recorded,Xeon,
+2010s,intel.ccg:DEV,dell.csg:SYS,semi,source_not_recorded,,
+2010s,microsoft.win:SVC,dell.csg:SYS,svc,source_not_recorded,,
+2010s,foxconn.ems:SYS,dell.csg:SYS,cap,source_not_recorded,ODM 組立,
+2010s,intel.dc:DEV,dell.isg:SYS,semi,source_not_recorded,,
+2020s,intel.ccg:DEV,dell.csg:SYS,semi,source_not_recorded,,
+2020s,microsoft.win:SVC,dell.csg:SYS,svc,source_not_recorded,,
+2020s,nvidia.cn:DEV,dell.isg:SYS,semi,source_not_recorded,AI Factory（AI21）,
+2020s,amd.cpu:DEV,dell.isg:SYS,semi,source_not_recorded,Instinct（AI21）,
+1990s,intel.ccg:DEV,lenovo.idg:SYS,semi,source_not_recorded,,
+1990s,microsoft.win:SVC,lenovo.idg:SYS,svc,source_not_recorded,,
+2000s,intel.ccg:DEV,lenovo.idg:SYS,semi,source_not_recorded,,
+2000s,microsoft.win:SVC,lenovo.idg:SYS,svc,source_not_recorded,,
+2010s,intel.ccg:DEV,lenovo.idg:SYS,semi,source_not_recorded,,
+2010s,microsoft.win:SVC,lenovo.idg:SYS,svc,source_not_recorded,,
+2010s,qualcomm.qct:DEV,lenovo.idg:SYS,semi,source_not_recorded,Motorola スマホ,
+2020s,intel.ccg:DEV,lenovo.idg:SYS,semi,source_not_recorded,,
+2020s,microsoft.win:SVC,lenovo.idg:SYS,svc,source_not_recorded,,
+2020s,nvidia.cn:DEV,lenovo.isg:SYS,semi,source_not_recorded,,
+2020s,amd.cpu:DEV,lenovo.idg:SYS,semi,source_not_recorded,,
+2020s,renesas.auto:DEV,honda.auto:SYS,semi,documented,運転支援の R-Car・RH850（2021〜）,https://www.renesas.com/en/about/newsroom/renesas-automotive-semiconductors-selected-honda-adas
+2020s,intel.fdy:MFG,boeing.bds:DEV,cap,documented,国防向け計画 RAMP-C で 18A を使う（試作段階）,https://newsroom.intel.com/intel-foundry/ramp-c-program-intel-18a-adds-strategic-defense-industrial-base-customers
+2020s,st.mdrf:DEV,spacex.star:SYS,semi,documented,端末の RF チップ（BiCMOS）とマイコン。共同設計で累計数十億個,https://newsroom.st.com/media-center/press-item.html/t4741.html
+2010s,renesas.auto:DEV,denso.auto:SYS,semi,source_not_recorded,車載マイコン,
+2020s,renesas.auto:DEV,denso.auto:SYS,semi,source_not_recorded,車載マイコン,
+2020s,tsmc.fdy:MFG,denso.auto:DEV,cap,source_not_recorded,JASM,
+2020s,infineon.atv:DEV,denso.auto:SYS,semi,source_not_recorded,,
+2010s,sony.is:DEV,denso.auto:SYS,semi,source_not_recorded,車載カメラ（2016、夜間の歩行者検知）,
+2020s,resonac.semi:MAT,denso.auto:MFG,mat,documented,燃料電池車の昇圧モジュールに SiC エピウェハを採用（2020年12月）,https://eetimes.itmedia.co.jp/ee/articles/2109/14/news069.html
+2020s,lasertec.insp:MFG,dnp.ele:MAT,tool,source_not_recorded,マスク検査,
+2020s,arm.lic:DEV,fujitsu.sys:DEV,ip,source_not_recorded,A64FX・MONAKA,
+2020s,tsmc.fdy:MFG,fujitsu.sys:DEV,cap,source_not_recorded,,
+2010s,tsmc.fdy:MFG,fujitsu.sys:DEV,cap,source_not_recorded,A64FX,
+1970s,fujitsu.dev:DEV,fujitsu.sys:SYS,semi,source_not_recorded,社内供給,
+1980s,fujitsu.dev:DEV,fujitsu.sys:SYS,semi,source_not_recorded,社内供給,
+1990s,fujitsu.dev:DEV,fujitsu.sys:SYS,semi,source_not_recorded,社内供給,
+2020s,tsmc.fdy:MFG,infineon.atv:DEV,cap,source_not_recorded,AURIX マイコン,
+2020s,resonac.semi:MAT,infineon.atv:MFG,mat,documented,SiC 材料の長期供給契約（2021、2023 に拡大）,https://infineon.com/cms/en/about-infineon/press/press-releases/2023/INFXX202301-050.html
+2020s,onsemi.psg:MAT,infineon.atv:MFG,mat,documented,買収した GTAT の SiC 結晶の5年契約（2020〜）,https://www.eenewseurope.com/news/sapphire-sic-gtat-deal-highlights-wafer-consolidation
+1980s,melco.dev:DEV,melco.fa:SYS,semi,source_not_recorded,社内供給,
+2010s,melco.dev:DEV,melco.fa:SYS,semi,source_not_recorded,社内供給,
+2020s,melco.dev:DEV,melco.fa:SYS,semi,source_not_recorded,社内供給,
+2010s,sony.is:DEV,olympus.med:SYS,semi,source_not_recorded,ソニー・オリンパスメディカル,
+2010s,tsmc.fdy:MFG,omnivision.cis:DEV,cap,source_not_recorded,裏面照射センサを共同開発,
+2020s,tsmc.fdy:MFG,pfn.ai:DEV,cap,source_not_recorded,MN-Core,
+2020s,asml.sys:MFG,rapidus.fdy:MFG,tool,source_not_recorded,EUV,
+2020s,tel.spe:MFG,rapidus.fdy:MFG,tool,source_not_recorded,,
+2020s,dnp.ele:MAT,rapidus.fdy:MFG,mat,source_not_recorded,2nm 世代の EUV マスク,
+2020s,ibm.infra:DEV,rapidus.fdy:MFG,ip,source_not_recorded,IBM の 2nm 技術を移転,
+2010s,tsmc.fdy:MFG,renesas.auto:DEV,cap,source_not_recorded,先端マイコン,
+2020s,tsmc.fdy:MFG,renesas.auto:DEV,cap,source_not_recorded,先端マイコン・車載 SoC,
+2020s,resonac.semi:MAT,rohm.sc:MFG,mat,documented,SiC エピウェハの長期供給契約（2021）,https://eetimes.itmedia.co.jp/ee/articles/2109/14/news069.html
+2020s,tsmc.fdy:MFG,socionext.soc:DEV,cap,source_not_recorded,,
+2010s,arm.lic:DEV,socionext.soc:DEV,ip,source_not_recorded,,
+2020s,arm.lic:DEV,socionext.soc:DEV,ip,source_not_recorded,,
+2000s,apple.iphone:SYS,softbank.tel:SVC,prod,source_not_recorded,iPhone 国内独占（当初）,
+2010s,apple.iphone:SYS,softbank.tel:SVC,prod,source_not_recorded,,
+2020s,nvidia.cn:SYS,softbank.tel:SYS,prod,source_not_recorded,DGX SuperPOD,
+2020s,rohm.sc:MAT,st.apms:MFG,mat,documented,SiCrystal の SiC ウェハを長期契約で供給（2020、2024 に拡大）,https://newsroom.st.com/media-center/press-item.html/c3252.html
+1970s,denso.auto:SYS,toyota.auto:SYS,semi,source_not_recorded,ECU・車載部品,
+1980s,denso.auto:SYS,toyota.auto:SYS,semi,source_not_recorded,ECU・車載部品,
+1990s,denso.auto:SYS,toyota.auto:SYS,semi,source_not_recorded,ECU・車載部品,
+2000s,denso.auto:SYS,toyota.auto:SYS,semi,source_not_recorded,ECU・車載部品,
+2010s,denso.auto:SYS,toyota.auto:SYS,semi,source_not_recorded,ECU・車載部品,
+2020s,denso.auto:SYS,toyota.auto:SYS,semi,source_not_recorded,ECU・車載部品,
+2020s,rohm.sc:DEV,toyota.auto:SYS,semi,source_not_recorded,SiC（bZ5、中国向け、2025）,
+2020s,infineon.atv:DEV,toyota.auto:SYS,semi,documented,bZ4X の車載充電器と DC-DC に SiC（2026）,https://eetimes.itmedia.co.jp/ee/spv/2602/09/news116.html
