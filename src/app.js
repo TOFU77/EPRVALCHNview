@@ -54,6 +54,13 @@ const FEATURED_OFF = Object.fromEntries(DATA.companies.filter(c => !(DATA.featur
 const S = Object.assign({
   decade: "2020s", off: FEATURED_OFF, segOff: {}, open: {}, compact: true, mfg: false, diff: false, links: false, onlyTheme: false, sel: null, focus: false, ifs: {}
 }, saved);
+// 保存した後に名簿へ加わった企業は、代表的な企業でなければ OFF で始める（保存した名簿 known と比べる）。
+// known を持たない古い保存は、known を入れる前に加えた Cadence と Siemens EDA だけを新しい企業とみなす
+{
+  const known = new Set(saved.known || (saved.off ? DATA.companies.map(c => c.id).filter(id => !["cadence", "siemenseda"].includes(id)) : DATA.companies.map(c => c.id)));
+  DATA.companies.forEach(c => { if (!known.has(c.id) && !(DATA.featured || []).includes(c.id)) S.off[c.id] = true; });
+  S.known = DATA.companies.map(c => c.id);
+}
 const persist = () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) {} };
 
 // ---------- if を反映したチェーン ----------
@@ -157,9 +164,12 @@ function visibleChains(chains, shown) {
   return chains.filter(ch => (!S.off[ch.company] && !S.segOff[ch.ck]) || shown.has(ch.ck));
 }
 // 企業の並び：その年代に持つ最も上流の階層 → 企業の種類（左パネルと同じ順） → 名簿の順
+// 並びは、その年代の全企業・全事業で決めてから、表示中の企業だけを取り出す。
+// こうすると、企業や事業を外しても残りの行は動かない（Cadence を外しても Siemens EDA は Synopsys の隣に残る）
 function orderCompanies(chains) {
+  const shown = new Set(chains.map(ch => ch.company));
   const minL = {};
-  chains.forEach(ch => ch.blocks.forEach(b => {
+  effChains(S.decade).forEach(ch => ch.blocks.forEach(b => {
     const i = LAYERS.indexOf(b.layer);
     if (minL[ch.company] == null || i < minL[ch.company]) minL[ch.company] = i;
   }));
@@ -173,7 +183,7 @@ function orderCompanies(chains) {
     order.splice(i, 1);
     order.splice(order.indexOf(to) + 1, 0, id);
   });
-  return order;
+  return order.filter(id => shown.has(id));
 }
 
 // ---------- 相手探し ----------

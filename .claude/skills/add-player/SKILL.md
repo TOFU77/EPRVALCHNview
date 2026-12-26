@@ -57,7 +57,7 @@ sh .claude/skills/add-player/scripts/run_checks.sh <出力先>
 | 検査 | 見るもの |
 |---|---|
 | same | 直前のコミットから候補が変わったブロック。**変わったのが今回の会社と、その相手だけか**を行ごとに読む |
-| order | 並び順。`BAD` が 0 |
+| order・hide | 並び順と、1社を外したときに残りの行が動かないか。`BAD` が 0、`hide bad 0` |
 | anchor・anchor3 | 選んだブロックが動かないか。`fails 0`・`bad 0` |
 | more・over | 5つの力の画面の横のはみ出し。`ov 0`・`はみ出し 0`（長い事業名で崩れたことがある） |
 | dom・rel | 事業の絞り込みと、選んだときに相手が見えるか。`bad []`・`nb 0` |

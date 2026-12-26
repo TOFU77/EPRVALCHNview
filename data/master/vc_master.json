@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "2.0.15",
+  "version": "2.0.16",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -286,7 +286,8 @@
   "google",
   "microsoft",
   "amazon",
-  "toyota"
+  "toyota",
+  "ti"
  ],
  "parts": [
   {
