@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "2.0.9",
+  "version": "2.0.10",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -698,6 +698,29 @@
     {
      "id": "eda",
      "name": "設計自動化（EDA）",
+     "domains": [
+      "base"
+     ]
+    },
+    {
+     "id": "ip",
+     "name": "設計IP",
+     "domains": [
+      "base"
+     ]
+    }
+   ],
+   "status": "done"
+  },
+  {
+   "id": "cadence",
+   "name": "Cadence",
+   "country": "US",
+   "type": "IP・EDA",
+   "segments": [
+    {
+     "id": "eda",
+     "name": "設計自動化（EDA・システム解析）",
      "domains": [
       "base"
      ]
@@ -5149,6 +5172,168 @@
     {
      "layer": "DEV",
      "label": "インタフェースIP（UCIe・HBM PHY）",
+     "acts": "DC",
+     "in": [
+      "ip"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T14",
+      "T08"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "1980s",
+   "company": "cadence",
+   "segment": "eda",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "IC 設計・レイアウト",
+     "acts": "RDC",
+     "in": [
+      "ip",
+      "svc"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T09"
+     ],
+     "va": 3,
+     "note": "1988 SDA Systems と ECAD の合併で設立"
+    }
+   ]
+  },
+  {
+   "decade": "1990s",
+   "company": "cadence",
+   "segment": "eda",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "IC 設計・PCB 設計（Valid Logic を統合）",
+     "acts": "RDC",
+     "in": [
+      "ip",
+      "svc"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T09"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2000s",
+   "company": "cadence",
+   "segment": "eda",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "IC 設計・検証（エミュレーション）",
+     "acts": "RDC",
+     "in": [
+      "ip",
+      "svc"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T09"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "cadence",
+   "segment": "eda",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "EDA・エミュレーション・システム解析",
+     "acts": "RDCA",
+     "in": [
+      "ip",
+      "svc"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T09"
+     ],
+     "va": 4
+    }
+   ]
+  },
+  {
+   "decade": "2010s",
+   "company": "cadence",
+   "segment": "ip",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "プロセッサ・インタフェース IP（Tensilica・Denali）",
+     "acts": "DC",
+     "in": [
+      "ip"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T14"
+     ],
+     "va": 3
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "cadence",
+   "segment": "eda",
+   "blocks": [
+    {
+     "layer": "SVC",
+     "label": "AI 設計・システム解析",
+     "acts": "RDCA",
+     "in": [
+      "ip",
+      "svc"
+     ],
+     "out": [
+      "ip"
+     ],
+     "themes": [
+      "T09",
+      "T28"
+     ],
+     "va": 5
+    }
+   ]
+  },
+  {
+   "decade": "2020s",
+   "company": "cadence",
+   "segment": "ip",
+   "blocks": [
+    {
+     "layer": "DEV",
+     "label": "インタフェース・基盤 IP（Arm Artisan を統合）",
      "acts": "DC",
      "in": [
       "ip"
@@ -17270,6 +17455,21 @@
    "to": "synopsys.eda:SVC",
    "flow": "ip",
    "note": "PDK・設計協業（OIP）"
+  },
+  {
+   "decade": "2010s",
+   "from": "tsmc.fdy:MFG",
+   "to": "cadence.eda:SVC",
+   "flow": "ip",
+   "note": "PDK・設計協業（OIP）"
+  },
+  {
+   "decade": "2020s",
+   "from": "tsmc.fdy:MFG",
+   "to": "cadence.eda:SVC",
+   "flow": "ip",
+   "note": "PDK・設計協業。OIP の年間最優秀パートナー（2025・2026）",
+   "source": "https://community.cadence.com/cadence_blogs_8/b/corporate-news/posts/cadence-recognized-as-tsmc-oip-partner-of-the-year-at-2025-ecosystem-forum"
   },
   {
    "decade": "1990s",

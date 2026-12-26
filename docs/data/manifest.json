@@ -2,8 +2,8 @@
  "format_version": "1.0",
  "dataset": "EPRVALCHNview",
  "title": "半導体産業のバリューチェーンのデータ",
- "description": "半導体にかかわる企業66社について、1960年代から2020年代までの事業の入出力と主活動、企業間の接続、産業の転換点204件をまとめたデータです。",
- "data_date": "2026-12-24",
+ "description": "半導体にかかわる企業67社について、1960年代から2020年代までの事業の入出力と主活動、企業間の接続、産業の転換点204件をまとめたデータです。",
+ "data_date": "2026-12-27",
  "data_date_note": "企業データと分類の定義を最後に改めた日",
  "creator": "福田徹",
  "homepage": "https://tofu77.github.io/EPRVALCHNview/",
@@ -18,9 +18,9 @@
  "stability": "公開時点の内容。更新、形式の維持、過去の版の保存は約束しない。",
  "counts": {
   "events": 204,
-  "companies": 102,
-  "blocks": 639,
-  "relations": 284,
+  "companies": 104,
+  "blocks": 646,
+  "relations": 286,
   "vocabulary": 105
  },
  "excluded": [
@@ -40,7 +40,7 @@
    "encoding": "UTF-8",
    "records": 204,
    "bytes": 100250,
-   "sha256": "39fe195a2e5df05ea71ef56e7a8ff561d937f89ced92b7b7a98d403e6fefa7ac",
+   "sha256": "adced6a46b17b6436d0a1eeaee4ddd083fe3d10f1bf09e4838def69fe10857e1",
    "description": "産業の転換点"
   },
   {
@@ -60,9 +60,9 @@
    "url": "https://tofu77.github.io/EPRVALCHNview/data/companies.json",
    "media_type": "application/json",
    "encoding": "UTF-8",
-   "records": 102,
-   "bytes": 36395,
-   "sha256": "6598400f860a48f2c37c76d0ee4b5bc58f6c16198a43ad2361c7305ad021a8f6",
+   "records": 104,
+   "bytes": 37821,
+   "sha256": "f237000ebfae6ea18f62a2b696641a33dfb31c794c2f72eb56d4c3d986d0760d",
    "description": "企業と事業"
   },
   {
@@ -71,9 +71,9 @@
    "url": "https://tofu77.github.io/EPRVALCHNview/data/companies.csv",
    "media_type": "text/csv",
    "encoding": "UTF-8 (BOM)",
-   "records": 102,
-   "bytes": 18832,
-   "sha256": "cd8c6a0b09abcc3afd3603901534f3d0a05e7a492c4749ad1d4a50d72f614b1b",
+   "records": 104,
+   "bytes": 19904,
+   "sha256": "27d508004b1857f8697cdc6101339dee0c3c6d92bbc61fc295db042de74b5d85",
    "description": "企業と事業"
   },
   {
@@ -82,9 +82,9 @@
    "url": "https://tofu77.github.io/EPRVALCHNview/data/blocks.json",
    "media_type": "application/json",
    "encoding": "UTF-8",
-   "records": 639,
-   "bytes": 312211,
-   "sha256": "5935ea40af359d4c29c31374467aead543dcdacefe4717be8e76cb20b829dcca",
+   "records": 646,
+   "bytes": 315569,
+   "sha256": "adaa8a1e5462aa8785e523de0e2866abfccdb308c38148ac32691aebde79011f",
    "description": "年代別の事業ブロック"
   },
   {
@@ -93,9 +93,9 @@
    "url": "https://tofu77.github.io/EPRVALCHNview/data/blocks.csv",
    "media_type": "text/csv",
    "encoding": "UTF-8 (BOM)",
-   "records": 639,
-   "bytes": 80977,
-   "sha256": "81bdd697f3fc3ea171af22b0c1e56d93cadeb8d85a1344e0658a2fd0e833bb70",
+   "records": 646,
+   "bytes": 81887,
+   "sha256": "a8b04fe6e249b605606bd7dfe6c6f114b3fe0db8959376fed7912a9461209ca1",
    "description": "年代別の事業ブロック"
   },
   {
@@ -104,9 +104,9 @@
    "url": "https://tofu77.github.io/EPRVALCHNview/data/relations.json",
    "media_type": "application/json",
    "encoding": "UTF-8",
-   "records": 284,
-   "bytes": 55889,
-   "sha256": "73b4d261eef52d321c0eb3b1c68183912b6eda9d878d61cbd972b835a8b5a6bd",
+   "records": 286,
+   "bytes": 56443,
+   "sha256": "8c7fff8571ddf8a869c95ee25d7e99ce5a69d482a9ccb8282741ff4f44cb3b11",
    "description": "企業間の接続"
   },
   {
@@ -115,9 +115,9 @@
    "url": "https://tofu77.github.io/EPRVALCHNview/data/relations.csv",
    "media_type": "text/csv",
    "encoding": "UTF-8 (BOM)",
-   "records": 284,
-   "bytes": 27110,
-   "sha256": "e7b4c9dbe24b1838cc74e6046d790d82af53f84d18ae053aab6675b330f318ab",
+   "records": 286,
+   "bytes": 27466,
+   "sha256": "d5de885d07f3c6656efcafbebfdb06bebf9e25b8f8ac90817f97d741490e6adf",
    "description": "企業間の接続"
   },
   {
@@ -128,7 +128,7 @@
    "encoding": "UTF-8",
    "records": 105,
    "bytes": 10971,
-   "sha256": "6052c4113b3a47887260639ff1e85e6d52986ed9f6fa4ab6b1995d10a484707f",
+   "sha256": "bd2c433306b9e51a7f3e0bd8a308811fc2a4fb8dbd87498ec08af9c1b15829d6",
    "description": "符号の一覧"
   },
   {

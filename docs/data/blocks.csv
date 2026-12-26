@@ -151,6 +151,13 @@
 2010s,synopsys.ip:DEV,synopsys,ip,DEV,1,インタフェースIP,D;C,,,ip,ip,T14,,,,,,false,4,
 2020s,synopsys.eda:SVC,synopsys,eda,SVC,1,AI設計（DSO.ai）・シミュレーション,R;D;C;A,,,ip;svc,ip,T09;T28,,,,,,false,5,
 2020s,synopsys.ip:DEV,synopsys,ip,DEV,1,インタフェースIP（UCIe・HBM PHY）,D;C,,,ip,ip,T14;T08,,,,,,false,4,
+1980s,cadence.eda:SVC,cadence,eda,SVC,1,IC 設計・レイアウト,R;D;C,,,ip;svc,ip,T09,,,,,,false,3,1988 SDA Systems と ECAD の合併で設立
+1990s,cadence.eda:SVC,cadence,eda,SVC,1,IC 設計・PCB 設計（Valid Logic を統合）,R;D;C,,,ip;svc,ip,T09,,,,,,false,4,
+2000s,cadence.eda:SVC,cadence,eda,SVC,1,IC 設計・検証（エミュレーション）,R;D;C,,,ip;svc,ip,T09,,,,,,false,3,
+2010s,cadence.eda:SVC,cadence,eda,SVC,1,EDA・エミュレーション・システム解析,R;D;C;A,,,ip;svc,ip,T09,,,,,,false,4,
+2010s,cadence.ip:DEV,cadence,ip,DEV,1,プロセッサ・インタフェース IP（Tensilica・Denali）,D;C,,,ip,ip,T14,,,,,,false,3,
+2020s,cadence.eda:SVC,cadence,eda,SVC,1,AI 設計・システム解析,R;D;C;A,,,ip;svc,ip,T09;T28,,,,,,false,5,
+2020s,cadence.ip:DEV,cadence,ip,DEV,1,インタフェース・基盤 IP（Arm Artisan を統合）,D;C,,,ip,ip,T14;T08,,,,,,false,4,
 1990s,nvidia.gfx:DEV,nvidia,gfx,DEV,1,GPU 設計（ファブレス）,R;D;C,,,cap;ip,semi,T11;T10,,,,,,false,2,1993 設立、1999 GeForce
 2000s,nvidia.gfx:DEV,nvidia,gfx,DEV,1,GeForce,R;D;C,,,cap;ip,semi,T11;T10,,,,,,false,3,
 2000s,nvidia.cn:DEV,nvidia,cn,DEV,1,Tesla（GPGPU）,R;D;C,,,cap;ip,semi,T11,,,,,,false,3,
