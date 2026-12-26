@@ -1916,36 +1916,12 @@
         "title": "SDA Systems と ECAD の合併で設立"
       },
       {
-        "index": 207,
-        "company": "cadence",
-        "year": 1991,
-        "segment": "eda",
-        "layer": "SVC",
-        "title": "Valid Logic を買収（基板設計）"
-      },
-      {
-        "index": 208,
-        "company": "siemenseda",
-        "year": 2002,
-        "segment": "ic",
-        "layer": "SVC",
-        "title": "IKOS を買収（エミュレーション）"
-      },
-      {
         "index": 209,
         "company": "siemenseda",
         "year": 2009,
         "segment": "ic",
         "layer": "SVC",
         "title": "LogicVision を買収（製造テスト）"
-      },
-      {
-        "index": 210,
-        "company": "cadence",
-        "year": 2010,
-        "segment": "ip",
-        "layer": "DEV",
-        "title": "Denali を買収（メモリ・検証 IP）"
       },
       {
         "index": 211,
@@ -1964,28 +1940,12 @@
         "title": "Siemens が Mentor Graphics を買収"
       },
       {
-        "index": 213,
-        "company": "cadence",
-        "year": 2024,
-        "segment": "eda",
-        "layer": "SVC",
-        "title": "BETA CAE を買収（構造解析）"
-      },
-      {
         "index": 214,
         "company": "cadence",
         "year": 2025,
         "segment": "ip",
         "layer": "DEV",
         "title": "Arm の Artisan 基盤 IP を買収"
-      },
-      {
-        "index": 215,
-        "company": "siemenseda",
-        "year": 2025,
-        "segment": "ic",
-        "layer": "SVC",
-        "title": "Excellicon の買収を発表（タイミング制約）"
       }
     ]
   }

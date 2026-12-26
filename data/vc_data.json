@@ -1,6 +1,6 @@
 {
  "meta": {
-  "version": "2.0.13",
+  "version": "2.0.14",
   "title": "半導体バリューチェーン 試作データ（産業史から手で起こしたもの）",
   "note": "企業ごとのファイル（data/companies）から組み立てたもの。va（付加価値の大きさ）は相対的な目安。",
   "sources": [
@@ -19531,17 +19531,6 @@
   },
   {
    "decade": "1990s",
-   "company": "cadence",
-   "year": 1991,
-   "segment": "eda",
-   "layer": "SVC",
-   "move": "INSOURCE",
-   "dir": 1,
-   "title": "Valid Logic を買収（基板設計）",
-   "source": "https://en.wikipedia.org/wiki/Cadence_Design_Systems"
-  },
-  {
-   "decade": "1990s",
    "company": "samsung",
    "year": 1992,
    "segment": "mem",
@@ -19772,17 +19761,6 @@
    "move": "INSOURCE",
    "dir": 1,
    "title": "日立製作所の計測・半導体装置部門と日製産業が統合し発足"
-  },
-  {
-   "decade": "2000s",
-   "company": "siemenseda",
-   "year": 2002,
-   "segment": "ic",
-   "layer": "SVC",
-   "move": "INSOURCE",
-   "dir": 1,
-   "title": "IKOS を買収（エミュレーション）",
-   "source": "https://en.wikipedia.org/wiki/Mentor_Graphics"
   },
   {
    "decade": "2000s",
@@ -20172,17 +20150,6 @@
    "move": "OUTSOURCE",
    "dir": 1,
    "title": "無線を ST-Ericsson（合弁）へ切り出す"
-  },
-  {
-   "decade": "2010s",
-   "company": "cadence",
-   "year": 2010,
-   "segment": "ip",
-   "layer": "DEV",
-   "move": "INSOURCE",
-   "dir": 1,
-   "title": "Denali を買収（メモリ・検証 IP）",
-   "source": "https://en.wikipedia.org/wiki/Cadence_Design_Systems"
   },
   {
    "decade": "2010s",
@@ -21109,17 +21076,6 @@
   },
   {
    "decade": "2020s",
-   "company": "cadence",
-   "year": 2024,
-   "segment": "eda",
-   "layer": "SVC",
-   "move": "INSOURCE",
-   "dir": 1,
-   "title": "BETA CAE を買収（構造解析）",
-   "source": "https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2024/cadence-completes-acquisition-of-beta-cae.html"
-  },
-  {
-   "decade": "2020s",
    "company": "micron",
    "year": 2024,
    "segment": "mem",
@@ -21232,17 +21188,6 @@
    "dir": 1,
    "title": "Arm の Artisan 基盤 IP を買収",
    "source": "https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2025/cadence-completes-acquisition-of-arm-artisan-foundation-ip.html"
-  },
-  {
-   "decade": "2020s",
-   "company": "siemenseda",
-   "year": 2025,
-   "segment": "ic",
-   "layer": "SVC",
-   "move": "INSOURCE",
-   "dir": 1,
-   "title": "Excellicon の買収を発表（タイミング制約）",
-   "source": "https://news.siemens.com/ja-jp/siemens-to-acquire-excellicon/"
   },
   {
    "decade": "2020s",

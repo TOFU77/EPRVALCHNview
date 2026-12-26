@@ -45,10 +45,7 @@
   },
   "events": [
     {"year": 1988, "segment": "eda", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "SDA Systems と ECAD の合併で設立", "source": "https://en.wikipedia.org/wiki/Cadence_Design_Systems"},
-    {"year": 1991, "segment": "eda", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "Valid Logic を買収（基板設計）", "source": "https://en.wikipedia.org/wiki/Cadence_Design_Systems"},
-    {"year": 2010, "segment": "ip", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Denali を買収（メモリ・検証 IP）", "source": "https://en.wikipedia.org/wiki/Cadence_Design_Systems"},
     {"year": 2013, "segment": "ip", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Tensilica を買収（プロセッサ IP）", "source": "https://en.wikipedia.org/wiki/Cadence_Design_Systems"},
-    {"year": 2024, "segment": "eda", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "BETA CAE を買収（構造解析）", "source": "https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2024/cadence-completes-acquisition-of-beta-cae.html"},
     {"year": 2025, "segment": "ip", "layer": "DEV", "move": "INSOURCE", "dir": 1, "title": "Arm の Artisan 基盤 IP を買収", "source": "https://www.cadence.com/en_US/home/company/newsroom/press-releases/pr/2025/cadence-completes-acquisition-of-arm-artisan-foundation-ip.html"}
   ],
   "links": [

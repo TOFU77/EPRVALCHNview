@@ -54,10 +54,8 @@
   },
   "events": [
     {"year": 1981, "segment": "ic", "layer": "SVC", "move": "OUT", "dir": 1, "title": "ワークステーションで動く設計ツールで創業", "source": "https://en.wikipedia.org/wiki/Mentor_Graphics"},
-    {"year": 2002, "segment": "ic", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "IKOS を買収（エミュレーション）", "source": "https://en.wikipedia.org/wiki/Mentor_Graphics"},
     {"year": 2009, "segment": "ic", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "LogicVision を買収（製造テスト）", "source": "https://en.wikipedia.org/wiki/Mentor_Graphics"},
-    {"year": 2017, "segment": "ic", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "Siemens が Mentor Graphics を買収", "source": "https://press.siemens.com/global/en/pressrelease/siemens-closes-mentor-graphics-acquisition"},
-    {"year": 2025, "segment": "ic", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "Excellicon の買収を発表（タイミング制約）", "source": "https://news.siemens.com/ja-jp/siemens-to-acquire-excellicon/"}
+    {"year": 2017, "segment": "ic", "layer": "SVC", "move": "INSOURCE", "dir": 1, "title": "Siemens が Mentor Graphics を買収", "source": "https://press.siemens.com/global/en/pressrelease/siemens-closes-mentor-graphics-acquisition"}
   ],
   "links": [
     {"decade": "2020s", "from": "tsmc.fdy:MFG", "to": "siemenseda.ic:SVC", "flow": "ip", "note": "物理検証の認定（N2・3DFabric の積層）", "source": "https://news.siemens.com/en-us/tsmc-oip-2023/"},
