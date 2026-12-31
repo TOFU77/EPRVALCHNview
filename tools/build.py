@@ -14,6 +14,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import guide  # noqa: E402
 import open_data  # noqa: E402
 import vcdata  # noqa: E402
 from open_data_core import notice  # noqa: E402
@@ -160,11 +161,12 @@ def main():
     out.mkdir(exist_ok=True)
     (out / "index.html").write_text(html, encoding="utf-8")
     shutil.copytree(ROOT / "assets/icons", out / "assets/icons", dirs_exist_ok=True)
-    for f in ("mascot.webp", "favicon-32.png", "apple-touch-icon.png"):
+    for f in ("mascot.webp", "favicon-32.png", "apple-touch-icon.png", "guide-tsmc.webp"):
         shutil.copy2(ROOT / "assets" / f, out / "assets" / f)
     reader["main"]()
+    guide.build(d, reader)
     open_data.build(d, reader)
-    print("data/vc_data.json と docs/index.html、docs/data/ を作成：" + summary)
+    print("data/vc_data.json と docs/index.html、docs/guide/、docs/data/ を作成：" + summary)
 
 
 if __name__ == "__main__":

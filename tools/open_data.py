@@ -118,4 +118,4 @@ def build(d, reader):
                           head=reader["head"](SITE + "data/", I["description"]) + jsonld(I, T))
     (out / "index.html").write_text(html, encoding="utf-8", newline="\n")
     chapters = [c["id"] for c in reader["CHAPTERS"] if (reader["HERE"] / "manuscripts" / (c["id"] + ".md")).exists()]
-    sitemap(vcdata.ROOT / "docs/sitemap.xml", [SITE, SITE + "novelize/", *(f"{SITE}novelize/{c}/" for c in chapters), SITE + "data/"])
+    sitemap(vcdata.ROOT / "docs/sitemap.xml", [SITE, SITE + "guide/", SITE + "novelize/", *(f"{SITE}novelize/{c}/" for c in chapters), SITE + "data/"])

@@ -1,4 +1,4 @@
-# EPRVALCHNview：バリューチェーン・ブロックビューワー（v2.0.16）
+# EPRVALCHNview：バリューチェーン・ブロックビューワー（v2.0.17）
 
 企業の事業（IR セグメント）ごとのバリューチェーンを、結合相手が形で決まるブロック（Scratch のブロックのような凸凹）として描き、企業の戦略を見比べ、企業と企業の接続と、まだ無い有力な接続を見つけるためのビューワーです。半導体産業の技術開発に焦点を置き、semi-tech-dashboard-draft の 5 階層・大テーマ・アイコンを引き継ぎます。
 
@@ -18,6 +18,8 @@ python tools/new_company.py --list-semitech   # semi-tech のプレイヤーの�
 `docs/index.html` をブラウザで開きます（ファイルを直接開いても動きます）。外部ライブラリは使いません。
 
 独立の読み物：[企業と半導体産業の通史](https://tofu77.github.io/EPRVALCHNview/novelize/)（転換点204件・全44頁）。転換点ランチャーと転換点から移ったブロックの補助ボタンから別タブで開けます。原稿と章の対応は [novelize/README.md](novelize/README.md)。
+
+はじめての人への案内：[半導体業界の歴史と広がりの巡り方](https://tofu77.github.io/EPRVALCHNview/guide/)。就職活動中の理系の大学院生・大学生が検索から来ることを想定した頁です。文章は `src/guide.html`、組み立ては `tools/guide.py`（社数・件数・会社名はデータから入る）。
 
 ## 画面
 
@@ -53,6 +55,7 @@ spec/schema.md        データ形式（産業史読解・IR読解の両エン�
 plan/構想.md          検討メモ（決めたこと・未決のこと）
 src/                  画面のテンプレート・CSS・JS
 tools/build.py        組み立てと検査
+tools/guide.py        はじめての人への案内（docs/guide/）
 tools/open_data.py    配布用データの公開する列と説明（open_data_core.py は共通部品）
 tests/                配布用データの検査
 tools/new_company.py  企業ファイルの下書きづくり

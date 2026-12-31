@@ -743,7 +743,7 @@ function renderRight(sel, partners, chains, evs) {
 }
 
 function legendHTML() {
-  let h = `<h2>見方</h2><div class="hint">ブロックを押すと、かみ合う相手が光ります。左の一覧で企業と事業を ON/OFF、上で年代を切り替えます。押したブロックの接続先と候補は、左で OFF にしていても、選んでいる間は表示します。</div>`;
+  let h = `<h2>見方</h2><div class="hint">ブロックを押すと、かみ合う相手が光ります。左の一覧で企業と事業を ON/OFF、上で年代を切り替えます。押したブロックの接続先と候補は、左で OFF にしていても、選んでいる間は表示します。</div><div class="hint"><a href="guide/">はじめての方へ：半導体業界の歴史と広がりの巡り方</a></div>`;
   h += `<h4>ブロック</h4><div class="hint">1 行 = 1 企業の 1 事業（IR セグメント）。列 = 5 階層。高さ = 付加価値の大きさ。小さな文字は自社で持つ主活動：` +
     DATA.activities.map(a => `<b>${a.id}</b> ${esc(a.name)}`).join("、") + `。右下のアイコンは要素技術のグループ。</div>`;
   h += `<h4>凸凹の形 = やりとりされるもの</h4><div class="legend">` +
