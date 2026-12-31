@@ -123,7 +123,7 @@ def main():
         dest.mkdir(exist_ok=True)
         (dest / 'index.html').write_text(page(c['title'],'../style.css','../',body, [event_ref(e) for e in c['events']],
             head(f"{SITE}novelize/{c['id']}/", f"{span}年。" + '、'.join(f"{company[e['company']]}：{e['title']}" for e in c['events']))))
-    body = f'<main><h1>目次</h1><p class="chapter">全{len(written)}頁 · {len(mapped)}件の転換点</p><ol class="contents">{"".join(toc)}</ol><footer class="reader-copy"><a href="../data/">研究・分析用データ</a></footer></main>'
+    body = f'<main><h1>目次</h1><p class="chapter">全{len(written)}頁 · {len(mapped)}件の転換点</p><ol class="contents">{"".join(toc)}</ol><footer class="reader-copy"><a href="../guide/">はじめての方へ</a> · <a href="../data/">研究・分析用データ</a></footer></main>'
     # 入口を目次に統合する。従来の contents.html も既存リンク用に維持。
     contents = page('目次','style.css','',body, head=head(SITE + 'novelize/', f'半導体と関連産業の転換点{len(mapped)}件を、{len(written)}頁の読み物でたどる目次'))
     (DEST/'contents.html').write_text(contents)

@@ -64,6 +64,22 @@ class OpenData(unittest.TestCase):
         page = re.sub(r"<script.*?</script>", "", (ROOT / "docs/index.html").read_text(encoding="utf-8"), flags=re.S)
         self.assertIn('<a href="novelize/">事例を読む</a>', page)
         self.assertIn('<a href="data/">研究・分析用データ</a>', page)
+        self.assertIn('<a href="guide/">はじめての方へ</a>', page)
+
+    def test_guide_links_resolve(self):
+        page = (ROOT / "docs/guide/index.html").read_text(encoding="utf-8")
+        self.assertNotIn("{{", page)
+        ids, refs = set(re.findall(r' id="([^"]+)"', page)), {e["event_id"] for e in self.t["events"]}
+        for u in re.findall(r'(?:href|src)="([^"]+)"', page):
+            if u.startswith("https://"):
+                continue
+            path, _, ref = u.partition("?event=")
+            if u.startswith("#"):
+                self.assertIn(u[1:], ids)
+            else:
+                p = ROOT / "docs/guide" / path
+                self.assertTrue((p / "index.html" if path.endswith("/") else p).is_file(), u)
+                self.assertTrue(not ref or ref in refs, u)
 
 
 if __name__ == "__main__":

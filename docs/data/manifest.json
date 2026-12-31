@@ -3,7 +3,7 @@
  "dataset": "EPRVALCHNview",
  "title": "半導体産業のバリューチェーンのデータ",
  "description": "半導体にかかわる企業68社について、1960年代から2020年代までの事業の入出力と主活動、企業間の接続、産業の転換点210件をまとめたデータです。",
- "data_date": "2026-12-27",
+ "data_date": "2026-12-31",
  "data_date_note": "企業データと分類の定義を最後に改めた日",
  "creator": "福田徹",
  "homepage": "https://tofu77.github.io/EPRVALCHNview/",
@@ -40,7 +40,7 @@
    "encoding": "UTF-8",
    "records": 210,
    "bytes": 103641,
-   "sha256": "79f2ddcf3126af78236c2ba231e7ab10d7835a673f7a768737940587cd0f2f5b",
+   "sha256": "e19c528e852ac0ed60d834271bae4134a1a1db281ba7c359eaead1bcff571e8b",
    "description": "産業の転換点"
   },
   {
@@ -62,7 +62,7 @@
    "encoding": "UTF-8",
    "records": 106,
    "bytes": 39058,
-   "sha256": "19c9bfed8f49144373e09f6b057c9608833829be692d5e8bee36f88b1b978ff6",
+   "sha256": "7a31f26bae2c983fc2db70300f5d077264057f564c61d3579af5d1521e204eaa",
    "description": "企業と事業"
   },
   {
@@ -84,7 +84,7 @@
    "encoding": "UTF-8",
    "records": 656,
    "bytes": 320304,
-   "sha256": "06bdbc0037201e737ca767db623b341ae8b11c270d7c921170b94bcf99ce56a1",
+   "sha256": "c03506dfe7b565c1ed765c08e270409cc3f621efb12f62f90177387e2f69532c",
    "description": "年代別の事業ブロック"
   },
   {
@@ -106,7 +106,7 @@
    "encoding": "UTF-8",
    "records": 288,
    "bytes": 56968,
-   "sha256": "0f2cce06cc81df9aac967fb3724802ac3b48c44d62d3961d256a36447735d259",
+   "sha256": "48c0652936a06c16abbb1ba5a7713ac4cd335591e46d55f3fbc467167326d987",
    "description": "企業間の接続"
   },
   {
@@ -128,7 +128,7 @@
    "encoding": "UTF-8",
    "records": 105,
    "bytes": 10971,
-   "sha256": "bd2c433306b9e51a7f3e0bd8a308811fc2a4fb8dbd87498ec08af9c1b15829d6",
+   "sha256": "72b9927f1cf34b17da10fd810d92e38ecc8c19221114d9ad9c5ece4c440685cb",
    "description": "符号の一覧"
   },
   {
